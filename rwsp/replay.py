@@ -12,11 +12,29 @@ ROOT = Path(__file__).resolve().parent.parent
 INSTRUCTION = 'Please reason step by step, and put your final answer within \\boxed{}.'
 
 
+def load_target(arm: str | None):
+    """Load the fixed target and verify live edited/base tensors when scoring."""
+    import torch
+    from transformers import Qwen3_5ForConditionalGeneration
+    from rwsp.replay_patch import reconstruct_patch,verify_model_tensors,SAFETENSORS_NAME
+    if arm not in (None,'base','patch'): raise ValueError('unknown weight arm')
+    target=ROOT/'artifacts/phase1/target'
+    edit=ROOT/'artifacts/phase1/upstream/exp8_math/runs/p50c/edit'
+    model=Qwen3_5ForConditionalGeneration.from_pretrained(target,dtype=torch.bfloat16,
+        local_files_only=True,trust_remote_code=False,attn_implementation='eager').eval()
+    if arm=='patch':
+        patch=reconstruct_patch(target/SAFETENSORS_NAME,edit/'edit.npz',edit/'manifest.json')
+        with torch.no_grad():
+            for name,tensor in patch.items(): model.get_parameter(name).copy_(tensor)
+    hashes=verify_model_tensors(model,edit/'manifest.json',arm) if arm is not None else None
+    return model,hashes
+
+
 def completion(job: dict) -> dict:
     """Trusted fixed model code only; benchmark gold is absent from this job."""
     import torch
-    from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration, LogitsProcessor, GenerationConfig
-    from rwsp.replay_patch import reconstruct_patch
+    from transformers import AutoTokenizer, LogitsProcessor, GenerationConfig
+    from rwsp.replay_patch import reconstruct_patch,SAFETENSORS_NAME
     from rwsp.replay_stats import repetition
     from rwsp.provenance import verify_child
     verify_child(job)
@@ -27,18 +45,12 @@ def completion(job: dict) -> dict:
     if job.get('action')=='verify_patch':
         from rwsp.replay_patch import bit_digest
         edit=ROOT/'artifacts/phase1/upstream/exp8_math/runs/p50c/edit'
-        tensors=reconstruct_patch(next(path.glob('*.safetensors')),edit/'edit.npz',edit/'manifest.json')
+        tensors=reconstruct_patch(path/SAFETENSORS_NAME,edit/'edit.npz',edit/'manifest.json')
         return {'status':'ok','verified_tensor_sha256':{name:bit_digest(tensor.view(torch.uint16).numpy()) for name,tensor in tensors.items()}}
-    model = Qwen3_5ForConditionalGeneration.from_pretrained(path, dtype=torch.bfloat16,
-        local_files_only=True,trust_remote_code=False,attn_implementation='eager').eval()
-    if job['arm']=='patch':
-        edit = ROOT/'artifacts/phase1/upstream/exp8_math/runs/p50c/edit'
-        weights = next(path.glob('*.safetensors'))
-        patch = reconstruct_patch(weights,edit/'edit.npz',edit/'manifest.json')
-        with torch.no_grad():
-            for name,tensor in patch.items(): model.get_parameter(name).copy_(tensor)
+    model,tensor_hashes=load_target(job.get('arm'))
     tok = AutoTokenizer.from_pretrained(path,local_files_only=True,trust_remote_code=False)
-    inputs = tok.apply_chat_template([{'role':'user','content':job['problem']+'\n'+INSTRUCTION}],
+    prompt=job['problem'] if job.get('action')=='throughput' else job['problem']+'\n'+INSTRUCTION
+    inputs = tok.apply_chat_template([{'role':'user','content':prompt}],
         tokenize=True,add_generation_prompt=True,enable_thinking=True,return_tensors='pt',return_dict=True)
     length = inputs['input_ids'].shape[-1]
     if length > job['max_input_tokens']: raise ValueError('input token cap exceeded')
@@ -50,10 +62,11 @@ def completion(job: dict) -> dict:
                 scores[row,seen] -= job['presence_penalty']
             return scores
 
-    explicit_config=GenerationConfig(eos_token_id=248044,pad_token_id=248044,use_cache=True,
+    explicit_config=GenerationConfig(eos_token_id=[248046,248044],pad_token_id=248044,use_cache=True,
         repetition_penalty=1.0,num_beams=1,do_sample=job['mode']=='sampled')
     settings = {'generation_config':explicit_config,'max_new_tokens':job['max_new_tokens'],'do_sample':job['mode']=='sampled',
                 'max_time':job['generation_seconds'],'logits_processor':[PresencePenalty()]}
+    if job.get('action')=='throughput': settings['min_new_tokens']=job['max_new_tokens']
     if job['mode']=='sampled':
         settings.update(temperature=job['temperature'],top_p=job['top_p'],top_k=job['top_k'])
     started = time.monotonic()
@@ -66,8 +79,19 @@ def completion(job: dict) -> dict:
     timed_out = not stopped and len(generated)<job['max_new_tokens']
     return {'status':'timeout' if timed_out else 'ok','text':text,'token_ids':generated.tolist(),'prompt_tokens':length,
             'generated_tokens':len(generated),'generation_seconds':elapsed,
+            'live_tensor_sha256':tensor_hashes,'eos_suppressed_for_throughput':job.get('action')=='throughput',
             'finish_reason':'stop' if stopped else ('timeout' if timed_out else 'length'),
             'peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,**repetition(text)}
+
+
+def persist_and_grade(record: dict, answer: str, raw_stream, grader) -> None:
+    """Persist model output before a grader can fail, then record an explicit stop."""
+    raw_stream.write(json.dumps(record)+'\n');raw_stream.flush()
+    if record['status']!='ok': return
+    try:
+        record.update(grader(record['text'],answer))
+    except Exception as error:
+        record.update(status='grader_error',grader_error_type=type(error).__name__,grader_error=str(error)[:2000])
 
 
 def run(protocol_path: Path, output: Path) -> dict:
@@ -75,12 +99,13 @@ def run(protocol_path: Path, output: Path) -> dict:
     from rwsp.doctor import resource_snapshot
     from rwsp.math_grading import grade
     from rwsp.replay_stats import paired_summary
-    from rwsp.provenance import capture,digest
+    from rwsp.provenance import capture,digest,verify_target_directory
     started = time.monotonic()
     protocol = committed_protocol(protocol_path)
     provenance = capture([*sorted((ROOT/"rwsp").glob("*.py")), ROOT/"pyproject.toml",ROOT/"uv.lock",
         ROOT/protocol["inputs_manifest"],ROOT/protocol["selection"],protocol_path])
     verify_files(ROOT/protocol['inputs_manifest'])
+    verify_target_directory(ROOT/protocol['inputs_manifest'])
     selection_path = ROOT/protocol['selection']
     if hashlib.sha256(selection_path.read_bytes()).hexdigest()!=protocol['selection_sha256']:
         raise ValueError('selection hash mismatch')
@@ -91,7 +116,7 @@ def run(protocol_path: Path, output: Path) -> dict:
         (ROOT/entry['path']).chmod(0o444)
     output.mkdir(parents=True,exist_ok=False)
     records=[]
-    with tempfile.TemporaryDirectory() as temp, (output/'completions.jsonl').open('x') as stream:
+    with tempfile.TemporaryDirectory() as temp, (output/'completions.jsonl').open('x') as stream, (output/'raw-completions.jsonl').open('x') as raw_stream:
         verification_job={'action':'verify_patch','inputs_manifest':protocol['inputs_manifest'],
             'inputs_manifest_sha256':digest(ROOT/protocol['inputs_manifest']),
             'source_sha256':provenance['source_sha256']}
@@ -119,7 +144,7 @@ def run(protocol_path: Path, output: Path) -> dict:
                     record=bounded_worker([sys.executable,'-I',str(Path(__file__).resolve()),'--child',str(job_path)],
                         min(protocol['completion_wall_seconds'],remaining),protocol['max_output_bytes'])
                     record.update(id=row['unique_id'],arm=arm,sample=sample,wall_seconds=time.monotonic()-wall,seed=job['seed'])
-                    if record['status']=='ok': record.update(grade(record['text'],row['answer']))
+                    persist_and_grade(record,row['answer'],raw_stream,grade)
                     records.append(record);stream.write(json.dumps(record)+'\n');stream.flush()
                     if record['status']!='ok': break
                 if records and records[-1]['status']!='ok': break

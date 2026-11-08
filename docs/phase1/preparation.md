@@ -76,7 +76,7 @@ field matches the source text-only config except source architecture/version met
 and a redundant top-level partial_rotary_factor=0.25 (present within both rope
 parameter objects). Source generation config sets eos=248044 and use_cache=true;
 the public checkpoint has no generation_config.json. Pilot generation explicitly
-sets eos=pad=248044, use_cache=true, repetition_penalty=1, num_beams=1, thinking=true,
+sets EOS IDs [248046, 248044] and pad=248044, use_cache=true, repetition_penalty=1, num_beams=1, thinking=true,
 and the protocol's sampling/presence settings; no HF generation defaults are imported
 from an unpinned file. Loading the full multimodal class is still a backend/config
 scope difference; identical language tensor names do not establish identical generation.
@@ -101,3 +101,27 @@ installed library versions against uv.lock, record exact executable-source hashe
 use a minimal environment, and recheck source/input hashes inside children. Artifact
 files are made read-only before replay. This is trusted-code operational hardening,
 not Phase 2 hostile-code isolation or proof against a malicious concurrent local writer.
+
+
+Independent implementation review at `44b5780` rejected both unused pilot
+candidates: their 120-second completion / 3,600-second total budgets cannot support
+all planned answers, and a 2,048-token cap is expected to produce a severe accuracy
+floor (only 2/200 released unedited and 8/200 patched first samples finish within it).
+Neither candidate has run. They remain historical, withdrawn protocols and must be
+superseded after calibration, rather than edited in place. A separate target-only,
+generic-prompt 2,048-token throughput protocol is prepared with a 600-second outer
+limit. It deliberately suppresses EOS; this is unscored and cannot establish math
+quality or full long-context speed. Future pilot budgets must use at least 1.5 times
+its measured completion time and fit all planned answers within the total budget.
+
+Review fixes preserve structured errors and partial timeout JSON even on nonzero
+child exit, save raw completion records before grading, and stop explicitly on a
+grader exception. Tokenizer end-of-turn EOS 248046 and source generation EOS 248044
+are both stopping tokens, matching the source vLLM union. All installed distributions
+must match the lock; only installer-only pip/setuptools/wheel extras are allowed and
+recorded, and project `.venv` is required. Target directory entries must exactly match
+the pinned manifest (HF downloader `.cache` metadata alone is excluded); an added
+generation config is refused. Actual loaded base/edited tensor bits are checked after
+loading/copy. The next identification identity freeze must include a full raw command
+line SHA-256 without exposing its text, and failed endpoint calls explicitly mark
+server cancellation as unverified. No new run has occurred during these corrections.

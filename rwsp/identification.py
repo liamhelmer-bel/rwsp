@@ -47,10 +47,11 @@ def editor_identity(base_url: str) -> dict:
     for proc in Path('/proc').iterdir():
         if not proc.name.isdigit(): continue
         try:
-            args=(proc/'cmdline').read_bytes().decode().split('\0')
+            commandline=(proc/'cmdline').read_bytes()
+            args=commandline.decode().split('\0')
             if identity['model_path'] not in args or 'llama-server' not in str((proc/'exe').resolve()): continue
             flags={flag:args[args.index(flag)+1] for flag in ['-m','--model-draft','--alias','-c'] if flag in args}
-            processes.append({'executable_sha256':digest(proc/'exe'),'flags':flags})
+            processes.append({'executable_sha256':digest(proc/'exe'),'commandline_sha256':hashlib.sha256(commandline).hexdigest(),'flags':flags})
         except (OSError,ValueError,UnicodeError,IndexError): continue
     if len(processes)!=1: raise ValueError('cannot authenticate one live local editor process')
     identity['process']=processes[0]
@@ -113,6 +114,7 @@ def run(protocol_path: Path,output: Path) -> dict:
                 inputs_manifest_sha256=digest(ROOT/protocol['inputs_manifest']),source_sha256=provenance['source_sha256'])
             path=Path(temp)/'job.json';path.write_text(json.dumps(job))
             record=bounded_worker([sys.executable,'-I',str(Path(__file__).resolve()),'--child',str(path)],job['wall_seconds'],1048576)
+            if record['status']!='ok': record['server_cancellation_unverified']=True
             record['id']=item['id'];records.append(record)
             (output/'responses.json').write_text(json.dumps(records,indent=2)+'\n')
             if record['status']!='ok': break

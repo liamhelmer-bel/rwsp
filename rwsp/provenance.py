@@ -1,10 +1,11 @@
 """Fail closed on dirty executable inputs and mismatched locked runtime versions."""
 import hashlib
-from importlib.metadata import version
+from importlib.metadata import distributions
 from pathlib import Path
 import subprocess
 import sys
 import tomllib
+import re
 
 ROOT=Path(__file__).resolve().parent.parent
 
@@ -21,12 +22,32 @@ def capture(paths: list[Path]) -> dict:
         if frozen!=path.read_bytes(): raise ValueError(f'uncommitted executable input: {relative}')
         sources[str(relative)]=hashlib.sha256(frozen).hexdigest()
     lock=tomllib.loads((ROOT/'uv.lock').read_text())
-    versions={name:version(name) for name in ['torch','transformers','tokenizers','safetensors','numpy','math-verify']}
+    normalize=lambda name:re.sub(r'[-_.]+','-',name).lower()
+    versions={normalize(dist.metadata['Name']):dist.version for dist in distributions()}
+    # Installer-only extras never participate in inference, rendering or grading.
+    installer_extras={'pip','setuptools','wheel'}
     for name,installed in versions.items():
-        allowed={p['version'] for p in lock['package'] if p['name']==name}
+        allowed={p['version'] for p in lock['package'] if normalize(p['name'])==name}
+        if not allowed and name in installer_extras: continue
         if installed not in allowed: raise ValueError(f'installed {name} differs from lock')
+    required={'torch','transformers','tokenizers','safetensors','numpy','math-verify','jinja2',
+              'sympy','latex2sympy2-extended','antlr4-python3-runtime','huggingface-hub'}
+    if not required<=versions.keys(): raise ValueError('required locked runtime package missing')
+    if Path(sys.prefix).resolve()!=(ROOT/'.venv').resolve(): raise ValueError('runtime must use project .venv')
     return {'code_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
             'source_sha256':sources,'installed_versions':versions,'python':sys.version,'executable':sys.executable}
+
+
+def verify_target_directory(manifest_path: Path) -> None:
+    """Reject unpinned files HF might load; downloader .cache is metadata only."""
+    import json
+    target=ROOT/'artifacts/phase1/target'
+    expected={Path(item['path']).name for item in json.loads(manifest_path.read_text())['files']
+              if (ROOT/item['path']).parent==target}
+    if not expected: return
+    actual={path.name for path in target.iterdir() if path.name!='.cache'}
+    if actual!=expected or any((target/name).is_symlink() or not (target/name).is_file() for name in actual):
+        raise ValueError('target directory differs from exact pinned file listing')
 
 
 def verify_child(job: dict) -> None:
@@ -34,6 +55,7 @@ def verify_child(job: dict) -> None:
     manifest=ROOT/job['inputs_manifest']
     if digest(manifest)!=job['inputs_manifest_sha256']: raise ValueError('input manifest changed after verification')
     verify_files(manifest)
+    verify_target_directory(manifest)
     for name,expected in job['source_sha256'].items():
         if digest(ROOT/name)!=expected: raise ValueError('source changed after verification')
 

@@ -780,8 +780,8 @@ type = "Experiment"
 label = "Source-settings sampled bounded pilot"
 evidence = "planned"
 recorded = "2026-11-08"
-status = "planned"
-detail = "Prepared frozen candidate only. No scored generation has run. Exact inputs, budgets, stopping/missing-data rules and scope limits are in the protocol; requires committed protocol and controller go before execution. Full replication gate remains unpassed."
+status = "abandoned"
+detail = "Unused candidate failed independent review because its completion and total wall budgets cannot support the planned pilot. Withdrawn without execution; a new protocol must supersede it after unscored throughput calibration. No scored generation has run. Exact inputs, budgets, stopping/missing-data rules and scope limits are in the protocol; requires committed protocol and controller go before execution. Full replication gate remains unpassed."
 sources = ["experiments/20261108-p50c-sampled-pilot/protocol.toml", "docs/phase1/preparation.md"]
 
 [[edges]]
@@ -795,8 +795,8 @@ type = "Experiment"
 label = "Greedy bounded patch pilot"
 evidence = "planned"
 recorded = "2026-11-08"
-status = "planned"
-detail = "Prepared frozen candidate only. No scored generation has run. Exact inputs, budgets, stopping/missing-data rules and scope limits are in the protocol; requires committed protocol and controller go before execution. Full replication gate remains unpassed."
+status = "abandoned"
+detail = "Unused candidate failed independent review because its completion and total wall budgets cannot support the planned pilot. Withdrawn without execution; a new protocol must supersede it after unscored throughput calibration. No scored generation has run. Exact inputs, budgets, stopping/missing-data rules and scope limits are in the protocol; requires committed protocol and controller go before execution. Full replication gate remains unpassed."
 sources = ["experiments/20261108-p50c-greedy-pilot/protocol.toml", "docs/phase1/preparation.md"]
 
 [[edges]]
@@ -816,5 +816,20 @@ sources = ["experiments/20261108-identification-diagnostic/protocol.toml", "docs
 
 [[edges]]
 subject = "exp-phase1-identification-diagnostic"
+predicate = "part_of"
+object = "phase-1-replicate"
+
+[[nodes]]
+id = "exp-phase1-target-throughput"
+type = "Experiment"
+label = "Unscored forced-length CPU throughput calibration"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "One generic nonbenchmark prompt, greedy thinking, exactly 2048 forced new tokens with EOS suppression. Four CPU threads, BF16, 24-GiB address space, 600-second total deadline. Target-only input manifest excludes benchmark and answer keys. Requires committed protocol and controller GO before any model load. No quality or full long-context throughput claim."
+sources = ["experiments/20261108-target-throughput/protocol.toml", "docs/phase1/target-inputs.json", "docs/phase1/preparation.md"]
+
+[[edges]]
+subject = "exp-phase1-target-throughput"
 predicate = "part_of"
 object = "phase-1-replicate"

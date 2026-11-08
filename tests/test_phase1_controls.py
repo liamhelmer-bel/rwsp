@@ -5,8 +5,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
-from rwsp.provenance import capture,digest,verify_child
+from types import SimpleNamespace
+from io import StringIO
+from unittest.mock import patch,MagicMock
+from rwsp.provenance import capture,digest,verify_child,verify_target_directory
+from rwsp.replay import persist_and_grade,completion
 from rwsp.replay_stats import paired_summary,repetition
 from rwsp.identification import answer_record,map_game,child
 from rwsp.operational import bounded_worker
@@ -66,6 +69,47 @@ class IdentificationTests(unittest.TestCase):
 
 
 class ProvenanceTests(unittest.TestCase):
+    def test_turn_end_eos_and_throughput_suppression_without_model_forward(self):
+        import torch
+        from transformers import AutoTokenizer,Qwen3_5ForConditionalGeneration
+        model=MagicMock();model.eval.return_value=model
+        model.generate.return_value=torch.tensor([[1,2,248046]])
+        tokenizer=MagicMock();tokenizer.apply_chat_template.return_value={'input_ids':torch.tensor([[1,2]])}
+        tokenizer.decode.return_value='finished'
+        job={'action':'throughput','problem':'generic clouds prompt','max_input_tokens':256,
+             'max_new_tokens':2048,'mode':'greedy','generation_seconds':590,'presence_penalty':0}
+        with patch('rwsp.provenance.verify_child'),patch.object(Qwen3_5ForConditionalGeneration,'from_pretrained',return_value=model),patch.object(AutoTokenizer,'from_pretrained',return_value=tokenizer),patch('torch.set_num_interop_threads'),patch('torch.set_num_threads'):
+            record=completion(job)
+        config=model.generate.call_args.kwargs['generation_config']
+        self.assertEqual(config.eos_token_id,[248046,248044])
+        self.assertEqual(model.generate.call_args.kwargs['min_new_tokens'],2048)
+        self.assertEqual(record['finish_reason'],'stop')
+        self.assertEqual(record['token_ids'],[248046])
+
+    def test_structured_child_failure_survives_nonzero_exit(self):
+        for report in [{'status':'error','error':'exact exception'}, {'status':'timeout','text':'partial','token_ids':[3]}]:
+            script='import sys;print('+repr(json.dumps(report))+');sys.exit(1)'
+            actual=bounded_worker([sys.executable,'-c',script],2,1000)
+            self.assertEqual({k:actual[k] for k in report},report)
+
+    def test_grader_failure_preserves_raw_completion(self):
+        raw=StringIO();record={'status':'ok','text':'raw answer','token_ids':[4]}
+        def fail(text,answer): raise RuntimeError('grading failed')
+        persist_and_grade(record,'gold',raw,fail)
+        self.assertEqual(json.loads(raw.getvalue())['text'],'raw answer')
+        self.assertEqual(record['status'],'grader_error')
+        self.assertEqual(record['token_ids'],[4])
+
+    def test_extra_target_configuration_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);target=root/'artifacts/phase1/target';target.mkdir(parents=True)
+            (target/'config.json').write_text('{}')
+            manifest=root/'manifest';manifest.write_text(json.dumps({'files':[{'path':'artifacts/phase1/target/config.json'}]}))
+            with patch('rwsp.provenance.ROOT',root):
+                verify_target_directory(manifest)
+                (target/'generation_config.json').write_text('{}')
+                with self.assertRaisesRegex(ValueError,'exact pinned'): verify_target_directory(manifest)
+
     def test_child_detects_changed_manifest_and_source(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);manifest=root/'manifest.json';manifest.write_text('{"files":[]}')
@@ -86,7 +130,8 @@ class ProvenanceTests(unittest.TestCase):
             subprocess.run(['git','init','-q',str(root)],check=True)
             subprocess.run(['git','add','.'],cwd=root,check=True)
             subprocess.run(['git','-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','fixture'],cwd=root,check=True)
-            with patch('rwsp.provenance.ROOT',root),patch('rwsp.provenance.version',return_value='wrong'):
+            distribution=SimpleNamespace(metadata={'Name':'torch'},version='wrong')
+            with patch('rwsp.provenance.ROOT',root),patch('rwsp.provenance.distributions',return_value=[distribution]):
                 with self.assertRaisesRegex(ValueError,'differs from lock'): capture([source])
                 source.write_text('changed')
                 with self.assertRaisesRegex(ValueError,'uncommitted'): capture([source])

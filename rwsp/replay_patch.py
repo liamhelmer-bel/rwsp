@@ -9,10 +9,26 @@ P50C_NAMES = (
     "model.language_model.layers.15.mlp.down_proj.weight",
     "model.language_model.layers.19.mlp.down_proj.weight",
 )
+SAFETENSORS_NAME = 'model.safetensors-00001-of-00001.safetensors'
 
 
 def bit_digest(bits) -> str:
     return hashlib.sha256(bits.tobytes(order="C")).hexdigest()
+
+
+def verify_model_tensors(model, manifest_path: Path, arm: str) -> dict:
+    """Check actual loaded parameters, including after sparse copy into the model."""
+    import torch
+    hashes={}
+    for spec in json.loads(manifest_path.read_text())['tensors']:
+        tensor=model.get_parameter(spec['name']).detach()
+        if tensor.dtype!=torch.bfloat16 or list(tensor.shape)!=spec['shape']:
+            raise ValueError('live model tensor shape/dtype mismatch')
+        actual=bit_digest(tensor.contiguous().view(torch.uint16).numpy())
+        if actual!=spec['edited_sha256' if arm=='patch' else 'base_sha256']:
+            raise ValueError('live model tensor bit hash mismatch')
+        hashes[spec['name']]=actual
+    return hashes
 
 
 def reconstruct_tensor(base, indices, values, spec: dict):

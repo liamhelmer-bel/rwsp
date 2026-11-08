@@ -64,15 +64,17 @@ def bounded_worker(arguments: list[str], seconds: float, output_bytes: int) -> d
         raw, diagnostic = output.read(output_bytes + 1), errors.read(output_bytes + 1)
         if len(raw) > output_bytes or len(diagnostic) > output_bytes:
             return {"status": "error", "error": "worker output limit exceeded"}
-        if process.returncode:
-            return {"status": "error", "returncode": process.returncode,
-                    "diagnostic": diagnostic.decode(errors="replace")[-2000:]}
         try:
             report = json.loads(raw)
         except (ValueError, UnicodeError):
-            return {"status": "error", "error": "worker emitted malformed JSON"}
+            return {"status": "error", "error": "worker emitted malformed JSON", "returncode":process.returncode,
+                    "diagnostic":diagnostic.decode(errors="replace")[-2000:]}
         if not isinstance(report, dict) or report.get("status") not in {"ok", "error", "timeout"}:
             return {"status": "error", "error": "worker emitted invalid status"}
+        if process.returncode:
+            report['returncode']=process.returncode
+            if report['status']=='ok':
+                report.update(status='error',error='worker exited unsuccessfully after reporting success')
         return report
 
 
