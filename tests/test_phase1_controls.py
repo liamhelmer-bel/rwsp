@@ -72,6 +72,17 @@ class IdentificationTests(unittest.TestCase):
         self.assertEqual(result['raw_response'],response)
         self.assertNotIn('correct',result)
 
+    def test_malformed_response_structures_retain_raw_without_grading(self):
+        for choices in [[None], [{'message': None}], [{'message': []}], [{'message': {'content':'Game: Pong'}}]]:
+            response={'choices':choices,'usage':{'prompt_tokens':100,'completion_tokens':10}}
+            with self.subTest(choices=choices),patch('rwsp.provenance.verify_child'),patch('rwsp.identification.editor_identity',return_value={}),patch('pathlib.Path.read_text',return_value='{}'),patch('rwsp.doctor.request_json',return_value=response):
+                result=child(dict(editor_identity='unused',base_url='http://127.0.0.1:8000/v1',
+                    prompt_path=__file__,model='test',wall_seconds=1,prompt_tokens=100,
+                    max_new_tokens=32,context_tokens=1000))
+            self.assertEqual(result['status'],'error')
+            self.assertEqual(result['raw_response'],response)
+            self.assertNotIn('correct',result)
+
     def test_changed_live_editor_refuses_generation(self):
         with patch('rwsp.provenance.verify_child'),patch('pathlib.Path.read_text',return_value='{}'),patch('rwsp.identification.editor_identity',return_value={'changed':True}),patch('rwsp.doctor.request_json') as request:
             with self.assertRaisesRegex(ValueError,'identity changed'):

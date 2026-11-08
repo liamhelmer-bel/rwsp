@@ -32,7 +32,11 @@ The first uncommitted metadata observation and its exact helper/runner source by
 were preserved under `artifacts/phase1/identification-preparation-r2-initial`
 before final validation hardening. The tracked initial manifest records their
 hashes. The helper was then rerun against the final source bytes; all four checks
-passed again. Neither metadata observation consumed a diagnostic attempt.
+passed again. The final observation references source bytes preserved in commit
+`c6e7e06`. Subsequent parsing-only hardening retains raw responses for malformed
+choices/messages as well as accounting failures; it does not change those
+metadata observations or their historical source hashes. Neither metadata
+observation consumed a diagnostic attempt.
 
 The evidence JSON records date, duration, helper/source hashes, protocol and
 selection hashes, per-prompt comparisons and the new identity hash. The helper
@@ -45,7 +49,12 @@ IDs, model identity and protocol context. Each worker receives the frozen prompt
 token count and rejects response accounting that differs. Post-response
 validation failures retain the full raw response, including usage and any
 completion, in the structured error; invalid records are never graded and stop
-remaining items. Tokenizer metadata also requires nonnegative integer token IDs
+remaining items. The equality between `/tokenize` counts and live completion
+`usage.prompt_tokens` has not yet been tested with a completion: BOS or cache
+accounting differences could fail the first attempt after prefill. The controller
+accepts this conservative failure behavior, retained raw response and required
+service-stop recovery within the bounded experiment; no extra tiny generation
+is planned. Tokenizer metadata also requires nonnegative integer token IDs
 and rejects booleans. The gold-free payload
 test remains in place. Child provenance rechecks the pinned input manifest and
 exact executable inputs before contacting the editor.

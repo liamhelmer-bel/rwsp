@@ -13,7 +13,8 @@ by rate gives about 35 days. This is planning arithmetic, not a runtime forecast
 Convolution optimization, batching and other serving backends remain unmeasured.
 
 The phase plan says: “A failed research gate or material replication gap stops
-progression for human direction before Phase 2.” The missing full replay and
+progression for human direction before Phase 2; it is not converted into a win
+by narrowing the metric after the run.” The missing full replay and
 per-problem reference outputs constitute such a gap. Operational compatibility
 and unit tests cannot substitute for those outputs or establish a WSP benefit.
 
@@ -29,7 +30,8 @@ the isolation layer, without any claim of source replication or quality gain:
   reward, held-out selection or final data.
 - One greedy completion per problem and arm: eight completions total. Keep
   thinking enabled and increase the output cap to the source's 32,768 tokens
-  to avoid repeating the known 2,048-token truncation floor. Freeze all decoding
+  because most released retained first samples exceeded 2,048 tokens. This is
+  source evidence, not a local truncation measurement. Freeze all decoding
   details and input/selection hashes in a new protocol before execution.
 - Use the already reviewed CPU runner, BF16, four threads and fresh processes;
   do not silently transfer this oracle across GPU backends. No generated code
@@ -38,7 +40,9 @@ the isolation layer, without any claim of source replication or quality gain:
   about 4.2 generation hours, with long-context rate and overhead unknown.
   Proposed hard client budget: 3,600 seconds per completion and 28,800 seconds
   total including preparation. Eight worst-case calls cannot all fit after
-  overhead; retain missing data and stop on first failure, without retries.
+  overhead. Unmeasured long-context slowdown may make the per-completion
+  limit truncate answers even below the token cap. Retain missing data and stop
+  on first failure, without retries.
 - Preserve exact token IDs, raw responses, actual tensor bits and provenance.
   Only a fully completed result can become the frozen same-backend Phase 2
   consistency oracle. Truncation and repetition remain explicit; there is no

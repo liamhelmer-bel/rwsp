@@ -94,7 +94,7 @@ def child(job: dict) -> dict:
             raise ValueError('endpoint reported context overflow')
         if result['usage']['completion_tokens']>job['max_new_tokens']:
             raise ValueError('endpoint exceeded token cap')
-    except ValueError as error:
+    except (ValueError,TypeError,AttributeError,KeyError) as error:
         result={'status':'error','error':str(error),'raw_response':response}
     result['wall_seconds']=time.monotonic()-start
     return result
