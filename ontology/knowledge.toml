@@ -1170,11 +1170,11 @@ sources = ["experiments/20261108-rocm-fla-operational/protocol.toml", "docs/phas
 [[nodes]]
 id = "exp-phase1-rocm-fla-throughput"
 type = "Experiment"
-label = "Planned conditional FLA-only forced-length generic calibration"
-evidence = "planned"
+label = "Completed conditional FLA-only forced-length generic calibration"
+evidence = "measured_local"
 recorded = "2026-11-08"
-status = "planned"
-detail = "One 2048-token generic engineering attempt only after passed FLA smoke evidence is committed and separate controller GO. Runtime must verify prerequisite summary hash against committed smoke manifest, protocol and relevant source hashes. Numerical/JIT gate precedes synchronized generation timing; wall includes all work. No quality, source replay, long-context or training inference. No run performed."
+status = "complete"
+detail = "One 2048-token generic engineering attempt only after passed FLA smoke evidence is committed and separate controller GO. Runtime must verify prerequisite summary hash against committed smoke manifest, protocol and relevant source hashes. Numerical/JIT gate precedes synchronized generation timing; wall includes all work. No quality, source replay, long-context or training inference. One authorized frozen 1217bcd attempt passed with committed smoke manifest and runtime summary SHA verification."
 sources = ["experiments/20261108-rocm-fla-throughput/protocol.toml", "docs/phase1/fla-preparation.md"]
 
 [[edges]]
@@ -1240,3 +1240,47 @@ object = "run-20261108-phase1-rocm-fla-operational"
 subject = "result-phase1-rocm-fla-operational-20261108"
 predicate = "derived_from"
 object = "exp-phase1-rocm-fla-operational"
+
+
+[[nodes]]
+id = "run-20261108-phase1-rocm-fla-throughput"
+type = "Run"
+label = "One conditional FLA forced-length generic calibration attempt"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "One successful frozen 1217bcd attempt after committed smoke evidence. Actual smoke summary bytes matched the committed manifest SHA, and prerequisite protocol/relevant source hashes matched. Exact historical parent/child source and environment pins captured. Generic clouds prompt, both EOS deliberately suppressed; no benchmark, answer key or grading. Cleanup confirmed inactive."
+sources = ["docs/phase1/rocm-fla-throughput-manifest.json", "artifacts/phase1/rocm-fla-throughput/summary.json"]
+
+[[nodes]]
+id = "result-phase1-rocm-fla-throughput-20261108"
+type = "Result"
+label = "Short generic FLA calibration: 34.8868 tokens per second"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "35 prompt / 2048 forced tokens in 58.704207561 generation seconds, 66.629752508 wall seconds. Cached FLA gate 2.247133874 seconds; all twelve numerical checks identical to smoke and passed. Observed rate ratios 1.108834x versus reference ROCm and 2.004000x versus CPU, one generic attempt per backend with different token streams/commits/environments and unknown variability or long-context rate. Device allocated/reserved peaks 1900093440/1986002944 bytes, host RSS 2901430272 bytes. Exact tensor roundtrip, finite BF16/logits and cleanup passed; reference causal convolution remained. Released volume divided by this short rate gives 35.104 days, planning arithmetic only without batching or unknown overhead. Full replay, quality, identification and training unperformed."
+sources = ["docs/phase1/rocm-fla-throughput-manifest.json", "experiments/20261108-rocm-fla-throughput/REPORT.md"]
+
+[[edges]]
+subject = "run-20261108-phase1-rocm-fla-throughput"
+predicate = "part_of"
+object = "exp-phase1-rocm-fla-throughput"
+
+[[edges]]
+subject = "result-phase1-rocm-fla-throughput-20261108"
+predicate = "derived_from"
+object = "run-20261108-phase1-rocm-fla-throughput"
+
+[[edges]]
+subject = "result-phase1-rocm-fla-throughput-20261108"
+predicate = "derived_from"
+object = "exp-phase1-rocm-fla-throughput"
+
+[[edges]]
+subject = "result-phase1-rocm-fla-throughput-20261108"
+predicate = "derived_from"
+object = "result-phase1-rocm-throughput-r3-20261108"
+
+[[edges]]
+subject = "result-phase1-rocm-fla-throughput-20261108"
+predicate = "derived_from"
+object = "result-phase1-target-throughput-20261108"

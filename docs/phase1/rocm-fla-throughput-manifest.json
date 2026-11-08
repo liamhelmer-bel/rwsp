@@ -1,0 +1,679 @@
+{
+  "code_commit": "1217bcda7c46a2c5500ba91dcf61e648c99e4b4e",
+  "source_clean_for_attempt": true,
+  "artifacts": [
+    {
+      "path": "artifacts/phase1/rocm-fla-throughput/raw.json",
+      "size_bytes": 44528,
+      "sha256": "f80cbdf08bf351ae59adaf91c13fdbc542864a2383d185e676ea2547616eff64"
+    },
+    {
+      "path": "artifacts/phase1/rocm-fla-throughput/summary.json",
+      "size_bytes": 54183,
+      "sha256": "3d3e95bfd6095b61e13bf9f13daaa861d841d78cce6bf0f5eec8f405d538c811"
+    },
+    {
+      "path": "artifacts/phase1/rocm-fla-throughput-runner.json",
+      "size_bytes": 38089,
+      "sha256": "785fa14ca994bab0a3e8981eb47fd9d60821835754bd802adbc5a4158ee39fe4"
+    }
+  ],
+  "verified_sources": {
+    "rwsp/__init__.py": {
+      "sha256": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+      "size_bytes": 42
+    },
+    "rwsp/__main__.py": {
+      "sha256": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67",
+      "size_bytes": 2259
+    },
+    "rwsp/doctor.py": {
+      "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "size_bytes": 8474
+    },
+    "rwsp/fla_probe.py": {
+      "sha256": "9a231076b3fb8ccb182fbfb99e314395d73865ee3b0b2bd3daeb9467aea5bdaf",
+      "size_bytes": 10555
+    },
+    "rwsp/identification.py": {
+      "sha256": "def5cc44690d2d6ff0b9426d1cb0f16c93f4d2341546aef37c1db91b8a0e54e6",
+      "size_bytes": 7831
+    },
+    "rwsp/math_grading.py": {
+      "sha256": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+      "size_bytes": 2765
+    },
+    "rwsp/operational.py": {
+      "sha256": "37801e5dec794da62cdd48588aab2b6229a437f31e9509618e14daae86de9eee",
+      "size_bytes": 8602
+    },
+    "rwsp/provenance.py": {
+      "sha256": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079",
+      "size_bytes": 4970
+    },
+    "rwsp/replay.py": {
+      "sha256": "b3f3895ba2485ca4b09feb7d5769655754eab1eca9aa638b17e9e01ff93573d3",
+      "size_bytes": 10447
+    },
+    "rwsp/replay_patch.py": {
+      "sha256": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+      "size_bytes": 4316
+    },
+    "rwsp/replay_stats.py": {
+      "sha256": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+      "size_bytes": 2275
+    },
+    "rwsp/rocm.py": {
+      "sha256": "647e7afc407573f16e83e50feb163fc469f7a359469bda6ad7296d74eac94ace",
+      "size_bytes": 18361
+    },
+    "rwsp/splits.py": {
+      "sha256": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+      "size_bytes": 2562
+    },
+    "rwsp/throughput.py": {
+      "sha256": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74",
+      "size_bytes": 3063
+    },
+    "pyproject.toml": {
+      "sha256": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+      "size_bytes": 557
+    },
+    "uv.lock": {
+      "sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "size_bytes": 189368
+    },
+    "environments/rocm-fla/pyproject.toml": {
+      "sha256": "841913d6a1bf22f5ad83cac6a1ba9e8b487608990c615fd36b7a01c580c52874",
+      "size_bytes": 2056
+    },
+    "environments/rocm-fla/uv.lock": {
+      "sha256": "939c2b2d3cb33f0a06fc14aacc4364b9c436aeddd5cea43ad70f001240bd7d33",
+      "size_bytes": 69992
+    },
+    "docs/phase1/rocm-wheels.json": {
+      "sha256": "f80ab09197429b9645b5ccd2a1103edd4fd8d31ef6854b13c69dbdcadd70dbee",
+      "size_bytes": 1046
+    },
+    "docs/phase1/target-inputs.json": {
+      "sha256": "5069b4f73503247b1c9ff98c0b4073f3c880492fe3bd0beb533c7272d15ed605",
+      "size_bytes": 2794
+    },
+    "experiments/20261108-rocm-fla-throughput/protocol.toml": {
+      "sha256": "a6bb933f7872273c88d638062f43227bfe283429d23663c3a684afec4b335806",
+      "size_bytes": 5824
+    },
+    "docs/phase1/fla-wheels.json": {
+      "sha256": "2c9cdf3d6b44cb203ab4834f6917c4dddc1225cf1975147b7aa26812bbf0400e",
+      "size_bytes": 3542
+    },
+    "experiments/20261108-rocm-fla-operational/protocol.toml": {
+      "sha256": "e58e30ab580fe23ef4cda141eb6dc78de24c31e785372de848c23b32a5c7b550",
+      "size_bytes": 4888
+    },
+    "docs/phase1/rocm-fla-operational-manifest.json": {
+      "sha256": "f9cffdb863b86e25efa480278329ce5db8da56e14cabb4b2144e40a4097d7008",
+      "size_bytes": 25948
+    }
+  },
+  "historical_source_verification": "All 24 parent/child source pins agree and match exact historical 1217bcd git objects plus current files. No executable/lock/protocol change during result recording.",
+  "parent_runtime": {
+    "code_commit": "1217bcda7c46a2c5500ba91dcf61e648c99e4b4e",
+    "installed_versions": {
+      "hf-xet": "1.8.0",
+      "huggingface-hub": "2.4.0",
+      "mdurl": "0.1.2",
+      "math-verify": "0.9.0",
+      "latex2sympy2-extended": "1.11.0",
+      "h11": "0.16.0",
+      "httpx2": "2.16.0",
+      "pyyaml": "6.0.3",
+      "rich": "15.0.0",
+      "transformers": "5.22.2",
+      "tqdm": "4.70.1",
+      "jinja2": "3.1.6",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "idna": "3.20",
+      "click": "8.5.1",
+      "regex": "2026.11.7",
+      "anyio": "4.16.0",
+      "fsspec": "2026.9.0",
+      "httpcore2": "2.16.0",
+      "sympy": "1.14.0",
+      "filelock": "4.2.9",
+      "markupsafe": "3.0.4",
+      "truststore": "0.10.5",
+      "numpy": "2.3.5",
+      "markdown-it-py": "4.2.0",
+      "tokenizers": "0.23.3",
+      "annotated-doc": "0.0.5",
+      "torch": "2.10.0+cpu",
+      "typer": "0.28.0",
+      "typing-extensions": "4.16.0",
+      "safetensors": "0.8.0",
+      "mpmath": "1.3.0",
+      "antlr4-python3-runtime": "4.13.2",
+      "shellingham": "1.5.4",
+      "networkx": "3.6.1",
+      "packaging": "26.3"
+    },
+    "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+    "executable": "/home/openclaw/repos/rwsp-phase1/.venv/bin/python",
+    "runtime_lock": "uv.lock",
+    "runtime_venv": ".venv"
+  },
+  "child_runtime": {
+    "code_commit": "1217bcda7c46a2c5500ba91dcf61e648c99e4b4e",
+    "installed_versions": {
+      "hf-xet": "1.8.0",
+      "huggingface-hub": "2.4.0",
+      "mdurl": "0.1.2",
+      "math-verify": "0.9.0",
+      "latex2sympy2-extended": "1.11.0",
+      "einops": "0.8.2",
+      "h11": "0.16.0",
+      "httpx2": "2.16.0",
+      "pyyaml": "6.0.3",
+      "flash-linear-attention": "0.6.0",
+      "rich": "15.0.0",
+      "transformers": "5.22.2",
+      "tqdm": "4.70.1",
+      "jinja2": "3.1.6",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "idna": "3.20",
+      "click": "8.5.1",
+      "regex": "2026.11.7",
+      "anyio": "4.16.0",
+      "fsspec": "2026.9.0",
+      "httpcore2": "2.16.0",
+      "sympy": "1.14.0",
+      "filelock": "4.2.9",
+      "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+      "markupsafe": "3.0.4",
+      "truststore": "0.10.5",
+      "numpy": "2.3.5",
+      "markdown-it-py": "4.2.0",
+      "triton": "3.6.0+rocm7.2.4.git4ed88892",
+      "fla-core": "0.6.0",
+      "tokenizers": "0.23.3",
+      "annotated-doc": "0.0.5",
+      "typer": "0.28.0",
+      "typing-extensions": "4.16.0",
+      "safetensors": "0.8.0",
+      "mpmath": "1.3.0",
+      "antlr4-python3-runtime": "4.13.2",
+      "shellingham": "1.5.4",
+      "networkx": "3.6.1",
+      "packaging": "26.3"
+    },
+    "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+    "executable": "/home/openclaw/repos/rwsp-phase1/environments/rocm-fla/.venv/bin/python",
+    "runtime_lock": "environments/rocm-fla/uv.lock",
+    "runtime_venv": "environments/rocm-fla/.venv"
+  },
+  "protocol_sha256": "a6bb933f7872273c88d638062f43227bfe283429d23663c3a684afec4b335806",
+  "prerequisite_protocol_sha256": "e58e30ab580fe23ef4cda141eb6dc78de24c31e785372de848c23b32a5c7b550",
+  "prerequisite_verification": {
+    "manifest_path": "docs/phase1/rocm-fla-operational-manifest.json",
+    "manifest_sha256": "f9cffdb863b86e25efa480278329ce5db8da56e14cabb4b2144e40a4097d7008",
+    "summary_entry": {
+      "path": "artifacts/phase1/rocm-fla-operational/summary.json",
+      "size_bytes": 21532,
+      "sha256": "a86a28d2ca72f52c5781ff364a32a93dbc6ef52855a4992d70a966d66d1753a9"
+    },
+    "same_relevant_sources": true,
+    "runtime_validation": "The frozen FLA runner verified the actual summary bytes against the unique entry in this committed manifest, then parsed those same bytes; historical source pins confirm the manifest was committed before this run."
+  },
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "seed": 0,
+  "target_inputs_verified": [
+    {
+      "path": "artifacts/phase1/target/.gitattributes",
+      "size_bytes": 1570,
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+    },
+    {
+      "path": "artifacts/phase1/target/LICENSE",
+      "size_bytes": 11544,
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    },
+    {
+      "path": "artifacts/phase1/target/README.md",
+      "size_bytes": 61705,
+      "sha256": "87a163af54f32fa608a0f8d3ac67945c53dd2b4a7c96740b3d7fdc28e8458864"
+    },
+    {
+      "path": "artifacts/phase1/target/chat_template.jinja",
+      "size_bytes": 7755,
+      "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+    },
+    {
+      "path": "artifacts/phase1/target/config.json",
+      "size_bytes": 2907,
+      "sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204"
+    },
+    {
+      "path": "artifacts/phase1/target/merges.txt",
+      "size_bytes": 3353259,
+      "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+    },
+    {
+      "path": "artifacts/phase1/target/model.safetensors-00001-of-00001.safetensors",
+      "size_bytes": 1746942600,
+      "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696"
+    },
+    {
+      "path": "artifacts/phase1/target/model.safetensors.index.json",
+      "size_bytes": 50900,
+      "sha256": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e"
+    },
+    {
+      "path": "artifacts/phase1/target/preprocessor_config.json",
+      "size_bytes": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    {
+      "path": "artifacts/phase1/target/tokenizer.json",
+      "size_bytes": 12807982,
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
+    {
+      "path": "artifacts/phase1/target/tokenizer_config.json",
+      "size_bytes": 16709,
+      "sha256": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c"
+    },
+    {
+      "path": "artifacts/phase1/target/video_preprocessor_config.json",
+      "size_bytes": 385,
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    },
+    {
+      "path": "artifacts/phase1/target/vocab.json",
+      "size_bytes": 6722759,
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    }
+  ],
+  "fla_wheels_verified": [
+    {
+      "name": "fla-core",
+      "version": "0.6.0",
+      "path": "artifacts/phase1/fla-wheels/fla_core-0.6.0-py3-none-any.whl",
+      "size_bytes": 1085221,
+      "sha256": "b0708b70e0b119cd58a0a5146ea56cb175cef6ed969d8ac60267e3e077ce3ebd"
+    },
+    {
+      "name": "flash-linear-attention",
+      "version": "0.6.0",
+      "path": "artifacts/phase1/fla-wheels/flash_linear_attention-0.6.0-py3-none-any.whl",
+      "size_bytes": 403549,
+      "sha256": "6dec9735f8454523c13553622e98aff30152dde6586b4ac7d88010fbb7a06b5f"
+    },
+    {
+      "name": "einops",
+      "version": "0.8.2",
+      "path": "artifacts/phase1/fla-wheels/einops-0.8.2-py3-none-any.whl",
+      "size_bytes": 65638,
+      "sha256": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193"
+    }
+  ],
+  "original_wheel_function_sources_verified": {
+    "fla/ops/gated_delta_rule/chunk.py": "d5334e3c70ad775b349fd0abd8f01703dfc82373521ac927b3bbd5ec76d961a6",
+    "fla/ops/gated_delta_rule/fused_recurrent.py": "3d2656ecb10178edfe9281a9f9d6ed9f625d0e828f259a990931fe3bbebbd166"
+  },
+  "base_tensor_corroboration": {
+    "path": "docs/phase1/patch-integrity-manifest.json",
+    "sha256": "4e6f9015bd6d45e781c8c79527a6c3a99b1c87034360a714efce72bb86ab31c5",
+    "matches_all_base_tensor_hashes": true,
+    "scope": "Independent earlier tensor-only review; this smoke loaded base weights and no patch/benchmark."
+  },
+  "resources_before": {
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_count": 32
+    },
+    "memory": {
+      "total_bytes": 134153592832,
+      "available_bytes": 120739700736
+    },
+    "disk": {
+      "total_bytes": 2163350618112,
+      "free_bytes": 187985776640
+    },
+    "backend_indicators": {
+      "cpu": true,
+      "kfd_device_present": true,
+      "dri_present": true,
+      "tools_on_path": {
+        "uv": true,
+        "rocminfo": true,
+        "rocm-smi": true,
+        "nvidia-smi": false,
+        "llama-server": false,
+        "docker": true,
+        "bwrap": true
+      }
+    },
+    "training_backend": "untested",
+    "warnings": []
+  },
+  "wall_seconds": 66.629752507999,
+  "result": {
+    "status": "ok",
+    "last_gate": "complete",
+    "kernel": "6.17.0-1033-oem",
+    "effective_uid": 1001,
+    "groups": [
+      "adm",
+      "sudo",
+      "video",
+      "render",
+      "claws"
+    ],
+    "cgroup": {
+      "membership": "0::/system.slice/rwsp-phase1-rocm-throughput.service",
+      "memory_max": "17179869184",
+      "memory_swap_max": "0"
+    },
+    "host_rocm_version": "7.2.4",
+    "hip_version": "7.2.53211",
+    "device_name": "AMD Radeon Graphics",
+    "device_arch": "gfx1151",
+    "device_total_memory_bytes": 137438953472,
+    "allocator_cap_bytes": 8589934592,
+    "bf16_matmul_max_abs_error": 0.0,
+    "bf16_matmul_finite": true,
+    "fla": {
+      "dimensions": {
+        "linear_num_key_heads": 16,
+        "linear_num_value_heads": 16,
+        "linear_key_head_dim": 128,
+        "linear_value_head_dim": 128
+      },
+      "functions": [
+        {
+          "target": {
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "name": "torch_chunk_gated_delta_rule",
+            "source": "/home/openclaw/repos/rwsp-phase1/environments/rocm-fla/.venv/lib/python3.11/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py",
+            "source_sha256": "af05d0acfe79fff8aea1c75f93516a6a72bc80f6f901329a73e66a3866fe1e7c"
+          },
+          "selected": {
+            "module": "fla.ops.gated_delta_rule.chunk",
+            "name": "chunk_gated_delta_rule",
+            "source": "/home/openclaw/repos/rwsp-phase1/environments/rocm-fla/.venv/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py",
+            "source_sha256": "d5334e3c70ad775b349fd0abd8f01703dfc82373521ac927b3bbd5ec76d961a6"
+          }
+        },
+        {
+          "target": {
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "name": "torch_recurrent_gated_delta_rule",
+            "source": "/home/openclaw/repos/rwsp-phase1/environments/rocm-fla/.venv/lib/python3.11/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py",
+            "source_sha256": "af05d0acfe79fff8aea1c75f93516a6a72bc80f6f901329a73e66a3866fe1e7c"
+          },
+          "selected": {
+            "module": "fla.ops.gated_delta_rule.fused_recurrent",
+            "name": "fused_recurrent_gated_delta_rule",
+            "source": "/home/openclaw/repos/rwsp-phase1/environments/rocm-fla/.venv/lib/python3.11/site-packages/fla/ops/gated_delta_rule/fused_recurrent.py",
+            "source_sha256": "3d2656ecb10178edfe9281a9f9d6ed9f625d0e828f259a990931fe3bbebbd166"
+          }
+        }
+      ],
+      "versions": {
+        "fla-core": "0.6.0",
+        "flash-linear-attention": "0.6.0",
+        "einops": "0.8.2"
+      },
+      "checks": [
+        {
+          "stage": "chunk",
+          "output": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.01332332193851471,
+            "normalized_rms_error": 0.005056266963389974,
+            "max_abs_error": 0.0007262267172336578,
+            "allclose": true,
+            "candidate_dtype": "torch.bfloat16",
+            "candidate_sha256": "7e1b9bd8a7e77c3bc0bf90ee99f6ee7bba901d1dce77204f76cf14ebc82e84e8",
+            "reference_sha256": "bdc217915f316b413fcdfa12a21b6d4bfb30488c3c9d6ef3f5a96c2c2c4660ac"
+          },
+          "state": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.15494291484355927,
+            "normalized_rms_error": 0.004386304275597821,
+            "max_abs_error": 0.0077054500579833984,
+            "allclose": true,
+            "candidate_dtype": "torch.float32",
+            "candidate_sha256": "82ee99819c1b13414510a0712e1459a0e924ea119754ff00a9fbf50a8cef7595",
+            "reference_sha256": "e7af5dffe1e15d61bcc152e2c6393945a7fa2ea04860249bdcae9cb47d3eb2e6"
+          }
+        },
+        {
+          "stage": "cached_1",
+          "output": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.014046825468540192,
+            "normalized_rms_error": 0.004408421628135454,
+            "max_abs_error": 0.00040877237915992737,
+            "allclose": true,
+            "candidate_dtype": "torch.bfloat16",
+            "candidate_sha256": "51de3aade8af1fee1c67680c636cd72105ec23c4388881a03def1a30d73dec92",
+            "reference_sha256": "72d4890730e308e68f65fede1005213b088b28db80a8e07d763555e3fbce2342"
+          },
+          "state": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.15489116311073303,
+            "normalized_rms_error": 0.004134607660538146,
+            "max_abs_error": 0.007379114627838135,
+            "allclose": true,
+            "candidate_dtype": "torch.float32",
+            "candidate_sha256": "c74cf188b3a0155da0ad0133359f1cb0c8c6a12c745f26d456351d2450c71c72",
+            "reference_sha256": "70354709d48798089177e9a8ff138386c581549d9b1a8f7d332229db49e19a36"
+          }
+        },
+        {
+          "stage": "cached_2",
+          "output": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.014068597927689552,
+            "normalized_rms_error": 0.00413082177234116,
+            "max_abs_error": 0.0003174692392349243,
+            "allclose": true,
+            "candidate_dtype": "torch.bfloat16",
+            "candidate_sha256": "db13c9a2248eb1808eb7ea34a1c91e5ea2a4d2ca440ebfb7dccc3b64334625b1",
+            "reference_sha256": "147d2f43d1fa4b999f136c48f245906c9ce4b3d7b23f8ccd7d8d97ebfbfca791"
+          },
+          "state": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.1540837585926056,
+            "normalized_rms_error": 0.0038914691355574154,
+            "max_abs_error": 0.006841599941253662,
+            "allclose": true,
+            "candidate_dtype": "torch.float32",
+            "candidate_sha256": "528f11ec41b6757c66e7070fab914f7c10aaab3be81838ef5341b48a205895bb",
+            "reference_sha256": "7a2ff76b1f4aae130c0d64b5979509ca92e7ad29283bc37fd77956eed0308000"
+          }
+        },
+        {
+          "stage": "cached_3",
+          "output": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.013617511838674545,
+            "normalized_rms_error": 0.0039390215685195665,
+            "max_abs_error": 0.00025302357971668243,
+            "allclose": true,
+            "candidate_dtype": "torch.bfloat16",
+            "candidate_sha256": "548bf3b09aa43cc2cc2179ac9a69926c6876ab25ee423e4838ca700ff9ca4f72",
+            "reference_sha256": "c78f7bd1cf4d886d3576f9d1544cda76e7f6ed7d989a25c2ce0b9017985c51d0"
+          },
+          "state": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.1550586074590683,
+            "normalized_rms_error": 0.0036834071801206767,
+            "max_abs_error": 0.006697267293930054,
+            "allclose": true,
+            "candidate_dtype": "torch.float32",
+            "candidate_sha256": "44095dedceb6209f944b7fe5eda6d145beae2153441e6c95996dd3bda16a2c05",
+            "reference_sha256": "62e3f632d4d26c22324122277b742bc8efd8167d7435cf8c757b55e2a0557f73"
+          }
+        },
+        {
+          "stage": "cached_4",
+          "output": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.013769116252660751,
+            "normalized_rms_error": 0.0036348203387458573,
+            "max_abs_error": 0.00032685697078704834,
+            "allclose": true,
+            "candidate_dtype": "torch.bfloat16",
+            "candidate_sha256": "e4c2928f0727c892a8955fd5ac8f8a51ca06b1548eb4be2813caf51d0425deed",
+            "reference_sha256": "4d6432c7eef5164b9610f709d44508e0b484f60a494d8be93ba50950268e7cc8"
+          },
+          "state": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.15311746299266815,
+            "normalized_rms_error": 0.0035299539700545148,
+            "max_abs_error": 0.0064029693603515625,
+            "allclose": true,
+            "candidate_dtype": "torch.float32",
+            "candidate_sha256": "9fc7332afe58f059c4f23768187fce7d6a4acccf6dd890d3b997a52f03fffa58",
+            "reference_sha256": "65f6d981878831fa693cd7c9a53ccf22ee7d3d048ec5a5ea7cf5373640101f44"
+          }
+        },
+        {
+          "stage": "partial_wrapper",
+          "output": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.014088732190430164,
+            "normalized_rms_error": 0.004522551953834767,
+            "max_abs_error": 0.000641554594039917,
+            "allclose": true,
+            "candidate_dtype": "torch.bfloat16",
+            "candidate_sha256": "015d10f0ab82cb1a4cafeea5949f41d3a0bc469544922606e5dd67c7aa6b3cee",
+            "reference_sha256": "a6341c3363e57e9ca879ca09380e41705d8c3c3079e94c71dbecfcaae0ca15da"
+          },
+          "state": {
+            "passed": true,
+            "finite": true,
+            "reference_rms": 0.14813749492168427,
+            "normalized_rms_error": 0.004304414972419711,
+            "max_abs_error": 0.0054184794425964355,
+            "allclose": true,
+            "candidate_dtype": "torch.float32",
+            "candidate_sha256": "4744fb7fcc17a5a50dcd95a9cb84b26b0e86621456a5a52c2b219119d9ceaecf",
+            "reference_sha256": "507dd6c22234a98b722c0230b8dd091a856a4e076791214ca996a13149a0f4ea"
+          }
+        }
+      ],
+      "layout": "B,T,H,K/V; state B,H,K,V; natural-log g; external beta; qk L2 eps1e-6; scale K**-0.5",
+      "backend_dispatch": {
+        "flash_qla_available": false,
+        "ascend_available": false,
+        "is_npu": false,
+        "is_nvidia": false,
+        "active_backend": null,
+        "fla_environment_keys": [],
+        "registry_source": {
+          "module": "fla.backends",
+          "name": "get_active",
+          "source": "/home/openclaw/repos/rwsp-phase1/environments/rocm-fla/.venv/lib/python3.11/site-packages/fla/backends.py",
+          "source_sha256": "05b20ee02d6b242f98db4fdd281f8861fc8f973a45d05ed07911a48774a84971"
+        },
+        "selected_path": "original FLA Triton implementation; no alternative registry backend eligible"
+      },
+      "synthetic_seed": 0,
+      "input_sha256": {
+        "q": "479290fb158c2ee1b757e640b726ceaba2e900335257aa4da7f753bd989593c1",
+        "k": "1d766aa1ad2f8961f5092336eab0720f6c20a46d83308e4ccf99f6426548b0d7",
+        "v": "94e4b82b21faadc3e01954cf6b04ca9f41a61991333dc11f82a9f87ecc61c9eb",
+        "g": "02ed177282ef2c480fd0a409bb3fe082aa876d123aa56bcd98d5a89ed31ba22f",
+        "beta": "d5f51775054484e7776ad13df4f85a41ac2714fdfd164fe6a1f7cb1c044f5c0b",
+        "initial_state": "772e75f1cbdbba06c9881497d563c611815011081e94abeb3bbe59c682838f00"
+      },
+      "passed": true
+    },
+    "fla_gate_seconds_including_jit": 2.247133873999701,
+    "target_tensor_sha256": {
+      "model.language_model.layers.15.mlp.down_proj.weight": "ef60d2c687bab19464dca9c8bfd7777e46ad226df0c9e25643b0bab04b5a1cca",
+      "model.language_model.layers.19.mlp.down_proj.weight": "638eedeb701b94aa861f4438e615c07ec6c60ee703db1bfee2de577bb6498c3e"
+    },
+    "target_roundtrip_exact": true,
+    "finite_logits": true,
+    "prompt_tokens": 35,
+    "generated_tokens": 2048,
+    "generation_seconds": 58.70420756099884,
+    "generation_tokens_per_second": 34.88676681091296,
+    "eos_suppressed": true,
+    "device_max_allocated_bytes": 1900093440,
+    "device_max_reserved_bytes": 1986002944,
+    "peak_rss_bytes": 2901430272,
+    "diagnostic": "rwsp_gate: child_preflight\nrwsp_gate: runtime_import\nrwsp_gate: device_initialization\nrwsp_gate: bf16_matmul\nrwsp_gate: fla_reference_checks\nrwsp_gate: fla_chunk\nrwsp_gate: fla_cached_1\nrwsp_gate: fla_cached_2\nrwsp_gate: fla_cached_3\nrwsp_gate: fla_cached_4\nrwsp_gate: fla_partial_wrapper\nrwsp_gate: model_load\n\rLoading weights:   0%|          | 0/473 [00:00<?, ?it/s]\rLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 473/473 [00:00<00:00, 14275.99it/s]\nrwsp_gate: finite_logits\n[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\nrwsp_gate: generation\n[transformers] Passing `generation_config` together with generation-related arguments=({'min_new_tokens', 'max_new_tokens', 'max_time'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.\n[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n",
+    "stdout_bytes": 32385,
+    "stderr_bytes": 1234,
+    "service_cleanup": {
+      "stop_returncode": 5,
+      "final_state": "inactive",
+      "confirmed_inactive": true
+    }
+  },
+  "complete": true,
+  "numerical_gate_summary": {
+    "comparisons": 12,
+    "all_passed": true,
+    "normalized_rms_min": 0.0035299539700545148,
+    "normalized_rms_max": 0.005056266963389974,
+    "max_absolute_error": 0.0077054500579833984,
+    "threshold_normalized_rms_max": 0.02,
+    "all_comparison_records_identical_to_smoke": true
+  },
+  "cache_observation": {
+    "size_bytes": 37012362,
+    "observer": "controller post-attempt du",
+    "unchanged_from_smoke": true,
+    "scope": "Existing cache reused; observation only, no aggregate quota."
+  },
+  "baseline_comparisons": {
+    "eager_rocm": {
+      "manifest": {
+        "path": "docs/phase1/rocm-throughput-r3-manifest.json",
+        "size_bytes": 10585,
+        "sha256": "6b02cf2873ff302dca641c0debfba134db2fbf9ea049c14a8055858248fb2e16"
+      },
+      "baseline_generation_tokens_per_second": 31.46257409307045,
+      "fla_generation_rate_ratio": 1.10883383882429
+    },
+    "cpu": {
+      "manifest": {
+        "path": "docs/phase1/throughput-manifest.json",
+        "size_bytes": 5528,
+        "sha256": "acbc377e53fded9fab74dce69b82983980cc4e8f54a7c487a12413b9b0f177fa"
+      },
+      "baseline_generation_tokens_per_second": 17.408566781545485,
+      "fla_generation_rate_ratio": 2.003999941448127
+    }
+  },
+  "comparison_scope": "One generic forced2048 greedy-thinking attempt per backend; same prompt, different generated token streams, commits and runtime environments/memory limits. No repeated-run uncertainty, quality or long-context inference.",
+  "planning_projection_only": {
+    "released_105811164_tokens_days": 35.10403404929204,
+    "maximum_131072000_tokens_days": 43.484598193332474,
+    "caveat": "Simple token volume divided by this short generic rate; no batching assumed. Actual source-sampled long-context throughput/overhead unknown; not a run-time forecast or an authorized reference replay."
+  },
+  "fallback_observations": [
+    "Reference causal_conv1d remains; original FLA Triton gated delta rule selected, no alternative registry backend eligible"
+  ],
+  "attempt_accounting": "One conditional authorized FLA throughput attempt passed. No retry, further benchmark or optimization run by builder. Full reference replay and all math quality/identification/training gates remain unperformed.",
+  "scope": "Short generic engineering calibration only; no source replication, quality, long-context or training feasibility claim."
+}
