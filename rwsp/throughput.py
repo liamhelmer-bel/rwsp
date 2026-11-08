@@ -10,10 +10,11 @@ ROOT=Path(__file__).resolve().parent.parent
 
 def run(protocol_path: Path, output: Path) -> dict:
     from rwsp.operational import committed_protocol,verify_files,bounded_worker
-    from rwsp.provenance import capture,digest,verify_target_directory
+    from rwsp.provenance import capture,digest,verify_target_directory,require_constants,CPU_CONSTANTS
     from rwsp.doctor import resource_snapshot
     start=time.monotonic()
     protocol=committed_protocol(protocol_path)
+    require_constants(protocol,{**CPU_CONSTANTS,'mode':'greedy','seed':0,'max_new_tokens':2048,'min_new_tokens':2048,'presence_penalty':0.0})
     manifest=ROOT/protocol['inputs_manifest']
     provenance=capture([*sorted((ROOT/'rwsp').glob('*.py')),ROOT/'uv.lock',ROOT/'pyproject.toml',protocol_path,manifest])
     verify_files(manifest);verify_target_directory(manifest)

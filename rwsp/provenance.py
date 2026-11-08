@@ -8,6 +8,17 @@ import tomllib
 import re
 
 ROOT=Path(__file__).resolve().parent.parent
+CPU_CONSTANTS={'threads':4,'interop_threads':4,'address_space_gib':24,'max_output_bytes':1048576,
+    'eos_token_ids':[248046,248044],'pad_token_id':248044,'thinking':True,'dtype':'bfloat16',
+    'backend':'cpu_transformers_full_multimodal_checkpoint_text_inputs'}
+
+
+def require_constants(protocol: dict, expected: dict) -> None:
+    """Refuse frozen declarations that disagree with this trusted implementation."""
+    for name,value in expected.items():
+        actual=protocol.get(name)
+        if type(actual) is not type(value) or actual!=value:
+            raise ValueError(f'protocol {name} differs from fixed runner constant')
 
 
 def digest(path: Path) -> str:

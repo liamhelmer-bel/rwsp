@@ -26,8 +26,9 @@ not invent empty or synthetic future manifests.
 Released Exp8 uses external weightenv/mcqa modules and vLLM. Local trusted adapters
 must replace that harness explicitly. CPU Transformers is a numerical/backend change;
 source-matched parameter settings alone cannot establish exact source replay. Released
-p50c reconstruction is sparse BF16 index replacement, planned to be checked against both original
-and rebuilt hashes by the committed adapter before evaluation. No generated code runs. Local identification uses the exact published
+p50c reconstruction is sparse BF16 index replacement, checked against both original and rebuilt hashes by actual independent Claude
+tensor-only review; exact review artifact hashes are in `patch-integrity-manifest.json`.
+Live model parameter checks remain mandatory before any future evaluation. No generated code runs. Local identification uses the exact published
 Exp1 prompts and a different editor, with unknown GGUF conversion lineage as recorded
 in Phase 0; it is an extension diagnostic. Answer keys stay outside messages.
 
@@ -125,3 +126,26 @@ generation config is refused. Actual loaded base/edited tensor bits are checked 
 loading/copy. The next identification identity freeze must include a full raw command
 line SHA-256 without exposing its text, and failed endpoint calls explicitly mark
 server cancellation as unverified. No new run has occurred during these corrections.
+
+
+The one authorized forced-length CPU calibration passed at `f59cfee`: 35 input
+and exactly 2,048 new tokens, 117.643 seconds in generation (17.4086 tokens/second),
+122.149 seconds total wall time, peak RSS 3,808,653,312 bytes. Before the run,
+57,170,649,088 RAM bytes and 200,958,087,168 disk bytes were available. Complete raw
+output/token IDs, exact historical source and dependency hashes, all 37 runtime
+package versions and resources are retained in `throughput-manifest.json`. This
+consumed its one authorized attempt; no retry occurred. EOS suppression makes this
+a calibration only. At this rate the released token volume projects to 70.35 days,
+maximum allowance to 87.14 days; sampled math and long-context rates remain unknown.
+Future 2,048-token engineering probes need at least a 190-second completion budget
+including real overhead, and a total budget that fits every planned answer. The
+2,048-token accuracy floor prevents treating those probes as quality replication.
+A separate local acceleration investigation is in progress before deciding the full
+compute gap. No replacement CPU protocol, scored replay or identification has run.
+
+Future runners validate frozen thread/address-space/output/token constants against
+the fixed implementation before loading. This hardening does not alter the completed
+calibration protocol or its recorded code. Old abandoned pilot protocols now fail
+these checks and remain unusable; replacement protocols require new frozen fields.
+The historical identification protocol also awaits new identity metadata and its
+replacement protocol after the controller restarts the editor service.

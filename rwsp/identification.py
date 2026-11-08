@@ -80,8 +80,9 @@ def child(job: dict) -> dict:
 
 def prepare(protocol_path: Path) -> tuple:
     from rwsp.operational import committed_protocol,verify_files
-    from rwsp.provenance import capture,digest
+    from rwsp.provenance import capture,digest,require_constants
     protocol=committed_protocol(protocol_path)
+    require_constants(protocol,{'address_space_gib':24,'max_output_bytes':1048576,'seed':0,'temperature':0,'thinking':True})
     paths=[*sorted((ROOT/'rwsp').glob('*.py')),ROOT/'uv.lock',ROOT/'pyproject.toml',protocol_path,
            ROOT/protocol['inputs_manifest'],ROOT/protocol['selection'],ROOT/protocol['editor_identity']]
     provenance=capture(paths)

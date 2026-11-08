@@ -99,9 +99,10 @@ def run(protocol_path: Path, output: Path) -> dict:
     from rwsp.doctor import resource_snapshot
     from rwsp.math_grading import grade
     from rwsp.replay_stats import paired_summary
-    from rwsp.provenance import capture,digest,verify_target_directory
+    from rwsp.provenance import capture,digest,verify_target_directory,require_constants,CPU_CONSTANTS
     started = time.monotonic()
     protocol = committed_protocol(protocol_path)
+    require_constants(protocol,CPU_CONSTANTS)
     provenance = capture([*sorted((ROOT/"rwsp").glob("*.py")), ROOT/"pyproject.toml",ROOT/"uv.lock",
         ROOT/protocol["inputs_manifest"],ROOT/protocol["selection"],protocol_path])
     verify_files(ROOT/protocol['inputs_manifest'])

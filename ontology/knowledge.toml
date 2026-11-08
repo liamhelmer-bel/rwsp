@@ -823,13 +823,55 @@ object = "phase-1-replicate"
 id = "exp-phase1-target-throughput"
 type = "Experiment"
 label = "Unscored forced-length CPU throughput calibration"
-evidence = "planned"
+evidence = "measured_local"
 recorded = "2026-11-08"
-status = "planned"
-detail = "One generic nonbenchmark prompt, greedy thinking, exactly 2048 forced new tokens with EOS suppression. Four CPU threads, BF16, 24-GiB address space, 600-second total deadline. Target-only input manifest excludes benchmark and answer keys. Requires committed protocol and controller GO before any model load. No quality or full long-context throughput claim."
+status = "complete"
+detail = "One generic nonbenchmark prompt, greedy thinking, exactly 2048 forced new tokens with EOS suppression. Four CPU threads, BF16, 24-GiB address space, 600-second total deadline. Target-only input manifest excludes benchmark and answer keys. One authorized attempt at f59cfee passed: exactly 2048 tokens in 117.643228515 generation seconds. Exact historical source/input/lock hashes and resource snapshot are in the throughput manifest. No quality or full long-context throughput claim."
 sources = ["experiments/20261108-target-throughput/protocol.toml", "docs/phase1/target-inputs.json", "docs/phase1/preparation.md"]
 
 [[edges]]
 subject = "exp-phase1-target-throughput"
 predicate = "part_of"
 object = "phase-1-replicate"
+
+[[nodes]]
+id = "run-20261108-phase1-target-throughput"
+type = "Run"
+label = "One forced-length generic CPU calibration attempt"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "Ran once from committed f59cfee99a0b747d97b58cb68d4b110e01a0d80a under the frozen target-only protocol. No benchmark or answer-key inputs. EOS was deliberately suppressed. The raw artifact and exact historical source/lock/input hashes are in the tracked manifest."
+sources = ["docs/phase1/throughput-manifest.json", "artifacts/phase1/throughput/raw.json", "artifacts/phase1/throughput/summary.json"]
+
+[[nodes]]
+id = "result-phase1-target-throughput-20261108"
+type = "Result"
+label = "Short-context forced CPU throughput: 17.4086 tokens per second"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "35 prompt tokens, 2048 generated tokens, 117.643228515 generation seconds, 122.148823722 total wall seconds, peak RSS 3808653312 bytes. This is generic short-context greedy calibration with EOS suppression, not math quality or sustained sampled 32768-token throughput. At this planning rate only, released token volume projects to 70.35 days and maximum budget to 87.14 days; actual long-context rate remains unknown."
+sources = ["docs/phase1/throughput-manifest.json", "artifacts/phase1/throughput/summary.json"]
+
+[[nodes]]
+id = "artifact-phase1-patch-integrity-20261108"
+type = "Artifact"
+label = "Independent review verified sparse BF16 reconstruction integrity"
+evidence = "operational_observation"
+recorded = "2026-11-08"
+detail = "Actual independent Claude Opus 5.5 auto review reports tensor-only reconstruction matched original and rebuilt hashes for both p50c tensors and all 130188 changed entries; parameter names/shapes resolved on a meta-device skeleton. This is an artifact-integrity observation, not model inference, score replication or a forward pass. Future scored workers also check actual loaded parameters after base load or sparse copy."
+sources = ["docs/phase1/patch-integrity-manifest.json", "docs/reviews/2026-11-08-phase1.md", "artifacts/reviews/phase1-implementation-claude-r1.json"]
+
+[[edges]]
+subject = "run-20261108-phase1-target-throughput"
+predicate = "part_of"
+object = "exp-phase1-target-throughput"
+
+[[edges]]
+subject = "result-phase1-target-throughput-20261108"
+predicate = "derived_from"
+object = "exp-phase1-target-throughput"
+
+[[edges]]
+subject = "result-phase1-target-throughput-20261108"
+predicate = "derived_from"
+object = "run-20261108-phase1-target-throughput"

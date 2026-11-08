@@ -8,7 +8,7 @@ import unittest
 from types import SimpleNamespace
 from io import StringIO
 from unittest.mock import patch,MagicMock
-from rwsp.provenance import capture,digest,verify_child,verify_target_directory
+from rwsp.provenance import capture,digest,verify_child,verify_target_directory,require_constants,CPU_CONSTANTS
 from rwsp.replay import persist_and_grade,completion
 from rwsp.replay_stats import paired_summary,repetition
 from rwsp.identification import answer_record,map_game,child
@@ -69,6 +69,12 @@ class IdentificationTests(unittest.TestCase):
 
 
 class ProvenanceTests(unittest.TestCase):
+    def test_protocol_constants_drift_is_refused(self):
+        require_constants(dict(CPU_CONSTANTS),CPU_CONSTANTS)
+        for field,value in [('threads',8),('eos_token_ids',[248044]),('thinking',1),('address_space_gib',32)]:
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,field):
+                require_constants({**CPU_CONSTANTS,field:value},CPU_CONSTANTS)
+
     def test_turn_end_eos_and_throughput_suppression_without_model_forward(self):
         import torch
         from transformers import AutoTokenizer,Qwen3_5ForConditionalGeneration
