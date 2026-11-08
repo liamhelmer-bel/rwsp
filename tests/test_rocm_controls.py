@@ -43,7 +43,7 @@ class RocmControls(unittest.TestCase):
     def test_command_has_real_caps_and_clean_environment(self):
         command=rocm.service_command(self.protocol(),Path('/tmp/job'))
         for setting in ['--property=User=openclaw','--property=SupplementaryGroups=render video',
-                        '--property=MemoryMax=17179869184','--property=MemorySwapMax=0','--property=RuntimeMaxSec=600']:
+                        '--property=TimeoutStopSec=20','--property=MemoryMax=17179869184','--property=MemorySwapMax=0','--property=RuntimeMaxSec=600']:
             self.assertIn(setting,command)
         self.assertEqual(command[command.index('/usr/bin/env')+1],'-i')
         self.assertIn(str(rocm.ENV/'.venv/bin/python'),command)
@@ -79,3 +79,21 @@ class RocmControls(unittest.TestCase):
                 'parent_provenance':{'source_sha256':{'code.py':'old'}}}))
             with patch('rwsp.rocm.ROOT',root),patch('rwsp.operational.committed_protocol',return_value=protocol),patch('rwsp.provenance.capture',return_value={'source_sha256':{'code.py':'changed'}}),patch('rwsp.provenance.digest',return_value='frozen'),patch('rwsp.operational.verify_files'),patch('rwsp.provenance.verify_target_directory'):
                 with self.assertRaisesRegex(ValueError,'changed'): rocm.prepare(root/'protocol')
+
+    def test_privileged_relay_permission_failure_still_stops_service_without_unbounded_wait(self):
+        process=SimpleNamespace(pid=123,returncode=None,poll=lambda:None,
+            wait=lambda timeout: (_ for _ in ()).throw(subprocess.TimeoutExpired('relay',timeout)))
+        with patch('rwsp.rocm.systemctl',side_effect=[result(stdout='not-found'),result(),result(3,'inactive')]) as control,patch('rwsp.operational.subprocess.Popen',return_value=process),patch('rwsp.operational.kill_process_group',side_effect=PermissionError):
+            record=rocm.service_worker(self.protocol(),Path('/tmp/job'),0)
+        self.assertEqual(record['status'],'timeout')
+        self.assertTrue(record['relay_reap_unconfirmed'])
+        self.assertTrue(record['process_group_kill_denied'])
+        self.assertTrue(record['service_cleanup']['confirmed_inactive'])
+        self.assertEqual(control.call_args_list[1].args,('stop','rwsp-phase1-rocm-smoke.service'))
+
+    def test_gpu_child_cap_is_separate_from_relay_output_limit(self):
+        with patch('resource.setrlimit') as limit,patch('rwsp.provenance.verify_child'),patch('rwsp.provenance.capture',return_value={}),patch('rwsp.rocm.device_probe',return_value={'status':'ok'}):
+            rocm.child({'protocol':dict(rocm.FIXED),'source_sha256':{},'deadline_monotonic':1})
+        import resource
+        limit.assert_called_once_with(resource.RLIMIT_FSIZE,(268435456,268435456))
+        self.assertEqual(rocm.FIXED['max_output_bytes'],1048576)

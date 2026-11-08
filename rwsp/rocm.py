@@ -12,9 +12,9 @@ import time
 ROOT=Path(__file__).resolve().parent.parent
 ENV=ROOT/'environments/rocm'
 FIXED={'backend':'rocm_transformers_eager','dtype':'bfloat16','threads':4,'interop_threads':4,
-    'max_output_bytes':1048576,'eos_token_ids':[248046,248044],'pad_token_id':248044,
+    'max_output_bytes':1048576,'max_child_file_bytes':268435456,'eos_token_ids':[248046,248044],'pad_token_id':248044,
     'seed':0,'allocator_cap_bytes':8589934592,'service_memory_max_bytes':17179869184,
-    'service_swap_max_bytes':0,'service_runtime_seconds':600,'total_wall_seconds':600,
+    'service_stop_timeout_seconds':20,'service_swap_max_bytes':0,'service_runtime_seconds':600,'total_wall_seconds':600,
     'service_user':'openclaw','service_group':'claws','supplementary_groups':['render','video'],
     'expected_device_arch_prefix':'gfx1151','min_available_memory_bytes':34359738368,'min_free_disk_bytes':42949672960}
 
@@ -30,7 +30,7 @@ def service_command(protocol: dict, job_path: Path) -> list[str]:
         raise ValueError('unapproved transient unit name')
     properties={'User':'openclaw','Group':'claws','SupplementaryGroups':'render video',
         'MemoryMax':str(FIXED['service_memory_max_bytes']),'MemorySwapMax':'0','RuntimeMaxSec':'600',
-        'KillMode':'control-group','WorkingDirectory':str(ROOT),'NoNewPrivileges':'yes','UMask':'0077'}
+        'TimeoutStopSec':str(FIXED['service_stop_timeout_seconds']),'KillMode':'control-group','WorkingDirectory':str(ROOT),'NoNewPrivileges':'yes','UMask':'0077'}
     command=['/usr/bin/sudo','-n','/usr/bin/systemd-run','--quiet','--wait','--pipe','--collect',
         '--service-type=exec','--unit='+unit]
     command += ['--property='+key+'='+value for key,value in properties.items()]
@@ -50,11 +50,7 @@ def service_worker(protocol: dict, job_path: Path, seconds: float) -> dict:
     state=systemctl('show',unit,'--property=LoadState','--value')
     if state.returncode or state.stdout.strip()!='not-found': raise ValueError('transient unit already exists or cannot be inspected')
     cleanup={};record={'status':'error','error':'service launch did not return'}
-    try:
-        record=bounded_worker(command,seconds,protocol['max_output_bytes'])
-    except Exception as error:
-        record.update(error_type=type(error).__name__,error=str(error)[:2000])
-    finally:
+    def stop_service():
         try:
             stopped=systemctl('stop',unit)
             cleanup['stop_returncode']=stopped.returncode
@@ -69,6 +65,12 @@ def service_worker(protocol: dict, job_path: Path, seconds: float) -> dict:
             cleanup['confirmed_inactive']=checked.returncode in (3,4) and checked.stdout.strip() in ('inactive','unknown','failed')
         except (OSError,subprocess.TimeoutExpired) as error:
             cleanup.update(confirmed_inactive=False,check_error=type(error).__name__)
+    try:
+        record=bounded_worker(command,seconds,protocol['max_output_bytes'],cleanup=stop_service)
+    except Exception as error:
+        record.update(error_type=type(error).__name__,error=str(error)[:2000])
+    finally:
+        if not cleanup: stop_service()
     record['service_cleanup']=cleanup
     if not cleanup['confirmed_inactive']: record.update(status='error',error='transient GPU service cleanup unconfirmed')
     return record
@@ -76,10 +78,11 @@ def service_worker(protocol: dict, job_path: Path, seconds: float) -> dict:
 
 def child(job: dict) -> dict:
     import resource
-    resource.setrlimit(resource.RLIMIT_FSIZE,(1048576,1048576))
+    print("rwsp_gate: child_preflight",file=sys.stderr,flush=True)
     from rwsp.provenance import verify_child,capture,require_constants
     verify_child(job)
     protocol=job['protocol'];require_constants(protocol,FIXED)
+    cap=protocol['max_child_file_bytes'];resource.setrlimit(resource.RLIMIT_FSIZE,(cap,cap))
     runtime=capture([ROOT/name for name in job['source_sha256']],lock_path=ENV/'uv.lock',venv_path=ENV/'.venv')
     report={'status':'ok','runtime_provenance':runtime,'last_gate':'device_initialization'}
     try: return device_probe(protocol,job['deadline_monotonic'],report)
@@ -102,6 +105,7 @@ def target_hashes(model) -> dict:
 
 
 def device_probe(protocol: dict, deadline_monotonic: float, report: dict) -> dict:
+    print("rwsp_gate: runtime_import",file=sys.stderr,flush=True)
     import torch
     from transformers import AutoTokenizer,GenerationConfig
     from rwsp.replay import load_target
@@ -121,6 +125,7 @@ def device_probe(protocol: dict, deadline_monotonic: float, report: dict) -> dic
     version=Path('/opt/rocm/.info/version')
     report['host_rocm_version']=version.read_text().strip() if version.is_file() else None
     torch.set_num_threads(4);torch.set_num_interop_threads(4);torch.manual_seed(0)
+    print('rwsp_gate: device_initialization',file=sys.stderr,flush=True)
     if torch.version.hip is None or not torch.cuda.is_available(): raise ValueError('pinned HIP runtime has no available device')
     props=torch.cuda.get_device_properties(0)
     cap=protocol['allocator_cap_bytes']
@@ -132,6 +137,7 @@ def device_probe(protocol: dict, deadline_monotonic: float, report: dict) -> dic
     if not (report['device_arch'] or '').startswith(protocol['expected_device_arch_prefix']):
         raise ValueError('unexpected GPU architecture')
     # A concrete BF16 operation gates model allocation, without assuming kernel support.
+    print('rwsp_gate: bf16_matmul',file=sys.stderr,flush=True)
     a=torch.ones((16,16),device='cuda',dtype=torch.bfloat16)
     product=a@a;torch.cuda.synchronize()
     error=float((product.float()-16).abs().max().cpu())
@@ -139,6 +145,7 @@ def device_probe(protocol: dict, deadline_monotonic: float, report: dict) -> dic
     if error!=0 or not report['bf16_matmul_finite']: raise ValueError('BF16 tiny matmul gate failed')
     del a,product
     report['last_gate']='model_load'
+    print('rwsp_gate: model_load',file=sys.stderr,flush=True)
     model,_=load_target(None)
     original=target_hashes(model);model=model.to('cuda');roundtrip=target_hashes(model)
     report.update(target_tensor_sha256=roundtrip,target_roundtrip_exact=original==roundtrip)
@@ -151,6 +158,7 @@ def device_probe(protocol: dict, deadline_monotonic: float, report: dict) -> dic
     if length>protocol['max_input_tokens']: raise ValueError('input exceeds frozen token cap')
     with torch.inference_mode():
         report['last_gate']='finite_logits'
+        print('rwsp_gate: finite_logits',file=sys.stderr,flush=True)
         logits=model(**inputs).logits[:,-1,:]
         report['finite_logits']=bool(torch.isfinite(logits).all())
         if not report['finite_logits']: raise ValueError('target finite-logit gate failed')
@@ -160,6 +168,7 @@ def device_probe(protocol: dict, deadline_monotonic: float, report: dict) -> dic
             'max_time':max(1,deadline_monotonic-time.monotonic()-10)}
         if protocol['stage']=='throughput': settings['min_new_tokens']=protocol['max_new_tokens']
         report['last_gate']='generation'
+        print('rwsp_gate: generation',file=sys.stderr,flush=True)
         torch.cuda.synchronize();start=time.monotonic()
         generated=model.generate(**inputs,**settings)[0,length:];torch.cuda.synchronize()
         elapsed=time.monotonic()-start

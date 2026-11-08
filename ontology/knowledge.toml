@@ -1044,3 +1044,48 @@ object = "run-20261108-phase1-rocm-operational-r2"
 subject = "result-phase1-rocm-operational-r2-20261108"
 predicate = "derived_from"
 object = "exp-phase1-rocm-operational-r2"
+
+[[nodes]]
+id = "exp-phase1-rocm-operational-r3"
+type = "Experiment"
+label = "R3 ROCm smoke with separate compiler-file and relay limits"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "New one-attempt generic BF16 probe after R2 native LLVM File too large failure. GPU child per-file256MiB limit is separate from parent1MiB per-stream intervention threshold; live20ms polling can overshoot during polling/cleanup. Flushed stage-entry stderr and bounded exact-service cleanup/relay reap improve failure evidence. Same backend, dtype, model and resource caps. Requires committed protocol, independent review and controller GO. No execution yet."
+sources = ["experiments/20261108-rocm-operational-r3/protocol.toml", "docs/phase1/rocm-resumption-r3.md"]
+
+[[nodes]]
+id = "exp-phase1-rocm-throughput-r3"
+type = "Experiment"
+label = "R3 conditional ROCm generic forced2048-token calibration"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "Prepared conditional generic calibration with R3 file/output/cleanup controls and2048forced tokens, EOS suppressed. Requires complete R3 smoke with exact relevant code/environment/target and protocol hashes plus separate controller GO. No model execution or quality score."
+sources = ["experiments/20261108-rocm-throughput-r3/protocol.toml", "docs/phase1/rocm-resumption-r3.md"]
+
+[[edges]]
+subject = "exp-phase1-rocm-operational-r3"
+predicate = "supersedes"
+object = "exp-phase1-rocm-operational-r2"
+
+[[edges]]
+subject = "exp-phase1-rocm-throughput-r3"
+predicate = "supersedes"
+object = "exp-phase1-rocm-throughput-r2"
+
+[[edges]]
+subject = "exp-phase1-rocm-operational-r3"
+predicate = "part_of"
+object = "phase-1-replicate"
+
+[[edges]]
+subject = "exp-phase1-rocm-throughput-r3"
+predicate = "part_of"
+object = "phase-1-replicate"
+
+[[edges]]
+subject = "exp-phase1-rocm-throughput-r3"
+predicate = "depends_on"
+object = "exp-phase1-rocm-operational-r3"

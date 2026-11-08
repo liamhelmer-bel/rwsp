@@ -47,3 +47,23 @@ class OperationalTests(unittest.TestCase):
                 self.assertEqual(committed_protocol(root/'protocol.toml')['seed'], 0)
                 (root/'protocol.toml').write_text('seed = 1\n')
                 with self.assertRaises(ValueError): committed_protocol(root/'protocol.toml')
+
+
+class LiveOutputLimitTests(unittest.TestCase):
+    def test_live_stdout_and_stderr_overflow_stop_sleeping_worker(self):
+        import time
+        for descriptor in (1,2):
+            script=f'import os,time;os.write({descriptor},b"rwsp_gate: before_overflow\\n"+b"x"*8192);time.sleep(10)'
+            start=time.monotonic()
+            with self.subTest(descriptor=descriptor):
+                record=bounded_worker([sys.executable,'-c',script],5,4096)
+                self.assertLess(time.monotonic()-start,2)
+                self.assertEqual(record['error'],'worker output limit exceeded')
+                self.assertGreater(record['stdout_bytes']+record['stderr_bytes'],4096)
+
+    def test_native_crash_retains_flushed_gate_diagnostic(self):
+        script='import os;os.write(2,b"rwsp_gate: runtime_import\\nLLVM ERROR: simulated native failure\\n");os._exit(1)'
+        record=bounded_worker([sys.executable,'-c',script],2,4096)
+        self.assertEqual(record['error'],'worker emitted malformed JSON')
+        self.assertIn('rwsp_gate: runtime_import',record['diagnostic'])
+        self.assertIn('LLVM ERROR',record['diagnostic'])

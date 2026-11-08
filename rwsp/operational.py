@@ -1,6 +1,6 @@
 """Bounded, unscored target smoke. No benchmark answers enter this process."""
 import argparse
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 import hashlib
 import json
 import os
@@ -41,7 +41,54 @@ def kill_process_group(process) -> bool:
     return True
 
 
-def bounded_worker(arguments: list[str], seconds: float, output_bytes: int) -> dict:
+def _monitor_worker(process, streams, seconds: float, output_bytes: int) -> str | None:
+    deadline = time.monotonic() + seconds
+    while True:
+        if max(os.fstat(stream.fileno()).st_size for stream in streams) > output_bytes:
+            return "output_limit"
+        if process.poll() is not None:
+            return None
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return "timeout"
+        time.sleep(min(.02, remaining))
+
+
+def _cleanup_worker(process, cleanup: Callable[[], None] | None) -> dict:
+    state = {}
+    # A privileged relay must have its owned service stopped before reaping.
+    try:
+        if cleanup is not None:
+            cleanup()
+    finally:
+        try:
+            kill_process_group(process)
+        except PermissionError:
+            state['process_group_kill_denied'] = True
+        try:
+            process.wait(timeout=1)
+        except subprocess.TimeoutExpired:
+            state['relay_reap_unconfirmed'] = True
+    return state
+
+
+def _decode_worker(raw: bytes, diagnostic: str, returncode: int | None) -> dict:
+    try:
+        report = json.loads(raw)
+    except (ValueError, UnicodeError):
+        return {"status":"error", "error":"worker emitted malformed JSON",
+                "returncode":returncode, "diagnostic":diagnostic}
+    if not isinstance(report, dict) or report.get("status") not in {"ok", "error", "timeout"}:
+        return {"status":"error", "error":"worker emitted invalid status"}
+    if returncode:
+        report['returncode'] = returncode
+        if report['status'] == 'ok':
+            report.update(status='error',error='worker exited unsuccessfully after reporting success')
+    return report
+
+
+def bounded_worker(arguments: list[str], seconds: float, output_bytes: int,
+                   cleanup: Callable[[], None] | None = None) -> dict:
     """Total deadline, process-group cleanup and file-backed bounded child output."""
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
         process = subprocess.Popen(arguments, stdout=output, stderr=errors, start_new_session=True,
@@ -49,32 +96,25 @@ def bounded_worker(arguments: list[str], seconds: float, output_bytes: int) -> d
                                        "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
                                        "OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4",
                                        "TOKENIZERS_PARALLELISM": "false"})
-        timed_out = False
         try:
-            process.wait(timeout=seconds)
-        except subprocess.TimeoutExpired:
-            timed_out = True
+            reason = _monitor_worker(process, (output, errors), seconds, output_bytes)
         finally:
-            kill_process_group(process)
-            process.wait()
-        if timed_out:
-            return {"status": "timeout", "wall_seconds_cap": seconds}
+            cleanup_state = _cleanup_worker(process, cleanup)
+        sizes = {'stdout_bytes':os.fstat(output.fileno()).st_size,
+                 'stderr_bytes':os.fstat(errors.fileno()).st_size}
         output.seek(0)
-        errors.seek(0)
-        raw, diagnostic = output.read(output_bytes + 1), errors.read(output_bytes + 1)
-        if len(raw) > output_bytes or len(diagnostic) > output_bytes:
-            return {"status": "error", "error": "worker output limit exceeded"}
-        try:
-            report = json.loads(raw)
-        except (ValueError, UnicodeError):
-            return {"status": "error", "error": "worker emitted malformed JSON", "returncode":process.returncode,
-                    "diagnostic":diagnostic.decode(errors="replace")[-2000:]}
-        if not isinstance(report, dict) or report.get("status") not in {"ok", "error", "timeout"}:
-            return {"status": "error", "error": "worker emitted invalid status"}
-        if process.returncode:
-            report['returncode']=process.returncode
-            if report['status']=='ok':
-                report.update(status='error',error='worker exited unsuccessfully after reporting success')
+        errors.seek(max(0, sizes['stderr_bytes'] - 2000))
+        raw, diagnostic = output.read(output_bytes + 1), errors.read(2000).decode(errors="replace")
+        if max(sizes.values()) > output_bytes:
+            reason = "output_limit"
+        if reason or cleanup_state.get('relay_reap_unconfirmed'):
+            return {'status':'timeout' if reason == 'timeout' else 'error',
+                    'error':'worker output limit exceeded' if reason == 'output_limit' else
+                            'worker deadline exceeded' if reason == 'timeout' else 'relay cleanup unconfirmed',
+                    'wall_seconds_cap':seconds,'returncode':process.returncode,
+                    'diagnostic':diagnostic,**sizes,**cleanup_state}
+        report = _decode_worker(raw, diagnostic, process.returncode)
+        report.update(diagnostic=diagnostic,**sizes,**cleanup_state)
         return report
 
 
