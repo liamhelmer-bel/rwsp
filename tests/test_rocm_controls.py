@@ -97,3 +97,34 @@ class RocmControls(unittest.TestCase):
         import resource
         limit.assert_called_once_with(resource.RLIMIT_FSIZE,(268435456,268435456))
         self.assertEqual(rocm.FIXED['max_output_bytes'],1048576)
+
+    def test_normal_completion_stops_service_before_process_group_cleanup(self):
+        import sys
+        from rwsp.operational import kill_process_group
+        events=[]
+        def control(action,*args):
+            if action=='show': return result(stdout='not-found')
+            if action=='stop': events.append('stop');return result()
+            return result(3,'inactive')
+        def kill(process):
+            events.append('killpg')
+            return kill_process_group(process)
+        script = "import json;print(json.dumps(dict(status='ok')))"
+        with patch('rwsp.rocm.systemctl',side_effect=control),patch('rwsp.rocm.service_command',return_value=[sys.executable,'-c',script]),patch('rwsp.operational.kill_process_group',side_effect=kill):
+            record=rocm.service_worker(self.protocol(),Path('/tmp/job'),2)
+        self.assertEqual(record['status'],'ok')
+        self.assertTrue(record['service_cleanup']['confirmed_inactive'])
+        self.assertEqual(events,['stop','killpg'])
+
+    def test_unexpected_cleanup_exception_returns_structured_failure(self):
+        def worker(*args,cleanup):
+            cleanup()
+            return {'status':'ok'}
+        for outcomes in ([result(stdout='not-found'),RuntimeError('unexpected stop')],
+                         [result(stdout='not-found'),result(),RuntimeError('unexpected check')]):
+            with self.subTest(outcomes=outcomes),patch('rwsp.rocm.systemctl',side_effect=outcomes),patch('rwsp.operational.bounded_worker',side_effect=worker):
+                record=rocm.service_worker(self.protocol(),Path('/tmp/job'),2)
+            self.assertEqual(record['status'],'error')
+            self.assertFalse(record['service_cleanup']['confirmed_inactive'])
+            self.assertEqual(record['service_cleanup']['cleanup_error_type'],'RuntimeError')
+            self.assertIn('unexpected',record['service_cleanup']['cleanup_error'])

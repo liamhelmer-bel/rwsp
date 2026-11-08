@@ -52,19 +52,23 @@ def service_worker(protocol: dict, job_path: Path, seconds: float) -> dict:
     cleanup={};record={'status':'error','error':'service launch did not return'}
     def stop_service():
         try:
-            stopped=systemctl('stop',unit)
-            cleanup['stop_returncode']=stopped.returncode
-        except subprocess.TimeoutExpired:
-            cleanup['stop_timed_out']=True
-            try: cleanup['kill_returncode']=systemctl('kill','--kill-whom=all','--signal=SIGKILL',unit).returncode
-            except (OSError,subprocess.TimeoutExpired) as error: cleanup['kill_error']=type(error).__name__
-        except OSError as error: cleanup['stop_error']=type(error).__name__
-        try:
-            checked=systemctl('is-active',unit)
-            cleanup['final_state']=checked.stdout.strip()
-            cleanup['confirmed_inactive']=checked.returncode in (3,4) and checked.stdout.strip() in ('inactive','unknown','failed')
-        except (OSError,subprocess.TimeoutExpired) as error:
-            cleanup.update(confirmed_inactive=False,check_error=type(error).__name__)
+            try:
+                stopped=systemctl('stop',unit)
+                cleanup['stop_returncode']=stopped.returncode
+            except subprocess.TimeoutExpired:
+                cleanup['stop_timed_out']=True
+                try: cleanup['kill_returncode']=systemctl('kill','--kill-whom=all','--signal=SIGKILL',unit).returncode
+                except (OSError,subprocess.TimeoutExpired) as error: cleanup['kill_error']=type(error).__name__
+            except OSError as error: cleanup['stop_error']=type(error).__name__
+            try:
+                checked=systemctl('is-active',unit)
+                cleanup['final_state']=checked.stdout.strip()
+                cleanup['confirmed_inactive']=checked.returncode in (3,4) and checked.stdout.strip() in ('inactive','unknown','failed')
+            except (OSError,subprocess.TimeoutExpired) as error:
+                cleanup.update(confirmed_inactive=False,check_error=type(error).__name__)
+        except Exception as error:
+            cleanup.update(confirmed_inactive=False,cleanup_error_type=type(error).__name__,
+                cleanup_error=str(error)[:2000])
     try:
         record=bounded_worker(command,seconds,protocol['max_output_bytes'],cleanup=stop_service)
     except Exception as error:
@@ -72,7 +76,7 @@ def service_worker(protocol: dict, job_path: Path, seconds: float) -> dict:
     finally:
         if not cleanup: stop_service()
     record['service_cleanup']=cleanup
-    if not cleanup['confirmed_inactive']: record.update(status='error',error='transient GPU service cleanup unconfirmed')
+    if not cleanup.get('confirmed_inactive',False): record.update(status='error',error='transient GPU service cleanup unconfirmed')
     return record
 
 
