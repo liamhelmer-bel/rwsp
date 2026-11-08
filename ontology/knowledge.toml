@@ -1160,11 +1160,11 @@ object = "exp-phase1-rocm-throughput-r3"
 [[nodes]]
 id = "exp-phase1-rocm-fla-operational"
 type = "Experiment"
-label = "Planned FLA-only ROCm numerical and operational gate"
-evidence = "planned"
+label = "Completed FLA-only ROCm numerical and operational gate"
+evidence = "measured_local"
 recorded = "2026-11-08"
-status = "planned"
-detail = "One unscored attempt, separate pinned FLA 0.6.0 environment; causal convolution remains reference. Before model load, direct function/dispatch provenance and target-dimension BF16 chunk 128 plus four cached tokens and a 35-token partial chunk through the actual Transformers wrapper must pass finite, nonzero RMS, allclose and normalized RMS error gates against independent FP32 recurrence. Start RAM floor 48GiB, service 16GiB/no swap, allocator 8GiB, 600 seconds. Initial state scale 0.2 provides a robust nonzero-state test. Actual alternative backend availability and registry selection must be checked without mutation. No FLA GPU execution or compatibility evidence yet."
+status = "complete"
+detail = "One unscored attempt, separate pinned FLA 0.6.0 environment; causal convolution remains reference. Before model load, direct function/dispatch provenance and target-dimension BF16 chunk 128 plus four cached tokens and a 35-token partial chunk through the actual Transformers wrapper passed finite, nonzero RMS, allclose and normalized RMS error gates against independent FP32 recurrence. Start RAM floor 48GiB, service 16GiB/no swap, allocator 8GiB, 600 seconds. Initial state scale 0.2 provides a robust nonzero-state test. Actual alternative backend availability and registry selection were checked without mutation. One authorized frozen 51f79c4 attempt passed all twelve comparisons and operational gates; this is bounded local evidence, not quality or replication."
 sources = ["experiments/20261108-rocm-fla-operational/protocol.toml", "docs/phase1/fla-preparation.md", "docs/phase1/fla-wheels.json"]
 
 [[nodes]]
@@ -1206,3 +1206,37 @@ sources = ["docs/phase1/fla-wheels.json", "environments/rocm-fla/pyproject.toml"
 subject = "exp-phase1-rocm-fla-operational"
 predicate = "uses"
 object = "artifact-phase1-fla-environment-20261108"
+
+
+[[nodes]]
+id = "run-20261108-phase1-rocm-fla-operational"
+type = "Run"
+label = "One pinned FLA-only ROCm smoke attempt"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "One successful attempt from frozen 51f79c4, total 67.701023760 seconds including 56.979367445 seconds FLA gate/JIT. Exact historical parent/child sources, environment pins and target manifest verified. No benchmark or answer-key input. Actual 16GiB/no-swap cgroup confirmed; cleanup confirmed inactive."
+sources = ["docs/phase1/rocm-fla-operational-manifest.json", "artifacts/phase1/rocm-fla-operational/summary.json"]
+
+[[nodes]]
+id = "result-phase1-rocm-fla-operational-20261108"
+type = "Result"
+label = "Pinned FLA Triton numerical and operational gates passed on gfx1151"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "T128 chunk, four cached tokens and T35 actual-wrapper partial chunk: all twelve output/FP32-state comparisons passed, normalized RMS 0.003529954 to 0.005056267 below frozen 0.02, maximum absolute error 0.007705450. Direct FLA function source hashes matched original wheel bytes; no alternative backend eligible. Finite BF16/logits, exact two-tensor target roundtrip and eight generic tokens in 0.253967764 seconds passed. Host RSS 3093671936 bytes, device allocated/reserved 2079710208/2178940928 bytes. Reference causal convolution remained. No sustained-throughput, quality, training or replication claim."
+sources = ["docs/phase1/rocm-fla-operational-manifest.json", "experiments/20261108-rocm-fla-operational/REPORT.md"]
+
+[[edges]]
+subject = "run-20261108-phase1-rocm-fla-operational"
+predicate = "part_of"
+object = "exp-phase1-rocm-fla-operational"
+
+[[edges]]
+subject = "result-phase1-rocm-fla-operational-20261108"
+predicate = "derived_from"
+object = "run-20261108-phase1-rocm-fla-operational"
+
+[[edges]]
+subject = "result-phase1-rocm-fla-operational-20261108"
+predicate = "derived_from"
+object = "exp-phase1-rocm-fla-operational"
