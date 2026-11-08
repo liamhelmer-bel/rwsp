@@ -1,0 +1,16 @@
+{
+  "p50c": {
+    "released_problem_count": 500,
+    "ids_match_all_500": true,
+    "released_first_sample_answers_available": 200,
+    "answers_match": true,
+    "unverified_answer_count": 300
+  },
+  "unedited": {
+    "released_problem_count": 500,
+    "ids_match_all_500": true,
+    "released_first_sample_answers_available": 200,
+    "answers_match": true,
+    "unverified_answer_count": 300
+  }
+}

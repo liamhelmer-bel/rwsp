@@ -716,3 +716,18 @@ object = "requirement-human-interface-machine-transport-20261108"
 subject = "phase-3-orchestrator"
 predicate = "constrained_by"
 object = "requirement-human-interface-machine-transport-20261108"
+
+[[nodes]]
+id = "exp-phase1-target-operational"
+type = "Experiment"
+label = "Bounded CPU BF16 target operational smoke"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "One unscored eight-token CPU completion under a committed 600-second, 24-GiB address-space protocol. Exact public target and tokenizer inputs and CPU environment are pinned. No model load or forward has occurred at preparation. This tests an operational path, not benchmark quality or source numerical equivalence."
+sources = ["experiments/20261108-target-operational/protocol.toml", "docs/phase1/inputs.json", "docs/phase1/preparation.md"]
+
+[[edges]]
+subject = "exp-phase1-target-operational"
+predicate = "part_of"
+object = "phase-1-replicate"
