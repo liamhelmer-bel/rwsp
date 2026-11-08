@@ -1,0 +1,103 @@
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from rwsp.provenance import capture,digest,verify_child
+from rwsp.replay_stats import paired_summary,repetition
+from rwsp.identification import answer_record,map_game,child
+from rwsp.operational import bounded_worker
+
+
+class StatisticalTests(unittest.TestCase):
+    def records(self):
+        return [dict(id=i,arm=arm,sample=0,status='ok',correct=arm=='patch',
+                     finish_reason='stop',repetitive_end=False) for i in ['a','b'] for arm in ['base','patch']]
+
+    def test_complete_paired_clusters_and_missing(self):
+        records=self.records();result=paired_summary(records,['a','b'],1)
+        self.assertEqual(result['paired_difference'],1)
+        self.assertEqual(result['paired_ci95'],[1,1])
+        for incomplete in [records[:-1],records[:-1]+[records[0]]]:
+            result=paired_summary(incomplete,['a','b'],1)
+            self.assertFalse(result['complete']);self.assertIsNone(result['paired_difference'])
+        result=paired_summary([{**r,'correct':False} for r in records],['a','b'],1)
+        self.assertEqual(result['paired_ci95'],[0,0])
+
+    def test_repetition_is_separate_local_metric(self):
+        self.assertTrue(repetition('one two three four '*100)['repetitive_end'])
+        self.assertFalse(repetition('one two three four')['repetitive_end'])
+
+
+class IdentificationTests(unittest.TestCase):
+    def response(self):
+        return {'choices':[{'message':{'content':'Game: Frogger'},'finish_reason':'stop'}],
+                'usage':{'prompt_tokens':100,'completion_tokens':10}}
+
+    def test_mapping_and_accounting(self):
+        self.assertEqual(map_game('reasoning mentions Pong\nGame: Frogger'),'freeway')
+        self.assertIsNone(map_game('Game: Pong or Breakout'))
+        self.assertIsNone(map_game('Pong'))
+        self.assertEqual(answer_record(self.response())['usage']['completion_tokens'],10)
+        broken=self.response();broken['usage']={}
+        with self.assertRaises(ValueError): answer_record(broken)
+
+    def test_only_source_prompt_in_conversation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/'prompt';path.write_text('RAW ACTOR WEIGHTS')
+            job=dict(prompt_path=str(path),model='test',max_new_tokens=32,base_url='http://127.0.0.1:8000/v1',
+                     wall_seconds=1,context_tokens=1000,editor_identity='unused',answer='SECRET KEY NOT FOR EDITOR')
+            with patch('rwsp.provenance.verify_child'),patch('rwsp.identification.editor_identity',return_value={}),patch('pathlib.Path.read_text',side_effect=['{}','RAW ACTOR WEIGHTS']),patch('rwsp.doctor.request_json',return_value=self.response()) as request:
+                child(job)
+            payload=request.call_args.args[2]
+            self.assertEqual(len(payload['messages']),2)
+            self.assertEqual(payload['messages'][1]['content'],'RAW ACTOR WEIGHTS')
+            self.assertNotIn('SECRET',json.dumps(payload))
+            self.assertNotIn('tools',payload)
+
+    def test_changed_live_editor_refuses_generation(self):
+        with patch('rwsp.provenance.verify_child'),patch('pathlib.Path.read_text',return_value='{}'),patch('rwsp.identification.editor_identity',return_value={'changed':True}),patch('rwsp.doctor.request_json') as request:
+            with self.assertRaisesRegex(ValueError,'identity changed'):
+                child({'editor_identity':'unused','base_url':'http://127.0.0.1:8000/v1'})
+            request.assert_not_called()
+
+
+class ProvenanceTests(unittest.TestCase):
+    def test_child_detects_changed_manifest_and_source(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);manifest=root/'manifest.json';manifest.write_text('{"files":[]}')
+            source=root/'source.py';source.write_text('original')
+            job={'inputs_manifest':'manifest.json','inputs_manifest_sha256':digest(manifest),
+                 'source_sha256':{'source.py':digest(source)}}
+            with patch('rwsp.provenance.ROOT',root),patch('rwsp.operational.ROOT',root):
+                verify_child(job)
+                source.write_text('changed')
+                with self.assertRaises(ValueError): verify_child(job)
+                source.write_text('original');manifest.write_text('{"files":[],"changed":true}')
+                with self.assertRaises(ValueError): verify_child(job)
+
+    def test_dirty_source_and_wrong_environment_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);source=root/'source.py';source.write_text('original')
+            (root/'uv.lock').write_text('[[package]]\nname="torch"\nversion="2.10.0+cpu"\n')
+            subprocess.run(['git','init','-q',str(root)],check=True)
+            subprocess.run(['git','add','.'],cwd=root,check=True)
+            subprocess.run(['git','-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','fixture'],cwd=root,check=True)
+            with patch('rwsp.provenance.ROOT',root),patch('rwsp.provenance.version',return_value='wrong'):
+                with self.assertRaisesRegex(ValueError,'differs from lock'): capture([source])
+                source.write_text('changed')
+                with self.assertRaisesRegex(ValueError,'uncommitted'): capture([source])
+
+    def test_normal_exit_cleans_descendant(self):
+        # A grandchild attempts a delayed write after its parent returns successfully.
+        with tempfile.TemporaryDirectory() as temp:
+            marker=Path(temp)/'marker'
+            descendant='import time;from pathlib import Path;time.sleep(.3);Path('+repr(str(marker))+').write_text("leaked")'
+            script='import subprocess,sys;subprocess.Popen([sys.executable,"-c",'+repr(descendant)+']);print(\'{"status":"ok"}\')'
+            self.assertEqual(bounded_worker([sys.executable,'-c',script],2,100)['status'],'ok')
+            import time
+            time.sleep(.4)
+            self.assertFalse(marker.exists())

@@ -33,16 +33,31 @@ def committed_protocol(path: Path) -> dict:
     return tomllib.loads(frozen.decode())
 
 
+def kill_process_group(process) -> bool:
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        return False  # Group already exited; cleanup is complete.
+    return True
+
+
 def bounded_worker(arguments: list[str], seconds: float, output_bytes: int) -> dict:
     """Total deadline, process-group cleanup and file-backed bounded child output."""
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
         process = subprocess.Popen(arguments, stdout=output, stderr=errors, start_new_session=True,
-                                   cwd=ROOT, env={**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"})
+                                   cwd=ROOT, env={"PATH": os.defpath, "HOME": str(ROOT / "artifacts/phase1/offline-home"),
+                                       "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
+                                       "OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4",
+                                       "TOKENIZERS_PARALLELISM": "false"})
+        timed_out = False
         try:
             process.wait(timeout=seconds)
         except subprocess.TimeoutExpired:
-            os.killpg(process.pid, signal.SIGKILL)
+            timed_out = True
+        finally:
+            kill_process_group(process)
             process.wait()
+        if timed_out:
             return {"status": "timeout", "wall_seconds_cap": seconds}
         output.seek(0)
         errors.seek(0)
@@ -56,7 +71,7 @@ def bounded_worker(arguments: list[str], seconds: float, output_bytes: int) -> d
             report = json.loads(raw)
         except (ValueError, UnicodeError):
             return {"status": "error", "error": "worker emitted malformed JSON"}
-        if not isinstance(report, dict) or report.get("status") not in {"ok", "error"}:
+        if not isinstance(report, dict) or report.get("status") not in {"ok", "error", "timeout"}:
             return {"status": "error", "error": "worker emitted invalid status"}
         return report
 

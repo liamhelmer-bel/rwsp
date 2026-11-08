@@ -1,0 +1,37 @@
+{
+  "code_commit": "0b897ba77a3787f9c8682a8844de2b6f492b7a85",
+  "source_clean_for_attempt": true,
+  "note": "Only untracked adapter/grading files existed; operational runner imported none. Hashes refer to committed bytes actually used; later hardening does not retroactively apply.",
+  "artifact": {
+    "path": "artifacts/phase1/operational.json",
+    "size_bytes": 788,
+    "sha256": "b5969997dea77b9862766f9bef755809dfd30d5ba1de16e0fee9ec58070fa67c"
+  },
+  "verified_sources": {
+    "rwsp/operational.py": {
+      "sha256": "e2e6a252fb20c957a6456ca30417c911d57ee4b2bceb27563a203b36bfb3d82e",
+      "size_bytes": 6189
+    },
+    "rwsp/doctor.py": {
+      "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "size_bytes": 8474
+    },
+    "pyproject.toml": {
+      "sha256": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+      "size_bytes": 557
+    },
+    "uv.lock": {
+      "sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "size_bytes": 189368
+    },
+    "docs/phase1/inputs.json": {
+      "sha256": "14ae2cfd8e9cbfb08e8e23f2dbc94698c154ceea8c59a7c17a48ff4282d34bd8",
+      "size_bytes": 5504
+    },
+    "experiments/20261108-target-operational/protocol.toml": {
+      "sha256": "4454234d82e23d0e673d75aaff346393df80d27f4f44d499c522ec7b60e9d250",
+      "size_bytes": 1124
+    }
+  },
+  "interpreter": "/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11"
+}

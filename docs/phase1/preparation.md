@@ -26,8 +26,8 @@ not invent empty or synthetic future manifests.
 Released Exp8 uses external weightenv/mcqa modules and vLLM. Local trusted adapters
 must replace that harness explicitly. CPU Transformers is a numerical/backend change;
 source-matched parameter settings alone cannot establish exact source replay. Released
-p50c reconstruction is sparse BF16 index replacement, checked against both original
-and rebuilt hashes. No generated code runs. Local identification uses the exact published
+p50c reconstruction is sparse BF16 index replacement, planned to be checked against both original
+and rebuilt hashes by the committed adapter before evaluation. No generated code runs. Local identification uses the exact published
 Exp1 prompts and a different editor, with unknown GGUF conversion lineage as recorded
 in Phase 0; it is an extension diagnostic. Answer keys stay outside messages.
 
@@ -42,3 +42,62 @@ unedited per-problem records. The release retains 200 first-sample answer keys p
 arm; every retained answer equals the pinned dataset answer. The other 300 keys
 are unavailable in those released evaluation artifacts, so complete historical
 answer equality is unverified. `dataset-comparison.json` records those denominators.
+
+## Operational result and replay limits
+
+The authorized attempt at committed `0b897ba` passed: load 0.423 seconds, finite
+last-token logits, eight greedy tokens and the preceding probe in 0.697 seconds,
+peak RSS 2,178,420,736 bytes. The full historical source/protocol/input/lock hashes
+are in `operational-manifest.json`; later hardening does not retroactively apply.
+The unscored smoke is not sustained throughput. Its rough 11.5 tokens/second is
+only an illustrative planning denominator, and includes a separate forward probe.
+
+Released shard score files contain 61,736,869 baseline tokens over 2,000 answers
+(mean 30,868; 1,860 cap-truncated), and 44,074,295 patched tokens (mean 22,037;
+661 cap-truncated). Their combined 105,811,164 tokens would take about 107 days
+at that tiny-smoke rate; the maximum 131,072,000-token allowance about 132 days.
+Actual long-context CPU rate is unmeasured and could differ substantially. No
+price or energy estimate is invented. `/dev/kfd` and the existing ROCm llama-server
+show an accelerated inference path exists, but the installed target environment is
+CPU-only. A ROCm/vLLM stack and source numerical equivalence are unverified; no
+second heavy stack was installed. The full published replay is not scheduled.
+
+The two frozen pilot candidates use exactly the same deterministic seed-42
+16-item selection, 2,048 new tokens, 120 seconds per completion and 3,600 seconds
+per experiment. Sampled uses four answers per arm; greedy uses one. These caps
+may stop before all items finish, especially given the released long answers.
+First error/timeout stops each protocol; all unattempted answers remain missing.
+Only complete pilots receive problem-clustered paired estimates. Neither outcome
+clears full replication or authorizes Phase 2. The unchanged sampled/greedy arms
+form the decoding-only control if both complete. No model-written Python runs.
+
+Source text-only config and generation config are pinned. Every public `text_config`
+field matches the source text-only config except source architecture/version metadata
+and a redundant top-level partial_rotary_factor=0.25 (present within both rope
+parameter objects). Source generation config sets eos=248044 and use_cache=true;
+the public checkpoint has no generation_config.json. Pilot generation explicitly
+sets eos=pad=248044, use_cache=true, repetition_penalty=1, num_beams=1, thinking=true,
+and the protocol's sampling/presence settings; no HF generation defaults are imported
+from an unpinned file. Loading the full multimodal class is still a backend/config
+scope difference; identical language tensor names do not establish identical generation.
+Per-completion seeds and Transformers RNG also differ from vLLM's stream.
+
+Copied source answer extraction retains its boxed-before-fbox precedence. The grader
+uses pinned math-verify strict boxed equivalence; no claim is made for the source's
+secondary lenient/original-equivalence scores. Grader exceptions stop evaluation
+rather than silently becoming wrong answers. Repetition is an explicitly local last-200
+word fourgram metric; unavailable mcqa parity is not claimed. Patch reconstruction
+must verify both original and edited tensor hashes before any benchmark generation.
+
+The local diagnostic freezes all four published prompts (104,817–104,871 local
+input tokens), live server identity/template/executable/allowlisted flags and exact
+GGUF/MTP hashes. It allows 4,096 output tokens and 900 seconds per item. The answer
+key is excluded from worker jobs and messages. A client timeout does not prove
+server cancellation: the diagnostic stops and the controller must stop the authorized
+Qwen service if cancellation is uncertain. No unrelated process may be stopped.
+
+Future runners refuse dirty relevant code/lock/manifests/selections/protocols, validate
+installed library versions against uv.lock, record exact executable-source hashes,
+use a minimal environment, and recheck source/input hashes inside children. Artifact
+files are made read-only before replay. This is trusted-code operational hardening,
+not Phase 2 hostile-code isolation or proof against a malicious concurrent local writer.
