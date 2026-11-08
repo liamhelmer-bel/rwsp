@@ -1,0 +1,205 @@
+{
+  "code_commit": "f7a640aff28ab590364f79c4a21403e8c6ce79dc",
+  "source_clean_for_attempt": true,
+  "artifacts": [
+    {
+      "path": "artifacts/phase1/rocm-operational-r2/raw.json",
+      "size_bytes": 280,
+      "sha256": "f75e58d0c847d4bc6269827f2d8ae10adeaaf019ce69df8149bdadf8557843de"
+    },
+    {
+      "path": "artifacts/phase1/rocm-operational-r2/summary.json",
+      "size_bytes": 4599,
+      "sha256": "73b658e0631655a951c06e684b88d6caa39a0683e21acee7d518e37877fe8939"
+    },
+    {
+      "path": "artifacts/phase1/rocm-operational-r2-runner.json",
+      "size_bytes": 3973,
+      "sha256": "2986c13aa03856ffbc8d19e9638f5481c089dcf48772114d6129a103889cfa0e"
+    }
+  ],
+  "verified_sources": {
+    "rwsp/__init__.py": {
+      "sha256": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+      "size_bytes": 42
+    },
+    "rwsp/__main__.py": {
+      "sha256": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67",
+      "size_bytes": 2259
+    },
+    "rwsp/doctor.py": {
+      "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "size_bytes": 8474
+    },
+    "rwsp/identification.py": {
+      "sha256": "def5cc44690d2d6ff0b9426d1cb0f16c93f4d2341546aef37c1db91b8a0e54e6",
+      "size_bytes": 7831
+    },
+    "rwsp/math_grading.py": {
+      "sha256": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+      "size_bytes": 2765
+    },
+    "rwsp/operational.py": {
+      "sha256": "c7c82e2655dbaf9b84d5f5230fedabfb0e92b811e7e751bf7b4989d9ecc20281",
+      "size_bytes": 6912
+    },
+    "rwsp/provenance.py": {
+      "sha256": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079",
+      "size_bytes": 4970
+    },
+    "rwsp/replay.py": {
+      "sha256": "b3f3895ba2485ca4b09feb7d5769655754eab1eca9aa638b17e9e01ff93573d3",
+      "size_bytes": 10447
+    },
+    "rwsp/replay_patch.py": {
+      "sha256": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+      "size_bytes": 4316
+    },
+    "rwsp/replay_stats.py": {
+      "sha256": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+      "size_bytes": 2275
+    },
+    "rwsp/rocm.py": {
+      "sha256": "0c65400a8522b6775e9f59b74d63e997da63768ca8a84f8f948f99b4db489d9e",
+      "size_bytes": 15101
+    },
+    "rwsp/splits.py": {
+      "sha256": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+      "size_bytes": 2562
+    },
+    "rwsp/throughput.py": {
+      "sha256": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74",
+      "size_bytes": 3063
+    },
+    "pyproject.toml": {
+      "sha256": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+      "size_bytes": 557
+    },
+    "uv.lock": {
+      "sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "size_bytes": 189368
+    },
+    "environments/rocm/pyproject.toml": {
+      "sha256": "59d0314656b2d5e84541a707726a781a316f6f3efd9de021bc2de3c96468d796",
+      "size_bytes": 1347
+    },
+    "environments/rocm/uv.lock": {
+      "sha256": "dffe226c2eecd209acd59d73020daf0ef39778ed6693045b61693dcf5496714e",
+      "size_bytes": 65713
+    },
+    "docs/phase1/rocm-wheels.json": {
+      "sha256": "f80ab09197429b9645b5ccd2a1103edd4fd8d31ef6854b13c69dbdcadd70dbee",
+      "size_bytes": 1046
+    },
+    "docs/phase1/target-inputs.json": {
+      "sha256": "5069b4f73503247b1c9ff98c0b4073f3c880492fe3bd0beb533c7272d15ed605",
+      "size_bytes": 2794
+    },
+    "experiments/20261108-rocm-operational-r2/protocol.toml": {
+      "sha256": "d2215df71dd30b8d64733bd5631153d04f34b91b3ff28b404599bcf140f1f422",
+      "size_bytes": 2051
+    }
+  },
+  "parent_runtime": {
+    "installed_versions": {
+      "hf-xet": "1.8.0",
+      "huggingface-hub": "2.4.0",
+      "mdurl": "0.1.2",
+      "math-verify": "0.9.0",
+      "latex2sympy2-extended": "1.11.0",
+      "h11": "0.16.0",
+      "httpx2": "2.16.0",
+      "pyyaml": "6.0.3",
+      "rich": "15.0.0",
+      "transformers": "5.22.2",
+      "tqdm": "4.70.1",
+      "jinja2": "3.1.6",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "idna": "3.20",
+      "click": "8.5.1",
+      "regex": "2026.11.7",
+      "anyio": "4.16.0",
+      "fsspec": "2026.9.0",
+      "httpcore2": "2.16.0",
+      "sympy": "1.14.0",
+      "filelock": "4.2.9",
+      "markupsafe": "3.0.4",
+      "truststore": "0.10.5",
+      "numpy": "2.3.5",
+      "markdown-it-py": "4.2.0",
+      "tokenizers": "0.23.3",
+      "annotated-doc": "0.0.5",
+      "torch": "2.10.0+cpu",
+      "typer": "0.28.0",
+      "typing-extensions": "4.16.0",
+      "safetensors": "0.8.0",
+      "mpmath": "1.3.0",
+      "antlr4-python3-runtime": "4.13.2",
+      "shellingham": "1.5.4",
+      "networkx": "3.6.1",
+      "packaging": "26.3"
+    },
+    "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+    "executable": "/home/openclaw/repos/rwsp-phase1/.venv/bin/python",
+    "runtime_lock": "uv.lock",
+    "runtime_venv": ".venv"
+  },
+  "protocol_sha256": "d2215df71dd30b8d64733bd5631153d04f34b91b3ff28b404599bcf140f1f422",
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "seed": 0,
+  "resources_before": {
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_count": 32
+    },
+    "memory": {
+      "total_bytes": 134153592832,
+      "available_bytes": 121312944128
+    },
+    "disk": {
+      "total_bytes": 2163350618112,
+      "free_bytes": 189563920384
+    },
+    "backend_indicators": {
+      "cpu": true,
+      "kfd_device_present": true,
+      "dri_present": true,
+      "tools_on_path": {
+        "uv": true,
+        "rocminfo": true,
+        "rocm-smi": true,
+        "nvidia-smi": false,
+        "llama-server": false,
+        "docker": true,
+        "bwrap": true
+      }
+    },
+    "training_backend": "untested",
+    "warnings": []
+  },
+  "wall_seconds": 5.026743411000098,
+  "result": {
+    "status": "error",
+    "error": "worker emitted malformed JSON",
+    "returncode": 1,
+    "diagnostic": "LLVM ERROR: IO failure on output stream: File too large\n",
+    "service_cleanup": {
+      "stop_returncode": 5,
+      "final_state": "inactive",
+      "confirmed_inactive": true
+    }
+  },
+  "complete": false,
+  "attempt_accounting": "One authorized R2 attempt consumed, exit1. No retry or subsequent runtime. Conditional throughput-r2 abandoned without execution.",
+  "unavailable": [
+    "child runtime/device identity",
+    "last successful device gate",
+    "BF16 matmul result",
+    "CPU/GPU tensor roundtrip",
+    "target logits",
+    "generated token count",
+    "host/device allocation peaks"
+  ],
+  "interpretation": "LLVM reported IO failure: File too large; no valid child JSON was emitted. The configured 1MiB RLIMIT_FSIZE is a plausible operational restriction, not a confirmed failing file attribution. No BF16 unsupported conclusion. Unknown partial child progress remains unknown; no quality score."
+}

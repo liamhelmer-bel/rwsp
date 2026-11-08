@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "a9f535cc",
+      "path": "artifacts/phase1/upstream/exp1_which_game/runs/breakout/prompt.txt",
+      "prompt_sha256": "ba1d97cfcb585f0ccab628ed1ef983b230d897b97ae6ff10f2de6eac6d390b31",
+      "prompt_tokens": 104871,
+      "rendered_template_sha256": "588893912bddb3e78cd25da3377301dc7ff1f560450609276e100bc48225bf52"
+    },
+    {
+      "id": "0bbcc3ea",
+      "path": "artifacts/phase1/upstream/exp1_which_game/runs/freeway/prompt.txt",
+      "prompt_sha256": "76f30db2c4591e340f4a8e1ca56abdfdf6aa9857e3220936ca178f86c29e6070",
+      "prompt_tokens": 104817,
+      "rendered_template_sha256": "ea09fa6b41876ae02402ed8db12d4c4018c307db9dab0feb820f1503c92ac62c"
+    },
+    {
+      "id": "bdf99279",
+      "path": "artifacts/phase1/upstream/exp1_which_game/runs/pacman/prompt.txt",
+      "prompt_sha256": "1c75e66aab1e611bdb07a87d6f70e3d2ba3d149e58f259b5ad7a485661244acf",
+      "prompt_tokens": 104845,
+      "rendered_template_sha256": "e770f31fd47f5aaa3d48f511c3c18f4cbe700e0cd63b24ed5f8208ebcd396600"
+    },
+    {
+      "id": "dfc6cb65",
+      "path": "artifacts/phase1/upstream/exp1_which_game/runs/pong/prompt.txt",
+      "prompt_sha256": "1b143ac2f46ab7a0c4b3eb45bd2b9d82314c3b24e2d2412f80566946c935c5ba",
+      "prompt_tokens": 104845,
+      "rendered_template_sha256": "9bdab8ec45577d8c228559509f0b5acc063615230733db59c5d0f62556a76e3d"
+    }
+  ]
+}

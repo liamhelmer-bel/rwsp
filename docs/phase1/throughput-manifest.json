@@ -1,0 +1,173 @@
+{
+  "code_commit": "f59cfee99a0b747d97b58cb68d4b110e01a0d80a",
+  "source_clean_for_attempt": true,
+  "artifacts": [
+    {
+      "path": "artifacts/phase1/throughput/raw.json",
+      "size_bytes": 28108,
+      "sha256": "03b7e663cb4f95637803f304647fa150705e7f14bb9ccc2319239439e8cbed28"
+    },
+    {
+      "path": "artifacts/phase1/throughput/summary.json",
+      "size_bytes": 36154,
+      "sha256": "9fe491a461e295a939030b75bd3b2bbaf0d9728be83d859682e3f32b84340934"
+    },
+    {
+      "path": "artifacts/phase1/throughput-runner.json",
+      "size_bytes": 23260,
+      "sha256": "be5392a53000beb2cd3837becaf6d0dac9ac67bb7d41f8d98831beb2ca1f567c"
+    }
+  ],
+  "verified_sources": {
+    "rwsp/__init__.py": {
+      "sha256": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+      "size_bytes": 42
+    },
+    "rwsp/__main__.py": {
+      "sha256": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67",
+      "size_bytes": 2259
+    },
+    "rwsp/doctor.py": {
+      "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "size_bytes": 8474
+    },
+    "rwsp/identification.py": {
+      "sha256": "13ea7c4106935c337d32a1aa0533882cbfe4c13d52734dbb8ee9e153f68bac76",
+      "size_bytes": 7688
+    },
+    "rwsp/math_grading.py": {
+      "sha256": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+      "size_bytes": 2765
+    },
+    "rwsp/operational.py": {
+      "sha256": "c7c82e2655dbaf9b84d5f5230fedabfb0e92b811e7e751bf7b4989d9ecc20281",
+      "size_bytes": 6912
+    },
+    "rwsp/provenance.py": {
+      "sha256": "e6f85d562733146dbae14dfff7a96a1fd5a315f28040688ef5d8f3b23b1ef481",
+      "size_bytes": 4092
+    },
+    "rwsp/replay.py": {
+      "sha256": "a79f9cbfb1629da6a1b86221ce8ea85261683cd8d9c9d2a82d8b0774226f8e04",
+      "size_bytes": 10369
+    },
+    "rwsp/replay_patch.py": {
+      "sha256": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+      "size_bytes": 4316
+    },
+    "rwsp/replay_stats.py": {
+      "sha256": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+      "size_bytes": 2275
+    },
+    "rwsp/splits.py": {
+      "sha256": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+      "size_bytes": 2562
+    },
+    "rwsp/throughput.py": {
+      "sha256": "80c0ffdb72da85af97a3fc9254220ae1105cf85f8c53d0a8f228e8411aac28bd",
+      "size_bytes": 2889
+    },
+    "uv.lock": {
+      "sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "size_bytes": 189368
+    },
+    "pyproject.toml": {
+      "sha256": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+      "size_bytes": 557
+    },
+    "experiments/20261108-target-throughput/protocol.toml": {
+      "sha256": "6441596c560fd58debbea7beb22acafac77c244b74ddf7b7c6311febacef8689",
+      "size_bytes": 1739
+    },
+    "docs/phase1/target-inputs.json": {
+      "sha256": "5069b4f73503247b1c9ff98c0b4073f3c880492fe3bd0beb533c7272d15ed605",
+      "size_bytes": 2794
+    }
+  },
+  "runtime": {
+    "installed_versions": {
+      "hf-xet": "1.8.0",
+      "huggingface-hub": "2.4.0",
+      "mdurl": "0.1.2",
+      "math-verify": "0.9.0",
+      "latex2sympy2-extended": "1.11.0",
+      "h11": "0.16.0",
+      "httpx2": "2.16.0",
+      "pyyaml": "6.0.3",
+      "rich": "15.0.0",
+      "transformers": "5.22.2",
+      "tqdm": "4.70.1",
+      "jinja2": "3.1.6",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "idna": "3.20",
+      "click": "8.5.1",
+      "regex": "2026.11.7",
+      "anyio": "4.16.0",
+      "fsspec": "2026.9.0",
+      "httpcore2": "2.16.0",
+      "sympy": "1.14.0",
+      "filelock": "4.2.9",
+      "markupsafe": "3.0.4",
+      "truststore": "0.10.5",
+      "numpy": "2.3.5",
+      "markdown-it-py": "4.2.0",
+      "tokenizers": "0.23.3",
+      "annotated-doc": "0.0.5",
+      "torch": "2.10.0+cpu",
+      "typer": "0.28.0",
+      "typing-extensions": "4.16.0",
+      "safetensors": "0.8.0",
+      "mpmath": "1.3.0",
+      "antlr4-python3-runtime": "4.13.2",
+      "shellingham": "1.5.4",
+      "networkx": "3.6.1",
+      "packaging": "26.3"
+    },
+    "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+    "executable": "/home/openclaw/repos/rwsp-phase1/.venv/bin/python"
+  },
+  "result": {
+    "status": "ok",
+    "prompt_tokens": 35,
+    "generated_tokens": 2048,
+    "generation_seconds": 117.64322851500037,
+    "peak_rss_bytes": 3808653312,
+    "finish_reason": "length",
+    "eos_suppressed_for_throughput": true
+  },
+  "wall_seconds": 122.14882372200009,
+  "generation_tokens_per_second": 17.408566781545485,
+  "resources_before": {
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_count": 32
+    },
+    "memory": {
+      "total_bytes": 134153592832,
+      "available_bytes": 57170649088
+    },
+    "disk": {
+      "total_bytes": 2163350618112,
+      "free_bytes": 200958087168
+    },
+    "backend_indicators": {
+      "cpu": true,
+      "kfd_device_present": true,
+      "dri_present": true,
+      "tools_on_path": {
+        "uv": true,
+        "rocminfo": true,
+        "rocm-smi": true,
+        "nvidia-smi": false,
+        "llama-server": false,
+        "docker": true,
+        "bwrap": true
+      }
+    },
+    "training_backend": "untested",
+    "warnings": []
+  },
+  "scope": "unscored generic-prompt forced-length calibration; EOS suppressed; not math quality or long-context full-run throughput",
+  "attempt_accounting": "One authorized attempt consumed and completed. No retries, benchmark scoring or other model run."
+}

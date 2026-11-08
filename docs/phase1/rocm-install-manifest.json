@@ -1,0 +1,45 @@
+{
+  "evidence": "operational_observation",
+  "no_gpu_import_load_or_forward": true,
+  "artifacts": [
+    {
+      "path": "artifacts/phase1/rocm-ldd.txt",
+      "size_bytes": 3886,
+      "sha256": "30d03d93e6939c24e9736b811eae6b154ed5af4fd8c354672ab4bde9d174cb4e"
+    },
+    {
+      "path": "artifacts/phase1/rocm-install-metadata.json",
+      "size_bytes": 1253,
+      "sha256": "ffddc60035dbb299794baafb73b247469734c7f1f8a2efcb8f2d06c271c17dd2"
+    }
+  ],
+  "install_commands": [
+    "uv lock --project environments/rocm --python /home/openclaw/repos/rwsp-phase1/.venv/bin/python",
+    "uv sync --project environments/rocm --frozen --no-dev --python /home/openclaw/repos/rwsp-phase1/.venv/bin/python"
+  ],
+  "timing_seconds": {
+    "manual_download": 156.58238078899967,
+    "uv_lock_reported": 35.55,
+    "uv_sync_preparation_reported": 37.25,
+    "uv_sync_install_reported": 0.152
+  },
+  "download_payload_upper_bound_bytes": 5837550126,
+  "download_note": "Manual verified downloads plus both uv phases each logged downloads of the same two wheels, with no retry reported. Payload bound excludes small index/metadata overhead; no other uncached package download was logged.",
+  "resource_caps": {
+    "download_bytes": 12884901888,
+    "additional_disk_bytes": 25769803776,
+    "install_wall_seconds": 1200
+  },
+  "disk_free_before_bytes": 200900726784,
+  "disk_free_after_bytes": 190075371520,
+  "capability_checks": {
+    "sudo_noninteractive": true,
+    "systemd_version": "255",
+    "candidate_smoke_unit_load_state": "not-found",
+    "torch_hip_ldd_missing_dependencies": false
+  },
+  "cpu_preserved": {
+    "pyproject.toml": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+    "uv.lock": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad"
+  }
+}

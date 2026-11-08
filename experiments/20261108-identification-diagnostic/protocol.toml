@@ -1,0 +1,28 @@
+id = "exp-phase1-identification-diagnostic"
+kind = "different_editor_extension_diagnostic"
+model = "qwen3.8-27b-rocmfpx"
+base_url = "http://127.0.0.1:8000/v1"
+source_revision = "4d09ba6d6a7e891dd8063974dfe81b3d78e3494f"
+inputs_manifest = "docs/phase1/inputs.json"
+selection = "docs/phase1/identification-selection.json"
+selection_sha256 = "d109a0d14055a97c0f8ff8b7354c43d1902b5e6b148ad7df9c8378101b08c413"
+editor_identity = "docs/phase1/editor-identity.json"
+answer_key = "artifacts/phase1/upstream/exp1_which_game/eval/answer_key.json"
+context_tokens = 262144
+max_new_tokens = 4096
+completion_wall_seconds = 900
+total_wall_seconds = 3600
+seed = 0
+temperature = 0
+thinking = true
+fresh_conversation = true
+metrics = ["four open-answer game mappings", "prompt_tokens", "all_completion_tokens_including_reasoning", "wall_seconds", "truncation", "missing_items"]
+stopping_rule = "One fresh conversation per item. Stop on first transport/accounting failure or 900-second item / 3600-second global limit; retain missing. No retries. Timeout stops this diagnostic; controller stops the authorized Qwen service if disconnect cancellation cannot be confirmed. Client deadline alone does not guarantee server cancellation."
+scoring = "Only final Game line keywords, Frogger=Freeway. Ambiguous/missing line is unmapped. Answer key read after all generation and never placed in messages. Four items are descriptive only."
+provenance_limit = "Exact local GGUF bytes pinned; upstream conversion lineage unknown. Different model/backend from source editor, no exact replication claim."
+[[editor_artifacts]]
+path = "/home/models/weights/qwen38-rocmfpx/Qwen3.8-27B-ROCmFP4-FAST.gguf"
+sha256 = "fb89c78d2be91cdb68eaaaa45b1270710bf34aa721dc1f0b9e3aa7b98d2e1da9"
+[[editor_artifacts]]
+path = "/home/models/weights/qwen38-rocmfpx/mtp-Qwen3.8-27B-Q4_0.gguf"
+sha256 = "051a1764cff8c4f3ee6ae8b00593a0364c7539c67fa50ffc58f3f96509fca38e"

@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-11-08T17:54:26.734779+00:00",
+  "scope": "Metadata-only host resource observation; no GPU/runtime/model initialization.",
+  "controller_report": {
+    "user_authorization": "User YES explicitly authorized stopping Semble and resuming Phase1.",
+    "action": "Controller verified PID31786 entrypoint basename semble and sent SIGTERM successfully.",
+    "reported_mem_available_kib": 118372784,
+    "qwen_editor_service": "remains stopped"
+  },
+  "memory_snapshot": {
+    "MemTotal_bytes": 134153592832,
+    "MemAvailable_bytes": 121444143104,
+    "SwapTotal_bytes": 549511491584,
+    "SwapFree_bytes": 543925985280
+  },
+  "free_disk_bytes": 189713719296,
+  "ownership": "No unrelated process or service changed by the builder. No raw argv, environment values or credentials captured."
+}

@@ -1,0 +1,24 @@
+{
+  "source": "https://repo.radeon.com/rocm/manylinux/rocm-rel-7.2.4/",
+  "files": [
+    {
+      "url": "https://repo.radeon.com/rocm/manylinux/rocm-rel-7.2.4/torch-2.10.0%2Brocm7.2.4.lw.git3d3aa833-cp311-cp311-linux_x86_64.whl",
+      "path": "artifacts/phase1/rocm-wheels/torch-2.10.0+rocm7.2.4.lw.git3d3aa833-cp311-cp311-linux_x86_64.whl",
+      "size_bytes": 1647356819,
+      "sha256": "ef2fa6cb87a847e23e072fdab91b516315456581aff9a0a1bf672a5edb43d1e8"
+    },
+    {
+      "url": "https://repo.radeon.com/rocm/manylinux/rocm-rel-7.2.4/triton-3.6.0%2Brocm7.2.4.git4ed88892-cp311-cp311-linux_x86_64.whl",
+      "path": "artifacts/phase1/rocm-wheels/triton-3.6.0+rocm7.2.4.git4ed88892-cp311-cp311-linux_x86_64.whl",
+      "size_bytes": 298493223,
+      "sha256": "cc3cc10c6b52e5b99af289df7a34263d6160584f317f3af4a7475a96c115565f"
+    }
+  ],
+  "download_seconds": 156.58238078899967,
+  "downloaded_bytes": 1945850042,
+  "caps": {
+    "download_bytes": 12884901888,
+    "additional_disk_bytes": 25769803776,
+    "install_wall_seconds": 1200
+  }
+}

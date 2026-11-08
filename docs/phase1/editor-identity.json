@@ -1,0 +1,21 @@
+{
+  "model_alias": "qwen3.8-27b-rocmfpx",
+  "model_path": "/home/models/weights/qwen38-rocmfpx/Qwen3.8-27B-ROCmFP4-FAST.gguf",
+  "build_info": "b246-0a59add",
+  "bos_token": "<|endoftext|>",
+  "eos_token": "<|im_end|>",
+  "context_tokens": 262144,
+  "template_sha256": "701ba13a085c0c1b5e05414dec1aa3069904f962beee36f0899e441720b83974",
+  "model_ids": [
+    "qwen3.8-27b-rocmfpx"
+  ],
+  "process": {
+    "executable_sha256": "653c75a9da57bdf4c25ceab60dce179f17c5585dcedfdf8d9e8fc88a3441c09e",
+    "flags": {
+      "-m": "/home/models/weights/qwen38-rocmfpx/Qwen3.8-27B-ROCmFP4-FAST.gguf",
+      "--model-draft": "/home/models/weights/qwen38-rocmfpx/mtp-Qwen3.8-27B-Q4_0.gguf",
+      "--alias": "qwen3.8-27b-rocmfpx",
+      "-c": "262144"
+    }
+  }
+}
