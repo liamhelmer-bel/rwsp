@@ -1,7 +1,10 @@
 # Local ROCm feasibility preparation
 
-No GPU initialization, target load, forward pass or generation has run under these
-protocols. Both protocols require a committed checkpoint and separate controller GO.
+The single authorized smoke attempt failed its memory preflight before any GPU
+initialization, target load, forward pass or generation. See the
+[failed-attempt report](../../experiments/20261108-rocm-operational/REPORT.md) and
+`rocm-operational-manifest.json`. The conditional throughput protocol is abandoned
+without execution. The commands below document the frozen preparation, not retry authorization.
 The Qwen editor service remains stopped by the controller; no host accounts or device
 ACLs were changed.
 
