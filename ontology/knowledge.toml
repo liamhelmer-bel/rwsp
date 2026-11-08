@@ -1096,7 +1096,7 @@ type = "Run"
 label = "One pinned R3 BF16 ROCm smoke attempt"
 evidence = "measured_local"
 recorded = "2026-11-08"
-detail = "One successful frozen5e7f76b attempt, total12.481287979seconds, pinned GPU environment and exact historical runnable sources captured. Effective render/video access and16GiB/no-swap service cgroup verified. No benchmark or answer-key input. Cleanup confirmed inactive."
+detail = "One successful frozen 5e7f76b attempt, total 12.481287979 seconds, pinned GPU environment and exact historical runnable sources captured. Effective render/video access and 16GiB/no-swap service cgroup verified. No benchmark or answer-key input. Cleanup confirmed inactive."
 sources = ["docs/phase1/rocm-operational-r3-manifest.json", "artifacts/phase1/rocm-operational-r3/summary.json"]
 
 [[nodes]]
@@ -1105,7 +1105,7 @@ type = "Result"
 label = "Pinned BF16 ROCm short generic operational path passed"
 evidence = "measured_local"
 recorded = "2026-11-08"
-detail = "gfx1151/HIP7.2.53211: finite BF16 matmul error0, exact two-tensor roundtrip, finite target logits,16prompt/8generated tokens in0.319118305generation seconds. Peak device allocated1887738880/reserved1967128576bytes, hostRSS2860015616bytes. Reference PyTorch fallbacks for absent causal_conv1d and flash-linear-attention reported. Eight-token timing is not sustained throughput or quality. No scoring or replication claim."
+detail = "gfx1151/HIP7.2.53211: finite BF16 matmul error 0, exact two-tensor roundtrip, finite target logits, 16 prompt/8 generated tokens in 0.319118305 generation seconds. Peak device allocated 1887738880/reserved 1967128576 bytes, host RSS 2860015616 bytes. Reference PyTorch fallbacks for absent causal_conv1d and flash-linear-attention reported. Eight-token timing is not sustained throughput or quality. No scoring or replication claim."
 sources = ["docs/phase1/rocm-operational-r3-manifest.json", "experiments/20261108-rocm-operational-r3/REPORT.md"]
 
 [[edges]]
@@ -1155,3 +1155,54 @@ object = "run-20261108-phase1-rocm-throughput-r3"
 subject = "result-phase1-rocm-throughput-r3-20261108"
 predicate = "derived_from"
 object = "exp-phase1-rocm-throughput-r3"
+
+
+[[nodes]]
+id = "exp-phase1-rocm-fla-operational"
+type = "Experiment"
+label = "Planned FLA-only ROCm numerical and operational gate"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "One unscored attempt, separate pinned FLA 0.6.0 environment; causal convolution remains reference. Before model load, direct function/dispatch provenance and target-dimension BF16 chunk 128 plus four cached tokens must pass finite, nonzero RMS, allclose and normalized RMS error gates against independent FP32 recurrence. Start RAM floor 48GiB, service 16GiB/no swap, allocator 8GiB, 600 seconds. No FLA GPU execution or compatibility evidence yet."
+sources = ["experiments/20261108-rocm-fla-operational/protocol.toml", "docs/phase1/fla-preparation.md", "docs/phase1/fla-wheels.json"]
+
+[[nodes]]
+id = "exp-phase1-rocm-fla-throughput"
+type = "Experiment"
+label = "Planned conditional FLA-only forced-length generic calibration"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "One 2048-token generic engineering attempt only after passed FLA smoke evidence is committed and separate controller GO. Runtime must verify prerequisite summary hash against committed smoke manifest, protocol and relevant source hashes. Numerical/JIT gate precedes synchronized generation timing; wall includes all work. No quality, source replay, long-context or training inference. No run performed."
+sources = ["experiments/20261108-rocm-fla-throughput/protocol.toml", "docs/phase1/fla-preparation.md"]
+
+[[edges]]
+subject = "exp-phase1-rocm-fla-operational"
+predicate = "depends_on"
+object = "exp-phase1-rocm-operational-r3"
+
+[[edges]]
+subject = "exp-phase1-rocm-fla-throughput"
+predicate = "depends_on"
+object = "exp-phase1-rocm-fla-operational"
+
+[[edges]]
+subject = "result-phase1-rocm-throughput-r3-20261108"
+predicate = "derived_from"
+object = "result-phase1-target-throughput-20261108"
+
+
+[[nodes]]
+id = "artifact-phase1-fla-environment-20261108"
+type = "Artifact"
+label = "Separate FLA environment installed without GPU execution"
+evidence = "operational_observation"
+recorded = "2026-11-08"
+detail = "Public wheel sizes and SHA256 verified: fla-core 0.6.0, flash-linear-attention 0.6.0, einops 0.8.2, total 1554408 new payload bytes. Separate uv environment installed 41 packages in 0.979 seconds, retaining all 38 common reference-ROCm pins. No FLA import, HIP initialization, model loading or service operation during preparation. Installation is not kernel compatibility evidence."
+sources = ["docs/phase1/fla-wheels.json", "environments/rocm-fla/pyproject.toml", "environments/rocm-fla/uv.lock"]
+
+[[edges]]
+subject = "exp-phase1-rocm-fla-operational"
+predicate = "uses"
+object = "artifact-phase1-fla-environment-20261108"

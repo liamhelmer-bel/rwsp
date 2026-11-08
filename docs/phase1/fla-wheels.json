@@ -1,0 +1,78 @@
+{
+  "recorded_utc": "2026-11-08T18:16:46.842255+00:00",
+  "wheels": [
+    {
+      "name": "fla-core",
+      "version": "0.6.0",
+      "url": "https://files.pythonhosted.org/packages/23/08/a1a16725117cddded90bb11afed4b31f23d97f7f554775e66af998818ef9/fla_core-0.6.0-py3-none-any.whl",
+      "size_bytes": 1085221,
+      "sha256": "b0708b70e0b119cd58a0a5146ea56cb175cef6ed969d8ac60267e3e077ce3ebd",
+      "path": "artifacts/phase1/fla-wheels/fla_core-0.6.0-py3-none-any.whl",
+      "requires_dist": [
+        "einops",
+        "torch>=2.7.0; extra == \"cuda\"",
+        "triton>=3.3; extra == \"cuda\"",
+        "torch>=2.7.0; extra == \"rocm\"",
+        "torch>=2.7.0; extra == \"xpu\"",
+        "torch==2.10.0; extra == \"npu\"",
+        "torch_npu==2.10.0.post7; extra == \"npu\"",
+        "torchvision==0.25.0; extra == \"npu\"",
+        "triton-ascend==3.6.0; extra == \"npu\"",
+        "torch>=2.7.0; extra == \"cpu\"",
+        "triton>=3.3; extra == \"cpu\""
+      ]
+    },
+    {
+      "name": "flash-linear-attention",
+      "version": "0.6.0",
+      "url": "https://files.pythonhosted.org/packages/3c/c1/ad271e49528b06c7032c35e6dca85592f96ef8390e6ce1b803d6b23eae0a/flash_linear_attention-0.6.0-py3-none-any.whl",
+      "size_bytes": 403549,
+      "sha256": "6dec9735f8454523c13553622e98aff30152dde6586b4ac7d88010fbb7a06b5f",
+      "path": "artifacts/phase1/fla-wheels/flash_linear_attention-0.6.0-py3-none-any.whl",
+      "requires_dist": [
+        "fla-core==0.6.0",
+        "transformers<6,>=5.6.2",
+        "fla-core[cuda]==0.6.0; extra == \"cuda\"",
+        "fla-core[rocm]==0.6.0; extra == \"rocm\"",
+        "fla-core[xpu]==0.6.0; extra == \"xpu\"",
+        "fla-core[npu]==0.6.0; extra == \"npu\"",
+        "fla-core[cpu]==0.6.0; extra == \"cpu\"",
+        "tilelang>=0.1.9; extra == \"tilelang\"",
+        "causal-conv1d>=1.7.0; extra == \"conv1d\"",
+        "matplotlib; extra == \"benchmark\"",
+        "pandas; extra == \"benchmark\"",
+        "datasets>=3.3.0; extra == \"benchmark\"",
+        "pytest; extra == \"test\"",
+        "pytest-xdist; extra == \"test\""
+      ]
+    },
+    {
+      "name": "einops",
+      "version": "0.8.2",
+      "url": "https://files.pythonhosted.org/packages/2a/09/f8d8f8f31e4483c10a906437b4ce31bdf3d6d417b73fe33f1a8b59e34228/einops-0.8.2-py3-none-any.whl",
+      "size_bytes": 65638,
+      "sha256": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193",
+      "path": "artifacts/phase1/fla-wheels/einops-0.8.2-py3-none-any.whl",
+      "requires_dist": null
+    }
+  ],
+  "new_payload_bytes": 1554408,
+  "source": "Version-specific public PyPI JSON and SHA-verified wheels; no imports or device initialization.",
+  "direct_function_sources": {
+    "fla/ops/gated_delta_rule/chunk.py": "d5334e3c70ad775b349fd0abd8f01703dfc82373521ac927b3bbd5ec76d961a6",
+    "fla/ops/gated_delta_rule/fused_recurrent.py": "3d2656ecb10178edfe9281a9f9d6ed9f625d0e828f259a990931fe3bbebbd166"
+  },
+  "installation": {
+    "command": "timeout 600 uv sync --project environments/rocm-fla --python 3.11 --no-dev",
+    "exit_code": 0,
+    "elapsed_seconds": 0.979262387,
+    "installed_packages": 41,
+    "added_packages": 3,
+    "common_pins_preserved": true,
+    "gpu_or_model_imports": false,
+    "new_dependency_payload_budget_bytes": 104857600,
+    "new_dependency_payload_verified_bytes": 1554408,
+    "install_deadline_seconds": 600,
+    "disk_budget_note": "No OS disk quota; new wheel payload measured and existing common backend reused from uv cache. Aggregate cache quota is not claimed."
+  }
+}

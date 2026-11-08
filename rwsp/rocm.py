@@ -1,5 +1,6 @@
 """Staged, unscored local ROCm feasibility and generic throughput probes."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,6 +18,17 @@ FIXED={'backend':'rocm_transformers_eager','dtype':'bfloat16','threads':4,'inter
     'service_stop_timeout_seconds':20,'service_swap_max_bytes':0,'service_runtime_seconds':600,'total_wall_seconds':600,
     'service_user':'openclaw','service_group':'claws','supplementary_groups':['render','video'],
     'expected_device_arch_prefix':'gfx1151','min_available_memory_bytes':34359738368,'min_free_disk_bytes':42949672960}
+FLA_FIXED={**FIXED,'backend':'rocm_transformers_fla','min_available_memory_bytes':51539607552,
+    'fla_atol':0.02,'fla_rtol':0.02,'fla_normalized_rms_max':0.02,'fla_reference_rms_min':0.0001,
+    'fla_chunk_tokens':128,'fla_continuation_tokens':4}
+BACKENDS={'rocm_transformers_eager':(ENV,FIXED,'rocm-cache'),
+    'rocm_transformers_fla':(ROOT/'environments/rocm-fla',FLA_FIXED,'rocm-fla-cache')}
+
+
+def backend(protocol: dict) -> tuple:
+    name=protocol['backend']
+    if name not in BACKENDS: raise ValueError('unapproved ROCm backend')
+    return BACKENDS[name]
 
 
 def systemctl(*arguments) -> subprocess.CompletedProcess:
@@ -28,6 +40,7 @@ def service_command(protocol: dict, job_path: Path) -> list[str]:
     unit=protocol['unit']
     if not re.fullmatch(r'rwsp-phase1-rocm-(smoke|throughput)\.service',unit):
         raise ValueError('unapproved transient unit name')
+    environment,_,cache=backend(protocol)
     properties={'User':'openclaw','Group':'claws','SupplementaryGroups':'render video',
         'MemoryMax':str(FIXED['service_memory_max_bytes']),'MemorySwapMax':'0','RuntimeMaxSec':'600',
         'TimeoutStopSec':str(FIXED['service_stop_timeout_seconds']),'KillMode':'control-group','WorkingDirectory':str(ROOT),'NoNewPrivileges':'yes','UMask':'0077'}
@@ -37,9 +50,9 @@ def service_command(protocol: dict, job_path: Path) -> list[str]:
     command += ['/usr/bin/env','-i','PATH='+os.defpath,'HOME='+str(ROOT/'artifacts/phase1/offline-home'),
         'HF_HUB_OFFLINE=1','TRANSFORMERS_OFFLINE=1','OMP_NUM_THREADS=4','MKL_NUM_THREADS=4',
         'TOKENIZERS_PARALLELISM=false','HIP_VISIBLE_DEVICES=0','ROCR_VISIBLE_DEVICES=0',
-        'TRITON_CACHE_DIR='+str(ROOT/'artifacts/phase1/rocm-cache/triton'),
-        'TORCHINDUCTOR_CACHE_DIR='+str(ROOT/'artifacts/phase1/rocm-cache/inductor'),
-        str(ENV/'.venv/bin/python'),'-I',str(Path(__file__).resolve()),'--child',str(job_path)]
+        'TRITON_CACHE_DIR='+str(ROOT/'artifacts/phase1'/cache/'triton'),
+        'TORCHINDUCTOR_CACHE_DIR='+str(ROOT/'artifacts/phase1'/cache/'inductor'),
+        str(environment/'.venv/bin/python'),'-I',str(Path(__file__).resolve()),'--child',str(job_path)]
     return command
 
 
@@ -85,9 +98,9 @@ def child(job: dict) -> dict:
     print("rwsp_gate: child_preflight",file=sys.stderr,flush=True)
     from rwsp.provenance import verify_child,capture,require_constants
     verify_child(job)
-    protocol=job['protocol'];require_constants(protocol,FIXED)
+    protocol=job['protocol'];environment,constants,_=backend(protocol);require_constants(protocol,constants)
     cap=protocol['max_child_file_bytes'];resource.setrlimit(resource.RLIMIT_FSIZE,(cap,cap))
-    runtime=capture([ROOT/name for name in job['source_sha256']],lock_path=ENV/'uv.lock',venv_path=ENV/'.venv')
+    runtime=capture([ROOT/name for name in job['source_sha256']],lock_path=environment/'uv.lock',venv_path=environment/'.venv')
     report={'status':'ok','runtime_provenance':runtime,'last_gate':'device_initialization'}
     try: return device_probe(protocol,job['deadline_monotonic'],report)
     except Exception as error:
@@ -148,6 +161,13 @@ def device_probe(protocol: dict, deadline_monotonic: float, report: dict) -> dic
     report.update(bf16_matmul_max_abs_error=error,bf16_matmul_finite=bool(torch.isfinite(product).all()))
     if error!=0 or not report['bf16_matmul_finite']: raise ValueError('BF16 tiny matmul gate failed')
     del a,product
+    if protocol['backend']=='rocm_transformers_fla':
+        from rwsp.fla_probe import probe
+        report['last_gate']='fla_reference_checks'
+        print('rwsp_gate: fla_reference_checks',file=sys.stderr,flush=True)
+        gate_start=time.monotonic()
+        try: probe(protocol,report)
+        finally: report['fla_gate_seconds_including_jit']=time.monotonic()-gate_start
     report['last_gate']='model_load'
     print('rwsp_gate: model_load',file=sys.stderr,flush=True)
     model,_=load_target(None)
@@ -192,26 +212,41 @@ def device_probe(protocol: dict, deadline_monotonic: float, report: dict) -> dic
 def prepare(protocol_path: Path) -> tuple:
     from rwsp.operational import committed_protocol,verify_files
     from rwsp.provenance import capture,digest,verify_target_directory,require_constants
-    protocol=committed_protocol(protocol_path);require_constants(protocol,FIXED)
+    protocol=committed_protocol(protocol_path);environment,constants,_=backend(protocol);require_constants(protocol,constants)
     expected={'smoke':{'max_new_tokens':8,'thinking':False,'unit':'rwsp-phase1-rocm-smoke.service'},
         'throughput':{'max_new_tokens':2048,'min_new_tokens':2048,'thinking':True,'unit':'rwsp-phase1-rocm-throughput.service'}}
     require_constants(protocol,expected[protocol['stage']])
     manifest=ROOT/protocol['inputs_manifest']
     sources=[*sorted((ROOT/'rwsp').glob('*.py')),ROOT/'pyproject.toml',ROOT/'uv.lock',
-        ENV/'pyproject.toml',ENV/'uv.lock',ROOT/'docs/phase1/rocm-wheels.json',manifest,protocol_path]
-    if protocol['stage']=='throughput': sources.append(ROOT/protocol['prerequisite_protocol'])
+        environment/'pyproject.toml',environment/'uv.lock',ROOT/'docs/phase1/rocm-wheels.json',manifest,protocol_path]
+    if protocol['backend']=='rocm_transformers_fla': sources.append(ROOT/'docs/phase1/fla-wheels.json')
+    if protocol['stage']=='throughput':
+        sources.append(ROOT/protocol['prerequisite_protocol'])
+        if protocol['backend']=='rocm_transformers_fla': sources.append(ROOT/protocol['prerequisite_manifest'])
     provenance=capture(sources);verify_files(manifest);verify_target_directory(manifest)
     prerequisite=None
     if protocol['stage']=='throughput':
-        frozen=ROOT/protocol['prerequisite_protocol']
-        if digest(frozen)!=protocol['prerequisite_protocol_sha256']: raise ValueError('prerequisite protocol changed')
-        prerequisite=json.loads((ROOT/protocol['prerequisite_summary']).read_text())
-        if not prerequisite.get('complete') or prerequisite.get('protocol_sha256')!=digest(frozen):
-            raise ValueError('frozen smoke prerequisite did not pass')
-        old=prerequisite['parent_provenance']['source_sha256']
-        if any(provenance['source_sha256'].get(name)!=value for name,value in old.items()):
-            raise ValueError('smoke code/environment/target manifest changed')
+        prerequisite=verify_prerequisite(protocol,provenance)
     return protocol,manifest,provenance,prerequisite
+
+
+def verify_prerequisite(protocol: dict, provenance: dict) -> dict:
+    from rwsp.provenance import digest
+    frozen=ROOT/protocol['prerequisite_protocol']
+    if digest(frozen)!=protocol['prerequisite_protocol_sha256']: raise ValueError('prerequisite protocol changed')
+    summary_bytes=(ROOT/protocol['prerequisite_summary']).read_bytes()
+    if protocol['backend']=='rocm_transformers_fla':
+        evidence=json.loads((ROOT/protocol['prerequisite_manifest']).read_text())
+        entries=[item for item in evidence['artifacts'] if item['path']==protocol['prerequisite_summary']]
+        if len(entries)!=1 or hashlib.sha256(summary_bytes).hexdigest()!=entries[0]['sha256']:
+            raise ValueError('prerequisite summary differs from committed smoke manifest')
+    prerequisite=json.loads(summary_bytes)
+    if not prerequisite.get('complete') or prerequisite.get('protocol_sha256')!=digest(frozen):
+        raise ValueError('frozen smoke prerequisite did not pass')
+    old=prerequisite['parent_provenance']['source_sha256']
+    if any(provenance['source_sha256'].get(name)!=value for name,value in old.items()):
+        raise ValueError('smoke code/environment/target manifest changed')
+    return prerequisite
 
 
 def run(protocol_path: Path, output: Path) -> dict:
