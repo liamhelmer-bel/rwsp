@@ -1059,10 +1059,10 @@ sources = ["experiments/20261108-rocm-operational-r3/protocol.toml", "docs/phase
 id = "exp-phase1-rocm-throughput-r3"
 type = "Experiment"
 label = "R3 conditional ROCm generic forced2048-token calibration"
-evidence = "planned"
+evidence = "measured_local"
 recorded = "2026-11-08"
-status = "planned"
-detail = "Prepared conditional generic calibration with R3 file/output/cleanup controls and2048forced tokens, EOS suppressed. Requires complete R3 smoke with exact relevant code/environment/target and protocol hashes plus separate controller GO. No model execution or quality score."
+status = "complete"
+detail = "One authorized conditional attempt at 44130f4 passed after recorded smoke: 35 generic prompt tokens and exactly 2048 forced greedy thinking tokens in 65.093211825 generation seconds, 31.462574093 tokens/s, 71.702922253 total seconds. EOS suppressed; reference PyTorch fallback kernels reported. Cleanup confirmed inactive. Short generic calibration only; no benchmark, long-context quality or replication claim."
 sources = ["experiments/20261108-rocm-throughput-r3/protocol.toml", "docs/phase1/rocm-resumption-r3.md"]
 
 [[edges]]
@@ -1122,3 +1122,36 @@ object = "run-20261108-phase1-rocm-operational-r3"
 subject = "result-phase1-rocm-operational-r3-20261108"
 predicate = "derived_from"
 object = "exp-phase1-rocm-operational-r3"
+
+[[nodes]]
+id = "run-20261108-phase1-rocm-throughput-r3"
+type = "Run"
+label = "One conditional R3 forced-length ROCm calibration attempt"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "One frozen 44130f4 attempt after committed passed smoke. Exact historical sources, input/lock/protocol hashes and GPU environment versions captured. Generic clouds prompt, EOS deliberately suppressed; no benchmark/answer keys. Cleanup confirmed inactive."
+sources = ["docs/phase1/rocm-throughput-r3-manifest.json", "artifacts/phase1/rocm-throughput-r3/summary.json"]
+
+[[nodes]]
+id = "result-phase1-rocm-throughput-r3-20261108"
+type = "Result"
+label = "Short generic ROCm calibration: 31.4626 tokens per second"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "35 prompt / 2048 forced tokens, 65.093211825 generation seconds, 71.702922253 wall seconds. Compared with CPU 17.408566782 tokens/s, observed ratio about 1.8073x for one short generic attempt per backend; variability and long-context rate unknown. Device allocated/reserved peaks 1933647872/2021654528 bytes, host RSS 2806439936 bytes. Finite BF16/logits and exact tensor roundtrip passed; reference PyTorch fallbacks reported. No quality or replication inference."
+sources = ["docs/phase1/rocm-throughput-r3-manifest.json", "experiments/20261108-rocm-throughput-r3/REPORT.md"]
+
+[[edges]]
+subject = "run-20261108-phase1-rocm-throughput-r3"
+predicate = "part_of"
+object = "exp-phase1-rocm-throughput-r3"
+
+[[edges]]
+subject = "result-phase1-rocm-throughput-r3-20261108"
+predicate = "derived_from"
+object = "run-20261108-phase1-rocm-throughput-r3"
+
+[[edges]]
+subject = "result-phase1-rocm-throughput-r3-20261108"
+predicate = "derived_from"
+object = "exp-phase1-rocm-throughput-r3"

@@ -1,0 +1,13 @@
+# R3 ROCm forced-length calibration passed
+
+One authorized conditional attempt from committed `44130f4d7dd95c87e655a0e9ae2cd9580f4d6a11` generated exactly 2,048 tokens from the 35-token generic clouds/rain prompt. Greedy thinking and deliberate EOS suppression matched the earlier CPU engineering workload. Generation took 65.093211825 seconds (31.462574093 tokens/second); total wall time was 71.702922253 seconds. No benchmark answer or answer key entered this run and no answer was graded.
+
+The [tracked manifest](../../docs/phase1/rocm-throughput-r3-manifest.json) hashes raw/summary/wrapper records, all historical runnable sources, locks, target inputs, frozen calibration protocol and prerequisite smoke protocol. Parent and GPU child source hashes agree and were checked against exact historical git objects. The recorded smoke prerequisite passed with the same relevant sources/environment/target hashes. No code, lock or protocol changed while recording this result.
+
+The CPU calibration measured 17.408566782 tokens/second; the observed generation-rate ratio is 1.807304× for these two short generic attempts. There is one measurement per backend, with no estimate of run-to-run variability. This does not establish that ratio for sampled math, long contexts, patch evaluation or training. At this short rate only, dividing released token volume by rate gives 38.92 days and the maximum reference token budget gives 48.22 days. Those are planning arithmetic, not full-run forecasts; sustained sampled long-context rate and overhead remain unknown.
+
+The BF16 matmul was finite with error 0, both target tensor roundtrips were bit exact, and target logits were finite on gfx1151 / HIP7.2.53211 / host ROCm7.2.4. Stderr again explicitly reports reference PyTorch fallbacks for absent causal_conv1d and flash-linear-attention, plus a generation_config argument deprecation warning. Optimized-kernel support is unmeasured.
+
+Peak device allocated/reserved bytes were 1,933,647,872 / 2,021,654,528; peak host RSS was 2,806,439,936. Actual cgroup memory.max was 17,179,869,184 and memory.swap.max 0; the torch allocator cap was 8,589,934,592 bytes. Preflight available RAM was 120,885,846,016 bytes and free disk 189,106,008,064 bytes. Cleanup returned stop code 5 and then confirmed final state inactive. Stdout/stderr totals were 23,793 / 1,542 bytes, below the intervention threshold.
+
+The single calibration attempt is consumed successfully. No further runtime or service change followed. Full reference replay, math quality, identification and training remain unperformed; this engineering result clears none of those gates.
