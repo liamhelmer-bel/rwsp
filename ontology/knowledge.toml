@@ -54,11 +54,11 @@ sources = ["https://rikiyat.github.io/blog/weight-space-programming/", "docs/sup
 [[nodes]]
 id = "repo-lm-understand-logs-20261108"
 type = "Artifact"
-label = "GitHub repository RikiyaT/lm_understand-logs exists"
+label = "Released upstream inspected and pinned"
 evidence = "operational_observation"
 recorded = "2026-11-08"
-detail = "Checked with the GitHub API on 2026-11-08: repository exists, 1115 stars, last push 2026-10-29T04:47:12Z. Existence is the only thing verified. Its contents (exp1_which_game, exp4, harness/sandbox.py, prompt.txt files) are as described by the transcript and not yet inspected."
-sources = ["https://github.com/RikiyaT/lm_understand-logs"]
+detail = "Phase 0 inspected released READMEs, licence, patch reconstruction code, model profiles and p50c tensor manifest at immutable commit 4d09ba6d6a7e891dd8063974dfe81b3d78e3494f. This supersedes the earlier existence-only inspection scope, not a local replication. Snapshot hashes are in the Phase 0 manifest."
+sources = ["docs/phase0/source-audit.md", "docs/phase0/manifest.json", "https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/README.md"]
 
 [[nodes]]
 id = "claim-local-minatar-3of4"
@@ -66,8 +66,9 @@ type = "Claim"
 label = "A local 27B model identified 3 of 4 MinAtar games from raw weights"
 evidence = "source_claim_unverified"
 recorded = "2026-11-08"
-detail = "Transcript: a 4-bit Qwen '3.8 27B' identified Pac-Man, Breakout and Pong but not Freeway from about 17K plain-text weights with no tools, taking 46 to 65 minutes and 43K+ reasoning tokens each. The model name, version and timings are unverified; no confidence figure was independently checked."
-sources = ["docs/sources/gemini-wsp-conversation.md"]
+detail = "Task attribution contradicted by primary release: Experiment 1 uses custom 10x10 grid games and 17,253-weight MLPs; MinAtar is Experiment 5. Source reports Astra 4/4, not this private local 3/4 attempt. No primary evidence was found for the transcript local editor identity, 3/4 score or timing; these remain unverified, not disproved by a different source run."
+sources = ["docs/sources/gemini-wsp-conversation.md", "docs/phase0/source-audit.md", "https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp1_which_game/README.md"]
+classification = "partly_contradicted_local_result_unverified"
 
 [[nodes]]
 id = "claim-qwen35-08b-math-edit"
@@ -75,8 +76,9 @@ type = "Claim"
 label = "Source reports a two-matrix edit improving MATH-500 from 7.9% to 48.1%"
 evidence = "source_claim_verified"
 recorded = "2026-11-08"
-detail = "Verified as a reported claim in the Experiment 8 README, not reproduced locally. The sampled evaluation differs from our proposed greedy protocol. Selected columns in two MLP matrices change; this is not equivalent to rewriting every entry of both matrices. See the review for replication requirements."
-sources = ["https://github.com/RikiyaT/lm_understand-logs/blob/main/exp8_math/README.md", "docs/superpowers/specs/2026-11-08-rwsp-review.md"]
+detail = "Verified as source-reported only at pinned release: Experiment 8 p50c reports MATH-500 7.9% to 48.1% with four sampled answers per problem, max 32,768 tokens, temperature 0.6, top_p 0.95, top_k 20, presence penalty 1.5. Tensor manifest reports 130,188 BF16 entries changed in selected columns of two MLP down-projection matrices. No local result; greedy evaluation is a distinct protocol."
+sources = ["docs/phase0/source-audit.md", "https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp8_math/README.md", "https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp8_math/runs/p50c/edit/manifest.json"]
+classification = "verified_source_report_not_replicated"
 
 [[nodes]]
 id = "claim-model-names"
@@ -84,8 +86,9 @@ type = "Claim"
 label = "Model names and versions in the transcript exist as described"
 evidence = "source_claim_unverified"
 recorded = "2026-11-08"
-detail = "The transcript names Qwen 3.8, Qwen 3.6 35B-A3B, Qwen 3.5-0.8B, Kimi K3.1 Pro, DeepSeek-V4.1-Flash, Nemotron 3 Ultra, Gemma 3 270M, Gemma 4 and gpt-6-astra, with sizes, context lengths and architectures. None is verified. Check on the model hub or provider API, including licence and exact revision, before depending on any."
-sources = ["docs/sources/gemini-wsp-conversation.md"]
+detail = "Qwen/Qwen3.5-0.8B exists at 2fc06364715b967f1860aea9cf38778875588b17 with Apache-2.0 card/licence; release apply_edit.py pins the same revision. Qwen/Qwen3.8-27B exists at 37561816e66b5b9153b1b64c10968c18c1e6f4a0 with Apache-2.0 card. Current local GGUF byte hashes are pinned, but upstream conversion lineage is unknown. Released source identifies its editor as gpt-6-astra and Gemma 3 270M follow-up; current API support is not established. Qwen 3.6 35B-A3B, Kimi K3.1 Pro, DeepSeek-V4.1-Flash, Nemotron 3 Ultra, Gemma 4 and unused candidate properties remain unknown/deferred because unnecessary for the next run. The bundled original claim remains unverified as a whole."
+sources = ["docs/sources/gemini-wsp-conversation.md", "docs/phase0/source-audit.md", "https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp8_math/code/apply_edit.py", "https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17", "https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0"]
+classification = "partly_verified_nonessential_candidates_deferred"
 
 [[nodes]]
 id = "claim-timing-and-vram"
@@ -93,10 +96,11 @@ type = "Claim"
 label = "Local 27B in-context WSP needs 24-26 GB VRAM and 45-65 minutes per attempt"
 evidence = "source_claim_unverified"
 recorded = "2026-11-08"
-detail = "Transcript figure for a 27B model at large context. Not measured on this machine. Phase 0 measures actual memory and tokens per second here."
-sources = ["docs/sources/gemini-wsp-conversation.md"]
+detail = "The transcript local 27B 24-26 GB and 45-65 minute figures lack primary supporting measurements. Source Exp1 timings concern a different editor. Phase 0 doctor collected operational counters and a tiny unscored completion only; it does not measure long-context token rate, peak memory or training feasibility. These figures are not an execution prerequisite."
+sources = ["docs/sources/gemini-wsp-conversation.md", "docs/phase0/source-audit.md", "https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp1_which_game/README.md"]
 
 # ---------------------------------------------------------------- review findings (by inspection)
+classification = "unverified_not_required"
 
 [[nodes]]
 id = "finding-kl-batchmean-20261108"
@@ -175,11 +179,11 @@ sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
 [[nodes]]
 id = "constraint-no-local-27b-training"
 type = "Constraint"
-label = "No 27B training or 27B GRPO on the local machine"
+label = "Local large-model training feasibility remains unestablished"
 evidence = "design_decision"
 recorded = "2026-11-08"
-detail = "About 40 GiB of memory is available, the GPU is integrated and on ROCm, and rollout generation for GRPO needs far more throughput than this machine provides. Local runs use targets of 0.8B or smaller and MoE orchestrators with about 3B active parameters. Larger training is done on rented GPUs after phase 4."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+detail = "The original blanket no-local 27B assertion and mandatory 3B-active MoE choice are superseded by the phase plan. A quantized inference server does not demonstrate trainability. Start with tiny target CPU/ROCm operational loads under a frozen spec and measured budgets in Phase 1; do not infer full training feasibility from memory counters. No paid runs authorized."
+sources = ["docs/phase0/source-audit.md", "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
 
 [[nodes]]
 id = "constraint-rocm-local-cuda-rented"
@@ -222,22 +226,22 @@ sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
 [[nodes]]
 id = "phase-0-verify"
 type = "Phase"
-label = "Phase 0: verify claims, free memory, serve a local long-context model"
+label = "Phase 0: source audit and local execution preflight"
 evidence = "design_decision"
 status = "planned"
 recorded = "2026-11-08"
-detail = "Gate: every source claim classified (verified, contradicted or unverifiable) and a local model answers a 128K-token prompt."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+detail = "Gate supersedes original 128K prompt/new-MoE requirements: classify all Claims, pin essential upstream/model/data prerequisites, test dependency-free bounded doctor, record endpoint/resources as operational evidence and independent Claude review. Source audit and live tiny completion recorded; no long-context benchmark, training or scored experiment. Closure awaits controller review."
+sources = ["docs/phase0/source-audit.md", "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
 
 [[nodes]]
 id = "phase-1-replicate"
 type = "Phase"
-label = "Phase 1: replicate exp1 and a small sandbox edit"
+label = "Phase 1: frozen trusted replay and identification"
 evidence = "design_decision"
 status = "planned"
 recorded = "2026-11-08"
-detail = "Gate: at least one published result reproduced within stated noise, or a documented reason the gap is too large."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+detail = "Freeze source-pinned adapters, separate sampled-replay/greedy protocols, split manifests, tolerances, budgets and stopping rules before scoring. Run raw-weight local-editor identification and trusted inspected Exp8 patch replay; subset is not full replication. Freeze per-problem reference output hashes for Phase 2. Public MATH-500 is consumed evaluation, never later reward/heldout/blind-final. Failed gate or material gap stops advancement pending human direction."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md", "docs/phase0/source-audit.md"]
 
 [[nodes]]
 id = "phase-2-environment"
@@ -246,8 +250,8 @@ label = "Phase 2: targets, pathologies, telemetry, sandbox, verifier, registry"
 evidence = "design_decision"
 status = "planned"
 recorded = "2026-11-08"
-detail = "Gate: the verifier reproduces the paper's reported delta from the paper's own patch and rejects deliberately bad patches (NaN, no-op, KL blow-up, forbidden access)."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+detail = "Gate: verifier agrees within Phase 1 preregistered tolerances with frozen per-problem baseline/patch references from the source-pinned runner; report oracle limitations. Fail-closed OS isolation rejects nonfinite/no-op/destructive/forbidden-access/resource-abuse cases, validates tensor-only ingress, fresh-process evaluation and rollback. No model-generated Python before this gate."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
 
 [[nodes]]
 id = "phase-3-orchestrator"
@@ -256,8 +260,8 @@ label = "Phase 3: prompted orchestrator compared with a plain LoRA baseline"
 evidence = "design_decision"
 status = "planned"
 recorded = "2026-11-08"
-detail = "Gate: WSP beats the baseline on cost or quality for at least one task class at equal compute; otherwise stop before paying for training."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+detail = "Bounded editor search versus unchanged, decoding, matched random, analytic and target plain-LoRA controls with complete unit-labelled cost ledger. Minimum effect, uncertainty, multiplicity, budgets and selection rules frozen in advance; report all controls. Gate: preregistered cost/quality advantage versus LoRA and random/decoding controls in at least one task class; otherwise stop for human direction before surgeon training."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
 
 [[nodes]]
 id = "phase-4-rental-ready"
@@ -266,8 +270,8 @@ label = "Phase 4: rental-ready packaging for SFT and GRPO on rented GPUs"
 evidence = "design_decision"
 status = "planned"
 recorded = "2026-11-08"
-detail = "Gate: all eight checklist items in section 6 of the design pass on local hardware with a tiny model, and a dry run prints GPU-hours and USD."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+detail = "Gate: reviewed local tiny-model pipeline including surgeon SFT/GRPO (distinct from Phase 3 target-LoRA baseline), verified restored artifacts, draft-only ontology ingestion, secret-safe pinned run spec, estimated GPU-hours/USD and under 10 minute container smoke goal. Missing prices remain missing. Provider-specific termination/external expiry required for hard billing cap. Specific paid run requires human approval."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
 
 [[nodes]]
 id = "phase-5-deferred"
@@ -328,10 +332,10 @@ id = "exp-verify-claims"
 type = "Experiment"
 label = "Check each transcript claim against the paper, the repo and the model hubs"
 evidence = "planned"
-status = "planned"
+status = "abandoned"
 recorded = "2026-11-08"
-detail = "Read the paper and repository; resolve every model name; record each claim as verified, contradicted or unverifiable with the evidence."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+detail = "Retired as an Experiment: Phase 0 source audit is source/inspection evidence and operational observation, not a frozen measured experiment. Findings and artifacts in docs/phase0 replace this planned execution. No Result is fabricated and no research gate is inferred."
+sources = ["docs/phase0/source-audit.md"]
 
 [[nodes]]
 id = "exp-replicate-exp1"
@@ -340,18 +344,18 @@ label = "Replicate exp1 (which game, raw weights) with a local model"
 evidence = "planned"
 status = "planned"
 recorded = "2026-11-08"
-detail = "Use the repository's own prompt files and a 64-128K context on a local model; record tokens, wall time, memory and the answer per game."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+detail = "Planned local-editor identification diagnostic using pinned custom-grid Exp1 text weights and fresh conversations. Freeze actual local tokenization/context-fit, resources, time/token budget, scoring and selected item count before running. Original mandatory 64-128K requirement is superseded; changed editor means not exact source replication. Keep answer key inaccessible to editor."
+sources = ["docs/phase0/source-audit.md", "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
 
 [[nodes]]
 id = "exp-replicate-sandbox-edit"
 type = "Experiment"
-label = "Replicate a small sandbox weight edit on the 0.8B target"
+label = "Trusted published Exp8 patch replay"
 evidence = "planned"
 status = "planned"
 recorded = "2026-11-08"
-detail = "Run the repository's harness with a local agent on the smallest target; evaluate any patch on held-out problems, not the problems used to find it."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+detail = "Planned inspected source-pinned patch reconstruction, not executing local-agent generated Python before sandbox. Separate frozen sampled source replay and greedy extension protocols; commit dataset manifests and tolerance/budget/stopping rules first. Public MATH-500 is reference evaluation, not later search/final data. No experiment has run."
+sources = ["docs/phase0/source-audit.md", "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
 
 [[nodes]]
 id = "exp-lora-baseline"
@@ -430,6 +434,33 @@ recorded = "2026-11-08"
 detail = "Implement stdlib-only freeze/verify CLI in rwsp/ before model dependencies. Detect normalized exact input and ID overlap, bind raw file bytes, sizes and counts, and refuse overwrites. This neither proves family-level disjointness nor replaces protocol commits and OS data isolation. No model run or training result claimed."
 sources = ["rwsp/splits.py", "tests/test_splits.py", "docs/superpowers/specs/2026-11-08-rwsp-review.md"]
 
+[[nodes]]
+id = "obs-phase0-preflight-20261108"
+type = "Artifact"
+label = "Bounded local doctor discovery and unscored completion passed"
+evidence = "operational_observation"
+recorded = "2026-11-08"
+detail = "At 06:45:41 UTC doctor --smoke --timeout 30 discovered qwen3.8-27b-rocmfpx and received nonempty completion content capped at 16 tokens. Host x86_64 / 32 logical CPUs; RAM total 134153601024 bytes, available 44310261760 bytes; disk free 212291866624 bytes. kfd/dri and ROCm tools present; training backends untested. Service unchanged. Local GGUF/MTP byte hashes and metadata pinned in audit; conversion lineage unknown. No scored result, context throughput, model load or training measurement."
+sources = ["docs/phase0/source-audit.md", "docs/phase0/manifest.json", "artifacts/phase0/doctor.json"]
+
+[[nodes]]
+id = "decision-phased-gates-20261108"
+type = "Decision"
+label = "Phase plan supersedes stale original gates and model assumptions"
+evidence = "design_decision"
+recorded = "2026-11-08"
+detail = "Use bounded source audit/operational preflight for Phase 0; trusted Exp8 replay and separate greedy evaluation in Phase 1; no generated Python before Phase 2 OS isolation. Each phase updates ontology and receives independent actual Claude model review of a fresh Codex builder's changes. Research gate failure requires human direction; paid runs need specific approval. Source reported, operational and independently measured evidence remain distinct."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md", "docs/phase0/source-audit.md"]
+
+[[nodes]]
+id = "requirement-human-interface-machine-transport-20261108"
+type = "Decision"
+label = "Human-language frontend, unrestricted machine communication mechanisms"
+evidence = "user_requirement"
+recorded = "2026-11-08"
+detail = "User requires human-language frontend instructions, reports and approval interactions; inter-LLM orchestration is not constrained to English or any human language. Weights, structured tensors, artifact references and other efficient communication mechanisms are allowed. Phase 2 typed patch/tensor interfaces avoid mandatory prose; Phase 3 messages are transport-neutral with text as initial baseline. Alternative mechanisms require measured full encoding/decoding/transfer/compute costs, validated artifacts, trusted verifier and held-out/final isolation. Arbitrary models' hidden states are not presumed interoperable. Weight-space communication is not wholly deferred to Phase 5. Phase 0 records requirement only."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md", "docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
 [[edges]]
 subject = "finding-replication-protocol-20261108"
 predicate = "gates"
@@ -444,11 +475,6 @@ object = "constraint-verifier-isolation"
 subject = "obs-local-qwen-server-20261108"
 predicate = "refutes"
 object = "hw-strix-halo-20261108"
-
-[[edges]]
-subject = "claim-local-minatar-3of4"
-predicate = "derived_from"
-object = "paper-sparks-wsp"
 
 [[edges]]
 subject = "claim-qwen35-08b-math-edit"
@@ -669,3 +695,23 @@ object = "finding-no-baseline-20261108"
 subject = "phase-3-orchestrator"
 predicate = "derived_from"
 object = "finding-synthetic-sft-20261108"
+
+[[edges]]
+subject = "decision-phased-gates-20261108"
+predicate = "supersedes"
+object = "constraint-no-local-27b-training"
+
+[[edges]]
+subject = "obs-phase0-preflight-20261108"
+predicate = "part_of"
+object = "phase-0-verify"
+
+[[edges]]
+subject = "phase-2-environment"
+predicate = "constrained_by"
+object = "requirement-human-interface-machine-transport-20261108"
+
+[[edges]]
+subject = "phase-3-orchestrator"
+predicate = "constrained_by"
+object = "requirement-human-interface-machine-transport-20261108"

@@ -1,0 +1,253 @@
+{
+  "artifacts": [
+    {
+      "path": "artifacts/phase0/doctor.json",
+      "sha256": "8e92819e1cf38d102c2ef9fa7ff7426945841d96606b29dc5206a53795149e56",
+      "size_bytes": 1070
+    },
+    {
+      "path": "artifacts/phase0/editor-upstream-LICENSE",
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "size_bytes": 11544
+    },
+    {
+      "path": "artifacts/phase0/editor-upstream-info.json",
+      "sha256": "23ff39392be96a43c21c9aec5148a111568f4041e171663a9946ea462b77a7c4",
+      "size_bytes": 188
+    },
+    {
+      "path": "artifacts/phase0/gguf-metadata.json",
+      "sha256": "cae12f1d12e6093b4bd38179307834b57d176362c63aab6851a69e56aa2d195f",
+      "size_bytes": 1647
+    },
+    {
+      "path": "artifacts/phase0/local-model-hashes.json",
+      "sha256": "f9abab61113977add982478bc85473b687426794d0f8ab1a318b2921f8231a9b",
+      "size_bytes": 402
+    },
+    {
+      "path": "artifacts/phase0/local-model-paths.json",
+      "sha256": "900e09fb5d4ff01b31a98a53b18cac32bc04948116a62fd162d4ec6c9bba0ca0",
+      "size_bytes": 218
+    },
+    {
+      "path": "artifacts/phase0/math500-README.md",
+      "sha256": "5d32f78943f75423da61419c5bb98cee964d5a29183b11a5294f661fb96f69f7",
+      "size_bytes": 412
+    },
+    {
+      "path": "artifacts/phase0/ontology-validation.txt",
+      "sha256": "01f74efad0e657aa6975c1f4456b734ccafc7ef571f805ca14328f4eaeb7239d",
+      "size_bytes": 41
+    },
+    {
+      "path": "artifacts/phase0/quality-delta.txt",
+      "sha256": "aff380faa1de8b9eec41ba6ebd4680dda899faa5ac97bc8300362deb90d7027d",
+      "size_bytes": 3377
+    },
+    {
+      "path": "artifacts/phase0/qwen-LICENSE",
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "size_bytes": 11544
+    },
+    {
+      "path": "artifacts/phase0/qwen-config.json",
+      "sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "size_bytes": 2907
+    },
+    {
+      "path": "artifacts/phase0/qwen-model-info.json",
+      "sha256": "781800f1829e04c615808edfdd5e9e984d8c1b0e3ea90e7ef557e94e9a68841e",
+      "size_bytes": 811
+    },
+    {
+      "path": "artifacts/phase0/tests.txt",
+      "sha256": "2fbfa972faacaab9a659f9024fa10d2a2ebd4670f82c9dfbcfa7b03ed4aa20b2",
+      "size_bytes": 125
+    },
+    {
+      "path": "artifacts/phase0/tree.json",
+      "sha256": "8e8836375eef7c82cc670bb131ec6502bcfcb08789b5812976d89ab11cc71abb",
+      "size_bytes": 2626918
+    },
+    {
+      "path": "artifacts/phase0/upstream/LICENSE",
+      "sha256": "395f7febedfda6b5498ca36cfe3344d3986659ce4385dd8b03d2d75604250a8e",
+      "size_bytes": 1819
+    },
+    {
+      "path": "artifacts/phase0/upstream/README.md",
+      "sha256": "b1c51eeb9b9e2935ff227fdc7796c2a67bd3a55014cf99291224f9cc7b93d342",
+      "size_bytes": 6198
+    },
+    {
+      "path": "artifacts/phase0/upstream/exp1_which_game/README.md",
+      "sha256": "37d3210c9644449810c2eb2e6d63835925484caabefbe87559eacdf58c227d8d",
+      "size_bytes": 5456
+    },
+    {
+      "path": "artifacts/phase0/upstream/exp8_math/README.md",
+      "sha256": "473e386ade21ff52240103003b6b125e4362d9fa11010916c1b770ddb0edcbbd",
+      "size_bytes": 13447
+    },
+    {
+      "path": "artifacts/phase0/upstream/exp8_math/code/apply_edit.py",
+      "sha256": "d2b627a6cf344f309cca4bcab4ff6ccc6ad1c8f29cabda78d11f99c19d1b1c5d",
+      "size_bytes": 3005
+    },
+    {
+      "path": "artifacts/phase0/upstream/exp8_math/code/build_ckpt.py",
+      "sha256": "da0759bd0a150392b7aaa330f9d242429f47b49c0f900d0d890c91832c9217db",
+      "size_bytes": 2437
+    },
+    {
+      "path": "artifacts/phase0/upstream/exp8_math/code/evaluate.py",
+      "sha256": "c93f477c02b3ae0d6b37abe3afad8bb7353e273322ff963eec7ff2270012035d",
+      "size_bytes": 13371
+    },
+    {
+      "path": "artifacts/phase0/upstream/exp8_math/code/mathqa.py",
+      "sha256": "f0d576a1adc625dede7bff749b3bf8c9a5a8f6bae43d51e2d0ee36d694e89843",
+      "size_bytes": 25874
+    },
+    {
+      "path": "artifacts/phase0/upstream/exp8_math/code/profiles.py",
+      "sha256": "ba4be365e44c3e165b9c3982af9dbcd8ec94f7fd0430e5fd9de1d57f249a4ae4",
+      "size_bytes": 9144
+    },
+    {
+      "path": "artifacts/phase0/upstream/exp8_math/code/st_numpy.py",
+      "sha256": "3c4e532fb8edf374e1a4636aa806a04d062f824943eaf4bca0d3af5b0e7dca40",
+      "size_bytes": 2230
+    },
+    {
+      "path": "artifacts/phase0/upstream/exp8_math/runs/p50c/edit/manifest.json",
+      "sha256": "83185c1db46e3dafb34af645f8c5ce033c09cc99d4512b9e1b8e3aba9d269225",
+      "size_bytes": 1326
+    }
+  ],
+  "code_base_commit": "6aa37cf8a6a030fa4a8d3e10320046b3e0a3f8a8",
+  "code_state": "Pre-review phase0 working tree; final reviewed code commit is recorded by the controller review record.",
+  "config_caveat": "No .env/profile or token file read. Service and wrapper byte hashes plus observed process flags pin partial configuration; hidden profile values and conversion provenance remain unknown.",
+  "data": [
+    {
+      "downloaded": false,
+      "licence": "No explicit licence in derivative card; MIT antecedents identified; attribution unresolved before ingestion",
+      "purpose": "consumed replay/reference evaluation only",
+      "repo": "HuggingFaceH4/MATH-500",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "split": "test"
+    }
+  ],
+  "evidence": "operational_observation",
+  "hardware": {
+    "backend_indicators": {
+      "cpu": true,
+      "dri_present": true,
+      "kfd_device_present": true,
+      "tools_on_path": {
+        "bwrap": true,
+        "docker": true,
+        "llama-server": false,
+        "nvidia-smi": false,
+        "rocm-smi": true,
+        "rocminfo": true,
+        "uv": true
+      }
+    },
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_count": 32
+    },
+    "disk": {
+      "free_bytes": 212291866624,
+      "total_bytes": 2163350618112
+    },
+    "memory": {
+      "available_bytes": 44310261760,
+      "total_bytes": 134153601024
+    },
+    "training_backend": "untested",
+    "warnings": []
+  },
+  "implementation_files": [
+    {
+      "path": "rwsp/doctor.py",
+      "sha256": "a36940287341a513649019c2e208ab0daf8baec3e21b7f8691f8ae77a292acf6"
+    },
+    {
+      "path": "rwsp/__main__.py",
+      "sha256": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67"
+    },
+    {
+      "path": "tests/test_doctor.py",
+      "sha256": "64e88a5c55d340491fb88f8ee06c758cf001fca532f1551accff17cd3acaee9f"
+    }
+  ],
+  "local_configuration_identity": [
+    {
+      "path": "/home/models/qwen38-rocmfpx.service",
+      "sha256": "e48d32cbb5066c89c0e806bc2ce4033ca1639266a88eac6969c8071ddaaa59a7",
+      "size_bytes": 413
+    },
+    {
+      "path": "/home/models/qwen38-rocmfpx.sh",
+      "sha256": "4360439ff4c3f6275e06607fc0404227ec55f4439849f392ff9548420d92c36c",
+      "size_bytes": 5027
+    },
+    {
+      "path": "/home/models/rocmfpx/build-strix-rocmfp4/bin/llama-server",
+      "sha256": "653c75a9da57bdf4c25ceab60dce179f17c5585dcedfdf8d9e8fc88a3441c09e",
+      "size_bytes": 2581864
+    }
+  ],
+  "local_model_artifacts": [
+    {
+      "path": "/home/models/weights/qwen38-rocmfpx/Qwen3.8-27B-ROCmFP4-FAST.gguf",
+      "sha256": "fb89c78d2be91cdb68eaaaa45b1270710bf34aa721dc1f0b9e3aa7b98d2e1da9",
+      "size_bytes": 14562236384
+    },
+    {
+      "path": "/home/models/weights/qwen38-rocmfpx/mtp-Qwen3.8-27B-Q4_0.gguf",
+      "sha256": "051a1764cff8c4f3ee6ae8b00593a0364c7539c67fa50ffc58f3f96509fca38e",
+      "size_bytes": 1680271648
+    }
+  ],
+  "models": [
+    {
+      "licence": "Apache-2.0",
+      "repo": "Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "role": "replay_target",
+      "weights_downloaded": false
+    },
+    {
+      "conversion_lineage_verified": false,
+      "licence": "Apache-2.0",
+      "note": "Hub revision is an inspected candidate, NOT authenticated local GGUF source revision.",
+      "repo": "Qwen/Qwen3.8-27B",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "role": "local_editor_claimed_upstream"
+    }
+  ],
+  "recorded_utc": "2026-11-08",
+  "schema_version": 1,
+  "scope": "Phase0 source/metadata audit and unscored operational preflight; no frozen experiment, measured Result or model download.",
+  "seed_reason": "Operational deterministic smoke requests temperature0 but no scored or frozen scientific run; no seeded experiment claimed.",
+  "seeds": null,
+  "upstream": {
+    "licences": {
+      "author_scripts": "MIT",
+      "logs_data_networks": "CC-BY-4.0",
+      "third_party_benchmarks": "retain own licences"
+    },
+    "repository": "https://github.com/RikiyaT/lm_understand-logs",
+    "revision": "4d09ba6d6a7e891dd8063974dfe81b3d78e3494f"
+  },
+  "validation": {
+    "diff_check": "git diff --check passed",
+    "ontology": "43 typed nodes, 51 edges valid",
+    "quality": "ripwire rwsp --quality-delta passed: zero gating regressions; standard-library redirect callback reported as new dead-code/7-parameter API (dynamic callback; exercised by redirect test)",
+    "unittest": "26 tests passed; python3 -m unittest discover -s tests"
+  }
+}

@@ -23,13 +23,33 @@ phase diff and runs tests in auto permission mode. It reports blocking findings,
 commands and outcomes. The builder addresses findings, records any justified rebuttal, and
 Claude reviews the changed result again. Store review transcripts as untracked artifacts and
 commit a concise review record with reviewer identity, reviewed commit/diff hashes, findings,
-dispositions and checks. Tests alone never establish a scientific result or pass a research gate.
+dispositions and checks. Tests alone never establish a scientific result or pass a research gate. Every phase updates the
+ontology before review. Review independence means a fresh Codex builder and the actual separate
+Claude model recorded in the review evidence, not two roles in the same builder context.
 
 Protocols, split hashes, seeds, immutable upstream/model/data revisions, metrics, resource budgets
 and stopping rules must be committed before experiments. No protocol is rewritten after results.
 Preserve unavailable data as unavailable. Generated code remains untrusted even when produced by
 a strong model. Local training and model swaps are authorized; paid jobs and rentals still need
 approval for the specific run. The existing Qwen service may be stopped to free resources.
+
+## Human interface and machine communication requirement
+
+The user clarified on 2026-11-08 UTC: the frontend must provide a human-language interface,
+while orchestration among LLMs is not restricted to English or any human language. Agent
+communication may use weights, structured tensors, artifact references or another efficient
+mechanism. This is a user requirement, separate from evidence that any proposed mechanism works.
+
+Keep the human-facing input, approvals and reports separate from the pluggable machine
+communication boundary. Phase 2 patch/tensor interfaces must accept validated typed artifacts
+without requiring prose. Phase 3 messages and artifact references should be transport-neutral;
+text is an initial baseline, not a permanent architectural constraint. Alternative communication
+mechanisms fit bounded Phase 3 experiments when justified. Measure full encoding, decoding,
+transfer, generation and compute costs, compare against the text baseline at equal budget, and
+preserve validation, trusted verifier ownership and held-out/final isolation. Do not assume hidden
+states from arbitrary models are interoperable. Learned weight tokenizers, unbounded backbone
+self-editing and other speculative training remain Phase 5 research; weight-space communication
+as a whole is not deferred to Phase 5. Phase 0 records this requirement without expanding its code.
 
 ## Phase 0 — source audit and local execution preflight (`rwsp-8mu.1`)
 
@@ -51,36 +71,53 @@ choosing a remedy. Claude reviews and tests the implementation before phase clos
 Prepare source-pinned adapters, data manifests and protocols (`rwsp-8sw`). Run the small raw-weight
 identification diagnostic through the local endpoint, recording the difference in editor model.
 Replay the published Experiment 8 patch through trusted, inspected code. The exact sampled
-source protocol and the project's greedy evaluation are separate experiments. Include a
+source protocol and the project's greedy evaluation are separate experiments. Pin local editor GGUF
+bytes, configuration identity and known provenance limits before identification. Phase 0
+[records exact local artifact hashes](../../phase0/source-audit.md); the alias does not authenticate
+conversion lineage. Smoke tiny CPU/ROCm target inference under a frozen operational resource
+spec before selecting dependencies/backend; Phase 0 does not install a training stack. Include a
 decoding-only control, truncation/repetition metrics, denominators and paired uncertainty.
-Start small with preregistered resource/time limits; do not label a subset test a full replication.
+Start small with preregistered resource/time limits, numerical/statistical tolerances and stopping
+rules; do not label a subset test a full replication. Freeze per-problem baseline and patch
+reference outputs and their hashes before the Phase 2 consistency check. The source-pinned runner
+is the reference oracle, with its numerical, grading and adapter limitations stated. MATH-500
+replay is public, consumed evaluation; never reuse it as later search reward, selection held-out
+or blind final data. Reserve independent future task splits and commit their manifests before
+selection/training. Record possible pretraining contamination even for disjoint local files.
 Until the sandbox exists, no model-generated Python runs in this phase.
 
 Exit: committed protocols and manifests, tested runners, and an honestly scoped reproduced
-reference result or a documented gap. A failed research gate stops progression for a decision;
+reference result or a documented gap. A failed research gate or material replication gap stops progression for human direction before Phase 2;
 it is not converted into a win by narrowing the metric after the run. Claude independently
 reviews/tests the code and checks the report's evidence before phase closure.
 
 ## Phase 2 — isolated environment and trusted verifier (`rwsp-8mu.3`)
 
-Build target/tensor access, compact telemetry, a restricted patch interface, fail-closed OS
+Build target/tensor access, compact telemetry, a restricted typed patch interface independent of
+prose and communication transport, fail-closed OS
 isolation, trusted scoring and a content-addressed registry with rollback. Validate tensor names,
 shapes, dtype, finite values and size before evaluation. Reject agent pickle. Restrict mounts,
 credentials, network and resources before enabling generated Python. Report actual changed
 tensors/elements, drift and masked per-token KL in a named direction. Search uses reward data;
 held-out selection is preregistered and final evaluation stays outside the search loop.
 
-Exit: reference-patch consistency and successful rejection of nonfinite, no-op, destructive,
+Exit: agreement with the frozen Phase 1 per-problem baseline/patch reference outputs within
+preregistered tolerances, and successful rejection of nonfinite, no-op, destructive,
 forbidden-access and resource-abuse cases; fresh-process evaluations and rollback tests pass.
 Claude reviews the security boundary, runs adversarial tests and verifies fixes before closure.
 
 ## Phase 3 — bounded search versus controls (`rwsp-8mu.4`)
 
-Build one editor loop first, with explicit budgets and complete generation/probe/retry/evaluation
+Build one editor loop first with transport-neutral messages/artifact references and a text
+communication baseline, with explicit budgets and complete generation/probe/retry/evaluation
 accounting. Compare unchanged weights, decoding changes, matched random edits, analytic edits and
 plain LoRA of the target. Validate a tiny CPU/ROCm training path before scaling. Use grouped,
 disjoint reward/selection/final sets; keep synthetic repairs separate from natural defects.
-Add multiple role prompts only as budget-matched ablations. Report cost/quality curves and
+Keep target-LoRA training in this phase distinct from training the surgeon with SFT/GRPO in
+Phase 4. Preregister the cost ledger units (wall/device seconds, tokens, energy or USD when
+actually known), minimum effect, uncertainty and multiplicity rules. Report every control and
+require the claimed gain to survive random-edit and decoding-only comparisons too. Add multiple
+role prompts only as budget-matched ablations. Report cost/quality curves and
 regressions with uncertainty, including failed trials.
 
 Exit: a preregistered cost or quality advantage over LoRA in at least one task class. Otherwise
@@ -91,7 +128,10 @@ Claude reviews/tests the code, accounting and evidence, with fixes reviewed befo
 
 Build a versioned trajectory format, thin SFT/GRPO adapters using the same verifier, pinned
 environments, reproducible containers, SSH orchestration, artifact ingestion and cost estimation.
-Run a tiny local end-to-end training check including one GRPO step. Pin code, image, model,
+Run a tiny local end-to-end training check including one GRPO step. Aim for a container CPU
+smoke under ten minutes; record failure or unmeasured runtime honestly. Ingestion only drafts
+Run/Result ontology nodes for trusted review; never silently promotes artifacts into results.
+Run specs and container logs must exclude credentials, tokens and environment secrets. Pin code, image, model,
 dataset and splits in each run spec. A real USD cap requires approved provider termination or
 external rental expiry; stopping a process is insufficient. Missing prices remain missing.
 

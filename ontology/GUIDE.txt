@@ -13,7 +13,7 @@ How to read it
 
 Evidence classes (never mix these up)
   source_claim_unverified  Said by the Gemini transcript or an unread paper.
-  source_claim_verified    A source claim we confirmed ourselves.
+  source_claim_verified    Primary source report checked; NOT independent replication.
   design_review_finding    Found by reading a plan or code; not executed.
   design_decision          A choice made for this project.
   user_requirement         Stated by the user.
@@ -61,6 +61,22 @@ Rules that outlive any one entry
   No credentials in the repository, specs, manifests or logs.
 
 Dated entries (newest first)
+
+2026-11-08  Phase 0 source audit and bounded operational preflight.
+  All four original Claims now have explicit classifications and primary-source
+  reasons. Upstream commit, next replay target/data revisions and local editor
+  GGUF byte hashes are pinned in docs/phase0/source-audit.md. Unused candidate
+  models remain unknown/deferred; local conversion lineage and derivative data
+  attribution are explicit gaps. Source-reported numbers are not local results.
+  Doctor discovery and one tiny unscored completion passed; RAM/disk/backend
+  indicators are operational observations, not training or performance results.
+  No weights downloaded or service changed. Phase plan supersedes mandatory
+  128K/new-MoE gates and stale experiment assumptions. The source-audit pseudo
+  Experiment is retired without inventing a Result. Independent Claude review
+  remains required before controller closes the phase. User additionally
+  requires a human-language frontend while permitting non-prose machine
+  communication, including weights; typed interfaces and Phase 3 experiments
+  must account for full costs and preserve validation and data isolation.
 
 2026-11-08  Source review and first implementation.
   Read the authors' research post and released READMEs. The reported math edit
