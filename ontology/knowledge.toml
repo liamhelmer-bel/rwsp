@@ -1164,7 +1164,7 @@ label = "Planned FLA-only ROCm numerical and operational gate"
 evidence = "planned"
 recorded = "2026-11-08"
 status = "planned"
-detail = "One unscored attempt, separate pinned FLA 0.6.0 environment; causal convolution remains reference. Before model load, direct function/dispatch provenance and target-dimension BF16 chunk 128 plus four cached tokens must pass finite, nonzero RMS, allclose and normalized RMS error gates against independent FP32 recurrence. Start RAM floor 48GiB, service 16GiB/no swap, allocator 8GiB, 600 seconds. No FLA GPU execution or compatibility evidence yet."
+detail = "One unscored attempt, separate pinned FLA 0.6.0 environment; causal convolution remains reference. Before model load, direct function/dispatch provenance and target-dimension BF16 chunk 128 plus four cached tokens and a 35-token partial chunk through the actual Transformers wrapper must pass finite, nonzero RMS, allclose and normalized RMS error gates against independent FP32 recurrence. Start RAM floor 48GiB, service 16GiB/no swap, allocator 8GiB, 600 seconds. Initial state scale 0.2 provides a robust nonzero-state test. Actual alternative backend availability and registry selection must be checked without mutation. No FLA GPU execution or compatibility evidence yet."
 sources = ["experiments/20261108-rocm-fla-operational/protocol.toml", "docs/phase1/fla-preparation.md", "docs/phase1/fla-wheels.json"]
 
 [[nodes]]

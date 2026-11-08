@@ -20,7 +20,10 @@ FIXED={'backend':'rocm_transformers_eager','dtype':'bfloat16','threads':4,'inter
     'expected_device_arch_prefix':'gfx1151','min_available_memory_bytes':34359738368,'min_free_disk_bytes':42949672960}
 FLA_FIXED={**FIXED,'backend':'rocm_transformers_fla','min_available_memory_bytes':51539607552,
     'fla_atol':0.02,'fla_rtol':0.02,'fla_normalized_rms_max':0.02,'fla_reference_rms_min':0.0001,
-    'fla_chunk_tokens':128,'fla_continuation_tokens':4}
+    'fla_chunk_tokens':128,'fla_continuation_tokens':4,'fla_partial_tokens':35,
+    'fla_batch_size':1,'fla_key_heads':16,'fla_value_heads':16,'fla_key_head_dim':128,'fla_value_head_dim':128,
+    'fla_initial_state_scale':0.2,'fla_decay_min':0.01,'fla_decay_max':0.10,'fla_beta_min':0.1,'fla_beta_max':0.9,
+    'fla_normalization_epsilon':1e-6,'fla_rms_denominator_floor':1e-12}
 BACKENDS={'rocm_transformers_eager':(ENV,FIXED,'rocm-cache'),
     'rocm_transformers_fla':(ROOT/'environments/rocm-fla',FLA_FIXED,'rocm-fla-cache')}
 

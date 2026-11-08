@@ -12,7 +12,7 @@ class FlaGateTests(unittest.TestCase):
     def test_nonzero_chunk_and_cached_reference_reject_zero_and_wrong_cache(self):
         import torch
         torch.set_num_threads(4)
-        inputs,initial=fla_probe.synthetic()
+        inputs,initial=fla_probe.synthetic(rocm.FLA_FIXED)
         prefix=tuple(x[:,:128] for x in inputs)
         output,state=fla_probe.reference(prefix,initial)
         for expected in (output,state):
@@ -32,6 +32,22 @@ class FlaGateTests(unittest.TestCase):
         self.assertTrue(torch.equal(state,final))
         self.assertFalse(torch.equal(original,state))
 
+    def test_ignored_initial_state_fails_with_clear_margin_including_partial_chunk(self):
+        import torch
+        torch.set_num_threads(4)
+        inputs,initial=fla_probe.synthetic(rocm.FLA_FIXED)
+        for length in (128,35):
+            prefix=tuple(x[:,:length] for x in inputs)
+            output,state=fla_probe.reference(prefix,initial)
+            ignored,ignored_state=fla_probe.reference(prefix,torch.zeros_like(initial))
+            comparison=fla_probe.agreement(ignored,output,rocm.FLA_FIXED)
+            self.assertFalse(comparison['passed'])
+            self.assertGreater(comparison['normalized_rms_error'],10*rocm.FLA_FIXED['fla_normalized_rms_max'])
+            if length==35:
+                comparison=fla_probe.agreement(ignored_state,state,rocm.FLA_FIXED)
+                self.assertFalse(comparison['passed'])
+                self.assertGreater(comparison['normalized_rms_error'],5*rocm.FLA_FIXED['fla_normalized_rms_max'])
+
     def test_shape_nonfinite_and_zero_reference_fail(self):
         import torch
         for actual,expected in [(torch.ones(2),torch.ones(3)),(torch.zeros(2),torch.zeros(2)),
@@ -39,6 +55,17 @@ class FlaGateTests(unittest.TestCase):
             if actual.shape!=expected.shape:
                 with self.assertRaises(ValueError): fla_probe.agreement(actual,expected,rocm.FLA_FIXED)
             else: self.assertFalse(fla_probe.agreement(actual,expected,rocm.FLA_FIXED)['passed'])
+
+    def test_kernel_dtype_and_shape_rejected_before_float_conversion(self):
+        import torch
+        expected=(torch.ones(2),torch.ones(3))
+        for candidate in [(torch.ones(2),torch.ones(3)),
+                          (torch.ones(2,dtype=torch.bfloat16),torch.ones(3,dtype=torch.bfloat16)),
+                          (torch.ones(4,dtype=torch.bfloat16),torch.ones(3))]:
+            with patch('torch.cuda.synchronize'),patch('rwsp.fla_probe.agreement') as compare:
+                with self.assertRaisesRegex(ValueError,'dtype differs|shape differs'):
+                    fla_probe.record_check('test',candidate,expected,rocm.FLA_FIXED,{'fla':{'checks':[]}})
+                compare.assert_not_called()
 
     def test_backend_allowlist_preserves_original_and_isolates_fla(self):
         old=rocm.service_command({**rocm.FIXED,'unit':'rwsp-phase1-rocm-smoke.service'},__import__('pathlib').Path('/tmp/job'))

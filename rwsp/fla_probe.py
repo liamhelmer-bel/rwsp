@@ -2,20 +2,23 @@
 import hashlib
 import inspect
 import json
+import os
 import sys
 from pathlib import Path
 
 
-def synthetic():
+def synthetic(protocol):
     """Actual Qwen3.5-0.8B linear-attention dimensions, deterministic CPU inputs."""
     import torch
-    rng=torch.Generator(device='cpu').manual_seed(0)
-    q=torch.randn((1,132,16,128),generator=rng).bfloat16()
+    rng=torch.Generator(device='cpu').manual_seed(protocol['seed'])
+    batch=protocol['fla_batch_size'];heads=protocol['fla_key_heads'];dimension=protocol['fla_key_head_dim']
+    tokens=protocol['fla_chunk_tokens']+protocol['fla_continuation_tokens']
+    q=torch.randn((batch,tokens,heads,dimension),generator=rng).bfloat16()
     k=torch.randn(q.shape,generator=rng).bfloat16()
     v=torch.randn(q.shape,generator=rng).bfloat16()
-    g=-(0.01+0.09*torch.rand((1,132,16),generator=rng))
-    beta=(0.1+0.8*torch.rand(g.shape,generator=rng)).bfloat16()
-    state=0.02*torch.randn((1,16,128,128),generator=rng)
+    g=-(protocol['fla_decay_min']+(protocol['fla_decay_max']-protocol['fla_decay_min'])*torch.rand(q.shape[:3],generator=rng))
+    beta=(protocol['fla_beta_min']+(protocol['fla_beta_max']-protocol['fla_beta_min'])*torch.rand(g.shape,generator=rng)).bfloat16()
+    state=protocol['fla_initial_state_scale']*torch.randn((batch,heads,dimension,protocol['fla_value_head_dim']),generator=rng)
     return (q,k,v,g,beta),state
 
 
@@ -44,7 +47,7 @@ def agreement(candidate, expected, protocol):
     actual=candidate.detach().float().cpu();expected=expected.detach().float().cpu()
     if actual.shape!=expected.shape: raise ValueError('FLA output/state shape mismatch')
     rms=float(expected.square().mean().sqrt());error=actual-expected
-    normalized=float(error.square().mean().sqrt())/max(rms,1e-12)
+    normalized=float(error.square().mean().sqrt())/max(rms,protocol['fla_rms_denominator_floor'])
     finite=bool(torch.isfinite(actual).all() and torch.isfinite(expected).all())
     close=torch.allclose(actual,expected,atol=protocol['fla_atol'],rtol=protocol['fla_rtol'])
     return {'passed':finite and rms>=protocol['fla_reference_rms_min'] and close
@@ -91,7 +94,38 @@ def implementations():
     try: version('causal-conv1d')
     except PackageNotFoundError: pass
     else: raise ValueError('causal convolution extension would confound FLA-only probe')
-    return chunk_gated_delta_rule,fused_recurrent_gated_delta_rule,evidence
+    return chunk_gated_delta_rule,fused_recurrent_gated_delta_rule,target.torch_chunk_gated_delta_rule,evidence
+
+
+def backend_dispatch():
+    """Observe the pinned registry without changing dispatch or importing alternatives."""
+    from fla.backends import _get_operation_registry
+    from fla.ops.gated_delta_rule.backends.flash_qla import FlashQLABackend
+    from fla.ops.gated_delta_rule.backends.triton_ascend import TritonAscendGDNBackend
+    from fla.utils import IS_NPU,IS_NVIDIA
+    registry=_get_operation_registry('gated_delta_rule')
+    evidence={'flash_qla_available':FlashQLABackend.is_available(),'ascend_available':TritonAscendGDNBackend.is_available(),
+        'is_npu':bool(IS_NPU),'is_nvidia':bool(IS_NVIDIA),'active_backend':None,
+        'fla_environment_keys':sorted(name for name in os.environ if name.startswith('FLA_')),
+        'registry_source':function_identity(registry.get_active)}
+    active=registry.get_active()
+    if active is not None: evidence['active_backend']=active.backend_type
+    if (active is not None or evidence['flash_qla_available'] or evidence['ascend_available']
+            or evidence['is_npu'] or evidence['is_nvidia'] or evidence['fla_environment_keys']):
+        raise ValueError('unexpected alternative FLA backend or dispatch override')
+    evidence['selected_path']='original FLA Triton implementation; no alternative registry backend eligible'
+    return evidence
+
+
+def record_check(stage,candidate,reference_pair,protocol,report):
+    import torch
+    output,actual=candidate;expected,state=reference_pair
+    torch.cuda.synchronize()
+    if actual.dtype!=torch.float32 or output.dtype!=torch.bfloat16: raise ValueError('FLA output/state dtype differs')
+    if output.shape!=expected.shape or actual.shape!=state.shape: raise ValueError('FLA output/state shape differs')
+    check={'stage':stage,'output':agreement(output,expected,protocol),'state':agreement(actual,state,protocol)}
+    report['fla']['checks'].append(check)
+    if not check['output']['passed'] or not check['state']['passed']: raise ValueError('FLA '+stage+' reference mismatch')
 
 
 def probe(protocol, report):
@@ -99,14 +133,15 @@ def probe(protocol, report):
     from importlib.metadata import version
     config=json.loads((Path(__file__).resolve().parent.parent/'artifacts/phase1/target/config.json').read_text())['text_config']
     dimensions={key:config[key] for key in ('linear_num_key_heads','linear_num_value_heads','linear_key_head_dim','linear_value_head_dim')}
-    if list(dimensions.values())!=[16,16,128,128]: raise ValueError('target linear attention dimensions changed')
-    chunk,recurrent,functions=implementations()
+    if list(dimensions.values())!=[protocol[name] for name in ('fla_key_heads','fla_value_heads','fla_key_head_dim','fla_value_head_dim')]: raise ValueError('target linear attention dimensions changed')
+    chunk,recurrent,partial_wrapper,functions=implementations()
     report['fla']={'dimensions':dimensions,'functions':functions,'versions':{n:version(n) for n in ('fla-core','flash-linear-attention','einops')},
         'checks':[],'layout':'B,T,H,K/V; state B,H,K,V; natural-log g; external beta; qk L2 eps1e-6; scale K**-0.5'}
     if report['fla']['versions']!={'fla-core':'0.6.0','flash-linear-attention':'0.6.0','einops':'0.8.2'}:
         raise ValueError('unexpected FLA dependency versions')
-    inputs,initial=synthetic();length=protocol['fla_chunk_tokens']
-    report['fla']['synthetic_seed']=0
+    report['fla']['backend_dispatch']=backend_dispatch()
+    inputs,initial=synthetic(protocol);length=protocol['fla_chunk_tokens']
+    report['fla']['synthetic_seed']=protocol['seed']
     report['fla']['input_sha256']={name:hashlib.sha256(t.contiguous().view(torch.uint8).numpy().tobytes()).hexdigest()
         for name,t in zip(('q','k','v','g','beta','initial_state'),(*inputs,initial))}
     expected,state=reference(tuple(x[:,:length] for x in inputs),initial)
@@ -116,21 +151,19 @@ def probe(protocol, report):
         print('rwsp_gate: fla_chunk',file=sys.stderr,flush=True)
         output,actual=chunk(*(x[:,:length] for x in gpu[:3]),g=gpu[3][:,:length],beta=gpu[4][:,:length],
             initial_state=initial.to('cuda'),**kwargs)
-        torch.cuda.synchronize()
-        if actual.dtype!=torch.float32 or output.dtype!=torch.bfloat16: raise ValueError('FLA output/state dtype differs')
-        check={'stage':'chunk','output':agreement(output,expected,protocol),'state':agreement(actual,state,protocol)}
-        report['fla']['checks'].append(check)
-        if not check['output']['passed'] or not check['state']['passed']: raise ValueError('FLA chunk reference mismatch')
+        record_check('chunk',(output,actual),(expected,state),protocol,report)
         for index in range(length,length+protocol['fla_continuation_tokens']):
             print('rwsp_gate: fla_cached_'+str(index-length+1),file=sys.stderr,flush=True)
             expected,state=reference(tuple(x[:,index:index+1] for x in inputs),state)
             output,actual=recurrent(*(x[:,index:index+1].contiguous() for x in gpu[:3]),
                 g=gpu[3][:,index:index+1].contiguous(),beta=gpu[4][:,index:index+1].contiguous(),
                 initial_state=actual.clone(),**kwargs)
-            torch.cuda.synchronize()
-            if actual.dtype!=torch.float32 or output.dtype!=torch.bfloat16: raise ValueError('FLA output/state dtype differs')
-            check={'stage':'cached_'+str(index-length+1),'output':agreement(output,expected,protocol),
-                'state':agreement(actual,state,protocol)}
-            report['fla']['checks'].append(check)
-            if not check['output']['passed'] or not check['state']['passed']: raise ValueError('FLA cached reference mismatch')
+            record_check('cached_'+str(index-length+1),(output,actual),(expected,state),protocol,report)
+        partial=protocol['fla_partial_tokens']
+        print('rwsp_gate: fla_partial_wrapper',file=sys.stderr,flush=True)
+        expected,state=reference(tuple(x[:,:partial] for x in inputs),initial)
+        output,actual=partial_wrapper(*(x[:,:partial] for x in gpu[:3]),g=gpu[3][:,:partial],
+            beta=gpu[4][:,:partial],initial_state=initial.to('cuda'),
+            output_final_state=True,use_qk_l2norm_in_kernel=True)
+        record_check('partial_wrapper',(output,actual),(expected,state),protocol,report)
     report['fla']['passed']=True

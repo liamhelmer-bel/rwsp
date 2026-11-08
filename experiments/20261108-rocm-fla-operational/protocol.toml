@@ -36,11 +36,25 @@ stopping_rule = "One attempt; any resource preflight failure consumes it. Stop o
 isolation_scope = "Fixed trusted code only. Service MemoryMax=16GiB and no swap bound host cgroup memory; explicit torch allocator cap=8GiB separately bounds device allocations. This is not Phase2 hostile-code sandboxing, nor a global GPU or shared-memory reservation. No CPU address-space limit because HIP virtual mappings may exceed it."
 interpretation = "No benchmark, answer key, patch scoring or training. Pinned FLA on gfx1151 is unverified before this attempt; prior reference-fallback ROCm path passed. Official AMD host support/FP16 validation does not establish BF16 model compatibility."
 
+fla_gate = "Before model load: direct installed FLA imports, exact selected Transformers dispatch identity, source hashes match pinned wheels, BF16 target-dimension B1/T128/H16/K128/V128 chunk then four cached single-token steps, plus independent T35 partial chunk through actual Transformers wrapper/default kwargs. Compare each output and FP32 final state against independent FP32 recurrence from identical BF16 inputs with log-space g, external beta, qk rsqrt(sum squares+1e-6), query scale128**-0.5, key-major nonsymmetric nonzero initial state scaled0.2. Require finite, reference RMS >=1e-4, allclose atol/rtol0.02 AND RMS(error)/RMS(reference)<=0.02 separately at every step. The output allclose absolute tolerance is intentionally loose at this output magnitude; normalized RMS error is the deciding relative constraint. Two percent is a conservative BF16 engineering tolerance allowing normalized-input rounding and accumulation, not a quality equivalence claim. No tolerance tuning after GPU results."
+cache_scope = "Separate rocm-fla-cache. Per-file child256MiB limit only; no aggregate JIT cache quota or periodic cache-size monitor is claimed. The 16GiB service cgroup and fixed600s deadline bound memory/runtime. Cache size is inspected after the attempt. No causal-conv1d extension installed; retain reference convolution to isolate FLA."
 fla_atol = 0.02
 fla_rtol = 0.02
 fla_normalized_rms_max = 0.02
 fla_reference_rms_min = 0.0001
 fla_chunk_tokens = 128
 fla_continuation_tokens = 4
-fla_gate = "Before model load: direct installed FLA imports, exact selected Transformers dispatch identity, source hashes match pinned wheels, BF16 target-dimension B1/T128/H16/K128/V128 chunk then four cached single-token steps. Compare each output and FP32 final state against independent FP32 recurrence from identical BF16 inputs with log-space g, external beta, qk rsqrt(sum squares+1e-6), query scale128**-0.5, key-major nonzero initial state. Require finite, reference RMS >=1e-4, allclose atol/rtol0.02 AND RMS(error)/RMS(reference)<=0.02 separately at every step. Two percent is a conservative BF16 engineering tolerance allowing normalized-input rounding and accumulation, not a quality equivalence claim. No tolerance tuning after GPU results."
-cache_scope = "Separate rocm-fla-cache. Per-file child256MiB limit only; no aggregate JIT cache quota or periodic cache-size monitor is claimed. The 16GiB service cgroup and fixed600s deadline bound memory/runtime. Cache size is inspected after the attempt. No causal-conv1d extension installed; retain reference convolution to isolate FLA."
+fla_partial_tokens = 35
+fla_batch_size = 1
+fla_key_heads = 16
+fla_value_heads = 16
+fla_key_head_dim = 128
+fla_value_head_dim = 128
+fla_initial_state_scale = 0.2
+fla_decay_min = 0.01
+fla_decay_max = 0.1
+fla_beta_min = 0.1
+fla_beta_max = 0.9
+fla_normalization_epsilon = 1e-06
+fla_rms_denominator_floor = 1e-12
+fla_dispatch = "Direct registry.get_active must return None; FlashQLA availability false, Ascend availability/IS_NPU false, IS_NVIDIA false, no FLA_* environment keys. Record registry source hash, flags and selected original Triton path. No monkeypatch or backend override."
