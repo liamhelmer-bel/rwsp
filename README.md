@@ -8,6 +8,8 @@ train a "weight surgeon" model on rented GPUs if it does.
 **Status (2026-11-08): design reviewed; frozen split preflight implemented. No model experiment
 or training run has been performed.** Source-reported results remain distinct from local results.
 See the [review and recommended changes](docs/superpowers/specs/2026-11-08-rwsp-review.md).
+The [phase plan](docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md) defines the fresh-agent
+build and Claude auto review loop, deliverables and evidence gates for each phase.
 
 ## Read first
 
