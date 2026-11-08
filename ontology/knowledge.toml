@@ -99,8 +99,9 @@ recorded = "2026-11-08"
 detail = "The transcript local 27B 24-26 GB and 45-65 minute figures lack primary supporting measurements. Source Exp1 timings concern a different editor. Phase 0 doctor collected operational counters and a tiny unscored completion only; it does not measure long-context token rate, peak memory or training feasibility. These figures are not an execution prerequisite."
 sources = ["docs/sources/gemini-wsp-conversation.md", "docs/phase0/source-audit.md", "https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp1_which_game/README.md"]
 
-# ---------------------------------------------------------------- review findings (by inspection)
 classification = "unverified_not_required"
+
+# ---------------------------------------------------------------- review findings (by inspection)
 
 [[nodes]]
 id = "finding-kl-batchmean-20261108"

@@ -117,14 +117,20 @@ def bounded_probe(base_url: str, timeout: float, smoke: bool, model: str | None)
     settings = json.dumps(dict(base_url=base_url, timeout=timeout, smoke=smoke, model=model))
     try:
         process = subprocess.run(
-            [sys.executable, "-m", "rwsp.doctor"], input=settings,
+            [sys.executable, "-I", str(Path(__file__).resolve())], input=settings,
             capture_output=True, text=True, timeout=timeout, check=False,
         )
     except subprocess.TimeoutExpired:
         return {"status": "error", "error": "endpoint probe exceeded total wall-clock deadline"}
     if process.returncode:
         return {"status": "error", "error": "endpoint probe worker failed"}
-    return json.loads(process.stdout)
+    try:
+        result = json.loads(process.stdout)
+    except (ValueError, RecursionError):
+        return {"status": "error", "error": "endpoint probe worker returned malformed output"}
+    if not isinstance(result, dict) or result.get("status") not in ("ok", "error"):
+        return {"status": "error", "error": "endpoint probe worker returned invalid result status"}
+    return result
 
 
 def resource_snapshot(disk_path: Path) -> dict:

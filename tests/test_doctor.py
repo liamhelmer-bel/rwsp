@@ -1,6 +1,6 @@
 """Exercise doctor against an actual loopback server, including failure boundaries."""
 
-from contextlib import contextmanager
+from contextlib import chdir, contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -13,7 +13,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from rwsp.doctor import MAX_RESPONSE_BYTES, doctor, local_base_url, resource_snapshot
+from rwsp.doctor import MAX_RESPONSE_BYTES, bounded_probe, doctor, local_base_url, resource_snapshot
 
 
 @contextmanager
@@ -123,6 +123,35 @@ class DoctorTests(unittest.TestCase):
                 self.assertLess(time.monotonic() - start, 1.5)
                 self.assertEqual(report["status"], "error")
                 self.assertIn("deadline", report["endpoint"]["error"])
+
+    def test_worker_output_failures_are_clean(self):
+        for output in ("private malformed output", "[", "[]", "null", "{}",
+                       '{"status":"private status"}', '{"status":[]}'):
+            with self.subTest(output=output), patch("rwsp.doctor.subprocess.run") as worker:
+                worker.return_value = subprocess.CompletedProcess([], 0, output, "private stderr")
+                report = bounded_probe("http://127.0.0.1/v1", 3, False, None)
+                self.assertEqual(report["status"], "error")
+                self.assertIn("worker returned", report["error"])
+                self.assertNotIn("private", json.dumps(report))
+        with patch("rwsp.doctor.subprocess.run") as worker:
+            worker.return_value = subprocess.CompletedProcess([], 1, "private stdout", "private stderr")
+            self.assertEqual(bounded_probe("http://127.0.0.1/v1", 3, False, None),
+                             {"status": "error", "error": "endpoint probe worker failed"})
+
+    def test_worker_ignores_caller_directory_and_pythonpath(self):
+        with tempfile.TemporaryDirectory() as folder, endpoint() as (url, _):
+            root = Path(folder)
+            marker = root / "injected"
+            injection = f"from pathlib import Path; Path({str(marker)!r}).touch()"
+            (root / "sitecustomize.py").write_text(injection)
+            (root / "rwsp").mkdir()
+            (root / "rwsp" / "__init__.py").write_text("")
+            (root / "rwsp" / "doctor.py").write_text(injection)
+            with chdir(root), patch.dict(os.environ, {"PYTHONPATH": str(root)}):
+                report = doctor(url, 3, False, None, root)
+            self.assertEqual(report["status"], "ok")
+            self.assertEqual(report["endpoint"]["models"], ["test-model"])
+            self.assertFalse(marker.exists())
 
     def test_refused_connection(self):
         with endpoint() as (url, _):

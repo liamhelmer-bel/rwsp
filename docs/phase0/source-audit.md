@@ -99,12 +99,31 @@ Claude review and any required fixes precede Phase 0 closure.
 
 ## Validation handoff
 
-`python3 -m unittest discover -s tests`: 26 tests pass, including discovery, real HTTP
+`python3 -m unittest discover -s tests`: 28 tests pass, including discovery, real HTTP
 failure/malformed/oversized/redirect responses, refused connections, proxy bypass, trickle/slow
 wall-clock deadlines, bounded smoke shape, missing resources, CLI exit codes and compatibility
 with split freeze/verify. `python3 -m ontology.validate`: 43 typed nodes and 51 edges valid.
-`git diff --check` passes. `ripwire rwsp --quality-delta` exits 0 with no gating regressions;
-its new-symbol flags identify the urllib redirect callback's standard seven-argument signature
-and dynamic dispatch as dead code. That callback is required and exercised by the redirect test.
+`git diff --check` passes. Post-R1 `ripwire rwsp --quality-delta` exits 0 against
+`e92dcea` with zero regressions and zero new-symbol findings. The earlier full implementation
+check flagged the urllib redirect callback's required seven-argument signature and dynamic
+dispatch; the redirect test exercises that callback.
 Source snapshots are intentionally excluded from the scoped implementation quality check.
 The independent reviewer owns final acceptance; these checks do not establish a scientific result.
+
+The pre-R1 dirty review candidate repeated the same bounded unscored smoke at `2026-11-08T06:53:50.790313+00:00`
+and returned `ok`. Both observations are retained separately. The manifest pins exact
+implementation bytes for this second snapshot; the first predates refactoring and has no
+contemporaneously captured code hash. Its baseline commit is an ancestor, not the doctor code.
+
+
+Post-R1 robustness fixes reject malformed worker JSON/result status without echoing worker output,
+and run the standalone worker with Python isolated mode, independent of caller directory and
+PYTHONPATH. Regression tests cover malformed zero-exit workers and injected module/sitecustomize
+files in a different caller directory. The total wall deadline still includes process startup;
+no startup allowance was added because it would weaken the stated bound. A 0.1-second budget may
+legitimately time out. Requiring classification in the general ontology validator is deferred:
+all current Claims are classified, and this fix keeps the validator schema outside Phase 0 scope.
+
+A separate post-R1 operational smoke at `2026-11-08T06:57:57.452296+00:00` returned `ok`;
+`doctor-r2.json` and its exact code hashes are recorded separately from both earlier observations.
+The model and service configuration were unchanged; this remains unscored operational evidence.

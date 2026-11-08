@@ -1,6 +1,11 @@
 {
   "artifacts": [
     {
+      "path": "artifacts/phase0/doctor-review-candidate.json",
+      "sha256": "ea09e9941c9090a91203aad6789f5b7c2a0a1ce3a16af74aa39b2c3a784139fe",
+      "size_bytes": 1070
+    },
+    {
       "path": "artifacts/phase0/doctor.json",
       "sha256": "8e92819e1cf38d102c2ef9fa7ff7426945841d96606b29dc5206a53795149e56",
       "size_bytes": 1070
@@ -124,10 +129,30 @@
       "path": "artifacts/phase0/upstream/exp8_math/runs/p50c/edit/manifest.json",
       "sha256": "83185c1db46e3dafb34af645f8c5ce033c09cc99d4512b9e1b8e3aba9d269225",
       "size_bytes": 1326
+    },
+    {
+      "path": "artifacts/phase0/tests-r2.txt",
+      "sha256": "460b7326309bb8926fc800d5e87ae2291ca0b3167220047fd571950a8affaf2d",
+      "size_bytes": 127
+    },
+    {
+      "path": "artifacts/phase0/ontology-validation-r2.txt",
+      "sha256": "01f74efad0e657aa6975c1f4456b734ccafc7ef571f805ca14328f4eaeb7239d",
+      "size_bytes": 41
+    },
+    {
+      "path": "artifacts/phase0/quality-delta-r2.txt",
+      "sha256": "cb40d207373c69cd9b87f6f3f108fd23d3b85dbea326f23e18c541f8ae10e6b9",
+      "size_bytes": 3303
+    },
+    {
+      "path": "artifacts/phase0/doctor-r2.json",
+      "sha256": "5589fa8f127d6af8d2e611b3bec59df6c0193aa08a0bad7379a88babcc8400c0",
+      "size_bytes": 1070
     }
   ],
   "code_base_commit": "6aa37cf8a6a030fa4a8d3e10320046b3e0a3f8a8",
-  "code_state": "Pre-review phase0 working tree; final reviewed code commit is recorded by the controller review record.",
+  "code_state": "Post-R1 robustness review candidate, dirty relative to e92dcea. implementation_files pins current bytes; each historical observation retains its own provenance. Controller records final reviewed commit.",
   "config_caveat": "No .env/profile or token file read. Service and wrapper byte hashes plus observed process flags pin partial configuration; hidden profile values and conversion provenance remain unknown.",
   "data": [
     {
@@ -173,7 +198,7 @@
   "implementation_files": [
     {
       "path": "rwsp/doctor.py",
-      "sha256": "a36940287341a513649019c2e208ab0daf8baec3e21b7f8691f8ae77a292acf6"
+      "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427"
     },
     {
       "path": "rwsp/__main__.py",
@@ -181,7 +206,7 @@
     },
     {
       "path": "tests/test_doctor.py",
-      "sha256": "64e88a5c55d340491fb88f8ee06c758cf001fca532f1551accff17cd3acaee9f"
+      "sha256": "b0854281eeb2d37048ef01d52d3792cc5035e643a8d5b86b429d1556b5185d62"
     }
   ],
   "local_configuration_identity": [
@@ -230,6 +255,48 @@
       "role": "local_editor_claimed_upstream"
     }
   ],
+  "observations": [
+    {
+      "artifact": "artifacts/phase0/doctor.json",
+      "code_state": "Dirty initial doctor implementation before final refactoring; contemporaneous source hash was not captured. Baseline commit does not contain this implementation."
+    },
+    {
+      "artifact": "artifacts/phase0/doctor-review-candidate.json",
+      "code_files": [
+        {
+          "path": "rwsp/doctor.py",
+          "sha256": "a36940287341a513649019c2e208ab0daf8baec3e21b7f8691f8ae77a292acf6"
+        },
+        {
+          "path": "rwsp/__main__.py",
+          "sha256": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67"
+        },
+        {
+          "path": "tests/test_doctor.py",
+          "sha256": "64e88a5c55d340491fb88f8ee06c758cf001fca532f1551accff17cd3acaee9f"
+        }
+      ],
+      "code_state": "Dirty pre-R1 review candidate; contemporaneous implementation bytes pinned by this observation code_files. Baseline commit is ancestor only."
+    },
+    {
+      "artifact": "artifacts/phase0/doctor-r2.json",
+      "code_files": [
+        {
+          "path": "rwsp/doctor.py",
+          "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427"
+        },
+        {
+          "path": "rwsp/__main__.py",
+          "sha256": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67"
+        },
+        {
+          "path": "tests/test_doctor.py",
+          "sha256": "b0854281eeb2d37048ef01d52d3792cc5035e643a8d5b86b429d1556b5185d62"
+        }
+      ],
+      "code_state": "Dirty post-R1 robustness candidate based on e92dcea; exact bytes pinned by this observation code_files."
+    }
+  ],
   "recorded_utc": "2026-11-08",
   "schema_version": 1,
   "scope": "Phase0 source/metadata audit and unscored operational preflight; no frozen experiment, measured Result or model download.",
@@ -247,7 +314,7 @@
   "validation": {
     "diff_check": "git diff --check passed",
     "ontology": "43 typed nodes, 51 edges valid",
-    "quality": "ripwire rwsp --quality-delta passed: zero gating regressions; standard-library redirect callback reported as new dead-code/7-parameter API (dynamic callback; exercised by redirect test)",
-    "unittest": "26 tests passed; python3 -m unittest discover -s tests"
+    "quality": "ripwire rwsp --quality-delta passed against e92dcea: zero regressions and zero new-symbol findings",
+    "unittest": "28 tests passed; python3 -m unittest discover -s tests (post-R1 artifacts suffixed -r2)"
   }
 }
