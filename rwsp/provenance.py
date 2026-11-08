@@ -25,14 +25,16 @@ def digest(path: Path) -> str:
     with path.open('rb') as stream: return hashlib.file_digest(stream,'sha256').hexdigest()
 
 
-def capture(paths: list[Path]) -> dict:
+def capture(paths: list[Path], *, lock_path: Path | None = None, venv_path: Path | None = None) -> dict:
     sources={}
     for path in paths:
         relative=path.resolve().relative_to(ROOT)
         frozen=subprocess.check_output(['git','show',f'HEAD:{relative}'],cwd=ROOT)
         if frozen!=path.read_bytes(): raise ValueError(f'uncommitted executable input: {relative}')
         sources[str(relative)]=hashlib.sha256(frozen).hexdigest()
-    lock=tomllib.loads((ROOT/'uv.lock').read_text())
+    lock_path=lock_path or ROOT/'uv.lock'
+    venv_path=venv_path or ROOT/'.venv'
+    lock=tomllib.loads(lock_path.read_text())
     normalize=lambda name:re.sub(r'[-_.]+','-',name).lower()
     versions={normalize(dist.metadata['Name']):dist.version for dist in distributions()}
     # Installer-only extras never participate in inference, rendering or grading.
@@ -44,9 +46,10 @@ def capture(paths: list[Path]) -> dict:
     required={'torch','transformers','tokenizers','safetensors','numpy','math-verify','jinja2',
               'sympy','latex2sympy2-extended','antlr4-python3-runtime','huggingface-hub'}
     if not required<=versions.keys(): raise ValueError('required locked runtime package missing')
-    if Path(sys.prefix).resolve()!=(ROOT/'.venv').resolve(): raise ValueError('runtime must use project .venv')
+    if Path(sys.prefix).resolve()!=venv_path.resolve(): raise ValueError('runtime must use project .venv')
     return {'code_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-            'source_sha256':sources,'installed_versions':versions,'python':sys.version,'executable':sys.executable}
+            'source_sha256':sources,'installed_versions':versions,'python':sys.version,'executable':sys.executable,
+            'runtime_lock':str(lock_path.relative_to(ROOT)),'runtime_venv':str(venv_path.relative_to(ROOT))}
 
 
 def verify_target_directory(manifest_path: Path) -> None:

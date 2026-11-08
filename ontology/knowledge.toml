@@ -875,3 +875,47 @@ object = "exp-phase1-target-throughput"
 subject = "result-phase1-target-throughput-20261108"
 predicate = "derived_from"
 object = "run-20261108-phase1-target-throughput"
+
+[[nodes]]
+id = "artifact-phase1-rocm-environment-20261108"
+type = "Artifact"
+label = "Separate pinned ROCm environment installed without device initialization"
+evidence = "operational_observation"
+recorded = "2026-11-08"
+detail = "Official AMD CPython 3.11 torch 2.10.0 ROCm7.2.4 and triton3.6 wheels downloaded, SHA-256 pinned, isolated lock/environment installed; 38 distribution versions verified using metadata only. ldd found no missing library. No GPU runtime import/initialization, model load or forward was performed. Official wheel availability and FP16 host validation do not establish BF16 Qwen compatibility. CPU environment and lock remain preserved."
+sources = ["environments/rocm/pyproject.toml", "environments/rocm/uv.lock", "docs/phase1/rocm-wheels.json", "docs/phase1/rocm-install-manifest.json", "docs/phase1/rocm-preparation.md"]
+
+[[nodes]]
+id = "exp-phase1-rocm-operational"
+type = "Experiment"
+label = "Staged local ROCm BF16 target operational probe"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "One frozen generic-only feasibility attempt: tiny BF16 matmul, target CPU/GPU bit roundtrip, finite logits and up to eight greedy tokens. Dedicated transient systemd service with render/video groups, 16-GiB host memory cap/no swap, 8-GiB torch allocator cap and 600-second deadline. Requires committed protocol and explicit controller GO. No benchmark, answer key or score."
+sources = ["experiments/20261108-rocm-operational/protocol.toml", "docs/phase1/rocm-preparation.md"]
+
+[[nodes]]
+id = "exp-phase1-rocm-throughput"
+type = "Experiment"
+label = "Conditional local ROCm forced-length throughput calibration"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "Prepared conditional second protocol only: generic thinking prompt and 2048 forced tokens under the same memory/deadline limits. Requires passed frozen smoke with identical relevant source/environment/target hashes and a separate controller GO. EOS suppression prevents a quality interpretation. No model run or score has occurred."
+sources = ["experiments/20261108-rocm-throughput/protocol.toml", "docs/phase1/rocm-preparation.md"]
+
+[[edges]]
+subject = "exp-phase1-rocm-operational"
+predicate = "part_of"
+object = "phase-1-replicate"
+
+[[edges]]
+subject = "exp-phase1-rocm-throughput"
+predicate = "part_of"
+object = "phase-1-replicate"
+
+[[edges]]
+subject = "exp-phase1-rocm-throughput"
+predicate = "depends_on"
+object = "exp-phase1-rocm-operational"
