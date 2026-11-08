@@ -45,11 +45,11 @@ Result = ["measured_local", "measured_rented_gpu", "replicated_local"]
 [[nodes]]
 id = "paper-sparks-wsp"
 type = "Paper"
-label = "Sparks of Weight-Space Programming (as described by the transcript)"
-evidence = "source_claim_unverified"
+label = "Sparks of Weight-Space Programming (authors' research post)"
+evidence = "source_claim_verified"
 recorded = "2026-11-08"
-detail = "The Gemini transcript attributes this paper to Takehi, Teoh, Zhang and Khattab (MIT CSAIL) and says it used a proprietary model named gpt-6-astra. We have not read the paper. Phase 0 must locate it and check every claim below against the text. Do not cite its numbers as established."
-sources = ["docs/sources/gemini-wsp-conversation.md"]
+detail = "Located and read the authors' research post and released repository README on 2026-11-08. Source existence, authorship and reported experimental setup verified; this is a blog post, not evidence of peer review or independent replication. Source-reported results must remain separate from measured local results."
+sources = ["https://rikiyat.github.io/blog/weight-space-programming/", "docs/superpowers/specs/2026-11-08-rwsp-review.md"]
 
 [[nodes]]
 id = "repo-lm-understand-logs-20261108"
@@ -72,11 +72,11 @@ sources = ["docs/sources/gemini-wsp-conversation.md"]
 [[nodes]]
 id = "claim-qwen35-08b-math-edit"
 type = "Claim"
-label = "Editing 2 tensors of a 0.8B model raised MATH-500 from 7.9% to 48.1%"
-evidence = "source_claim_unverified"
+label = "Source reports a two-matrix edit improving MATH-500 from 7.9% to 48.1%"
+evidence = "source_claim_verified"
 recorded = "2026-11-08"
-detail = "Transcript: a frontier model, given a Python sandbox and up to 50 passes, patched about 131,000 parameters (0.016%) of Qwen3.5-0.8B. A jump this large from a 7.9% baseline may indicate a fixed degenerate-output defect rather than added capability; the phase 2 verifier gate asks whether the paper's own patch reproduces the delta on held-out problems."
-sources = ["docs/sources/gemini-wsp-conversation.md"]
+detail = "Verified as a reported claim in the Experiment 8 README, not reproduced locally. The sampled evaluation differs from our proposed greedy protocol. Selected columns in two MLP matrices change; this is not equivalent to rewriting every entry of both matrices. See the review for replication requirements."
+sources = ["https://github.com/RikiyaT/lm_understand-logs/blob/main/exp8_math/README.md", "docs/superpowers/specs/2026-11-08-rwsp-review.md"]
 
 [[nodes]]
 id = "claim-model-names"
@@ -384,6 +384,66 @@ detail = "Run the exact run spec, container, runner and ingestion path against l
 sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
 
 # ---------------------------------------------------------------- edges
+
+[[nodes]]
+id = "finding-adaptive-selection-20261108"
+type = "Finding"
+label = "Repeated held-out feedback can become training data indirectly"
+evidence = "design_review_finding"
+recorded = "2026-11-08"
+detail = "Disjoint files alone do not prevent overfitting when patches are repeatedly selected on held-out scores. Recommend preregistered checkpoint selection, no held-out feedback to surgeon prompts or rewards, and final evaluation once after freezing the chosen comparison. No experiment performed."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-review.md"]
+
+[[nodes]]
+id = "finding-replication-protocol-20261108"
+type = "Finding"
+label = "Original replication gate names the wrong experiment and decoding regime"
+evidence = "design_review_finding"
+recorded = "2026-11-08"
+detail = "Math editing is Experiment 8; Experiment 3 is language identification. The released math protocol samples completions, so a greedy-only evaluation must not be treated as exact reproduction of its reported score. A frozen protocol revision is needed before running the replication gate."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-review.md", "https://github.com/RikiyaT/lm_understand-logs/blob/main/exp8_math/README.md"]
+
+[[nodes]]
+id = "finding-os-isolation-20261108"
+type = "Finding"
+label = "A same-user subprocess does not isolate generated code from the host"
+evidence = "design_review_finding"
+recorded = "2026-11-08"
+detail = "The planned subprocess needs an OS boundary and explicit mount, credential, network and resource restrictions. It must refuse execution if the boundary is unavailable. Evaluator ingress must accept validated tensor data, never agent pickle. No sandbox has been implemented or exercised."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-review.md"]
+
+[[nodes]]
+id = "obs-local-qwen-server-20261108"
+type = "Artifact"
+label = "Existing local Qwen alias responds on port 8000"
+evidence = "operational_observation"
+recorded = "2026-11-08"
+detail = "Observed /v1/models response advertising qwen3.8-27b-rocmfpx, 27,320,697,856 parameters and 262,144 context. Process uses a ROCmFP4 GGUF with MTP draft. About 41 GiB RAM available. The earlier no-llama-server snapshot is contradicted by the current process. Alias and server metadata do not authenticate upstream model identity or establish usable long-context performance. User permits stopping this instance for local model/training work. Service left running during review."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-review.md"]
+
+[[nodes]]
+id = "decision-split-preflight-20261108"
+type = "Decision"
+label = "Begin implementation with trusted split-manifest preparation"
+evidence = "design_decision"
+recorded = "2026-11-08"
+detail = "Implement stdlib-only freeze/verify CLI in rwsp/ before model dependencies. Detect normalized exact input and ID overlap, bind raw file bytes, sizes and counts, and refuse overwrites. This neither proves family-level disjointness nor replaces protocol commits and OS data isolation. No model run or training result claimed."
+sources = ["rwsp/splits.py", "tests/test_splits.py", "docs/superpowers/specs/2026-11-08-rwsp-review.md"]
+
+[[edges]]
+subject = "finding-replication-protocol-20261108"
+predicate = "gates"
+object = "exp-replicate-sandbox-edit"
+
+[[edges]]
+subject = "finding-adaptive-selection-20261108"
+predicate = "constrained_by"
+object = "constraint-verifier-isolation"
+
+[[edges]]
+subject = "obs-local-qwen-server-20261108"
+predicate = "refutes"
+object = "hw-strix-halo-20261108"
 
 [[edges]]
 subject = "claim-local-minatar-3of4"

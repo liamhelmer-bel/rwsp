@@ -5,8 +5,9 @@ weights, writes an analytic patch (no gradient descent), and an isolated verifie
 The project goal is to learn whether this beats ordinary fine-tuning, and to be ready to
 train a "weight surgeon" model on rented GPUs if it does.
 
-**Status (2026-11-08): design and ontology only. No experiment code has been written or run.**
-Everything the idea rests on came from a Gemini conversation and is unverified until phase 0.
+**Status (2026-11-08): design reviewed; frozen split preflight implemented. No model experiment
+or training run has been performed.** Source-reported results remain distinct from local results.
+See the [review and recommended changes](docs/superpowers/specs/2026-11-08-rwsp-review.md).
 
 ## Read first
 
@@ -34,3 +35,23 @@ Tasks are tracked with Beads: `bd ready`, `bd show <id>`.
 python3 -m ontology.validate
 python3 -m unittest discover -s tests
 ```
+
+## Freeze evaluation splits
+
+Prepare reward, held-out and final JSONL files under untracked `data/`. Each line has exactly
+three nonempty string fields: `id`, `input`, `answer`. Use dataset-qualified stable IDs.
+The trusted preparation process can freeze their byte hashes and check disjointness:
+
+```bash
+uv run python -m rwsp freeze-splits --reward data/reward.jsonl \
+  --held-out data/held-out.jsonl --final data/final.jsonl \
+  --manifest experiments/<experiment-id>/splits.json
+uv run python -m rwsp verify-splits --reward data/reward.jsonl \
+  --held-out data/held-out.jsonl --final data/final.jsonl \
+  --manifest experiments/<experiment-id>/splits.json
+```
+
+Create the experiment directory first, then commit the manifest with the frozen protocol before
+training. Creation refuses overwrite; verification detects changes. Exact input overlap is
+checked after Unicode/line-ending/outer-whitespace normalization. Related problem families and
+paraphrases still need dataset-level grouping. Keep final data inaccessible to the surgeon.

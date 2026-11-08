@@ -62,6 +62,17 @@ Rules that outlive any one entry
 
 Dated entries (newest first)
 
+2026-11-08  Source review and first implementation.
+  Read the authors' research post and released READMEs. The reported math edit
+  is Experiment 8 and uses sampled decoding; our proposed greedy evaluation
+  needs a separate protocol. Source-reported claims are not local results.
+  New review findings cover adaptive held-out selection and OS isolation.
+  The local Qwen alias already responds on port 8000 with 262K context metadata,
+  contradicting the earlier no-server observation. No long-context performance
+  test or training run was performed. Started the trusted split-manifest CLI;
+  see docs/superpowers/specs/2026-11-08-rwsp-review.md for limitations and
+  recommended protocol revisions. Original experiment gates remain unpassed.
+
 2026-11-08  Project start.
   Source: a Gemini conversation (docs/sources/gemini-wsp-conversation.md)
   describing weight-space programming, a recursive orchestrator and an SFT +

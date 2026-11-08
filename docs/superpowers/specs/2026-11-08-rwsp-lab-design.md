@@ -1,7 +1,9 @@
 # RWSP Lab — design
 
 Status: approved in scope by the user on 2026-11-07 ("option B, get to the point where we can
-rent GPUs for training"). Implementation has not started. Source of the idea:
+rent GPUs for training"). Split-manifest preflight implemented; no model experiments run.
+Read the [subsequent review](2026-11-08-rwsp-review.md) for source corrections, current hardware
+observations and recommended protocol changes before using the original gates below. Source of the idea:
 `docs/sources/gemini-wsp-conversation.md` (a Gemini conversation; its facts are **unverified**
 until an ontology node says otherwise).
 
