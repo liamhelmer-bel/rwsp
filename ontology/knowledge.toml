@@ -966,10 +966,10 @@ sources = ["docs/phase1/rocm-resumption-r2.json"]
 id = "exp-phase1-rocm-operational-r2"
 type = "Experiment"
 label = "New staged ROCm BF16 probe after authorized memory recovery"
-evidence = "planned"
+evidence = "measured_local"
 recorded = "2026-11-08"
-status = "planned"
-detail = "New one-attempt experiment following recorded memory-preflight failure and user-authorized contention removal. Same reviewed executable, BF16 backend, generic prompt and resource limits as the original; fresh output path. Tiny matmul, CPU/GPU bit roundtrip, finite logits and at most eight tokens. Requires committed protocol and explicit controller GO. No execution or score yet; original failed protocol/result preserved."
+status = "complete"
+detail = "One authorized attempt at f7a640a consumed: resource floors passed, then worker emitted malformed JSON with LLVM IO failure: File too large, exit1 in5.026743411seconds. Child progress/device gates unavailable. Configured1MiB file cap is a plausible operational cause, not proven file attribution or BF16 incompatibility. Cleanup confirmed inactive. Original protocol unchanged."
 sources = ["experiments/20261108-rocm-operational-r2/protocol.toml", "docs/phase1/rocm-resumption-r2.md"]
 
 [[nodes]]
@@ -978,8 +978,8 @@ type = "Experiment"
 label = "New conditional ROCm forced-length calibration"
 evidence = "planned"
 recorded = "2026-11-08"
-status = "planned"
-detail = "Prepared new conditional 2048-token generic calibration with original backend, dtype, resource bounds and EOS suppression. Requires passed r2 smoke with matching exact relevant code/environment/target and frozen protocol hashes, recorded evidence and separate controller GO. No runtime or score yet. Original abandoned calibration remains unchanged."
+status = "abandoned"
+detail = "Abandoned without execution: R2 smoke failed with LLVM File too large and malformed child JSON. Its single attempt is consumed. No throughput or quality score; immutable conditional protocol retained. Further attempts require a new committed Experiment and controller GO."
 sources = ["experiments/20261108-rocm-throughput-r2/protocol.toml", "docs/phase1/rocm-resumption-r2.md"]
 
 [[edges]]
@@ -1011,3 +1011,36 @@ object = "exp-phase1-rocm-operational-r2"
 subject = "exp-phase1-rocm-operational-r2"
 predicate = "derived_from"
 object = "artifact-phase1-rocm-memory-recovered-20261108"
+
+[[nodes]]
+id = "run-20261108-phase1-rocm-operational-r2"
+type = "Run"
+label = "One R2 ROCm attempt with LLVM output failure"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "One frozen f7a640a attempt, resource preflight passed, wall5.026743411seconds, exit1. No valid child JSON or partial device gates. Exact historical source, environment and raw hashes recorded. Service cleanup confirmed inactive."
+sources = ["docs/phase1/rocm-operational-r2-manifest.json", "artifacts/phase1/rocm-operational-r2/summary.json"]
+
+[[nodes]]
+id = "result-phase1-rocm-operational-r2-20261108"
+type = "Result"
+label = "R2 smoke failed with LLVM File too large"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "Worker emitted malformed JSON; stderr LLVM ERROR: IO failure on output stream: File too large. A1MiB child file cap may restrict compiler/cache output; failing file unknown. No BF16 support conclusion. Child runtime, last gate, tensor roundtrip, logits, token counts and allocator peaks unavailable. Stop returncode5 followed by confirmed inactive state. Throughput-r2 abandoned unrun."
+sources = ["docs/phase1/rocm-operational-r2-manifest.json", "experiments/20261108-rocm-operational-r2/REPORT.md"]
+
+[[edges]]
+subject = "run-20261108-phase1-rocm-operational-r2"
+predicate = "part_of"
+object = "exp-phase1-rocm-operational-r2"
+
+[[edges]]
+subject = "result-phase1-rocm-operational-r2-20261108"
+predicate = "derived_from"
+object = "run-20261108-phase1-rocm-operational-r2"
+
+[[edges]]
+subject = "result-phase1-rocm-operational-r2-20261108"
+predicate = "derived_from"
+object = "exp-phase1-rocm-operational-r2"
