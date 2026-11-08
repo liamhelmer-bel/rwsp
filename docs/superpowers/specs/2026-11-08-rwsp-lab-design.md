@@ -2,8 +2,11 @@
 
 Status: approved in scope by the user on 2026-11-07 ("option B, get to the point where we can
 rent GPUs for training"). Split-manifest preflight implemented; no model experiments run.
-Read the [subsequent review](2026-11-08-rwsp-review.md) for source corrections, current hardware
-observations and recommended protocol changes before using the original gates below. Source of the idea:
+The [phase plan](2026-11-08-rwsp-phase-plan.md) is the current execution authority and supersedes
+this document's original phase gates and candidate-model assumptions. The
+[Phase 0 source audit](../../phase0/source-audit.md) records immutable source/model pins and
+operational evidence. Read the [subsequent review](2026-11-08-rwsp-review.md) for rationale.
+Historical claims below are retained only where labelled as such. Source of the idea:
 `docs/sources/gemini-wsp-conversation.md` (a Gemini conversation; its facts are **unverified**
 until an ontology node says otherwise).
 
@@ -31,10 +34,11 @@ The three ideas bundled in the source are very different in difficulty:
 | B | Train a "weight surgeon" with SFT + GRPO | Feasible with a small model; 27B needs rented GPUs |
 | C | Recursive self-modifying orchestrator, weight tokenizer, memory tiers | Research-grade; out of scope |
 
-Verified so far (2026-11-08): the cited repo `RikiyaT/lm_understand-logs` exists (about 1.1k
-stars, last push 2026-10-29). Not verified: the paper's numbers, every model name and version in
-the transcript, and every timing. They are recorded as `Claim` nodes with evidence
-`source_claim_unverified`.
+Phase 0 classified all four original Claim nodes against primary sources; see the
+[audit](../../phase0/source-audit.md). The release is pinned to
+`4d09ba6d6a7e891dd8063974dfe81b3d78e3494f`. The reported math edit is Experiment 8,
+not Experiment 3; identification uses custom grid games, not MinAtar. Source-reported numbers
+are verified as reports, not independently reproduced. Deferred model candidates remain unknown.
 
 Defects found by reading the source's training plan (all recorded as `Finding` nodes,
 evidence `design_review_finding`, i.e. by inspection, not execution):
@@ -63,18 +67,27 @@ evidence `design_review_finding`, i.e. by inspection, not execution):
 
 ## 3. Constraints
 
-- Local machine (observed 2026-11-08): Ryzen AI Max+ 395 / Radeon 8060S, 124 GiB unified memory
-  of which about 40 GiB was free (other work was using ~84 GiB), 200 GB free disk, ROCm tooling,
-  no NVIDIA GPU, `ollama` with only an embedding model installed, no `llama-server`.
-- Local = ROCm, rented = CUDA, so code must be device-agnostic and dependency-pinned.
-- Training a 27B model locally is not realistic. Local orchestrator candidates are MoE models with
-  about 3B active parameters; targets are 0.8B or smaller.
+- The original early snapshot reporting no server is superseded by the dated Phase 0 audit:
+  an existing ROCmFP4 Qwen alias responds to discovery and a tiny unscored completion. Memory
+  remains shared and volatile; recheck before loading anything. Context metadata is not throughput.
+- Local = ROCm or CPU, rented = CUDA; select and pin a compatible backend for each protocol.
+- Current quantized inference does not prove training feasibility. Tiny target CPU/ROCm operational
+  checks belong in Phase 1 before heavier runs; a new MoE and 27B training are not prerequisites.
 - Renting GPUs is an outward-facing spend. It always needs explicit human approval per rental.
 - The surgeon must never have write access to its verifier or held-out data.
 
 ## 4. Architecture
 
-Planned package `src/rwsp/` (created as each phase needs it, not before):
+The human frontend accepts human-language instructions and presents understandable reports and
+approval choices. This layer is separate from communication among LLMs: the user explicitly
+permits weights, typed tensors and other efficient mechanisms instead of prose. Patch/verifier
+interfaces validate typed artifacts regardless of transport; orchestration messages can refer to
+those artifacts. Start with text as a measured baseline, then compare alternative communication
+paths with complete encode/decode/transfer/compute accounting and unchanged data isolation.
+Cross-model hidden-state compatibility must be demonstrated, not assumed. This requirement does
+not defer all weight-space communication to Phase 5 and does not add a frontend build to Phase 0.
+
+Package `rwsp/` (the implemented stdlib CLI uses this root layout) (created as each phase needs it, not before):
 
 | Component | Purpose | Depends on |
 |---|---|---|
@@ -84,7 +97,7 @@ Planned package `src/rwsp/` (created as each phase needs it, not before):
 | `sandbox` | Run a candidate `apply_weight_patch(model)` in an isolated subprocess | targets |
 | `verifier` | Score a patch: task delta on held-out splits, per-token anchor KL, sparsity metrics | sandbox |
 | `registry` | "Weight git": content-addressed safetensors deltas, lineage, revert | targets |
-| `orchestrator` | Prober / surgeon / verifier / meta roles over an OpenAI-compatible local endpoint | all above |
+| `orchestrator` | Bounded roles with transport-neutral messages and artifact references; local text endpoint is the initial baseline | all above |
 | `training` | Trajectory dataset builder, reward adapter (same code as `verifier`), SFT/GRPO entry points | verifier |
 | `remote` | Provider-agnostic SSH runner: push spec + code, run in container, pull artifacts | training |
 
@@ -103,23 +116,23 @@ untracked; git is not a dataset backup.
 Each phase has a go/no-go gate. If a gate fails, stop and record why in the ontology before
 deciding what next.
 
-0. **Verify and prepare.** Read the paper and repo; check each `Claim` against it; free memory;
-   build a ROCm `llama.cpp` (or use ollama) and serve a local MoE with a 64–128K context.
-   *Gate:* claims classified (verified / contradicted / unverifiable); a local model answers a
-   128K-token prompt.
-1. **Replicate.** Run the repo's exp1 (which game, raw weights) and a small exp3-style sandbox
-   edit on the 0.8B target with a local agent. *Gate:* at least one result reproduced within
-   stated noise, or a documented reason the gap is too large.
-2. **Environment.** `targets`, `pathologies`, `telemetry`, `sandbox`, `verifier`, `registry` with
-   tests. *Gate:* the verifier reproduces the paper's reported delta from the paper's own patch,
-   and rejects deliberately bad patches (NaN, no-op, KL blow-up, forbidden process access).
-3. **Prompted orchestrator vs baseline.** Role loop with no training, compared with plain LoRA on
-   the same tasks, equal compute budget. *Gate:* WSP wins on cost or quality for at least one task
-   class; otherwise stop before spending on training.
-4. **Rental-ready.** See section 6. *Gate:* every checklist item passes on local hardware with a
-   tiny model, and a dry run prints the GPU-hours and USD it would use.
-5. **Deferred.** Weight tokenizer, context tiers, backbone self-edit. Revisit only on a clear
-   phase-3 win.
+The [phase plan](2026-11-08-rwsp-phase-plan.md) defines current detailed gates:
+
+0. **Source audit and operational preflight.** Classify Claims, pin essential sources/models/data,
+   test bounded stdlib doctor and record resources/endpoint evidence. No mandatory 128K prompt.
+1. **Frozen trusted replay and identification.** Distinct source-sampled and greedy protocols,
+   preregistered budgets/tolerances/stopping rules and frozen reference outputs. A failed gate or
+   material gap needs human direction before Phase 2. Public replay data is consumed evaluation.
+2. **Environment.** Validate against Phase 1 references; prove fail-closed OS isolation, trusted
+   tensor ingress, rejection of bad patches, fresh-process evaluation and rollback.
+3. **Bounded search versus controls.** Complete accounting and preregistered comparisons with
+   target-LoRA, random edits and decoding controls. Negative gate stops for human direction.
+4. **Rental readiness.** Reviewed tiny local surgeon-training pipeline and pinned, secret-safe
+   spec/estimate. Actual spend requires specific approval and provider-enforced billing expiry.
+5. **Deferred research.** Scope approval only after a clear Phase 3 win.
+
+These replace the original requirement to install a MoE and answer 128K tokens, the mistaken
+Exp3 math-edit gate, and the original ordering that postponed trusted replay until Phase 2.
 
 ## 6. Definition of "ready to rent GPUs"
 
@@ -130,7 +143,7 @@ deciding what next.
 3. **Provider-agnostic runner.** `rwsp remote` uses plain SSH + docker on any Linux host with an
    NVIDIA GPU; no provider SDK lock-in. It pushes spec and code, runs, pulls artifacts, and writes
    a manifest with hashes.
-4. **Cost guard.** Hard cap enforced on the remote host (self-terminating), a dry run showing
+4. **Cost guard.** Hard billing cap enforced by provider termination or external rental expiry, a dry run showing
    expected GPU-hours and USD, and a required human confirmation before any rental.
 5. **Secrets.** Tokens come from remote environment variables only; never in the repo, spec or logs.
 6. **Training bridge.** Trajectory JSONL with a versioned schema; reward function is the verifier
@@ -156,6 +169,6 @@ a conclusion. Task tracking uses Beads (`bd`), one issue per phase plus follow-u
 - ROCm support for the integrated GPU in PyTorch/vLLM may be rough; CPU fallbacks and small
   targets keep phases 1–3 unblocked.
 - Open: which GPU provider and what budget cap (needed only at phase 4; do not rent before then).
-- Open: which local MoE orchestrator model to serve (none installed yet); chosen in phase 0 after
-  checking model availability and licence.
-- Open: memory currently used by other processes (~84 GiB) limits context length until freed.
+- Existing local editor is operational; its byte identity is pinned but conversion provenance remains
+  unverified. No new MoE is required for the next identification diagnostic.
+- Shared memory and CPU/ROCm training feasibility must be rechecked under each frozen resource budget.

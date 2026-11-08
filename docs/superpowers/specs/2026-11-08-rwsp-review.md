@@ -69,8 +69,8 @@ its alias alone does not authenticate upstream identity, licence, revision or fi
    rented GPU bill running. A provider-neutral SSH runner needs an approved provider-specific
    teardown mechanism or an externally enforced rental expiry before calling its USD cap hard.
 
-These are recommended protocol revisions; no experiment gate has been claimed as passed.
-The original phase ordering remains pending protocol revision. In particular, the published-patch
+These recommendations are incorporated in the phase plan; no experiment gate has been claimed as passed.
+The subsequent [phase plan](2026-11-08-rwsp-phase-plan.md) supersedes the original ordering. In particular, the published-patch
 replay belongs in early replication, before investing in a trained surgeon.
 
 ## Observed local setup

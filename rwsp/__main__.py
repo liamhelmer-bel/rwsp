@@ -4,17 +4,33 @@ import argparse
 import json
 from pathlib import Path
 
+from .doctor import doctor
 from .splits import build_manifest, verify_manifest
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Freeze or verify disjoint evaluation splits")
-    parser.add_argument("command", choices=("freeze-splits", "verify-splits"))
-    parser.add_argument("--reward", type=Path, required=True)
-    parser.add_argument("--held-out", type=Path, required=True)
-    parser.add_argument("--final", type=Path, required=True)
-    parser.add_argument("--manifest", type=Path, required=True)
+    parser = argparse.ArgumentParser(description="RWSP trusted preparation and operational preflight")
+    commands = parser.add_subparsers(dest="command", required=True)
+    for command in ("freeze-splits", "verify-splits"):
+        split = commands.add_parser(command)
+        split.add_argument("--reward", type=Path, required=True)
+        split.add_argument("--held-out", type=Path, required=True)
+        split.add_argument("--final", type=Path, required=True)
+        split.add_argument("--manifest", type=Path, required=True)
+    preflight = commands.add_parser("doctor", help="read-only local resources and endpoint check")
+    preflight.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
+    preflight.add_argument("--timeout", type=float, default=10.0)
+    preflight.add_argument("--smoke", action="store_true", help="request one unscored 16-token completion")
+    preflight.add_argument("--model")
+    preflight.add_argument("--disk-path", type=Path, default=Path.cwd())
     args = parser.parse_args()
+    if args.command == "doctor":
+        try:
+            report = doctor(args.base_url, args.timeout, args.smoke, args.model, args.disk_path)
+        except ValueError as error:
+            parser.exit(2, f"rwsp: {error}\n")
+        print(json.dumps(report, sort_keys=True, indent=2))
+        return 0 if report["status"] == "ok" else 1
     paths = {"reward": args.reward, "held_out": args.held_out, "final": args.final}
     try:
         if args.command == "verify-splits":
