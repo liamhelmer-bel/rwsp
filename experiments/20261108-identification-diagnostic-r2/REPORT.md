@@ -27,12 +27,15 @@ The runner conservatively marked `server_cancellation_unverified` and stopped
 remaining items. The controller stopped `qwen38-rocmfpx.service`, verified
 `inactive/dead` with `MainPID=0`, then restored it. Final recovery evidence records
 `active/running`, `MainPID=674783`, and healthy discovery of the intended
-`qwen3.8-27b-rocmfpx` alias. Server journal cancellation does not replace that
+`qwen3.8-27b-rocmfpx` alias. A separate bounded restoration journal corroborates systemd start at 19:20:14 UTC
+and model loading/listening by 19:20:20 UTC under that PID. Server journal
+cancellation does not replace that
 preregistered controller recovery. No further generation was requested.
 
 The [tracked manifest](../../docs/phase1/identification-diagnostic-r2-manifest.json)
-hashes the raw summary, response records, wrapper, finalized recovery and two
-separate bounded journal artifacts. All 21 runtime source/input/environment pins
+hashes seven raw artifacts: summary, response records, wrapper, finalized recovery,
+two bounded attempt journal artifacts and the separate bounded restoration journal.
+The original six artifacts and finalized recovery record remain unchanged. All 21 runtime source/input/environment pins
 were checked against exact historical attempt git objects. The earlier metadata
 observation's source hashes separately match historical `c6e7e06`; parsing-only
 hardening did not alter its observation, selection or frozen protocol. Runtime

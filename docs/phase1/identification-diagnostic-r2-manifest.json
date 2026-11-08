@@ -31,6 +31,11 @@
       "path": "artifacts/phase1/identification-diagnostic-r2/server-attempt-journal.txt",
       "size_bytes": 28013,
       "sha256": "0155998a088c44285801fa8746f5d8188effed789db6ece379217a0e459267d5"
+    },
+    {
+      "path": "artifacts/phase1/identification-diagnostic-r2/server-restoration-journal.txt",
+      "size_bytes": 7706,
+      "sha256": "7e5761fa8ca37a9987924358158df07157b69e250c0e6b9bf664f9616f685d09"
     }
   ],
   "verified_sources": {
@@ -266,5 +271,6 @@
     ]
   },
   "attempt_accounting": "Single authorized attempt consumed negatively. Controller stopped primary service and verified inactive/dead MainPID=0 before restoring active/running primary alias. No rerun.",
-  "scope": "Different-editor extension diagnostic failed its bounded completion gate. No identification accuracy, source-editor replication, math quality or Phase2 consistency oracle established."
+  "scope": "Different-editor extension diagnostic failed its bounded completion gate. No identification accuracy, source-editor replication, math quality or Phase2 consistency oracle established.",
+  "restoration_corroboration": "Separate bounded server-restoration-journal.txt corroborates systemd start at 19:20:14 UTC and model loaded/listening by 19:20:20 UTC under MainPID 674783. Original six artifacts and finalized recovery record remain unchanged."
 }

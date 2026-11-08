@@ -239,10 +239,10 @@ id = "phase-1-replicate"
 type = "Phase"
 label = "Phase 1: frozen trusted replay and identification"
 evidence = "design_decision"
-status = "planned"
+status = "running"
 recorded = "2026-11-08"
-detail = "Freeze source-pinned adapters, separate sampled-replay/greedy protocols, split manifests, tolerances, budgets and stopping rules before scoring. Run raw-weight local-editor identification and trusted inspected Exp8 patch replay; subset is not full replication. Freeze per-problem reference output hashes for Phase 2. Public MATH-500 is consumed evaluation, never later reward/heldout/blind-final. Failed gate or material gap stops advancement pending human direction."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md", "docs/phase0/source-audit.md"]
+detail = "Implementation, tensor reconstruction integrity, bounded CPU/ROCm/FLA operational checks and negative local identification evidence independently reviewed. DOCUMENTED GAP: full sampled/greedy math replay and frozen per-problem Phase2 oracle remain missing; operational success is not a research pass. Phase remains running because protocol prerequisite rwsp-8sw is open. Human direction tracked in rwsp-8mu.10 is required before advancement. Public MATH-500 remains consumed evaluation, never future reward, selection or blind-final data; future task split hashes are not fabricated."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md", "docs/phase0/source-audit.md", "docs/phase1/REPORT.md"]
 
 [[nodes]]
 id = "phase-2-environment"

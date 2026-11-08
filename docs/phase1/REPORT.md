@@ -12,7 +12,8 @@ and the remaining three unattempted. The nonstreaming request returned no answer
 or usage; accuracy and charged token counts are unavailable, not zero. Total
 runner time was 931.052 seconds. The controller stopped the primary service,
 verified inactive/dead with MainPID zero, then restored it active/running with
-the intended alias. No retry ran. The [diagnostic report](../../experiments/20261108-identification-diagnostic-r2/REPORT.md)
+the intended alias. A separate bounded restoration journal corroborates systemd
+start and model loading/listening under the restored PID. No retry ran. The [diagnostic report](../../experiments/20261108-identification-diagnostic-r2/REPORT.md)
 and [manifest](identification-diagnostic-r2-manifest.json) retain exact evidence.
 
 Server logs show approximately 708.13 seconds of prefill for 104867 progress
@@ -75,7 +76,8 @@ cache in calibration; synchronized generation timing excludes these gates while
 full wall time includes them. The observed cache size is not a hard quota.
 
 The released math token volume is 105,811,164. Dividing it by the short FLA rate
-gives about 35 days; the maximum reference token allowance gives about 43.5 days.
+gives about 35 days; the maximum 131,072,000-token allowance at the FLA rate gives
+about 43.5 days.
 This is planning arithmetic with no batching, unknown long-context behavior and
 omitted overhead, not a forecast. No full replay or further optimization is
 scheduled by this report. The withdrawn 2,048-token pilots remain unrun: their
