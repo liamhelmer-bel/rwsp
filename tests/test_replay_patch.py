@@ -1,9 +1,13 @@
 import unittest
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
 try:
     import numpy as np
 except ImportError:
     np = None
-from rwsp.replay_patch import bit_digest, reconstruct_tensor
+from rwsp.replay_patch import bit_digest, reconstruct_tensor,verify_model_tensors
 
 
 @unittest.skipIf(np is None, 'install replay extra')
@@ -21,6 +25,18 @@ class PatchTests(unittest.TestCase):
         result = reconstruct_tensor(self.base, self.indices, self.values, self.spec)
         np.testing.assert_array_equal(result, self.edited)
         self.assertEqual(self.base[1,1],0x4080)
+
+    def test_live_parameter_bits_verified_after_copy(self):
+        import torch
+        tensor=torch.from_numpy(self.base.copy()).view(torch.bfloat16)
+        model=SimpleNamespace(get_parameter=lambda name:tensor)
+        with tempfile.TemporaryDirectory() as temp:
+            manifest=Path(temp)/'manifest';manifest.write_text(json.dumps({'tensors':[{**self.spec,'name':'weight'}]}))
+            verify_model_tensors(model,manifest,'base')
+            with self.assertRaisesRegex(ValueError,'bit hash'): verify_model_tensors(model,manifest,'patch')
+            tensor.copy_(torch.from_numpy(self.edited.copy()).view(torch.bfloat16))
+            verify_model_tensors(model,manifest,'patch')
+            with self.assertRaisesRegex(ValueError,'bit hash'): verify_model_tensors(model,manifest,'base')
 
     def test_corrupt_base_or_edited_hash(self):
         for field in ['base_sha256', 'edited_sha256']:
