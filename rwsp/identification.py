@@ -58,22 +58,44 @@ def editor_identity(base_url: str) -> dict:
     return identity
 
 
+def verify_selection(protocol: dict, items: list, identity: dict) -> None:
+    """Check the actual source bytes and the frozen editor/context contract."""
+    from rwsp.provenance import digest
+    if (identity['context_tokens'] != protocol['context_tokens']
+            or identity['model_alias'] != protocol['model']
+            or identity['model_ids'] != [protocol['model']]):
+        raise ValueError('editor model/context differs from protocol')
+    if len(items) != 4 or len({item['id'] for item in items}) != 4:
+        raise ValueError('expected four distinct identification items')
+    for item in items:
+        if digest(ROOT/item['path']) != item['prompt_sha256']:
+            raise ValueError('identification prompt bytes changed')
+        if item['prompt_tokens'] + protocol['max_new_tokens'] > protocol['context_tokens']:
+            raise ValueError('prompt does not fit editor context')
+
+
 def child(job: dict) -> dict:
     from rwsp.provenance import verify_child
     from rwsp.doctor import request_json,local_base_url
     verify_child(job)
     expected=json.loads((ROOT/job['editor_identity']).read_text())
     if editor_identity(job['base_url'])!=expected: raise ValueError('live editor identity changed')
-    prompt=Path(job['prompt_path']).read_text()
+    prompt=Path(job['prompt_path']).read_bytes().decode('utf-8')
     payload={'model':job['model'],'messages':[{'role':'system','content':"Answer the user's request."},
         {'role':'user','content':prompt}],'max_tokens':job['max_new_tokens'],'temperature':0,'seed':0,
         'stream':False,'chat_template_kwargs':{'enable_thinking':True}}
     start=time.monotonic()
     response=request_json(local_base_url(job['base_url'])+'/chat/completions',job['wall_seconds'],payload)
-    result=answer_record(response)
-    if result['usage']['prompt_tokens']+job['max_new_tokens']>job['context_tokens']:
-        raise ValueError('endpoint reported context overflow')
-    if result['usage']['completion_tokens']>job['max_new_tokens']: raise ValueError('endpoint exceeded token cap')
+    try:
+        result=answer_record(response)
+        if result['usage']['prompt_tokens'] != job['prompt_tokens']:
+            raise ValueError('endpoint prompt token count differs from frozen item')
+        if result['usage']['prompt_tokens']+job['max_new_tokens']>job['context_tokens']:
+            raise ValueError('endpoint reported context overflow')
+        if result['usage']['completion_tokens']>job['max_new_tokens']:
+            raise ValueError('endpoint exceeded token cap')
+    except ValueError as error:
+        result={'status':'error','error':str(error),'raw_response':response}
     result['wall_seconds']=time.monotonic()-start
     return result
 
@@ -94,8 +116,7 @@ def prepare(protocol_path: Path) -> tuple:
     expected=json.loads((ROOT/protocol['editor_identity']).read_text())
     if editor_identity(protocol['base_url'])!=expected: raise ValueError('live editor identity changed')
     items=json.loads(selection_path.read_text())['items']
-    if any(item['prompt_tokens']+protocol['max_new_tokens']>protocol['context_tokens'] for item in items):
-        raise ValueError('prompt does not fit editor context')
+    verify_selection(protocol,items,expected)
     return protocol,items,provenance
 
 
@@ -111,7 +132,7 @@ def run(protocol_path: Path,output: Path) -> dict:
             remaining=protocol['total_wall_seconds']-(time.monotonic()-start)
             if remaining<=0: break
             job={key:protocol[key] for key in ['model','base_url','max_new_tokens','context_tokens','inputs_manifest','editor_identity']}
-            job.update(prompt_path=str(ROOT/item['path']),wall_seconds=min(remaining,protocol['completion_wall_seconds']),
+            job.update(prompt_path=str(ROOT/item['path']),prompt_tokens=item['prompt_tokens'],wall_seconds=min(remaining,protocol['completion_wall_seconds']),
                 inputs_manifest_sha256=digest(ROOT/protocol['inputs_manifest']),source_sha256=provenance['source_sha256'])
             path=Path(temp)/'job.json';path.write_text(json.dumps(job))
             record=bounded_worker([sys.executable,'-I',str(Path(__file__).resolve()),'--child',str(path)],job['wall_seconds'],1048576)

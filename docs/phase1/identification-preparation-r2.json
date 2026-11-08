@@ -1,0 +1,48 @@
+{
+  "evidence": "operational_observation",
+  "observed_utc": "2026-11-08T18:53:49.130329+00:00",
+  "scope": "Metadata only; no generation, answer-key reads or service changes.",
+  "source_revision": "4d09ba6d6a7e891dd8063974dfe81b3d78e3494f",
+  "selection_sha256": "d109a0d14055a97c0f8ff8b7354c43d1902b5e6b148ad7df9c8378101b08c413",
+  "protocol_sha256": "36bbe03d44931c935942b129a231691fad14182255764bdefe6820a6958e9be5",
+  "source_sha256": {
+    "rwsp/identification_prepare.py": "2d9d0afb5c08d886b8cad972fd4222d149109fed0cd8a41bcfe79faa0455070a",
+    "rwsp/identification.py": "dfd496716bb9c8fff5a9b151ed43a984f8b0b4f0ffdf5f6e1d00e086574adc04",
+    "rwsp/doctor.py": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+    "rwsp/provenance.py": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079"
+  },
+  "items": [
+    {
+      "id": "a9f535cc",
+      "path": "artifacts/phase1/upstream/exp1_which_game/runs/breakout/prompt.txt",
+      "prompt_sha256": "ba1d97cfcb585f0ccab628ed1ef983b230d897b97ae6ff10f2de6eac6d390b31",
+      "rendered_template_sha256": "588893912bddb3e78cd25da3377301dc7ff1f560450609276e100bc48225bf52",
+      "prompt_tokens": 104871
+    },
+    {
+      "id": "0bbcc3ea",
+      "path": "artifacts/phase1/upstream/exp1_which_game/runs/freeway/prompt.txt",
+      "prompt_sha256": "76f30db2c4591e340f4a8e1ca56abdfdf6aa9857e3220936ca178f86c29e6070",
+      "rendered_template_sha256": "ea09fa6b41876ae02402ed8db12d4c4018c307db9dab0feb820f1503c92ac62c",
+      "prompt_tokens": 104817
+    },
+    {
+      "id": "bdf99279",
+      "path": "artifacts/phase1/upstream/exp1_which_game/runs/pacman/prompt.txt",
+      "prompt_sha256": "1c75e66aab1e611bdb07a87d6f70e3d2ba3d149e58f259b5ad7a485661244acf",
+      "rendered_template_sha256": "e770f31fd47f5aaa3d48f511c3c18f4cbe700e0cd63b24ed5f8208ebcd396600",
+      "prompt_tokens": 104845
+    },
+    {
+      "id": "dfc6cb65",
+      "path": "artifacts/phase1/upstream/exp1_which_game/runs/pong/prompt.txt",
+      "prompt_sha256": "1b143ac2f46ab7a0c4b3eb45bd2b9d82314c3b24e2d2412f80566946c935c5ba",
+      "rendered_template_sha256": "9bdab8ec45577d8c228559509f0b5acc063615230733db59c5d0f62556a76e3d",
+      "prompt_tokens": 104845
+    }
+  ],
+  "status": "ok",
+  "editor_identity_path": "docs/phase1/editor-identity-r2.json",
+  "editor_identity_sha256": "bd402bcf005062f334284eebd1e3affb225f26764f0086e3f7ad5671defbbf41",
+  "wall_seconds": 0.18351866499870084
+}

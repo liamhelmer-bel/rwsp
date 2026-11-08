@@ -810,8 +810,8 @@ type = "Experiment"
 label = "Local raw-weight identification extension diagnostic"
 evidence = "planned"
 recorded = "2026-11-08"
-status = "planned"
-detail = "Prepared frozen candidate only. No scored generation has run. Exact inputs, budgets, stopping/missing-data rules and scope limits are in the protocol; requires committed protocol and controller go before execution. Full replication gate remains unpassed."
+status = "abandoned"
+detail = "Unused historical candidate superseded by identification diagnostic r2 before any generation. Historical identity omitted the full command-line hash and protocol omitted required client resource declarations. Original protocol bytes and selection remain preserved; no result is implied."
 sources = ["experiments/20261108-identification-diagnostic/protocol.toml", "docs/phase1/preparation.md"]
 
 [[edges]]
@@ -1284,3 +1284,38 @@ object = "result-phase1-rocm-throughput-r3-20261108"
 subject = "result-phase1-rocm-fla-throughput-20261108"
 predicate = "derived_from"
 object = "result-phase1-target-throughput-20261108"
+
+
+[[nodes]]
+id = "editor-identification-metadata-r2-20261108"
+type = "Artifact"
+label = "Restored editor identity and four frozen prompt metadata checks"
+evidence = "operational_observation"
+recorded = "2026-11-08"
+detail = "Metadata-only requests on the restored local endpoint verified all four original source prompt byte hashes, rendered UTF-8 template hashes and token counts 104871, 104817, 104845, 104845. Selection bytes remain unchanged. Intended alias and 262144 context match. Identity captures actual live executable SHA and full raw argv SHA without logging raw argv, alongside allowlisted flags. No completion, answer-key read, service action or model load was performed by this preparation helper; an already running server rendered/tokenized. Local GGUF hashes remain preregistered for runtime revalidation, not newly measured by these metadata requests."
+sources = ["docs/phase1/editor-identity-r2.json", "docs/phase1/identification-preparation-r2.json", "docs/phase1/identification-preparation-r2.md"]
+
+[[nodes]]
+id = "exp-phase1-identification-diagnostic-r2"
+type = "Experiment"
+label = "Raw-weight identification extension with restored editor provenance"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "Four independent source prompts, greedy thinking with 4096 completion tokens including reasoning, 900-second per-item and 3600-second total client deadlines. Preparation and provenance hashing consume the total budget, so four worst-case items cannot fit. Missing, length-finished unmapped and failed items stay explicit; no retry. Client deadline does not verify server cancellation. On unverified cancellation the controller must stop the primary service, confirm inactive and MainPID zero, then restore it. No generation yet; requires committed protocol, independent review and controller go. Different-editor diagnostic does not clear source replication."
+sources = ["experiments/20261108-identification-diagnostic-r2/protocol.toml", "docs/phase1/identification-preparation-r2.md"]
+
+[[edges]]
+subject = "exp-phase1-identification-diagnostic-r2"
+predicate = "supersedes"
+object = "exp-phase1-identification-diagnostic"
+
+[[edges]]
+subject = "exp-phase1-identification-diagnostic-r2"
+predicate = "uses"
+object = "editor-identification-metadata-r2-20261108"
+
+[[edges]]
+subject = "exp-phase1-identification-diagnostic-r2"
+predicate = "part_of"
+object = "phase-1-replicate"

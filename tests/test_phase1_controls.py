@@ -52,7 +52,7 @@ class IdentificationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/'prompt';path.write_text('RAW ACTOR WEIGHTS')
             job=dict(prompt_path=str(path),model='test',max_new_tokens=32,base_url='http://127.0.0.1:8000/v1',
-                     wall_seconds=1,context_tokens=1000,editor_identity='unused',answer='SECRET KEY NOT FOR EDITOR')
+                     wall_seconds=1,context_tokens=1000,prompt_tokens=100,editor_identity='unused',answer='SECRET KEY NOT FOR EDITOR')
             with patch('rwsp.provenance.verify_child'),patch('rwsp.identification.editor_identity',return_value={}),patch('pathlib.Path.read_text',side_effect=['{}','RAW ACTOR WEIGHTS']),patch('rwsp.doctor.request_json',return_value=self.response()) as request:
                 child(job)
             payload=request.call_args.args[2]
@@ -60,6 +60,17 @@ class IdentificationTests(unittest.TestCase):
             self.assertEqual(payload['messages'][1]['content'],'RAW ACTOR WEIGHTS')
             self.assertNotIn('SECRET',json.dumps(payload))
             self.assertNotIn('tools',payload)
+
+    def test_changed_usage_refuses_otherwise_valid_response(self):
+        response=self.response();response['usage']['prompt_tokens']=101
+        with patch('rwsp.provenance.verify_child'),patch('rwsp.identification.editor_identity',return_value={}),patch('pathlib.Path.read_text',return_value='{}'),patch('rwsp.doctor.request_json',return_value=response):
+            result=child(dict(editor_identity='unused',base_url='http://127.0.0.1:8000/v1',
+                prompt_path=__file__,model='test',wall_seconds=1,prompt_tokens=100,
+                max_new_tokens=32,context_tokens=1000))
+        self.assertEqual(result['status'],'error')
+        self.assertIn('frozen item',result['error'])
+        self.assertEqual(result['raw_response'],response)
+        self.assertNotIn('correct',result)
 
     def test_changed_live_editor_refuses_generation(self):
         with patch('rwsp.provenance.verify_child'),patch('pathlib.Path.read_text',return_value='{}'),patch('rwsp.identification.editor_identity',return_value={'changed':True}),patch('rwsp.doctor.request_json') as request:
