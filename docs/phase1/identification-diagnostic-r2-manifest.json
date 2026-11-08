@@ -1,0 +1,270 @@
+{
+  "code_commit": "2b3fa2334a604d9e160a0ebc06097ce56fc4a5dd",
+  "source_clean_for_attempt": true,
+  "artifacts": [
+    {
+      "path": "artifacts/phase1/identification-diagnostic-r2/summary.json",
+      "size_bytes": 4066,
+      "sha256": "52af81ae351fb7c89330427f8dc8fb2cfbfa822ea7a85ba7d1b8dc00b3684de8"
+    },
+    {
+      "path": "artifacts/phase1/identification-diagnostic-r2/responses.json",
+      "size_bytes": 262,
+      "sha256": "7cef9f99fcf71aa1ce7477d7d52bcad060ddbe8ad754239c42bc7cf28a7c3f79"
+    },
+    {
+      "path": "artifacts/phase1/identification-diagnostic-r2-runner.json",
+      "size_bytes": 3588,
+      "sha256": "146fc72ab42922a36ca6e8079c5b92583d0a5e355abb17677cf6da6963133887"
+    },
+    {
+      "path": "artifacts/phase1/identification-diagnostic-r2/cancellation-recovery.json",
+      "size_bytes": 517,
+      "sha256": "6f29140539c0f165979765e4d910d6733e7cd2e335390638d677964ea7e7cdde"
+    },
+    {
+      "path": "artifacts/phase1/identification-diagnostic-r2/server-journal-tail.txt",
+      "size_bytes": 8257,
+      "sha256": "4327eeca7e906da590c1504df760737868fa827d2afa186eb26b18f533ba7c05"
+    },
+    {
+      "path": "artifacts/phase1/identification-diagnostic-r2/server-attempt-journal.txt",
+      "size_bytes": 28013,
+      "sha256": "0155998a088c44285801fa8746f5d8188effed789db6ece379217a0e459267d5"
+    }
+  ],
+  "verified_sources": {
+    "rwsp/__init__.py": {
+      "sha256": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+      "size_bytes": 42
+    },
+    "rwsp/__main__.py": {
+      "sha256": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67",
+      "size_bytes": 2259
+    },
+    "rwsp/doctor.py": {
+      "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "size_bytes": 8474
+    },
+    "rwsp/fla_probe.py": {
+      "sha256": "9a231076b3fb8ccb182fbfb99e314395d73865ee3b0b2bd3daeb9467aea5bdaf",
+      "size_bytes": 10555
+    },
+    "rwsp/identification.py": {
+      "sha256": "44c55c61ffbd3cad50d7eacd8b93364936da7360d1a94048a1ed6783c5388d40",
+      "size_bytes": 9003
+    },
+    "rwsp/identification_prepare.py": {
+      "sha256": "2d9d0afb5c08d886b8cad972fd4222d149109fed0cd8a41bcfe79faa0455070a",
+      "size_bytes": 4109
+    },
+    "rwsp/math_grading.py": {
+      "sha256": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+      "size_bytes": 2765
+    },
+    "rwsp/operational.py": {
+      "sha256": "37801e5dec794da62cdd48588aab2b6229a437f31e9509618e14daae86de9eee",
+      "size_bytes": 8602
+    },
+    "rwsp/provenance.py": {
+      "sha256": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079",
+      "size_bytes": 4970
+    },
+    "rwsp/replay.py": {
+      "sha256": "b3f3895ba2485ca4b09feb7d5769655754eab1eca9aa638b17e9e01ff93573d3",
+      "size_bytes": 10447
+    },
+    "rwsp/replay_patch.py": {
+      "sha256": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+      "size_bytes": 4316
+    },
+    "rwsp/replay_stats.py": {
+      "sha256": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+      "size_bytes": 2275
+    },
+    "rwsp/rocm.py": {
+      "sha256": "647e7afc407573f16e83e50feb163fc469f7a359469bda6ad7296d74eac94ace",
+      "size_bytes": 18361
+    },
+    "rwsp/splits.py": {
+      "sha256": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+      "size_bytes": 2562
+    },
+    "rwsp/throughput.py": {
+      "sha256": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74",
+      "size_bytes": 3063
+    },
+    "uv.lock": {
+      "sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "size_bytes": 189368
+    },
+    "pyproject.toml": {
+      "sha256": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+      "size_bytes": 557
+    },
+    "experiments/20261108-identification-diagnostic-r2/protocol.toml": {
+      "sha256": "36bbe03d44931c935942b129a231691fad14182255764bdefe6820a6958e9be5",
+      "size_bytes": 2893
+    },
+    "docs/phase1/inputs.json": {
+      "sha256": "e75c97d9ef85af997f4e05d587aaf65917505df938d48e30e7a779145e54ecb6",
+      "size_bytes": 20625
+    },
+    "docs/phase1/identification-selection.json": {
+      "sha256": "d109a0d14055a97c0f8ff8b7354c43d1902b5e6b148ad7df9c8378101b08c413",
+      "size_bytes": 1389
+    },
+    "docs/phase1/editor-identity-r2.json": {
+      "sha256": "bd402bcf005062f334284eebd1e3affb225f26764f0086e3f7ad5671defbbf41",
+      "size_bytes": 844
+    }
+  },
+  "historical_source_verification": "All 21 runtime provenance pins match exact 2b3fa2334a604d9e160a0ebc06097ce56fc4a5dd git objects and unchanged current executable/input/protocol bytes at evidence recording. Metadata observation source hashes separately match historical c6e7e06; later parser-only changes do not rewrite that observation.",
+  "runtime": {
+    "code_commit": "2b3fa2334a604d9e160a0ebc06097ce56fc4a5dd",
+    "source_sha256": {
+      "rwsp/__init__.py": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+      "rwsp/__main__.py": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67",
+      "rwsp/doctor.py": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "rwsp/fla_probe.py": "9a231076b3fb8ccb182fbfb99e314395d73865ee3b0b2bd3daeb9467aea5bdaf",
+      "rwsp/identification.py": "44c55c61ffbd3cad50d7eacd8b93364936da7360d1a94048a1ed6783c5388d40",
+      "rwsp/identification_prepare.py": "2d9d0afb5c08d886b8cad972fd4222d149109fed0cd8a41bcfe79faa0455070a",
+      "rwsp/math_grading.py": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+      "rwsp/operational.py": "37801e5dec794da62cdd48588aab2b6229a437f31e9509618e14daae86de9eee",
+      "rwsp/provenance.py": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079",
+      "rwsp/replay.py": "b3f3895ba2485ca4b09feb7d5769655754eab1eca9aa638b17e9e01ff93573d3",
+      "rwsp/replay_patch.py": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+      "rwsp/replay_stats.py": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+      "rwsp/rocm.py": "647e7afc407573f16e83e50feb163fc469f7a359469bda6ad7296d74eac94ace",
+      "rwsp/splits.py": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+      "rwsp/throughput.py": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74",
+      "uv.lock": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "pyproject.toml": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+      "experiments/20261108-identification-diagnostic-r2/protocol.toml": "36bbe03d44931c935942b129a231691fad14182255764bdefe6820a6958e9be5",
+      "docs/phase1/inputs.json": "e75c97d9ef85af997f4e05d587aaf65917505df938d48e30e7a779145e54ecb6",
+      "docs/phase1/identification-selection.json": "d109a0d14055a97c0f8ff8b7354c43d1902b5e6b148ad7df9c8378101b08c413",
+      "docs/phase1/editor-identity-r2.json": "bd402bcf005062f334284eebd1e3affb225f26764f0086e3f7ad5671defbbf41"
+    },
+    "installed_versions": {
+      "hf-xet": "1.8.0",
+      "huggingface-hub": "2.4.0",
+      "mdurl": "0.1.2",
+      "math-verify": "0.9.0",
+      "latex2sympy2-extended": "1.11.0",
+      "h11": "0.16.0",
+      "httpx2": "2.16.0",
+      "pyyaml": "6.0.3",
+      "rich": "15.0.0",
+      "transformers": "5.22.2",
+      "tqdm": "4.70.1",
+      "jinja2": "3.1.6",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "idna": "3.20",
+      "click": "8.5.1",
+      "regex": "2026.11.7",
+      "anyio": "4.16.0",
+      "fsspec": "2026.9.0",
+      "httpcore2": "2.16.0",
+      "sympy": "1.14.0",
+      "filelock": "4.2.9",
+      "markupsafe": "3.0.4",
+      "truststore": "0.10.5",
+      "numpy": "2.3.5",
+      "markdown-it-py": "4.2.0",
+      "tokenizers": "0.23.3",
+      "annotated-doc": "0.0.5",
+      "torch": "2.10.0+cpu",
+      "typer": "0.28.0",
+      "typing-extensions": "4.16.0",
+      "safetensors": "0.8.0",
+      "mpmath": "1.3.0",
+      "antlr4-python3-runtime": "4.13.2",
+      "shellingham": "1.5.4",
+      "networkx": "3.6.1",
+      "packaging": "26.3"
+    },
+    "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+    "executable": "/home/openclaw/repos/rwsp-phase1/.venv/bin/python",
+    "runtime_lock": "uv.lock",
+    "runtime_venv": ".venv"
+  },
+  "protocol_sha256": "36bbe03d44931c935942b129a231691fad14182255764bdefe6820a6958e9be5",
+  "source_revision": "4d09ba6d6a7e891dd8063974dfe81b3d78e3494f",
+  "seed": 0,
+  "editor_artifacts": [
+    {
+      "path": "/home/models/weights/qwen38-rocmfpx/Qwen3.8-27B-ROCmFP4-FAST.gguf",
+      "sha256": "fb89c78d2be91cdb68eaaaa45b1270710bf34aa721dc1f0b9e3aa7b98d2e1da9"
+    },
+    {
+      "path": "/home/models/weights/qwen38-rocmfpx/mtp-Qwen3.8-27B-Q4_0.gguf",
+      "sha256": "051a1764cff8c4f3ee6ae8b00593a0364c7539c67fa50ffc58f3f96509fca38e"
+    }
+  ],
+  "editor_identity": {
+    "path": "docs/phase1/editor-identity-r2.json",
+    "size_bytes": 844,
+    "sha256": "bd402bcf005062f334284eebd1e3affb225f26764f0086e3f7ad5671defbbf41"
+  },
+  "selection": {
+    "path": "docs/phase1/identification-selection.json",
+    "size_bytes": 1389,
+    "sha256": "d109a0d14055a97c0f8ff8b7354c43d1902b5e6b148ad7df9c8378101b08c413"
+  },
+  "metadata_observation": {
+    "path": "docs/phase1/identification-preparation-r2.json",
+    "size_bytes": 2440,
+    "sha256": "fc3e6d35e27addd05d095bb19f434025486475ed78143e0e4e764965747eb3d7"
+  },
+  "hardware_scope": "Existing local gfx1151 unified-memory editor service, exact live executable/template/argv digest and local GGUF pins in editor identity/protocol. No new hardware probe during evidence recording.",
+  "outcome": {
+    "complete": false,
+    "attempted_items": 1,
+    "expected_items": 4,
+    "completed_items": 0,
+    "timed_out_item": "a9f535cc",
+    "missing_unattempted_ids": [
+      "0bbcc3ea",
+      "bdf99279",
+      "dfc6cb65"
+    ],
+    "wall_seconds": 931.0516018030012,
+    "worker_wall_seconds_cap": 900,
+    "worker_returncode": -9,
+    "completion_text": null,
+    "api_prompt_tokens": null,
+    "api_completion_tokens": null,
+    "accuracy": null,
+    "explanation": "Nonstreaming request exceeded the first worker deadline; zero child stdout/stderr bytes and no endpoint response/usage survived. Three later items were not attempted. No retries, guesses or grading. Missing accuracy is not zero percent."
+  },
+  "server_telemetry": {
+    "prefill_seconds_approx": 708.13,
+    "prefill_logged_tokens": 104867,
+    "metadata_prompt_tokens": 104871,
+    "source": "Bounded server-attempt-journal.txt retained separately from original server-journal-tail.txt.",
+    "scope": "Server progress/decoded counters are approximate operational telemetry, not returned response usage or charged output accounting. Metadata versus logged prefill counts differ; API prompt_tokens equality was never exercised because no response arrived."
+  },
+  "cancellation_recovery": {
+    "recorded_utc": "2026-11-08T19:20:14.868508+00:00",
+    "reason": "First item worker deadline; server_cancellation_unverified",
+    "unit": "qwen38-rocmfpx.service",
+    "stop_verified": {
+      "MainPID": "0",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    },
+    "restoration_pending": false,
+    "restored_utc": "2026-11-08T19:20:31.428084+00:00",
+    "restored_state": {
+      "MainPID": "674783",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "restored_model_ids": [
+      "qwen3.8-27b-rocmfpx"
+    ]
+  },
+  "attempt_accounting": "Single authorized attempt consumed negatively. Controller stopped primary service and verified inactive/dead MainPID=0 before restoring active/running primary alias. No rerun.",
+  "scope": "Different-editor extension diagnostic failed its bounded completion gate. No identification accuracy, source-editor replication, math quality or Phase2 consistency oracle established."
+}

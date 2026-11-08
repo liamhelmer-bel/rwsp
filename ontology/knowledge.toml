@@ -1299,11 +1299,11 @@ sources = ["docs/phase1/editor-identity-r2.json", "docs/phase1/identification-pr
 id = "exp-phase1-identification-diagnostic-r2"
 type = "Experiment"
 label = "Raw-weight identification extension with restored editor provenance"
-evidence = "planned"
+evidence = "measured_local"
 recorded = "2026-11-08"
-status = "planned"
-detail = "Four independent source prompts, greedy thinking with 4096 completion tokens including reasoning, 900-second per-item and 3600-second total client deadlines. Preparation and provenance hashing consume the total budget, so four worst-case items cannot fit. Missing, length-finished unmapped and failed items stay explicit; no retry. Client deadline does not verify server cancellation. On unverified cancellation the controller must stop the primary service, confirm inactive and MainPID zero, then restore it. No generation yet; requires committed protocol, independent review and controller go. Different-editor diagnostic does not clear source replication."
-sources = ["experiments/20261108-identification-diagnostic-r2/protocol.toml", "docs/phase1/identification-preparation-r2.md"]
+status = "complete"
+detail = "Four independent source prompts, greedy thinking with 4096 completion tokens including reasoning, 900-second per-item and 3600-second total client deadlines. Preparation and provenance hashing consume the total budget, so four worst-case items cannot fit. Missing, length-finished unmapped and failed items stay explicit; no retry. Client deadline does not verify server cancellation. On unverified cancellation the controller must stop the primary service, confirm inactive and MainPID zero, then restore it. One committed, reviewed and authorized 2b3fa23 attempt consumed negatively: first item reached its 900-second deadline, zero of four completed, three unattempted. No response or usage returned, so accuracy is unavailable. Controller verified stop/inactive/MainPID zero and restored primary service; no retry. Completion of this experiment record is not a passed diagnostic or source replication gate."
+sources = ["experiments/20261108-identification-diagnostic-r2/protocol.toml", "docs/phase1/identification-preparation-r2.md", "experiments/20261108-identification-diagnostic-r2/REPORT.md", "docs/phase1/identification-diagnostic-r2-manifest.json"]
 
 [[edges]]
 subject = "exp-phase1-identification-diagnostic-r2"
@@ -1319,3 +1319,37 @@ object = "editor-identification-metadata-r2-20261108"
 subject = "exp-phase1-identification-diagnostic-r2"
 predicate = "part_of"
 object = "phase-1-replicate"
+
+
+[[nodes]]
+id = "run-20261108-phase1-identification-diagnostic-r2"
+type = "Run"
+label = "One identification attempt stopped at first worker deadline"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "Authorized frozen 2b3fa2334a604d9e160a0ebc06097ce56fc4a5dd attempt: a9f535cc worker timed out at 900 seconds, returncode -9, zero stdout/stderr bytes; total runner 931.051601803 seconds including preparation and worker handling. All 21 captured runtime provenance pins match exact historical git objects. Remaining three items not attempted, no retry. Controller stopped primary service and verified inactive/dead/MainPID zero, then restored active/running/MainPID 674783 and intended model alias."
+sources = ["docs/phase1/identification-diagnostic-r2-manifest.json", "artifacts/phase1/identification-diagnostic-r2/summary.json"]
+
+[[nodes]]
+id = "result-phase1-identification-diagnostic-r2-20261108"
+type = "Result"
+label = "Identification completion gate failed; accuracy unavailable"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "One of four attempted, zero of four completed, three missing/unattempted. Nonstreaming timeout returned no completion or API usage, so no mapping, grade, accuracy or charged token accounting exists; missing accuracy is not zero percent. Server telemetry reports about 708.13-second prefill at 104867 tokens, versus frozen tokenizer metadata 104871. Decoded/progress counters are not response usage and accounting equality remains untested. Negative different-editor operational diagnostic, not a source-editor replication or math result. Full replay and per-problem Phase2 oracle remain absent; human direction gates progression."
+sources = ["docs/phase1/identification-diagnostic-r2-manifest.json", "experiments/20261108-identification-diagnostic-r2/REPORT.md", "docs/phase1/REPORT.md"]
+
+[[edges]]
+subject = "run-20261108-phase1-identification-diagnostic-r2"
+predicate = "part_of"
+object = "exp-phase1-identification-diagnostic-r2"
+
+[[edges]]
+subject = "result-phase1-identification-diagnostic-r2-20261108"
+predicate = "derived_from"
+object = "run-20261108-phase1-identification-diagnostic-r2"
+
+[[edges]]
+subject = "result-phase1-identification-diagnostic-r2-20261108"
+predicate = "derived_from"
+object = "exp-phase1-identification-diagnostic-r2"
