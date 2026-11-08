@@ -5,3 +5,31 @@
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# RWSP: bulk experiment outputs stay local (git is not a dataset backup).
+/data/
+/runs/
+/artifacts/
+/checkpoints/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+
+# Credentials and local environment (even in a private repository).
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and tooling state.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.playwright-mcp/
+.semble/
+.DS_Store

@@ -1,0 +1,611 @@
+# Typed project knowledge graph for the RWSP lab.
+# Evidence classes are different kinds of knowledge and must not be mixed: an unverified claim
+# from the source transcript is never a result. Dates are UTC. Repo-relative sources must exist;
+# paths under generated_prefixes are untracked runtime evidence and may be absent on a checkout.
+# Validate with:  python -m ontology.validate
+
+[ontology]
+id = "rwsp"
+version = 1
+recorded_utc = "2026-11-08T06:30:00Z"
+guide = "ontology/GUIDE.txt"
+scope = "Weight-space programming research: source claims, targets, environment components, experiments, runs, results, constraints and decisions. Not a live training configuration."
+classes = ["Paper", "Claim", "Artifact", "Hardware", "Constraint", "Decision", "Finding", "Component", "Phase", "Experiment", "Run", "Result"]
+predicates = ["uses", "evaluates", "derived_from", "compares_with", "depends_on", "produces", "constrained_by", "supersedes", "supports", "refutes", "verifies", "gates", "runs_on", "part_of"]
+evidence_classes = [
+  "source_claim_unverified",   # stated by the Gemini transcript or a paper we have not checked
+  "source_claim_verified",     # a source claim we independently confirmed
+  "design_review_finding",     # found by reading plans or code; not executed
+  "design_decision",           # a choice made for this project
+  "user_requirement",          # stated by the user
+  "operational_observation",   # dated observation of the machine, a repo or a service
+  "planned",                   # intended work with no evidence yet
+  "measured_local",            # measured on the local machine with a frozen protocol
+  "measured_rented_gpu",       # measured on rented hardware with a frozen protocol
+  "replicated_local",          # a published result reproduced locally
+]
+generated_prefixes = ["data/", "runs/", "artifacts/"]
+
+[ontology.allowed_evidence]
+Paper = ["source_claim_unverified", "source_claim_verified"]
+Claim = ["source_claim_unverified", "source_claim_verified"]
+Artifact = ["operational_observation", "measured_local", "measured_rented_gpu"]
+Hardware = ["operational_observation"]
+Constraint = ["design_decision", "user_requirement", "operational_observation"]
+Decision = ["design_decision", "user_requirement"]
+Finding = ["design_review_finding", "measured_local", "measured_rented_gpu", "replicated_local"]
+Component = ["design_decision", "measured_local"]
+Phase = ["design_decision"]
+Experiment = ["planned", "measured_local", "measured_rented_gpu", "replicated_local"]
+Run = ["measured_local", "measured_rented_gpu", "replicated_local"]
+Result = ["measured_local", "measured_rented_gpu", "replicated_local"]
+
+# ---------------------------------------------------------------- source material
+
+[[nodes]]
+id = "paper-sparks-wsp"
+type = "Paper"
+label = "Sparks of Weight-Space Programming (as described by the transcript)"
+evidence = "source_claim_unverified"
+recorded = "2026-11-08"
+detail = "The Gemini transcript attributes this paper to Takehi, Teoh, Zhang and Khattab (MIT CSAIL) and says it used a proprietary model named gpt-6-astra. We have not read the paper. Phase 0 must locate it and check every claim below against the text. Do not cite its numbers as established."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+[[nodes]]
+id = "repo-lm-understand-logs-20261108"
+type = "Artifact"
+label = "GitHub repository RikiyaT/lm_understand-logs exists"
+evidence = "operational_observation"
+recorded = "2026-11-08"
+detail = "Checked with the GitHub API on 2026-11-08: repository exists, 1115 stars, last push 2026-10-29T04:47:12Z. Existence is the only thing verified. Its contents (exp1_which_game, exp4, harness/sandbox.py, prompt.txt files) are as described by the transcript and not yet inspected."
+sources = ["https://github.com/RikiyaT/lm_understand-logs"]
+
+[[nodes]]
+id = "claim-local-minatar-3of4"
+type = "Claim"
+label = "A local 27B model identified 3 of 4 MinAtar games from raw weights"
+evidence = "source_claim_unverified"
+recorded = "2026-11-08"
+detail = "Transcript: a 4-bit Qwen '3.8 27B' identified Pac-Man, Breakout and Pong but not Freeway from about 17K plain-text weights with no tools, taking 46 to 65 minutes and 43K+ reasoning tokens each. The model name, version and timings are unverified; no confidence figure was independently checked."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+[[nodes]]
+id = "claim-qwen35-08b-math-edit"
+type = "Claim"
+label = "Editing 2 tensors of a 0.8B model raised MATH-500 from 7.9% to 48.1%"
+evidence = "source_claim_unverified"
+recorded = "2026-11-08"
+detail = "Transcript: a frontier model, given a Python sandbox and up to 50 passes, patched about 131,000 parameters (0.016%) of Qwen3.5-0.8B. A jump this large from a 7.9% baseline may indicate a fixed degenerate-output defect rather than added capability; the phase 2 verifier gate asks whether the paper's own patch reproduces the delta on held-out problems."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+[[nodes]]
+id = "claim-model-names"
+type = "Claim"
+label = "Model names and versions in the transcript exist as described"
+evidence = "source_claim_unverified"
+recorded = "2026-11-08"
+detail = "The transcript names Qwen 3.8, Qwen 3.6 35B-A3B, Qwen 3.5-0.8B, Kimi K3.1 Pro, DeepSeek-V4.1-Flash, Nemotron 3 Ultra, Gemma 3 270M, Gemma 4 and gpt-6-astra, with sizes, context lengths and architectures. None is verified. Check on the model hub or provider API, including licence and exact revision, before depending on any."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+[[nodes]]
+id = "claim-timing-and-vram"
+type = "Claim"
+label = "Local 27B in-context WSP needs 24-26 GB VRAM and 45-65 minutes per attempt"
+evidence = "source_claim_unverified"
+recorded = "2026-11-08"
+detail = "Transcript figure for a 27B model at large context. Not measured on this machine. Phase 0 measures actual memory and tokens per second here."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+# ---------------------------------------------------------------- review findings (by inspection)
+
+[[nodes]]
+id = "finding-kl-batchmean-20261108"
+type = "Finding"
+label = "Source KL penalty uses batchmean and is not per token"
+evidence = "design_review_finding"
+recorded = "2026-11-08"
+detail = "In the transcript's reward code (lines 357-364), F.kl_div(..., reduction='batchmean') divides by batch size only, so the value scales with sequence length and the 0.05 free margin has no fixed meaning. It also builds full-vocabulary probabilities for every anchor token. The verifier must use a per-token mean over non-padding positions, state the direction of the KL, and chunk the vocabulary work. Found by reading, not by running."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+[[nodes]]
+id = "finding-sparsity-metric-20261108"
+type = "Finding"
+label = "Source sparsity penalty contradicts its own SVD example"
+evidence = "design_review_finding"
+recorded = "2026-11-08"
+detail = "The example patch rebuilds a whole tensor from an SVD, so every entry of that tensor changes. The L0 term (changed entries over all parameters, threshold 1e-7) counts it as fully dense for that tensor, while the paper-style '0.016% of weights' counts changed tensors and parameters differently. bf16 rounding also changes entries that were not intended to change. The verifier will report three separate measures: changed tensors, changed parameters, and relative Frobenius drift per tensor."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+[[nodes]]
+id = "finding-exec-in-trainer-20261108"
+type = "Finding"
+label = "Source runs model-written code with exec() inside the trainer"
+evidence = "design_review_finding"
+recorded = "2026-11-08"
+detail = "The reward function exec()s generated code in the training process after a name-based AST denylist (backward, step, train and so on). The denylist is bypassable with getattr, importlib or exec, and it rejects harmless identifiers such as a variable named step. Generated code must run in a separate process with no network, a timeout and memory limits, with the model copy and the held-out data not reachable from it."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+[[nodes]]
+id = "finding-eval-noise-overfit-20261108"
+type = "Finding"
+label = "Source rewards and reports on the same 64-problem validation batch"
+evidence = "design_review_finding"
+recorded = "2026-11-08"
+detail = "A 64-problem accuracy has a standard error near 6 percentage points at 50% accuracy, and the same batch is both the GRPO reward and the reported score. A surgeon can learn patches that fit the batch. Evaluation needs disjoint reward, held-out and final splits, greedy decoding, fixed seeds, and split hashes committed before training."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+[[nodes]]
+id = "finding-synthetic-sft-20261108"
+type = "Finding"
+label = "Corrupt-then-repair SFT data teaches inversion of its own corruption"
+evidence = "design_review_finding"
+recorded = "2026-11-08"
+detail = "The proposed SFT data injects a defect (for example multiplying a singular value by 3.5), then asks a teacher to explain the inverse patch while shown the answer. The student learns the injection family rather than diagnosis, the teacher's reasoning is a rationalization, and the telemetry script already does the localization. Prefer naturally occurring defects and trajectories from real search that passed the verifier."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+[[nodes]]
+id = "finding-no-baseline-20261108"
+type = "Finding"
+label = "Source never compares WSP with a plain LoRA fine-tune"
+evidence = "design_review_finding"
+recorded = "2026-11-08"
+detail = "Nothing in the plan asks whether weight-space programming beats ordinary fine-tuning of the target on the same task at equal compute. That comparison decides whether the recursive system is worth building, so phase 3 makes it the gate."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+[[nodes]]
+id = "finding-trl-signature-20261108"
+type = "Finding"
+label = "Source reward function signature does not match TRL's GRPOTrainer"
+evidence = "design_review_finding"
+recorded = "2026-11-08"
+detail = "The reward function takes target_model, val_eval_fn, anchor_input_ids and base_val_score as arguments. TRL reward functions receive prompts, completions and dataset columns, so those must be bound by closure or carried as columns. Check the TRL or verl version actually installed when the training bridge is built."
+sources = ["docs/sources/gemini-wsp-conversation.md"]
+
+# ---------------------------------------------------------------- hardware, constraints, decisions
+
+[[nodes]]
+id = "hw-strix-halo-20261108"
+type = "Hardware"
+label = "Local machine: Ryzen AI Max+ 395, Radeon 8060S, 124 GiB unified memory"
+evidence = "operational_observation"
+recorded = "2026-11-08"
+detail = "Observed 2026-11-08 about 06:00 UTC: 32 logical CPUs; 124 GiB RAM total with 84 GiB used, 8 GiB free, 33 GiB cache and about 40 GiB available (other work was running); /home on a 2.0 TB NVMe at 90% use with 200 GB free; rocm-smi reports an AMD Radeon GPU; nvidia-smi absent; ollama installed with only nomic-embed-text; docker and uv present; no llama-server. Operational snapshot: re-observe before relying on it."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "constraint-no-local-27b-training"
+type = "Constraint"
+label = "No 27B training or 27B GRPO on the local machine"
+evidence = "design_decision"
+recorded = "2026-11-08"
+detail = "About 40 GiB of memory is available, the GPU is integrated and on ROCm, and rollout generation for GRPO needs far more throughput than this machine provides. Local runs use targets of 0.8B or smaller and MoE orchestrators with about 3B active parameters. Larger training is done on rented GPUs after phase 4."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "constraint-rocm-local-cuda-rented"
+type = "Constraint"
+label = "Code must run on ROCm or CPU locally and CUDA when rented"
+evidence = "design_decision"
+recorded = "2026-11-08"
+detail = "Local GPU is ROCm; rental providers mostly offer NVIDIA. All device selection goes through one helper, dependencies are pinned by lockfile, and every training entry point has a tiny-model CPU smoke test."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "constraint-verifier-isolation"
+type = "Constraint"
+label = "The surgeon cannot write to its verifier or held-out data"
+evidence = "design_decision"
+recorded = "2026-11-08"
+detail = "The verifier runs in a separate process; held-out and final splits and the scoring protocol are hashed and committed before training; generated patch code runs in a sandbox with no access to either."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "constraint-rental-needs-human-approval"
+type = "Constraint"
+label = "Every GPU rental needs explicit human approval and a cost cap"
+evidence = "user_requirement"
+recorded = "2026-11-08"
+detail = "Renting is an outward-facing spend. Agents prepare the run spec, dry-run cost estimate and runner, then stop for confirmation. The remote host self-terminates at the cap. Tokens come from environment variables on the remote host only; nothing secret enters the repository, the spec or logs."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "decision-scope-b-20261108"
+type = "Decision"
+label = "Build a WSP lab (phases 0-3) and make it rental-ready (phase 4)"
+evidence = "user_requirement"
+recorded = "2026-11-08"
+detail = "On 2026-11-07 the user chose option B: environment plus prompted orchestrator compared with a LoRA baseline, taken to the point where GPUs can be rented for training. Replication-only (A) and the full recursive system (C) were not chosen. The weight tokenizer and context tiers are deferred."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+# ---------------------------------------------------------------- phases
+
+[[nodes]]
+id = "phase-0-verify"
+type = "Phase"
+label = "Phase 0: verify claims, free memory, serve a local long-context model"
+evidence = "design_decision"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Gate: every source claim classified (verified, contradicted or unverifiable) and a local model answers a 128K-token prompt."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "phase-1-replicate"
+type = "Phase"
+label = "Phase 1: replicate exp1 and a small sandbox edit"
+evidence = "design_decision"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Gate: at least one published result reproduced within stated noise, or a documented reason the gap is too large."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "phase-2-environment"
+type = "Phase"
+label = "Phase 2: targets, pathologies, telemetry, sandbox, verifier, registry"
+evidence = "design_decision"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Gate: the verifier reproduces the paper's reported delta from the paper's own patch and rejects deliberately bad patches (NaN, no-op, KL blow-up, forbidden access)."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "phase-3-orchestrator"
+type = "Phase"
+label = "Phase 3: prompted orchestrator compared with a plain LoRA baseline"
+evidence = "design_decision"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Gate: WSP beats the baseline on cost or quality for at least one task class at equal compute; otherwise stop before paying for training."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "phase-4-rental-ready"
+type = "Phase"
+label = "Phase 4: rental-ready packaging for SFT and GRPO on rented GPUs"
+evidence = "design_decision"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Gate: all eight checklist items in section 6 of the design pass on local hardware with a tiny model, and a dry run prints GPU-hours and USD."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "phase-5-deferred"
+type = "Phase"
+label = "Phase 5 (deferred): weight tokenizer, context tiers, backbone self-edit"
+evidence = "design_decision"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Revisit only after a clear phase 3 win. Requires pretraining from scratch for the tokenizer, which is out of reach locally."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+# ---------------------------------------------------------------- components
+
+[[nodes]]
+id = "comp-verifier"
+type = "Component"
+label = "Verifier: held-out task delta, per-token anchor KL, sparsity measures"
+evidence = "design_decision"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Runs as a separate process. Scores a patch on a reward split, a held-out split and a final split; reports the three sparsity measures; uses greedy decoding and fixed seeds. The same code is the GRPO reward in phase 4."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "comp-sandbox"
+type = "Component"
+label = "Sandbox: isolated subprocess that applies a candidate weight patch"
+evidence = "design_decision"
+status = "planned"
+recorded = "2026-11-08"
+detail = "No network, timeout and memory limit, scratch copy of the target only. Replaces exec() inside the trainer."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "comp-registry"
+type = "Component"
+label = "Registry: content-addressed weight deltas with lineage and revert"
+evidence = "design_decision"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Safetensors deltas keyed by hash, with parent links, so a patch can be inspected, bisected and reverted."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "comp-remote-runner"
+type = "Component"
+label = "Remote runner: provider-agnostic SSH and docker run with cost cap"
+evidence = "design_decision"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Pushes spec and code to any Linux host with an NVIDIA GPU, runs in a pinned container, pulls artifacts and a hashed manifest. No provider SDK."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+# ---------------------------------------------------------------- planned experiments
+
+[[nodes]]
+id = "exp-verify-claims"
+type = "Experiment"
+label = "Check each transcript claim against the paper, the repo and the model hubs"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Read the paper and repository; resolve every model name; record each claim as verified, contradicted or unverifiable with the evidence."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "exp-replicate-exp1"
+type = "Experiment"
+label = "Replicate exp1 (which game, raw weights) with a local model"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Use the repository's own prompt files and a 64-128K context on a local model; record tokens, wall time, memory and the answer per game."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "exp-replicate-sandbox-edit"
+type = "Experiment"
+label = "Replicate a small sandbox weight edit on the 0.8B target"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Run the repository's harness with a local agent on the smallest target; evaluate any patch on held-out problems, not the problems used to find it."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "exp-lora-baseline"
+type = "Experiment"
+label = "Plain LoRA fine-tune baseline on the same tasks and compute"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Fine-tune the same target on the same task data with a compute budget equal to the WSP loop. This is the comparison the source never made."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "exp-orchestrator-vs-baseline"
+type = "Experiment"
+label = "Prompted prober/surgeon/verifier loop versus the LoRA baseline"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Frozen protocol and splits; report quality, cost and failure modes per task class."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+[[nodes]]
+id = "exp-gpu-dry-run"
+type = "Experiment"
+label = "Local tiny-model dry run of the full rental pipeline"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Run the exact run spec, container, runner and ingestion path against localhost with a tiny model, including a 1-step GRPO smoke test."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-lab-design.md"]
+
+# ---------------------------------------------------------------- edges
+
+[[edges]]
+subject = "claim-local-minatar-3of4"
+predicate = "derived_from"
+object = "paper-sparks-wsp"
+
+[[edges]]
+subject = "claim-qwen35-08b-math-edit"
+predicate = "derived_from"
+object = "paper-sparks-wsp"
+
+[[edges]]
+subject = "repo-lm-understand-logs-20261108"
+predicate = "supports"
+object = "paper-sparks-wsp"
+
+[[edges]]
+subject = "exp-verify-claims"
+predicate = "verifies"
+object = "paper-sparks-wsp"
+
+[[edges]]
+subject = "exp-verify-claims"
+predicate = "verifies"
+object = "claim-model-names"
+
+[[edges]]
+subject = "exp-verify-claims"
+predicate = "verifies"
+object = "claim-timing-and-vram"
+
+[[edges]]
+subject = "exp-replicate-exp1"
+predicate = "verifies"
+object = "claim-local-minatar-3of4"
+
+[[edges]]
+subject = "exp-replicate-sandbox-edit"
+predicate = "verifies"
+object = "claim-qwen35-08b-math-edit"
+
+[[edges]]
+subject = "exp-replicate-exp1"
+predicate = "runs_on"
+object = "hw-strix-halo-20261108"
+
+[[edges]]
+subject = "exp-replicate-sandbox-edit"
+predicate = "runs_on"
+object = "hw-strix-halo-20261108"
+
+[[edges]]
+subject = "exp-lora-baseline"
+predicate = "compares_with"
+object = "exp-orchestrator-vs-baseline"
+
+[[edges]]
+subject = "exp-orchestrator-vs-baseline"
+predicate = "uses"
+object = "comp-verifier"
+
+[[edges]]
+subject = "exp-orchestrator-vs-baseline"
+predicate = "uses"
+object = "comp-sandbox"
+
+[[edges]]
+subject = "exp-gpu-dry-run"
+predicate = "uses"
+object = "comp-remote-runner"
+
+[[edges]]
+subject = "comp-verifier"
+predicate = "depends_on"
+object = "comp-sandbox"
+
+[[edges]]
+subject = "comp-verifier"
+predicate = "constrained_by"
+object = "constraint-verifier-isolation"
+
+[[edges]]
+subject = "comp-sandbox"
+predicate = "constrained_by"
+object = "constraint-verifier-isolation"
+
+[[edges]]
+subject = "comp-remote-runner"
+predicate = "constrained_by"
+object = "constraint-rental-needs-human-approval"
+
+[[edges]]
+subject = "comp-remote-runner"
+predicate = "constrained_by"
+object = "constraint-rocm-local-cuda-rented"
+
+[[edges]]
+subject = "constraint-no-local-27b-training"
+predicate = "derived_from"
+object = "hw-strix-halo-20261108"
+
+[[edges]]
+subject = "comp-verifier"
+predicate = "part_of"
+object = "phase-2-environment"
+
+[[edges]]
+subject = "comp-sandbox"
+predicate = "part_of"
+object = "phase-2-environment"
+
+[[edges]]
+subject = "comp-registry"
+predicate = "part_of"
+object = "phase-2-environment"
+
+[[edges]]
+subject = "comp-remote-runner"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-verify-claims"
+predicate = "part_of"
+object = "phase-0-verify"
+
+[[edges]]
+subject = "exp-replicate-exp1"
+predicate = "part_of"
+object = "phase-1-replicate"
+
+[[edges]]
+subject = "exp-replicate-sandbox-edit"
+predicate = "part_of"
+object = "phase-1-replicate"
+
+[[edges]]
+subject = "exp-lora-baseline"
+predicate = "part_of"
+object = "phase-3-orchestrator"
+
+[[edges]]
+subject = "exp-orchestrator-vs-baseline"
+predicate = "part_of"
+object = "phase-3-orchestrator"
+
+[[edges]]
+subject = "exp-gpu-dry-run"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "phase-1-replicate"
+predicate = "depends_on"
+object = "phase-0-verify"
+
+[[edges]]
+subject = "phase-2-environment"
+predicate = "depends_on"
+object = "phase-1-replicate"
+
+[[edges]]
+subject = "phase-3-orchestrator"
+predicate = "depends_on"
+object = "phase-2-environment"
+
+[[edges]]
+subject = "phase-4-rental-ready"
+predicate = "depends_on"
+object = "phase-3-orchestrator"
+
+[[edges]]
+subject = "phase-5-deferred"
+predicate = "depends_on"
+object = "phase-3-orchestrator"
+
+[[edges]]
+subject = "phase-3-orchestrator"
+predicate = "gates"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "phase-0-verify"
+predicate = "constrained_by"
+object = "hw-strix-halo-20261108"
+
+[[edges]]
+subject = "phase-4-rental-ready"
+predicate = "derived_from"
+object = "decision-scope-b-20261108"
+
+[[edges]]
+subject = "comp-verifier"
+predicate = "constrained_by"
+object = "finding-kl-batchmean-20261108"
+
+[[edges]]
+subject = "comp-verifier"
+predicate = "constrained_by"
+object = "finding-sparsity-metric-20261108"
+
+[[edges]]
+subject = "comp-verifier"
+predicate = "constrained_by"
+object = "finding-eval-noise-overfit-20261108"
+
+[[edges]]
+subject = "comp-verifier"
+predicate = "constrained_by"
+object = "finding-trl-signature-20261108"
+
+[[edges]]
+subject = "comp-sandbox"
+predicate = "constrained_by"
+object = "finding-exec-in-trainer-20261108"
+
+[[edges]]
+subject = "exp-lora-baseline"
+predicate = "derived_from"
+object = "finding-no-baseline-20261108"
+
+[[edges]]
+subject = "phase-3-orchestrator"
+predicate = "derived_from"
+object = "finding-synthetic-sft-20261108"

@@ -1,0 +1,9 @@
+[project]
+name = "rwsp"
+version = "0.0.0"
+description = "Local lab for weight-space programming experiments"
+requires-python = ">=3.11"
+dependencies = []
+
+# Heavy dependencies (torch, transformers, trl) are added in phase 1, pinned by a lockfile,
+# with separate ROCm (local) and CUDA (rented) extras.

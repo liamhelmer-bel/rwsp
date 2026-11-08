@@ -1,51 +1,64 @@
 # Agent Instructions
 
-This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
+Project: **rwsp**, a local lab for weight-space programming (WSP) experiments. Read the
+[design](docs/superpowers/specs/2026-11-08-rwsp-lab-design.md), the
+[ontology guide](ontology/GUIDE.txt) and the [typed knowledge graph](ontology/knowledge.toml)
+before changing the plan, the environment, an evaluation protocol or a training run. The ontology
+records what is verified, what is only claimed, what was decided and why.
 
-> **Architecture in one line:** Issues live in a local Dolt database
-> (`.beads/dolt/`); cross-machine sync uses `bd dolt push/pull` (a
-> git-compatible protocol), stored under `refs/dolt/data` on your git
-> remote — separate from `refs/heads/*` where your code lives.
-> `.beads/issues.jsonl` is a passive export, not the wire protocol.
->
-> See [sync-concepts](https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md)
-> for the one-screen overview and anti-patterns (don't treat JSONL as the
-> source of truth; don't `bd import` during normal operation; don't
-> reach for third-party Dolt hosting before trying the default).
+## Evidence rules
 
-## Quick Reference
+- Everything from `docs/sources/gemini-wsp-conversation.md` is **unverified** (paper numbers,
+  model names, timings) until an ontology node says otherwise. Do not cite it as fact.
+- Keep evidence classes separate: a claim, a design-review finding, an observation and a
+  measured result are different things. The validator enforces which class may carry which
+  evidence.
+- Update the ontology when new verified evidence changes a conclusion, then run
+  `python3 -m ontology.validate` and `python3 -m unittest discover -s tests`.
+- Report failures and negative results as plainly as successes. If a gate fails, stop and record
+  why before choosing what next.
 
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work atomically
-bd close <id>         # Complete work
-bd dolt push          # Push beads data to remote
-```
+## Experiment discipline
 
-## Non-Interactive Shell Commands
+- Freeze the protocol (`experiments/<yyyymmdd>-<slug>/protocol.toml`) and commit it before
+  running. Changing it afterwards means a new Experiment that supersedes the old one.
+- Pin model and dataset revisions by hash, fix seeds, use greedy decoding for scoring.
+- Reward, held-out and final splits are disjoint. Hash them and commit the hashes before any
+  training. Never score or select on the final split.
+- The surgeon (any model that writes weight patches) must never be able to write to the verifier,
+  the held-out data or the scoring code. Generated patch code runs only in the sandbox
+  subprocess, never via `exec()` in a trainer or orchestrator process.
+- Always compare against the plain-LoRA baseline at equal compute before claiming WSP helps.
+- Missing data stays missing. Do not replace it with zeros or fabricated values.
 
-**ALWAYS use non-interactive flags** with file operations to avoid hanging on confirmation prompts.
+## Data, secrets and git
 
-Shell commands like `cp`, `mv`, and `rm` may be aliased to include `-i` (interactive) mode on some systems, causing the agent to hang indefinitely waiting for y/n input.
+- Bulk outputs go in `data/`, `runs/`, `artifacts/` and `checkpoints/` (untracked). Track only
+  manifests with paths, sizes, sha256, code commit, model revisions, seeds and hardware.
+  Git is not a dataset backup.
+- Never commit credentials, tokens, `.env` files, model weights or private keys.
+- Private repository: `liamhelmer-bel/rwsp`. Agents may commit locally and push code to `origin`.
 
-**Use these forms instead:**
-```bash
-# Force overwrite without prompting
-cp -f source dest           # NOT: cp source dest
-mv -f source dest           # NOT: mv source dest
-rm -f file                  # NOT: rm file
+## Spending money
 
-# For recursive operations
-rm -rf directory            # NOT: rm -r directory
-cp -rf source dest          # NOT: cp -r source dest
-```
+- Do not rent GPUs, start paid API jobs, or create cloud resources without the user's explicit
+  approval for that specific run. Prepare the run spec, the dry-run cost estimate and the
+  hard cost cap, then stop and ask. Tokens come from environment variables on the remote host
+  only.
 
-**Other commands that may prompt:**
-- `scp` - use `-o BatchMode=yes` for non-interactive
-- `ssh` - use `-o BatchMode=yes` to fail instead of prompting
-- `apt-get` - use `-y` flag
-- `brew` - use `HOMEBREW_NO_AUTO_UPDATE=1` env var
+## Working conventions
+
+- Local hardware is ROCm (integrated GPU) with unified memory shared with other work; check
+  free memory before loading models. Code must also run on CPU and on CUDA (rented).
+- Use Python 3.11+ and `uv`. Keep dependencies pinned. Add heavy dependencies only when a phase
+  needs them.
+- Use Semble search to locate implementations and navigate directly to the result.
+- Use non-interactive flags for file operations (`cp -f`, `mv -f`, `rm -f`) so commands never
+  wait for a prompt.
+- Track durable tasks with Beads (`bd ready`, `bd show <id>`, `bd update <id> --claim`,
+  `bd close <id>`). Do not keep markdown TODO lists.
+- Issues live in the shared local Dolt server (database `rwsp`). There is no Dolt remote; do not
+  run `bd dolt push`.
 
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:1105d646 -->
 ## Beads Issue Tracker

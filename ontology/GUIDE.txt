@@ -1,0 +1,79 @@
+RWSP ONTOLOGY GUIDE
+
+Purpose
+  knowledge.toml is the typed record of what this project knows, what it only
+  believes, and what it has decided. Read it before changing the plan, the
+  environment, an evaluation protocol or a training run. Validate every edit:
+      python -m ontology.validate
+
+How to read it
+  Nodes have a class, an evidence class, a recorded date and source files.
+  Edges relate nodes with a fixed set of predicates. The schema at the top of
+  knowledge.toml lists both, and the comments there define each evidence class.
+
+Evidence classes (never mix these up)
+  source_claim_unverified  Said by the Gemini transcript or an unread paper.
+  source_claim_verified    A source claim we confirmed ourselves.
+  design_review_finding    Found by reading a plan or code; not executed.
+  design_decision          A choice made for this project.
+  user_requirement         Stated by the user.
+  operational_observation  Dated observation of the machine, a repo or a service.
+  planned                  Intended work with no evidence yet.
+  measured_local           Measured here under a frozen protocol.
+  measured_rented_gpu      Measured on rented hardware under a frozen protocol.
+  replicated_local         A published result reproduced here.
+  Each class of node may only carry certain evidence (allowed_evidence in the
+  schema). A Claim can never be stored as a Result.
+
+Recording an experiment
+  1. Before running: create experiments/<yyyymmdd>-<slug>/protocol.toml with the
+     hypothesis, models and revisions (hashes), datasets and split hashes,
+     seeds, metrics, baseline, compute budget and stopping rule. Add an
+     Experiment node (evidence planned, status planned) and commit both.
+     Changing a protocol after seeing results means a new Experiment node that
+     supersedes the old one; never edit the old protocol.
+  2. While running: set status to running; each execution is a Run node
+     (part_of the Experiment) with the code commit, hardware and manifest.
+  3. After running: add Result nodes (derived_from the Run or Experiment) with
+     the numbers, the baseline numbers, noise estimates and caveats. Only then
+     set the Experiment to complete. The validator requires a Result for it.
+  4. Write experiments/<id>/REPORT.md in plain language, including failures.
+  5. Large outputs go in data/ or runs/ (untracked). Track only manifest.json
+     (paths, sizes, sha256, code commit, model revisions, seeds, hardware).
+     Git is not a dataset backup.
+
+What belongs in a node's detail
+  Facts a reader needs to judge the evidence: what was done, on what, how many
+  samples, the numbers with their uncertainty, the baseline, and what the
+  result does not show. Keep retrospective results distinct from pre-registered
+  ones. Do not write conclusions the evidence class cannot carry.
+
+Naming
+  Node IDs are lowercase with hyphens. Dated observations and findings end in
+  the UTC date (-20261108). Phases are phase-N-name, components comp-name,
+  experiments exp-name, runs run-<yyyymmdd>-<slug>.
+
+Rules that outlive any one entry
+  The surgeon never has write access to its verifier or held-out data.
+  Held-out and final splits are hashed and committed before any training.
+  Missing data stays missing; never replace it with zeros.
+  Renting GPUs needs explicit human approval and a cost cap each time.
+  No credentials in the repository, specs, manifests or logs.
+
+Dated entries (newest first)
+
+2026-11-08  Project start.
+  Source: a Gemini conversation (docs/sources/gemini-wsp-conversation.md)
+  describing weight-space programming, a recursive orchestrator and an SFT +
+  GRPO recipe. Only one fact is verified: the repository
+  RikiyaT/lm_understand-logs exists (1115 stars, last push 2026-10-29). The
+  paper, model names, benchmark numbers and timings are unverified Claims.
+  Review of the source's reward code found seven problems (Finding nodes):
+  non-per-token KL, a sparsity measure that contradicts its own example,
+  exec() in the trainer, rewarding and reporting on the same 64 problems,
+  synthetic corrupt-then-repair SFT data, no LoRA baseline, and a reward
+  signature that does not match TRL.
+  Local machine: Ryzen AI Max+ 395, ROCm, 124 GiB unified memory with about
+  40 GiB free at the time. No NVIDIA GPU, so training runs on rented GPUs.
+  Decision (user): build a WSP lab through phase 3 and make it rental-ready in
+  phase 4. No experiment has been run yet.
