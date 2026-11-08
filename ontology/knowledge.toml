@@ -229,10 +229,10 @@ id = "phase-0-verify"
 type = "Phase"
 label = "Phase 0: source audit and local execution preflight"
 evidence = "design_decision"
-status = "planned"
+status = "complete"
 recorded = "2026-11-08"
-detail = "Gate supersedes original 128K prompt/new-MoE requirements: classify all Claims, pin essential upstream/model/data prerequisites, test dependency-free bounded doctor, record endpoint/resources as operational evidence and independent Claude review. Source audit and live tiny completion recorded; no long-context benchmark, training or scored experiment. Closure awaits controller review."
-sources = ["docs/phase0/source-audit.md", "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
+detail = "Gate supersedes original 128K prompt/new-MoE requirements: classify all Claims, pin essential upstream/model/data prerequisites, test dependency-free bounded doctor, record endpoint/resources as operational evidence and independent Claude review. Source audit and live tiny completion recorded; no long-context benchmark, training or scored experiment. Accepted after independent Claude Sonnet5.5 initial review and Opus5.5 final auto review; 28 tests, artifact hashes and mutation checks passed. Phase0 operational gate only; no scored research result."
+sources = ["docs/reviews/2026-11-08-phase0.md", "docs/phase0/source-audit.md", "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
 
 [[nodes]]
 id = "phase-1-replicate"

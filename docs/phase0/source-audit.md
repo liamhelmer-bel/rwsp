@@ -115,7 +115,6 @@ and returned `ok`. Both observations are retained separately. The manifest pins 
 implementation bytes for this second snapshot; the first predates refactoring and has no
 contemporaneously captured code hash. Its baseline commit is an ancestor, not the doctor code.
 
-
 Post-R1 robustness fixes reject malformed worker JSON/result status without echoing worker output,
 and run the standalone worker with Python isolated mode, independent of caller directory and
 PYTHONPATH. Regression tests cover malformed zero-exit workers and injected module/sitecustomize
@@ -127,3 +126,10 @@ all current Claims are classified, and this fix keeps the validator schema outsi
 A separate post-R1 operational smoke at `2026-11-08T06:57:57.452296+00:00` returned `ok`;
 `doctor-r2.json` and its exact code hashes are recorded separately from both earlier observations.
 The model and service configuration were unchanged; this remains unscored operational evidence.
+
+## Final Phase 0 acceptance
+
+Final independent Claude auto review (Opus 5.5) passed with 28 tests and ontology validation.
+See [review record](../reviews/2026-11-08-phase0.md). Dirty-code descriptions above refer to
+capture time; the final implementation bytes equal commit `2bff5ea`. Phase 0 operational
+readiness is accepted. Phase 1 scientific gates remain unpassed.

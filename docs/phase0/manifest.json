@@ -153,6 +153,10 @@
   ],
   "code_base_commit": "6aa37cf8a6a030fa4a8d3e10320046b3e0a3f8a8",
   "code_state": "Post-R1 robustness review candidate, dirty relative to e92dcea. implementation_files pins current bytes; each historical observation retains its own provenance. Controller records final reviewed commit.",
+  "committed_byte_equivalence": {
+    "commit": "2bff5ea",
+    "scope": "implementation_files and final doctor-r2 observation code_files; capture-time dirty descriptions remain historical"
+  },
   "config_caveat": "No .env/profile or token file read. Service and wrapper byte hashes plus observed process flags pin partial configuration; hidden profile values and conversion provenance remain unknown.",
   "data": [
     {
