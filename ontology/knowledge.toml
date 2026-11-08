@@ -1049,10 +1049,10 @@ object = "exp-phase1-rocm-operational-r2"
 id = "exp-phase1-rocm-operational-r3"
 type = "Experiment"
 label = "R3 ROCm smoke with separate compiler-file and relay limits"
-evidence = "planned"
+evidence = "measured_local"
 recorded = "2026-11-08"
-status = "planned"
-detail = "New one-attempt generic BF16 probe after R2 native LLVM File too large failure. GPU child per-file256MiB limit is separate from parent1MiB per-stream intervention threshold; live20ms polling can overshoot during polling/cleanup. Flushed stage-entry stderr and bounded exact-service cleanup/relay reap improve failure evidence. Same backend, dtype, model and resource caps. Requires committed protocol, independent review and controller GO. No execution yet."
+status = "complete"
+detail = "One authorized attempt at5e7f76b passed in12.481287979seconds: exact finite BF16 matmul, two target tensor CPU/GPU bit roundtrips, finite logits and8generic greedy tokens. Reference PyTorch causal-convolution/gated-delta fallbacks were explicitly reported. Service cleanup confirmed inactive. Tiny operational success only, not sustained throughput, scoring, training or replication; original protocol/source/locks unchanged."
 sources = ["experiments/20261108-rocm-operational-r3/protocol.toml", "docs/phase1/rocm-resumption-r3.md"]
 
 [[nodes]]
@@ -1088,4 +1088,37 @@ object = "phase-1-replicate"
 [[edges]]
 subject = "exp-phase1-rocm-throughput-r3"
 predicate = "depends_on"
+object = "exp-phase1-rocm-operational-r3"
+
+[[nodes]]
+id = "run-20261108-phase1-rocm-operational-r3"
+type = "Run"
+label = "One pinned R3 BF16 ROCm smoke attempt"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "One successful frozen5e7f76b attempt, total12.481287979seconds, pinned GPU environment and exact historical runnable sources captured. Effective render/video access and16GiB/no-swap service cgroup verified. No benchmark or answer-key input. Cleanup confirmed inactive."
+sources = ["docs/phase1/rocm-operational-r3-manifest.json", "artifacts/phase1/rocm-operational-r3/summary.json"]
+
+[[nodes]]
+id = "result-phase1-rocm-operational-r3-20261108"
+type = "Result"
+label = "Pinned BF16 ROCm short generic operational path passed"
+evidence = "measured_local"
+recorded = "2026-11-08"
+detail = "gfx1151/HIP7.2.53211: finite BF16 matmul error0, exact two-tensor roundtrip, finite target logits,16prompt/8generated tokens in0.319118305generation seconds. Peak device allocated1887738880/reserved1967128576bytes, hostRSS2860015616bytes. Reference PyTorch fallbacks for absent causal_conv1d and flash-linear-attention reported. Eight-token timing is not sustained throughput or quality. No scoring or replication claim."
+sources = ["docs/phase1/rocm-operational-r3-manifest.json", "experiments/20261108-rocm-operational-r3/REPORT.md"]
+
+[[edges]]
+subject = "run-20261108-phase1-rocm-operational-r3"
+predicate = "part_of"
+object = "exp-phase1-rocm-operational-r3"
+
+[[edges]]
+subject = "result-phase1-rocm-operational-r3-20261108"
+predicate = "derived_from"
+object = "run-20261108-phase1-rocm-operational-r3"
+
+[[edges]]
+subject = "result-phase1-rocm-operational-r3-20261108"
+predicate = "derived_from"
 object = "exp-phase1-rocm-operational-r3"
