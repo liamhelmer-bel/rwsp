@@ -952,3 +952,62 @@ object = "run-20261108-phase1-rocm-operational"
 subject = "result-phase1-rocm-operational-20261108"
 predicate = "derived_from"
 object = "exp-phase1-rocm-operational"
+
+[[nodes]]
+id = "artifact-phase1-rocm-memory-recovered-20261108"
+type = "Artifact"
+label = "User-authorized Semble shutdown released host memory"
+evidence = "operational_observation"
+recorded = "2026-11-08"
+detail = "Controller reports explicit user YES authorization, verified PID31786 entrypoint basename semble, and successful SIGTERM; subsequently reported MemAvailable118372784KiB. Builder captured a separate metadata-only memory/disk snapshot. Qwen editor remains stopped. No GPU initialization or model execution. This is a volatile operational observation, not a resource reservation or BF16 feasibility result."
+sources = ["docs/phase1/rocm-resumption-r2.json"]
+
+[[nodes]]
+id = "exp-phase1-rocm-operational-r2"
+type = "Experiment"
+label = "New staged ROCm BF16 probe after authorized memory recovery"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "New one-attempt experiment following recorded memory-preflight failure and user-authorized contention removal. Same reviewed executable, BF16 backend, generic prompt and resource limits as the original; fresh output path. Tiny matmul, CPU/GPU bit roundtrip, finite logits and at most eight tokens. Requires committed protocol and explicit controller GO. No execution or score yet; original failed protocol/result preserved."
+sources = ["experiments/20261108-rocm-operational-r2/protocol.toml", "docs/phase1/rocm-resumption-r2.md"]
+
+[[nodes]]
+id = "exp-phase1-rocm-throughput-r2"
+type = "Experiment"
+label = "New conditional ROCm forced-length calibration"
+evidence = "planned"
+recorded = "2026-11-08"
+status = "planned"
+detail = "Prepared new conditional 2048-token generic calibration with original backend, dtype, resource bounds and EOS suppression. Requires passed r2 smoke with matching exact relevant code/environment/target and frozen protocol hashes, recorded evidence and separate controller GO. No runtime or score yet. Original abandoned calibration remains unchanged."
+sources = ["experiments/20261108-rocm-throughput-r2/protocol.toml", "docs/phase1/rocm-resumption-r2.md"]
+
+[[edges]]
+subject = "exp-phase1-rocm-operational-r2"
+predicate = "supersedes"
+object = "exp-phase1-rocm-operational"
+
+[[edges]]
+subject = "exp-phase1-rocm-throughput-r2"
+predicate = "supersedes"
+object = "exp-phase1-rocm-throughput"
+
+[[edges]]
+subject = "exp-phase1-rocm-operational-r2"
+predicate = "part_of"
+object = "phase-1-replicate"
+
+[[edges]]
+subject = "exp-phase1-rocm-throughput-r2"
+predicate = "part_of"
+object = "phase-1-replicate"
+
+[[edges]]
+subject = "exp-phase1-rocm-throughput-r2"
+predicate = "depends_on"
+object = "exp-phase1-rocm-operational-r2"
+
+[[edges]]
+subject = "exp-phase1-rocm-operational-r2"
+predicate = "derived_from"
+object = "artifact-phase1-rocm-memory-recovered-20261108"
