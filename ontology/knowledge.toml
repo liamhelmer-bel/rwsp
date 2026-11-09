@@ -2705,3 +2705,17 @@ object = "exp-retrieval-readiness-v1"
 subject = "decision-retrieval-ceiling-stop-20261109"
 predicate = "derived_from"
 object = "result-retrieval-readiness-v1-20261109"
+
+[[nodes]]
+id = "finding-retrieval-readiness-final-evidence-review-20261109"
+type = "Finding"
+label = "Actual Claude accepts retrieval ceiling evidence with no blockers"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed evidence commit e7ac8a0, GO engineering and evidence reporting, no blockers; wrapper 129.266910311 seconds. Final raw 256151 bytes SHA256 ef894ad026515c67a6ddca900a67d8453dbbf84c9b0e9c7156f0e95cb001ab2f. Independent stdlib verifier checked all 51 source pins and 13 model asset files, artifact/review/latch identities, 72 reward predictions/groups, task balance and accounting with zero failures. Eleven focused tests passed in pinned CPU environment; system-Python attempt errored because torch was absent, not the declared runtime. Full suite not rerun by reviewer. No model/network calls, edits or selection/final reads. Finalized review hashes and selection=held_out clarification incorporated in docs only. Acceptance preserves ceiling stop, no comparison/rerun/tuning or scientific gate pass."
+sources = ["docs/reviews/2026-11-09-retrieval-readiness.md", "docs/phase3/retrieval-readiness-manifest.json", "experiments/20261109-retrieval-readiness-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-retrieval-readiness-final-evidence-review-20261109"
+predicate = "part_of"
+object = "exp-retrieval-readiness-v1"

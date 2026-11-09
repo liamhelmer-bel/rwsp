@@ -85,8 +85,14 @@
     }
   },
   "evidence_review": {
+    "external_wrapper_wall_seconds": 129.26691031099472,
+    "independent_verification": "Reviewer stdlib verifier rehashed 51 source pins and 13 model asset files; checked all recorded run/review/latch identities; reconstructed 72 reward predictions, groups, balance and accounting with zero failures.",
     "model_rerun_authorized": false,
-    "status": "pending actual Claude evidence review"
+    "reviewed_commit": "e7ac8a0",
+    "scope": "Evidence acceptance only. No comparison, rerun, prompt/difficulty tuning, scientific gate pass or change of scope.",
+    "status": "accepted",
+    "tests": "11 focused tests passed in pinned CPU environment. A system-Python attempt errored because torch was absent; no full-suite rerun by reviewer.",
+    "verdict": "GO for engineering and evidence reporting, no blockers"
   },
   "hardware": {
     "device": "cpu",
@@ -300,6 +306,21 @@
         "size_bytes": 5977
       },
       "verdict": "GO, no blockers"
+    },
+    {
+      "external_wrapper_wall_seconds": 129.26691031099472,
+      "raw": {
+        "path": "runs/reviews/retrieval-evidence-v1.jsonl",
+        "sha256": "ef894ad026515c67a6ddca900a67d8453dbbf84c9b0e9c7156f0e95cb001ab2f",
+        "size_bytes": 256151
+      },
+      "reviewer": "Actual Claude Opus 5.5, auto mode",
+      "summary": {
+        "path": "runs/reviews/retrieval-evidence-v1-summary.json",
+        "sha256": "84e44fbb0b8e4479cfb8f436ac55f6b255d50181a8afbefb8dd45e926b985bae",
+        "size_bytes": 8055
+      },
+      "verdict": "GO for engineering and evidence reporting, no blockers"
     }
   ],
   "runtime": {
