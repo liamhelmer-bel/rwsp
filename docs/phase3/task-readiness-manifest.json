@@ -81,6 +81,11 @@
       "path": "runs/reviews/readiness-code-recheck-v1.jsonl",
       "size_bytes": 88945,
       "sha256": "33a31b74f595cccff7d96372e391243d4615b3eadf768fef76d11fec913b7524"
+    },
+    {
+      "path": "runs/reviews/readiness-evidence-v1.jsonl",
+      "size_bytes": 177504,
+      "sha256": "aeac9c0f47a8cdc81a2038871921c8b886ea0705c0c8340d31ffe710c367b1a2"
     }
   ],
   "hardware": {
@@ -328,5 +333,12 @@
     "total_wall_seconds": 17.789677865002886,
     "unknown_quiescence": false
   },
-  "local_evidence_root": "/home/openclaw/repos/rwsp-phase3-readiness"
+  "local_evidence_root": "/home/openclaw/repos/rwsp-phase3-readiness",
+  "evidence_review": {
+    "reviewed_commit": "914ef0c",
+    "verdict": "GO engineering and evidence reporting, no blockers",
+    "external_wrapper_wall_seconds": 90.993077997,
+    "scope": "No new experiment, adaptive prompt trial, full comparison or scientific gate pass authorized.",
+    "is_error": false
+  }
 }

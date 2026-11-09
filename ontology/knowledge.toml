@@ -2470,14 +2470,28 @@ predicate = "derived_from"
 object = "result-reward-label-diagnostic-v1-20261109"
 
 [[nodes]]
+id = "finding-task-readiness-final-evidence-review-20261109"
+type = "Finding"
+label = "Actual Claude accepts task-readiness engineering and evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed 914ef0c, GO engineering and evidence reporting, no blockers. Independently recomputed all 76 prompts, logits-based predictions, gold labels, groups, per-label counts and duplicates; verified 49 source pins, protocols, latch, baseline and accounting. Finalized raw log 177504 bytes SHA256 aeac9c0f47a8cdc81a2038871921c8b886ea0705c0c8340d31ffe710c367b1a2; wrapper 90.993077997 seconds. Reviewer intermediate 79955-byte observation was not finalized artifact identity. Optional pending-review wording and determinism clarifications incorporated without source/test/protocol changes. Actual deterministic flags false means seed 0 does not guarantee bit-identical rerun logits; no rerun authorized. This accepts the negative readiness evidence and ends this scoring family, with no new experiment, prompt trial, full comparison or scientific gate pass authorized."
+sources = ["docs/reviews/2026-11-09-task-readiness.md", "docs/phase3/task-readiness-manifest.json"]
+
+[[edges]]
+subject = "finding-task-readiness-final-evidence-review-20261109"
+predicate = "derived_from"
+object = "result-task-readiness-v1-20261109"
+
+[[nodes]]
 id = "exp-task-readiness-v1"
 type = "Experiment"
 label = "Finite local label-copy and numeric/few-shot task readiness"
 evidence = "measured_local"
 status = "complete"
 recorded = "2026-11-09"
-detail = "Sole root execution at exact reviewed 45eda5e completed: balanced copy 12/12 (4/4 each label); numeric and fixed few-shot each 32 A,12/32 correct,0/16 groups. Numeric 28 unique prompts/four duplicate equality pairs/two ties; few-shot 32 unique/no ties. Frozen branch stop_constant_family, copy_ready true, no candidates. This ends this scoring family; no adaptive prompt trial/full comparison follows. Measured wall 17.789677865 seconds, charged CPU 61.069826073 seconds, unknown false, final unconsumed. Local reused reward only,no causal/capability/generalization or WSP advantage claim; scientific gate remains unpassed. Final metadata and CLI costs after final accounting sample remain explicitly unmeasured."
-sources = ["experiments/20261109-task-readiness-v1/protocol.toml", "docs/phase3/task-readiness-design.md"]
+detail = "Sole root execution at exact reviewed 45eda5e completed: balanced copy 12/12 (4/4 each label); numeric and fixed few-shot each 32 A,12/32 correct,0/16 groups. Numeric 28 unique prompts/four duplicate equality pairs/two ties; few-shot 32 unique/no ties. Frozen branch stop_constant_family, copy_ready true, no candidates. This ends this scoring family; no adaptive prompt trial/full comparison follows. Measured wall 17.789677865 seconds, charged CPU 61.069826073 seconds, unknown false, final unconsumed. Local reused reward only,no causal/capability/generalization or WSP advantage claim; scientific gate remains unpassed. Final metadata and CLI costs after final accounting sample remain explicitly unmeasured. Actual Claude final evidence review at 914ef0c accepted engineering/reporting with no blockers; no further experiment authorized."
+sources = ["experiments/20261109-task-readiness-v1/protocol.toml", "docs/phase3/task-readiness-design.md", "experiments/20261109-task-readiness-v1/REPORT.md", "docs/phase3/task-readiness-manifest.json"]
 
 [[edges]]
 subject = "exp-task-readiness-v1"
@@ -2509,7 +2523,7 @@ type = "Finding"
 label = "Actual Claude GO for task-readiness implementation with optional hardening"
 evidence = "design_review_finding"
 recorded = "2026-11-09"
-detail = "Actual Claude Opus5.5 auto reviewed d72688fc94965cd877a272a736b927d45ce76816, GO no blockers. Reran 234 tests and ontology, verified identity-only preflight with no consumption/model calls; accepted deliberate separate controller. Raw 327019 bytes SHA256 b86c504341622198f705c3dd6250c7657f842ae5184238cc320b7515901ea8f6, wrapper 190.269186437 seconds. Root requested optional preflight constants, inherited label-ID guard tests, duplicate row IDs, interrupted flag, real latch order/nonconsumption tests, and separately measured preflight git-child CPU including failures. These preserve frozen protocol bytes; new source commit requires actual Claude recheck before model execution. Final metadata serialization/write and CLI print after final accounting sample remain explicitly unmeasured. No target model calls or held-out/final reads."
+detail = "Actual Claude Opus5.5 auto reviewed d72688fc94965cd877a272a736b927d45ce76816, GO no blockers. Reran 234 tests and ontology, verified identity-only preflight with no consumption/model calls; accepted deliberate separate controller. Raw 327019 bytes SHA256 b86c504341622198f705c3dd6250c7657f842ae5184238cc320b7515901ea8f6, wrapper 190.269186437 seconds. Root requested optional preflight constants, inherited label-ID guard tests, duplicate row IDs, interrupted flag, real latch order/nonconsumption tests, and separately measured preflight git-child CPU including failures. These preserve frozen protocol bytes; new source commit required and subsequently received actual Claude recheck before model execution. Final metadata serialization/write and CLI print after final accounting sample remain explicitly unmeasured. No target model calls or held-out/final reads."
 sources = ["docs/reviews/2026-11-09-task-readiness.md"]
 
 [[edges]]
