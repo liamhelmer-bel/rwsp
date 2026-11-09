@@ -1,0 +1,16 @@
+{
+  "code_commit": "b34512509d3e9f9b170fb53fdbfad71ef5a7b139",
+  "protocol": {
+    "path": "experiments/20261109-sandbox-preflight-v4/protocol.toml",
+    "sha256": "074c424063e7746e2d46f9b7b59869be8a9b3013af2381c249476a59d10bc5aa"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/phase2/sandbox-preflight-v4.json",
+      "size_bytes": 8886,
+      "sha256": "45b5525be5fa86a7078baee5aa7481b61c3633b1546dd8d9aef1b5393a44bfd9"
+    }
+  ],
+  "accepted": false,
+  "scope": "Negative fixed trusted preflight. Candidate reached environment assertion; no hostile/model execution."
+}

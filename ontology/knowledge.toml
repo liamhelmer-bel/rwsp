@@ -1863,10 +1863,10 @@ object = "result-phase2-sandbox-preflight-v3-20261109"
 id = "exp-phase2-sandbox-preflight-v4-20261109"
 type = "Experiment"
 label = "Trusted explicit user namespace and empirical native syscall preflight"
-evidence = "planned"
-status = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "One fixed trusted attempt only after matching committed protocol/code/ontology, actual Claude GO and separate root GO. Explicit unshare-user plus retained disable/assert userns controls, dedicatedUID975 and all prior mounts/limits/cleanup. Require exact fixed thirteen-call manager denylist/nativeABI/EPERM, monitor and candidate Seccomp2, and concrete safe keyctl(-1,0,0,0,0) native return -1/errno1 on approved64bit ABI. Stop and record first failure with no retries. No hostile code/model inference; empirical sample does not cover alternateABI or all denied calls and EPERM alone is not unique attribution. No v4 execution yet."
+detail = "One fixed trusted attempt only after matching committed protocol/code/ontology, actual Claude GO and separate root GO. Explicit unshare-user plus retained disable/assert userns controls, dedicatedUID975 and all prior mounts/limits/cleanup. Require exact fixed thirteen-call manager denylist/nativeABI/EPERM, monitor and candidate Seccomp2, and concrete safe keyctl(-1,0,0,0,0) native return -1/errno1 on approved64bit ABI. Stop and record first failure with no retries. No hostile code/model inference; empirical sample does not cover alternateABI or all denied calls and EPERM alone is not unique attribution. Single approved attempt returned exit1 at environment allowlist assertion before concrete syscall evidence; cleanup confirmed. Cause remains unknown, containment unaccepted."
 sources = ["experiments/20261109-sandbox-preflight-v4/protocol.toml", "experiments/20261109-sandbox-preflight-v4/REPORT.md", "docs/phase2/sandbox-v4-remedy.md"]
 
 [[edges]]
@@ -1883,3 +1883,36 @@ object = "exp-phase2-sandbox-preflight-v3-20261109"
 subject = "exp-phase2-sandbox-preflight-v4-20261109"
 predicate = "part_of"
 object = "phase-2-environment"
+
+[[nodes]]
+id = "run-20261109-phase2-sandbox-preflight-v4"
+type = "Run"
+label = "Single v4 trusted probe reached candidate environment assertion"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "One attempt b34512509d3e9f9b170fb53fdbfad71ef5a7b139 after actual Claude GO and root GO returned exit1; candidate Python environment assertion line39 failed. Raw pins preserve stderr; unexpected keys were not recorded. No retry, hostile fixture or model execution."
+sources = ["docs/phase2/sandbox-preflight-v4-manifest.json", "docs/reviews/2026-11-09-phase2-v4-prerun.md"]
+
+[[nodes]]
+id = "result-phase2-sandbox-preflight-v4-20261109"
+type = "Result"
+label = "V4 rejected at environment assertion with cleanup confirmed"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "acceptedfalse/seccomp_activefalse, syscall_denialnull. Candidate reached Python but stopped at environment-key allowlist assertion; actual unexpected names and cause unknown. Trusted monitor exact manager denylist/nativeABI/EPERM and ownSeccomp2 verified. Resource limits2GiB/noswap/32PIDs/100percentCPU observed, controller_errors empty, whole-cgroup cleanup confirmed. No containment or hostile/model claim; negative recorded before investigation/remedy."
+sources = ["docs/phase2/sandbox-preflight-v4-manifest.json", "experiments/20261109-sandbox-preflight-v4/REPORT.md"]
+
+[[edges]]
+subject = "run-20261109-phase2-sandbox-preflight-v4"
+predicate = "part_of"
+object = "exp-phase2-sandbox-preflight-v4-20261109"
+
+[[edges]]
+subject = "result-phase2-sandbox-preflight-v4-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase2-sandbox-preflight-v4"
+
+[[edges]]
+subject = "result-phase2-sandbox-preflight-v4-20261109"
+predicate = "derived_from"
+object = "exp-phase2-sandbox-preflight-v4-20261109"
