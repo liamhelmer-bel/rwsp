@@ -1936,10 +1936,10 @@ object = "result-phase2-sandbox-preflight-v4-20261109"
 id = "exp-phase2-sandbox-preflight-v5-20261109"
 type = "Experiment"
 label = "Trusted fixed bootstrap environment isolation preflight"
-evidence = "planned"
-status = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "One fixed trusted attempt only after matching committed protocol/code/ontology, actual Claude GO and separate root GO. Bootstrap rejects unknown entry names except documented bubblewrap PWD without values, clears environment and installs exact fixed seven-key mapping shared with launcher/probe; candidate PWD absent. Bounded stderr stage records retain partial nonsensitive evidence without acceptance. Retain all v4 user namespace/capability/mount/resource/cleanup and manager/dualSeccomp2/concrete native keyctl gates. Stop and record first failure, no retries or hostile/model execution. No v5 execution yet."
+detail = "One fixed trusted attempt only after matching committed protocol/code/ontology, actual Claude GO and separate root GO. Bootstrap rejects unknown entry names except documented bubblewrap PWD without values, clears environment and installs exact fixed seven-key mapping shared with launcher/probe; candidate PWD absent. Bounded stderr stage records retain partial nonsensitive evidence without acceptance. Retain all v4 user namespace/capability/mount/resource/cleanup and manager/dualSeccomp2/concrete native keyctl gates. Stop and record first failure, no retries or hostile/model execution. Single approved attempt passed all trusted assertions, concretekeyctlEPERM and exactmanagerpolicy; cleanup confirmed. Hostile suite/wholephase review remain."
 sources = ["experiments/20261109-sandbox-preflight-v5/protocol.toml", "experiments/20261109-sandbox-preflight-v5/REPORT.md", "docs/phase2/sandbox-v5-remedy.md"]
 
 [[edges]]
@@ -1956,3 +1956,36 @@ object = "exp-phase2-sandbox-preflight-v4-20261109"
 subject = "exp-phase2-sandbox-preflight-v5-20261109"
 predicate = "part_of"
 object = "phase-2-environment"
+
+[[nodes]]
+id = "run-20261109-phase2-sandbox-preflight-v5"
+type = "Run"
+label = "Single trusted v5 probe completed fixed isolation assertions"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "One actual-Claude/root-approved attempt at0e31864f523fe4bac3549a2aeb3f47bdd693f356 returned exit0,statusok,acceptedtrue. Concrete final JSON and five stderr stages persisted. Raw9107bytes SHA a4d1495b7ec331f771d3992346ac38d9c388712d56081f4cce6680ec89968cc2. No hostile fixture or model execution, no retry."
+sources = ["docs/phase2/sandbox-preflight-v5-manifest.json", "docs/reviews/2026-11-09-phase2-v5-prerun.md"]
+
+[[nodes]]
+id = "result-phase2-sandbox-preflight-v5-20261109"
+type = "Result"
+label = "Trusted v5 isolation and native sample denial engineering gate passed"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "All fixed trusted assertions passed: savedUID/GID975,emptygroups,zeroallfivecapabilitysets,NNP1,Seccomp2,exact7keyenvironment,privatePID/network/mount,hostpathsabsent,readonlyroot/dev/bundle,privatescratch. Nativekeyctl250 invalidoptionreturned-1/EPERM; exact13-call manager denylist/nativeABI/EPERM and monitorSeccomp2 verified. Observed2GiB/noswap/32PIDs/100percentCPU, monitor exited0, controller_errors empty, cleanup confirmed. Single sample is not13-call sweep/compatABIproof or uniqueEPERMattribution. Controller accepts trusted engineering preflight only; hostile suite and whole-phase independent review remain. Earlier negative protocols/results retained."
+sources = ["docs/phase2/sandbox-preflight-v5-manifest.json", "experiments/20261109-sandbox-preflight-v5/REPORT.md"]
+
+[[edges]]
+subject = "run-20261109-phase2-sandbox-preflight-v5"
+predicate = "part_of"
+object = "exp-phase2-sandbox-preflight-v5-20261109"
+
+[[edges]]
+subject = "result-phase2-sandbox-preflight-v5-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase2-sandbox-preflight-v5"
+
+[[edges]]
+subject = "result-phase2-sandbox-preflight-v5-20261109"
+predicate = "derived_from"
+object = "exp-phase2-sandbox-preflight-v5-20261109"

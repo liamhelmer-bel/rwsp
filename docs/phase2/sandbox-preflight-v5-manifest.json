@@ -1,0 +1,16 @@
+{
+  "code_commit": "0e31864f523fe4bac3549a2aeb3f47bdd693f356",
+  "protocol": {
+    "path": "experiments/20261109-sandbox-preflight-v5/protocol.toml",
+    "sha256": "7530e8c69167751951c3754418007cda70cced43fe4cff035aa72720d314e561"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/phase2/sandbox-preflight-v5.json",
+      "size_bytes": 9107,
+      "sha256": "a4d1495b7ec331f771d3992346ac38d9c388712d56081f4cce6680ec89968cc2"
+    }
+  ],
+  "accepted": true,
+  "scope": "Fixed trusted engineering preflight accepted by controller. Hostile suite and whole-phase review remain separate."
+}
