@@ -2178,3 +2178,18 @@ sources = ["docs/reviews/2026-11-09-phase3-code.md"]
 subject = "finding-phase3-code-prerun-20261109"
 predicate = "part_of"
 object = "phase-3-orchestrator"
+
+
+[[nodes]]
+id = "finding-phase3-code-recheck-20261109"
+type = "Finding"
+label = "Actual Claude focused Phase 3 recheck and finalization fixes"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto rechecked exact96fe780, is_error false,80.323s,215tests and132nodes176edges: previous cleanup blocker resolved; GO smokes with operator/new-output rule, NO GO comparison until early existing-output rejection and interrupt cleanup. Raw204190bytes SHA2560657baba95e80baea565716be8f4e3e85b497f11ebe5200f8e8c8038bceef0e3. Revision adds output rejection before latch, BaseException-safe cleanup/report preserving interrupt, and root-requested postcleanup ledger/global-wall validation plus nonadditive whole-controller CPU reporting. Actual mini recheck/root execution GO pending; no Phase3 model/device/endpoint/training/smoke run."
+sources = ["docs/reviews/2026-11-09-phase3-code.md"]
+
+[[edges]]
+subject = "finding-phase3-code-recheck-20261109"
+predicate = "part_of"
+object = "phase-3-orchestrator"

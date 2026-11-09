@@ -9,6 +9,8 @@ from .search_state import write_report
 
 
 def run_smoke(protocol_path: Path, output: Path) -> dict:
+    if output.exists():
+        raise FileExistsError('output exists; use a new output directory')
     process_started = time.process_time()
     initial_started = time.monotonic()
     prepared = False

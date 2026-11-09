@@ -322,6 +322,9 @@ class Study:
 
 
 def run(protocol_path: Path, output: Path, request: str) -> dict:
+    if output.exists():
+        raise FileExistsError('output exists; use a new output directory')
+    whole_cpu_started, whole_wall_started = time.process_time(), time.monotonic()
     study = None
     try:
         protocol, params, manifest, started = prepare(protocol_path, output)
@@ -336,16 +339,38 @@ def run(protocol_path: Path, output: Path, request: str) -> dict:
                   'error_type':type(error).__name__,'error':str(error),
                   'human_message':'The registered gate failed; human direction is required before Phase 4.' if gate_failure else
                   'The study stopped at its first failure. Record this result before changing the protocol.'}
+    except BaseException as error:
+        # Workers have their own sessions, so Ctrl-C cannot clean them implicitly.
+        try:
+            cleanup_errors = study.close() if study is not None else []
+            write_report(output, {'status':'interrupted','scientific_pass':False,
+                'accounting_complete':False,'error_type':type(error).__name__,
+                'controller_process_cpu_seconds':time.process_time()-whole_cpu_started,
+                'total_seconds':time.monotonic()-whole_wall_started,
+                'controller_cpu_scope':'Whole controller process through cleanup; overlaps per-ledger controller charges, not additive.',
+                'cleanup_errors':cleanup_errors,'final_consumed':(output/'FINAL-CONSUMED.json').exists(),
+                'resource_totals':{name:ledger.totals for name,ledger in study.ledgers.items()} if study else {},
+                'human_message':'Interrupted; worker cleanup was attempted. Inspect cleanup errors and record the attempt before any successor.'})
+        finally:
+            raise error
     if study is not None:
         cleanup_errors = study.close()
         report['control_status'] = study.control_status
         report['resource_totals'] = {name:ledger.totals for name,ledger in study.ledgers.items()}
-        if cleanup_errors:
+        accounting_complete = (not cleanup_errors and all(ledger.totals is not None and ledger.valid()
+                               for ledger in study.ledgers.values()) and study.remaining_total() > 0)
+        report['accounting_complete'] = accounting_complete
+        report['total_seconds'] = time.monotonic()-study.started
+        if not accounting_complete:
+            report.setdefault('reasons',[]).append('post_cleanup_accounting_incomplete_or_over_budget')
             report.update(status='inconclusive',scientific_pass=False,accounting_complete=False,
                           cleanup_errors=cleanup_errors,
-                          human_message='Cleanup failed; accounting is unknown. Record the negative evidence before any successor.')
+                          human_message='Final accounting is incomplete or exceeds the registered budget. Record the negative evidence before any successor.')
     else:
         report.update(stage='preflight_or_initialization',accounting_complete=False,
                       attempt_latch_status='unknown; inspect protocol latch before any successor')
+    report['controller_process_cpu_seconds'] = time.process_time()-whole_cpu_started
+    report['total_seconds'] = time.monotonic()-whole_wall_started
+    report['controller_cpu_scope'] = 'Whole controller process through preflight, statistics and cleanup; overlaps per-ledger controller charges, not additive.'
     report['final_consumed'] = (output/'FINAL-CONSUMED.json').exists()
     return write_report(output,report)

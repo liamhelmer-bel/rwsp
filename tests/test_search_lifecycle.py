@@ -127,7 +127,10 @@ class SmokeLifecycleTests(unittest.TestCase):
     def test_cleanup_is_inside_total_deadline(self):
         from rwsp import search_smoke
         with tempfile.TemporaryDirectory() as temporary:
-            output = Path(temporary)
+            output = Path(temporary)/'output'
+            def prepared(*args):
+                output.mkdir()
+                return protocol,params,{},0
             now = [0.]
             class Worker:
                 closed = False
@@ -142,7 +145,7 @@ class SmokeLifecycleTests(unittest.TestCase):
             protocol = {'kind':'phase3_lora_smoke','steps':1,'reward_groups':2,'device':'cpu',
                         'total_wall_seconds':10,'max_cpu_seconds':1200,'parameters_sha256':'sealed'}
             params = {'host_logical_cpus':32,'cpu_python':'python','data_directory':'reward'}
-            with patch.object(search_smoke,'prepare',return_value=(protocol,params,{},0)), patch.object(search_smoke,'Resident',Worker), patch.object(search_smoke,'init_request',return_value={}), patch.object(search_smoke.time,'monotonic',side_effect=lambda:now[0]):
+            with patch.object(search_smoke,'prepare',side_effect=prepared), patch.object(search_smoke,'Resident',Worker), patch.object(search_smoke,'init_request',return_value={}), patch.object(search_smoke.time,'monotonic',side_effect=lambda:now[0]):
                 report = search_smoke.run_smoke(Path('protocol'),output)
             self.assertEqual(report['status'],'error')
             self.assertEqual(report['total_seconds'],11)
@@ -164,8 +167,12 @@ class SmokeLifecycleTests(unittest.TestCase):
             protocol = {'kind':'phase3_lora_smoke','steps':1,'reward_groups':2,'device':'cpu',
                         'total_wall_seconds':120,'max_cpu_seconds':1200}
             params = {'host_logical_cpus':32,'cpu_python':'python','data_directory':'reward'}
-            with patch.object(search_smoke,'prepare',return_value=(protocol,params,{},0)), patch.object(search_smoke,'Resident',Worker), patch.object(search_smoke,'init_request',return_value={}), patch.object(search_smoke.time,'monotonic',side_effect=lambda:now[0]):
-                report = search_smoke.run_smoke(Path('protocol'),Path(temporary))
+            output = Path(temporary)/'output'
+            def prepared(*args):
+                output.mkdir()
+                return protocol,params,{},0
+            with patch.object(search_smoke,'prepare',side_effect=prepared), patch.object(search_smoke,'Resident',Worker), patch.object(search_smoke,'init_request',return_value={}), patch.object(search_smoke.time,'monotonic',side_effect=lambda:now[0]):
+                report = search_smoke.run_smoke(Path('protocol'),output)
             self.assertEqual(report['status'],'error')
             self.assertGreaterEqual(report['costs']['charged_cpu_seconds'],64)
 
@@ -188,6 +195,8 @@ class ReviewRegressionTests(unittest.TestCase):
                     self.closed = True
             study = Study.__new__(Study)
             study.output = output
+            study.started = time.monotonic()
+            study.protocol = {'total_wall_seconds':2400}
             study.params = {'host_logical_cpus':32}
             study.workers = [Worker('remaining'), Worker('first',True)]
             study.gpu = None
@@ -195,7 +204,7 @@ class ReviewRegressionTests(unittest.TestCase):
             study.ledgers = {}
             study.raw = (output/'raw').open('xb')
             study.run_adaptation = lambda: {'scientific_pass':True}
-            with patch.object(search_controller,'prepare',return_value=({'kind':'phase3_comparison'},{},{},0)), patch.object(search_controller,'Study',return_value=study):
+            with patch.object(search_controller,'prepare',return_value=({'kind':'phase3_comparison'},{},{},0)), patch.object(search_controller,'Study',return_value=study), patch.object(Path,'exists',side_effect=[False,True]):
                 report = search_controller.run(Path('frozen'),output,'goal')
             self.assertEqual(calls,['first','remaining'])
             self.assertTrue(study.raw.closed)
@@ -253,3 +262,82 @@ class ReviewRegressionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'reserve idle-probe'):
                 complete(request)
         http.assert_not_called()
+
+class FinalizationRegressionTests(unittest.TestCase):
+    def test_existing_output_rejected_before_latch_or_overwrite(self):
+        from rwsp import search_controller, search_protocol, search_smoke
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            report = output/'report.json'
+            report.write_bytes(b'original evidence')
+            with patch.object(search_protocol,'committed_protocol') as load:
+                with self.assertRaises(FileExistsError):
+                    search_protocol.prepare(Path('unused'),output)
+            load.assert_not_called()
+            for operation in (lambda:search_controller.run(Path('unused'),output,'goal'),
+                              lambda:search_smoke.run_smoke(Path('unused'),output)):
+                with self.assertRaises(FileExistsError):
+                    operation()
+                self.assertEqual(report.read_bytes(),b'original evidence')
+            self.assertFalse((output/'runs/phase3-consumed').exists())
+
+    def fixture(self, output, *, interrupt=False, overrun=False, overbudget=False):
+        study = Study.__new__(Study)
+        study.output = output
+        study.params = {'host_logical_cpus':32}
+        study.started = time.monotonic()-(2500 if overrun else 0)
+        study.protocol = {'kind':'phase3_comparison','total_wall_seconds':2400}
+        study.ledgers,study.control_status = {},{}
+        study.gpu = None
+        calls = []
+        class Worker:
+            closed = False
+            def close(self):
+                calls.append('closed')
+                self.closed = True
+        study.workers = [Worker(),Worker()] if interrupt else []
+        def prepare(*args):
+            output.mkdir()
+            study.raw = (output/'raw').open('xb')
+            if overbudget:
+                ledger = study.ledger('failure_or_futility_cleanup',Caps(10,0,0))
+                ledger.charge('worker_cleanup',.1,1)
+            return study.protocol,{}, {},study.started
+        def adapt():
+            if interrupt:
+                raise KeyboardInterrupt()
+            return {'scientific_pass':True,'status':'pass'}
+        study.run_adaptation = adapt
+        return study,prepare,calls
+
+    def test_interrupt_closes_sessions_saves_negative_and_reraises(self):
+        from rwsp import search_controller
+        import json
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)/'output'
+            study,prepare,calls = self.fixture(output,interrupt=True)
+            with patch.object(search_controller,'prepare',side_effect=prepare), patch.object(search_controller,'Study',return_value=study):
+                with self.assertRaises(KeyboardInterrupt):
+                    search_controller.run(Path('protocol'),output,'goal')
+            self.assertEqual(calls,['closed','closed'])
+            self.assertTrue(study.raw.closed)
+            self.assertTrue(all(ledger.stream.closed for ledger in study.ledgers.values()))
+            report = json.loads((output/'report.json').read_text())
+            self.assertEqual(report['status'],'interrupted')
+            self.assertFalse(report['scientific_pass'])
+            self.assertIn('controller_process_cpu_seconds',report)
+
+    def test_final_accounting_rejects_clean_overcap_cleanup_or_total_overrun(self):
+        from rwsp import search_controller
+        for option in ('overbudget','overrun'):
+            with self.subTest(option=option), tempfile.TemporaryDirectory() as temporary:
+                output = Path(temporary)/'output'
+                study,prepare,calls = self.fixture(output,**{option:True})
+                with patch.object(search_controller,'prepare',side_effect=prepare), patch.object(search_controller,'Study',return_value=study):
+                    report = search_controller.run(Path('protocol'),output,'goal')
+                self.assertFalse(report['scientific_pass'])
+                self.assertFalse(report['accounting_complete'])
+                self.assertEqual(report['status'],'inconclusive')
+                self.assertEqual(report['cleanup_errors'],[])
+                self.assertIn('controller_process_cpu_seconds',report)
+                self.assertIn('overlaps',report['controller_cpu_scope'])

@@ -22,6 +22,8 @@ def committed_json(path: Path) -> dict:
 
 def prepare(protocol_path: Path, output: Path) -> tuple:
     started = time.monotonic()
+    if output.exists():
+        raise FileExistsError('output exists; use a new output directory')
     protocol = committed_protocol(protocol_path)
     if protocol['kind'] not in ('phase3_lora_smoke', 'phase3_comparison'):
         raise ValueError('unsupported registered task/protocol')
