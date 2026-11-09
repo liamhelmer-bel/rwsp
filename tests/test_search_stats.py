@@ -92,3 +92,29 @@ class SearchStatsTests(unittest.TestCase):
         self.assertIsNone(self.report()["accuracy"])
         with self.assertRaises(ValueError):
             summarize_final(self.scores, {"g0": "0"}, real_edit=True, held_out_passed=True)
+
+
+
+class SearchStatsBoundaryTests(unittest.TestCase):
+    setUp = SearchStatsTests.setUp
+
+    def test_truthy_strings_and_numbers_cannot_approve_gate(self):
+        for name in ("real_edit", "held_out_passed", "accounting_complete"):
+            for invalid in ("false", "true", 1, 0, None, []):
+                options = {"real_edit": True, "held_out_passed": True, "accounting_complete": True}
+                options[name] = invalid
+                with self.subTest(name=name, invalid=invalid), self.assertRaisesRegex(ValueError, "explicit booleans"):
+                    summarize_final(self.scores, self.bins, **options)
+
+    def test_malformed_arm_results_are_explicitly_incomplete(self):
+        for malformed in (None, [], "missing", 7):
+            with self.subTest(malformed=malformed):
+                self.scores["lora"] = malformed
+                report = summarize_final(self.scores, self.bins, real_edit=True, held_out_passed=True)
+                self.assertFalse(report["complete"])
+                self.assertFalse(report["scientific_pass"])
+                self.assertEqual(report["reasons"], ["incomplete_final"])
+                self.assertIsNone(report["accuracy"])
+                self.assertIsNone(report["comparisons"])
+        report = summarize_final(None, self.bins, real_edit=True, held_out_passed=True)
+        self.assertFalse(report["complete"])

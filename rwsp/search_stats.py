@@ -61,10 +61,10 @@ def _comparison(editor: dict, control: dict, seed: int) -> dict:
 
 
 def _complete(scores: dict, group_bins: dict) -> bool:
-    if set(scores) != set(ARMS):
+    if not isinstance(scores, dict) or set(scores) != set(ARMS):
         return False
     for values in scores.values():
-        if set(values) != set(group_bins):
+        if not isinstance(values, dict) or set(values) != set(group_bins):
             return False
         if any(type(value) is not bool for value in values.values()):
             raise ValueError("group scores must be observed booleans, never missing or numeric")
@@ -79,6 +79,8 @@ def summarize_final(scores_by_arm: dict, group_bins: dict, *, real_edit: bool,
     Incomplete final data has no accuracy/effect/partial aggregate. The caller
     consumes the entire final split even when this function returns incomplete.
     """
+    if any(type(flag) is not bool for flag in (real_edit, held_out_passed, accounting_complete)):
+        raise ValueError("scientific gate flags must be explicit booleans")
     if len(group_bins) != 64 or any(list(group_bins.values()).count(label) != 16 for label in BINS):
         raise ValueError("final analysis requires 64 groups with 16 in each fixed bin")
     if not _complete(scores_by_arm, group_bins):
