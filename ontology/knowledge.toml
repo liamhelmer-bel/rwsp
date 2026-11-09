@@ -1989,3 +1989,24 @@ object = "run-20261109-phase2-sandbox-preflight-v5"
 subject = "result-phase2-sandbox-preflight-v5-20261109"
 predicate = "derived_from"
 object = "exp-phase2-sandbox-preflight-v5-20261109"
+
+
+[[nodes]]
+id = "exp-phase2-sandbox-adversarial-v2-20261109"
+type = "Experiment"
+label = "Nine fixed hostile fixtures against accepted v5 boundary"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-09"
+detail = "New executable-contract protocol supersedes immutable unexecuted original proposal. Pins all nine fixture source hashes, full fixed v5 runtime, syscall/boundary digests and accepted raw preflight bytes/protocol hash. Requires matching actual Claude GO and separate root GO before sole attempt. One attempt per fixture, fixed order, stop first failure/no retries, 240-second measured acceptance budget including preparation, 90-second prelaunch reserve, 8GiB memory/1GiB disk floors. Durable raw before assessment, resource-event attribution, independent per-run seccomp proof, controller-error rejection and whole-cgroup cleanup required. Aggregate scratch requires ENOSPC with sub-file-cap files. Static preparation only; no hostile fixture or measured adversarial result claimed. Phase2 remains in progress."
+sources = ["experiments/20261109-sandbox-adversarial-v2/protocol.toml", "experiments/20261109-sandbox-adversarial-v2/REPORT.md", "docs/phase2/sandbox-adversarial-v2.md"]
+
+[[edges]]
+subject = "exp-phase2-sandbox-adversarial-v2-20261109"
+predicate = "depends_on"
+object = "result-phase2-sandbox-preflight-v5-20261109"
+
+[[edges]]
+subject = "exp-phase2-sandbox-adversarial-v2-20261109"
+predicate = "part_of"
+object = "phase-2-environment"
