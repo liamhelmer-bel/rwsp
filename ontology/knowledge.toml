@@ -1644,3 +1644,31 @@ object = "phase-2-environment"
 subject = "exp-phase2-service-credential-diagnostic-20261109"
 predicate = "derived_from"
 object = "result-phase2-sandbox-preflight-v2-20261109"
+
+[[nodes]]
+id = "finding-phase2-service-credential-review-go-20261109"
+type = "Finding"
+label = "Actual Claude GO for single fixed credential dump only"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto at412f353 returned GO, is_error=false;16 focused tests and ontology99nodes131edges passed. Raw7748bytes SHA34f34c9f44316ed8401544e6c11e2823276983148860509817d81d09aa5793b6. No diagnostic/service executed. Nonblocking limits: main-process dump only, possible missing measured limits, early sentinel incomplete provenance, observed executable hashes, alternate-output retry discipline, raw-only supplementary groups. No containment or explanation established."
+sources = ["docs/reviews/2026-11-09-phase2.md", "artifacts/reviews/phase2-service-credentials-prerun-claude.json"]
+
+[[nodes]]
+id = "decision-phase2-service-credential-root-go-20261109"
+type = "Decision"
+label = "Root authorizes one reviewed credential diagnostic at exact new output path"
+evidence = "design_decision"
+recorded = "2026-11-09"
+detail = "Under explicit root delegated authorization after actual Claude GO, one fixed triple setpriv dump from reviewed412f353 executable bytes using committed protocol and project venv; output artifacts/phase2/service-credential-diagnostic.json checked absent before GO. No alternate-output retry; no identity mutation/rootPython/candidate/hostile/model/containment claim. Root performs launch; failure recorded before remedy. Authorization only, no execution yet."
+sources = ["docs/reviews/2026-11-09-phase2.md", "docs/phase2/service-credential-diagnostic.md"]
+
+[[edges]]
+subject = "finding-phase2-service-credential-review-go-20261109"
+predicate = "derived_from"
+object = "exp-phase2-service-credential-diagnostic-20261109"
+
+[[edges]]
+subject = "exp-phase2-service-credential-diagnostic-20261109"
+predicate = "constrained_by"
+object = "decision-phase2-service-credential-root-go-20261109"

@@ -36,3 +36,13 @@ Claude auto pre-run GO; then apply the root controller's authorized GO for this
 single diagnostic. No execution is authorized by a test pass alone. A negative
 result must be recorded before any remedy or new protocol. Root performs the
 launch after this preparation/review checkpoint; this document is not a result.
+
+Actual pre-run review accepted checkpoint `412f353`; see
+[review and scoped root GO](../reviews/2026-11-09-phase2.md). The exact output is
+`artifacts/phase2/service-credential-diagnostic.json`, checked absent before GO.
+One attempt total, not one per alternate output path. The dump describes only
+main-process credentials at dump time, not the omitted monitor or a later UID
+transition. Early interruption may lack source/protocol provenance; it consumes
+the attempt and remains incomplete. Fast completion may yield no observed cgroup
+limits; declared caps must not be reported as measurements. No launch occurred
+as part of preparation or independent review.
