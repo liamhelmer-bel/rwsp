@@ -1,0 +1,668 @@
+{
+  "code_commit": "7af0eeee7e613c0e35ecb435be16fbe744f5067c",
+  "recorded_utc": "2026-11-09",
+  "run_utc": "2026-11-09T06:09:03.595662+00:00",
+  "source_clean_for_attempt": true,
+  "artifacts": [
+    {
+      "path": "artifacts/phase1/cpu-prefix-reference/prefixes.jsonl",
+      "size_bytes": 38475,
+      "sha256": "6eb21dfeb8fdd96a37ece7244030a40e1c404e7689fdae4e61b09a63020f0e2c"
+    },
+    {
+      "path": "artifacts/phase1/cpu-prefix-reference/raw-prefixes.jsonl",
+      "size_bytes": 38475,
+      "sha256": "6eb21dfeb8fdd96a37ece7244030a40e1c404e7689fdae4e61b09a63020f0e2c"
+    },
+    {
+      "path": "artifacts/phase1/cpu-prefix-reference/summary.json",
+      "size_bytes": 3880,
+      "sha256": "101e2d27f988d9ab437ef84d4364796bd7b24abad4409c55b033d556ada38978"
+    },
+    {
+      "path": "artifacts/phase1/cpu-prefix-reference-runner.json",
+      "size_bytes": 3464,
+      "sha256": "2dfc2bcd1628b045489b104cf5f2685d027a3c16057454246db2afd3d4deca15"
+    },
+    {
+      "path": "artifacts/phase1/cpu-prefix-reference-runner.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "verified_sources": {
+    "rwsp/__init__.py": {
+      "sha256": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+      "size_bytes": 42
+    },
+    "rwsp/__main__.py": {
+      "sha256": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67",
+      "size_bytes": 2259
+    },
+    "rwsp/doctor.py": {
+      "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "size_bytes": 8474
+    },
+    "rwsp/fla_probe.py": {
+      "sha256": "9a231076b3fb8ccb182fbfb99e314395d73865ee3b0b2bd3daeb9467aea5bdaf",
+      "size_bytes": 10555
+    },
+    "rwsp/identification.py": {
+      "sha256": "44c55c61ffbd3cad50d7eacd8b93364936da7360d1a94048a1ed6783c5388d40",
+      "size_bytes": 9003
+    },
+    "rwsp/identification_prepare.py": {
+      "sha256": "2d9d0afb5c08d886b8cad972fd4222d149109fed0cd8a41bcfe79faa0455070a",
+      "size_bytes": 4109
+    },
+    "rwsp/math_grading.py": {
+      "sha256": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+      "size_bytes": 2765
+    },
+    "rwsp/operational.py": {
+      "sha256": "37801e5dec794da62cdd48588aab2b6229a437f31e9509618e14daae86de9eee",
+      "size_bytes": 8602
+    },
+    "rwsp/prefix.py": {
+      "sha256": "b6c08be3fae93966eabb3eb2b7a4d32f2a9a3752f35d5f548d2425632a0b7ac6",
+      "size_bytes": 8201
+    },
+    "rwsp/provenance.py": {
+      "sha256": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079",
+      "size_bytes": 4970
+    },
+    "rwsp/replay.py": {
+      "sha256": "b3f3895ba2485ca4b09feb7d5769655754eab1eca9aa638b17e9e01ff93573d3",
+      "size_bytes": 10447
+    },
+    "rwsp/replay_patch.py": {
+      "sha256": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+      "size_bytes": 4316
+    },
+    "rwsp/replay_stats.py": {
+      "sha256": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+      "size_bytes": 2275
+    },
+    "rwsp/rocm.py": {
+      "sha256": "647e7afc407573f16e83e50feb163fc469f7a359469bda6ad7296d74eac94ace",
+      "size_bytes": 18361
+    },
+    "rwsp/splits.py": {
+      "sha256": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+      "size_bytes": 2562
+    },
+    "rwsp/throughput.py": {
+      "sha256": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74",
+      "size_bytes": 3063
+    },
+    "pyproject.toml": {
+      "sha256": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+      "size_bytes": 557
+    },
+    "uv.lock": {
+      "sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "size_bytes": 189368
+    },
+    "docs/phase1/inputs.json": {
+      "sha256": "e75c97d9ef85af997f4e05d587aaf65917505df938d48e30e7a779145e54ecb6",
+      "size_bytes": 20625
+    },
+    "docs/phase1/cpu-reference-selection.json": {
+      "sha256": "b22a1736dd5b7980835cd595fbb8eb2efc54ecaaa0144355c360f617718d0897",
+      "size_bytes": 516
+    },
+    "experiments/20261109-cpu-prefix-reference/protocol.toml": {
+      "sha256": "03df02d69f193c3c464323025b9321e7fcd4109edee8f77b50355d96a872e61d",
+      "size_bytes": 4397
+    }
+  },
+  "historical_source_verification": "All 21 captured pins independently verified against exact 7af0eeee7e613c0e35ecb435be16fbe744f5067c git objects during evidence recording.",
+  "runtime": {
+    "code_commit": "7af0eeee7e613c0e35ecb435be16fbe744f5067c",
+    "source_sha256": {
+      "rwsp/__init__.py": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+      "rwsp/__main__.py": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67",
+      "rwsp/doctor.py": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "rwsp/fla_probe.py": "9a231076b3fb8ccb182fbfb99e314395d73865ee3b0b2bd3daeb9467aea5bdaf",
+      "rwsp/identification.py": "44c55c61ffbd3cad50d7eacd8b93364936da7360d1a94048a1ed6783c5388d40",
+      "rwsp/identification_prepare.py": "2d9d0afb5c08d886b8cad972fd4222d149109fed0cd8a41bcfe79faa0455070a",
+      "rwsp/math_grading.py": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+      "rwsp/operational.py": "37801e5dec794da62cdd48588aab2b6229a437f31e9509618e14daae86de9eee",
+      "rwsp/prefix.py": "b6c08be3fae93966eabb3eb2b7a4d32f2a9a3752f35d5f548d2425632a0b7ac6",
+      "rwsp/provenance.py": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079",
+      "rwsp/replay.py": "b3f3895ba2485ca4b09feb7d5769655754eab1eca9aa638b17e9e01ff93573d3",
+      "rwsp/replay_patch.py": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+      "rwsp/replay_stats.py": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+      "rwsp/rocm.py": "647e7afc407573f16e83e50feb163fc469f7a359469bda6ad7296d74eac94ace",
+      "rwsp/splits.py": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+      "rwsp/throughput.py": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74",
+      "pyproject.toml": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+      "uv.lock": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "docs/phase1/inputs.json": "e75c97d9ef85af997f4e05d587aaf65917505df938d48e30e7a779145e54ecb6",
+      "docs/phase1/cpu-reference-selection.json": "b22a1736dd5b7980835cd595fbb8eb2efc54ecaaa0144355c360f617718d0897",
+      "experiments/20261109-cpu-prefix-reference/protocol.toml": "03df02d69f193c3c464323025b9321e7fcd4109edee8f77b50355d96a872e61d"
+    },
+    "installed_versions": {
+      "hf-xet": "1.8.0",
+      "huggingface-hub": "2.4.0",
+      "mdurl": "0.1.2",
+      "math-verify": "0.9.0",
+      "latex2sympy2-extended": "1.11.0",
+      "h11": "0.16.0",
+      "httpx2": "2.16.0",
+      "pyyaml": "6.0.3",
+      "rich": "15.0.0",
+      "transformers": "5.22.2",
+      "tqdm": "4.70.1",
+      "jinja2": "3.1.6",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "idna": "3.20",
+      "click": "8.5.1",
+      "regex": "2026.11.7",
+      "anyio": "4.16.0",
+      "fsspec": "2026.9.0",
+      "httpcore2": "2.16.0",
+      "sympy": "1.14.0",
+      "filelock": "4.2.9",
+      "markupsafe": "3.0.4",
+      "truststore": "0.10.5",
+      "numpy": "2.3.5",
+      "markdown-it-py": "4.2.0",
+      "tokenizers": "0.23.3",
+      "annotated-doc": "0.0.5",
+      "torch": "2.10.0+cpu",
+      "typer": "0.28.0",
+      "typing-extensions": "4.16.0",
+      "safetensors": "0.8.0",
+      "mpmath": "1.3.0",
+      "antlr4-python3-runtime": "4.13.2",
+      "shellingham": "1.5.4",
+      "networkx": "3.6.1",
+      "packaging": "26.3"
+    },
+    "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+    "executable": "/home/openclaw/repos/rwsp-phase1/.venv/bin/python",
+    "runtime_lock": "uv.lock",
+    "runtime_venv": ".venv"
+  },
+  "protocol_sha256": "03df02d69f193c3c464323025b9321e7fcd4109edee8f77b50355d96a872e61d",
+  "source_revision": "4d09ba6d6a7e891dd8063974dfe81b3d78e3494f",
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "dataset_revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+  "seed": 0,
+  "hardware_scope": "Local CPU BF16, four compute/inter-op threads, 24GiB child address-space limit; per-call resource snapshots and RSS retained below. Reference fallback kernels, no GPU or FLA path.",
+  "outcome": {
+    "complete": true,
+    "expected_prefixes": 8,
+    "attempted_prefixes": 8,
+    "completed_prefixes": 8,
+    "missing_prefixes": 0,
+    "failure": null,
+    "wall_seconds": 226.38406266599486
+  },
+  "prefix_metadata": [
+    {
+      "status": "ok",
+      "prompt_tokens": 45,
+      "generated_tokens": 256,
+      "generation_seconds": 20.045896790004917,
+      "live_tensor_sha256": {
+        "model.language_model.layers.15.mlp.down_proj.weight": "ef60d2c687bab19464dca9c8bfd7777e46ad226df0c9e25643b0bab04b5a1cca",
+        "model.language_model.layers.19.mlp.down_proj.weight": "638eedeb701b94aa861f4438e615c07ec6c60ee703db1bfee2de577bb6498c3e"
+      },
+      "eos_suppressed_for_throughput": false,
+      "finish_reason": "length",
+      "peak_rss_bytes": 2370490368,
+      "repeated_fourgram_position_share": 0.0,
+      "repetitive_end": false,
+      "stdout_bytes": 2683,
+      "stderr_bytes": 1359,
+      "wall_seconds": 27.13395139700151,
+      "resources_before": {
+        "cpu": {
+          "architecture": "x86_64",
+          "logical_count": 32
+        },
+        "memory": {
+          "total_bytes": 134153592832,
+          "available_bytes": 82028388352
+        },
+        "disk": {
+          "total_bytes": 2163350618112,
+          "free_bytes": 85167730688
+        },
+        "backend_indicators": {
+          "cpu": true,
+          "kfd_device_present": true,
+          "dri_present": true,
+          "tools_on_path": {
+            "uv": true,
+            "rocminfo": true,
+            "rocm-smi": true,
+            "nvidia-smi": false,
+            "llama-server": false,
+            "docker": true,
+            "bwrap": true
+          }
+        },
+        "training_backend": "untested",
+        "warnings": []
+      },
+      "id": "test/number_theory/417.json",
+      "arm": "base",
+      "sample": 0,
+      "seed": 0,
+      "prompt_text_sha256": "35e7a1ba0b98afe3373fc2d7bf28e72d7ce6e76709fac768580b48d41b46cd8d",
+      "token_ids_sha256": "c1235f5ef44343664b4727a3df7b55c0f497183fa2a421a6fcee537622713f68"
+    },
+    {
+      "status": "ok",
+      "prompt_tokens": 45,
+      "generated_tokens": 256,
+      "generation_seconds": 20.064635597002052,
+      "live_tensor_sha256": {
+        "model.language_model.layers.15.mlp.down_proj.weight": "82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53",
+        "model.language_model.layers.19.mlp.down_proj.weight": "8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2"
+      },
+      "eos_suppressed_for_throughput": false,
+      "finish_reason": "length",
+      "peak_rss_bytes": 2371022848,
+      "repeated_fourgram_position_share": 0.0,
+      "repetitive_end": false,
+      "stdout_bytes": 2676,
+      "stderr_bytes": 1359,
+      "wall_seconds": 26.855851690001145,
+      "resources_before": {
+        "cpu": {
+          "architecture": "x86_64",
+          "logical_count": 32
+        },
+        "memory": {
+          "total_bytes": 134153592832,
+          "available_bytes": 81543843840
+        },
+        "disk": {
+          "total_bytes": 2163350618112,
+          "free_bytes": 85162340352
+        },
+        "backend_indicators": {
+          "cpu": true,
+          "kfd_device_present": true,
+          "dri_present": true,
+          "tools_on_path": {
+            "uv": true,
+            "rocminfo": true,
+            "rocm-smi": true,
+            "nvidia-smi": false,
+            "llama-server": false,
+            "docker": true,
+            "bwrap": true
+          }
+        },
+        "training_backend": "untested",
+        "warnings": []
+      },
+      "id": "test/number_theory/417.json",
+      "arm": "patch",
+      "sample": 0,
+      "seed": 0,
+      "prompt_text_sha256": "35e7a1ba0b98afe3373fc2d7bf28e72d7ce6e76709fac768580b48d41b46cd8d",
+      "token_ids_sha256": "34c0854d30311e044f96acfd52a274d3d0f2001a53a3d3f0480bf56fb6591d1b"
+    },
+    {
+      "status": "ok",
+      "prompt_tokens": 59,
+      "generated_tokens": 256,
+      "generation_seconds": 24.037765229993965,
+      "live_tensor_sha256": {
+        "model.language_model.layers.15.mlp.down_proj.weight": "ef60d2c687bab19464dca9c8bfd7777e46ad226df0c9e25643b0bab04b5a1cca",
+        "model.language_model.layers.19.mlp.down_proj.weight": "638eedeb701b94aa861f4438e615c07ec6c60ee703db1bfee2de577bb6498c3e"
+      },
+      "eos_suppressed_for_throughput": false,
+      "finish_reason": "length",
+      "peak_rss_bytes": 2378104832,
+      "repeated_fourgram_position_share": 0.0,
+      "repetitive_end": false,
+      "stdout_bytes": 2713,
+      "stderr_bytes": 1358,
+      "wall_seconds": 32.72379739700409,
+      "resources_before": {
+        "cpu": {
+          "architecture": "x86_64",
+          "logical_count": 32
+        },
+        "memory": {
+          "total_bytes": 134153592832,
+          "available_bytes": 82060308480
+        },
+        "disk": {
+          "total_bytes": 2163350618112,
+          "free_bytes": 339386368000
+        },
+        "backend_indicators": {
+          "cpu": true,
+          "kfd_device_present": true,
+          "dri_present": true,
+          "tools_on_path": {
+            "uv": true,
+            "rocminfo": true,
+            "rocm-smi": true,
+            "nvidia-smi": false,
+            "llama-server": false,
+            "docker": true,
+            "bwrap": true
+          }
+        },
+        "training_backend": "untested",
+        "warnings": []
+      },
+      "id": "test/algebra/224.json",
+      "arm": "base",
+      "sample": 0,
+      "seed": 1000,
+      "prompt_text_sha256": "49fb62228c0030a0a23a8e94526551751dc37a7910d2497e2e334231f17c3cb4",
+      "token_ids_sha256": "bb1b2a2cfa20f55e2c4f07a7a2208dd9ed23f10c029c14a04cc5204bc759144e"
+    },
+    {
+      "status": "ok",
+      "prompt_tokens": 59,
+      "generated_tokens": 256,
+      "generation_seconds": 18.85250250599347,
+      "live_tensor_sha256": {
+        "model.language_model.layers.15.mlp.down_proj.weight": "82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53",
+        "model.language_model.layers.19.mlp.down_proj.weight": "8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2"
+      },
+      "eos_suppressed_for_throughput": false,
+      "finish_reason": "length",
+      "peak_rss_bytes": 2374828032,
+      "repeated_fourgram_position_share": 0.0,
+      "repetitive_end": false,
+      "stdout_bytes": 2621,
+      "stderr_bytes": 1358,
+      "wall_seconds": 27.204540980994352,
+      "resources_before": {
+        "cpu": {
+          "architecture": "x86_64",
+          "logical_count": 32
+        },
+        "memory": {
+          "total_bytes": 134153592832,
+          "available_bytes": 81858568192
+        },
+        "disk": {
+          "total_bytes": 2163350618112,
+          "free_bytes": 341176754176
+        },
+        "backend_indicators": {
+          "cpu": true,
+          "kfd_device_present": true,
+          "dri_present": true,
+          "tools_on_path": {
+            "uv": true,
+            "rocminfo": true,
+            "rocm-smi": true,
+            "nvidia-smi": false,
+            "llama-server": false,
+            "docker": true,
+            "bwrap": true
+          }
+        },
+        "training_backend": "untested",
+        "warnings": []
+      },
+      "id": "test/algebra/224.json",
+      "arm": "patch",
+      "sample": 0,
+      "seed": 1000,
+      "prompt_text_sha256": "49fb62228c0030a0a23a8e94526551751dc37a7910d2497e2e334231f17c3cb4",
+      "token_ids_sha256": "c244af1ad4280b22adcf71872e2aa2d74ff36800437510d9df91e604c90f882d"
+    },
+    {
+      "status": "ok",
+      "prompt_tokens": 90,
+      "generated_tokens": 256,
+      "generation_seconds": 21.69081176900363,
+      "live_tensor_sha256": {
+        "model.language_model.layers.15.mlp.down_proj.weight": "ef60d2c687bab19464dca9c8bfd7777e46ad226df0c9e25643b0bab04b5a1cca",
+        "model.language_model.layers.19.mlp.down_proj.weight": "638eedeb701b94aa861f4438e615c07ec6c60ee703db1bfee2de577bb6498c3e"
+      },
+      "eos_suppressed_for_throughput": false,
+      "finish_reason": "length",
+      "peak_rss_bytes": 2360766464,
+      "repeated_fourgram_position_share": 0.0,
+      "repetitive_end": false,
+      "stdout_bytes": 2563,
+      "stderr_bytes": 1359,
+      "wall_seconds": 30.410925636002503,
+      "resources_before": {
+        "cpu": {
+          "architecture": "x86_64",
+          "logical_count": 32
+        },
+        "memory": {
+          "total_bytes": 134153592832,
+          "available_bytes": 81911209984
+        },
+        "disk": {
+          "total_bytes": 2163350618112,
+          "free_bytes": 341118074880
+        },
+        "backend_indicators": {
+          "cpu": true,
+          "kfd_device_present": true,
+          "dri_present": true,
+          "tools_on_path": {
+            "uv": true,
+            "rocminfo": true,
+            "rocm-smi": true,
+            "nvidia-smi": false,
+            "llama-server": false,
+            "docker": true,
+            "bwrap": true
+          }
+        },
+        "training_backend": "untested",
+        "warnings": []
+      },
+      "id": "test/algebra/1199.json",
+      "arm": "base",
+      "sample": 0,
+      "seed": 2000,
+      "prompt_text_sha256": "7f83517248fd9c9f07e7effdacf25265b14cf3da3d31e0e0130fa1a53ad46034",
+      "token_ids_sha256": "29448f339e12bb1d6acc993bedab229fd3a7960ccbde00c02ce202eb17b11c9a"
+    },
+    {
+      "status": "ok",
+      "prompt_tokens": 90,
+      "generated_tokens": 256,
+      "generation_seconds": 19.429442220003693,
+      "live_tensor_sha256": {
+        "model.language_model.layers.15.mlp.down_proj.weight": "82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53",
+        "model.language_model.layers.19.mlp.down_proj.weight": "8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2"
+      },
+      "eos_suppressed_for_throughput": false,
+      "finish_reason": "length",
+      "peak_rss_bytes": 2363265024,
+      "repeated_fourgram_position_share": 0.0,
+      "repetitive_end": false,
+      "stdout_bytes": 2583,
+      "stderr_bytes": 1359,
+      "wall_seconds": 26.660174130003725,
+      "resources_before": {
+        "cpu": {
+          "architecture": "x86_64",
+          "logical_count": 32
+        },
+        "memory": {
+          "total_bytes": 134153592832,
+          "available_bytes": 81860558848
+        },
+        "disk": {
+          "total_bytes": 2163350618112,
+          "free_bytes": 340851326976
+        },
+        "backend_indicators": {
+          "cpu": true,
+          "kfd_device_present": true,
+          "dri_present": true,
+          "tools_on_path": {
+            "uv": true,
+            "rocminfo": true,
+            "rocm-smi": true,
+            "nvidia-smi": false,
+            "llama-server": false,
+            "docker": true,
+            "bwrap": true
+          }
+        },
+        "training_backend": "untested",
+        "warnings": []
+      },
+      "id": "test/algebra/1199.json",
+      "arm": "patch",
+      "sample": 0,
+      "seed": 2000,
+      "prompt_text_sha256": "7f83517248fd9c9f07e7effdacf25265b14cf3da3d31e0e0130fa1a53ad46034",
+      "token_ids_sha256": "5c6dd8782b771a826357bdcc01811a6c3c17edb6e3d85b1d7344c98af1d9410a"
+    },
+    {
+      "status": "ok",
+      "prompt_tokens": 51,
+      "generated_tokens": 256,
+      "generation_seconds": 19.16532718000235,
+      "live_tensor_sha256": {
+        "model.language_model.layers.15.mlp.down_proj.weight": "ef60d2c687bab19464dca9c8bfd7777e46ad226df0c9e25643b0bab04b5a1cca",
+        "model.language_model.layers.19.mlp.down_proj.weight": "638eedeb701b94aa861f4438e615c07ec6c60ee703db1bfee2de577bb6498c3e"
+      },
+      "eos_suppressed_for_throughput": false,
+      "finish_reason": "length",
+      "peak_rss_bytes": 2370506752,
+      "repeated_fourgram_position_share": 0.0,
+      "repetitive_end": false,
+      "stdout_bytes": 2730,
+      "stderr_bytes": 1358,
+      "wall_seconds": 27.817654092003067,
+      "resources_before": {
+        "cpu": {
+          "architecture": "x86_64",
+          "logical_count": 32
+        },
+        "memory": {
+          "total_bytes": 134153592832,
+          "available_bytes": 81859153920
+        },
+        "disk": {
+          "total_bytes": 2163350618112,
+          "free_bytes": 340739088384
+        },
+        "backend_indicators": {
+          "cpu": true,
+          "kfd_device_present": true,
+          "dri_present": true,
+          "tools_on_path": {
+            "uv": true,
+            "rocminfo": true,
+            "rocm-smi": true,
+            "nvidia-smi": false,
+            "llama-server": false,
+            "docker": true,
+            "bwrap": true
+          }
+        },
+        "training_backend": "untested",
+        "warnings": []
+      },
+      "id": "test/prealgebra/1298.json",
+      "arm": "base",
+      "sample": 0,
+      "seed": 3000,
+      "prompt_text_sha256": "7bef89d5019499f31f1df2ef3b6d94e1b2cabdea2d8cb04c1a6c9678f20b9bcd",
+      "token_ids_sha256": "cc4419f80b1fa38b06a160922380921788bfcf172a10031435f723dbbcd52f28"
+    },
+    {
+      "status": "ok",
+      "prompt_tokens": 51,
+      "generated_tokens": 256,
+      "generation_seconds": 17.64519910400122,
+      "live_tensor_sha256": {
+        "model.language_model.layers.15.mlp.down_proj.weight": "82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53",
+        "model.language_model.layers.19.mlp.down_proj.weight": "8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2"
+      },
+      "eos_suppressed_for_throughput": false,
+      "finish_reason": "length",
+      "peak_rss_bytes": 2372001792,
+      "repeated_fourgram_position_share": 0.0,
+      "repetitive_end": false,
+      "stdout_bytes": 2670,
+      "stderr_bytes": 1358,
+      "wall_seconds": 25.191478720000305,
+      "resources_before": {
+        "cpu": {
+          "architecture": "x86_64",
+          "logical_count": 32
+        },
+        "memory": {
+          "total_bytes": 134153592832,
+          "available_bytes": 81607835648
+        },
+        "disk": {
+          "total_bytes": 2163350618112,
+          "free_bytes": 392959500288
+        },
+        "backend_indicators": {
+          "cpu": true,
+          "kfd_device_present": true,
+          "dri_present": true,
+          "tools_on_path": {
+            "uv": true,
+            "rocminfo": true,
+            "rocm-smi": true,
+            "nvidia-smi": false,
+            "llama-server": false,
+            "docker": true,
+            "bwrap": true
+          }
+        },
+        "training_backend": "untested",
+        "warnings": []
+      },
+      "id": "test/prealgebra/1298.json",
+      "arm": "patch",
+      "sample": 0,
+      "seed": 3000,
+      "prompt_text_sha256": "7bef89d5019499f31f1df2ef3b6d94e1b2cabdea2d8cb04c1a6c9678f20b9bcd",
+      "token_ids_sha256": "9022da99975ced4694fc1ddd5c4605df45fe6bd64e0a45b8009014ce6d2f4b00"
+    }
+  ],
+  "token_hash_encoding": "SHA256 of UTF8 json.dumps(token_ids,separators=(comma,colon)), no spaces or newline. Full exact IDs live in pinned raw artifacts.",
+  "total_generated_tokens": 2048,
+  "total_generation_seconds": 160.9315803960053,
+  "termination_counts": {
+    "length": 8,
+    "stop": 0
+  },
+  "repetitive_end_count": 0,
+  "maximum_peak_rss_bytes": 2378104832,
+  "tensor_hash_corroboration": {
+    "path": "docs/phase1/patch-integrity-manifest.json",
+    "size_bytes": 2315,
+    "sha256": "4e6f9015bd6d45e781c8c79527a6c3a99b1c87034360a714efce72bb86ab31c5"
+  },
+  "no_grading": "No math grader, answer-key job field, accuracy or bootstrap. Missing/null accuracy is not a computed score; no accuracy field is emitted.",
+  "attempt_accounting": "One authorized attempt, eight child calls, no extra repeat or retry; all valid engineering prefixes. Root controller attests exit0 and final wrapper; subprocess exit code is not independently recorded in stored artifact bytes.",
+  "acceptance_status": "Actual independent Claude Opus5.5 auto review PASS at bf90717 accepts these exact eight stored traces as the ungraded same-CPU engineering reference; see docs/reviews/2026-11-08-phase1.md. Phase2 exact-repeat and security acceptance still outstanding; no repeat run authorized by review.",
+  "scope": "Eight partial thinking token prefixes only; not complete math answers, long-output coverage, quality evidence or full source replication.",
+  "source_revision_scope": "source_revision identifies the pinned upstream published-source repository. code_commit identifies actual local executable run source,7af0eeee7e613c0e35ecb435be16fbe744f5067c; these are distinct identities.",
+  "post_run_review": {
+    "path": "artifacts/reviews/cpu-prefix-result-claude.json",
+    "size_bytes": 8119,
+    "sha256": "1a9bf2b4b6d474b8c547a5d46cd54050da297ee1d682fb9170bd4fa77284b328",
+    "model": "claude-opus-5-5",
+    "is_error": false,
+    "reviewed_commit": "bf90717",
+    "verdict": "PASS; exact eight stored partial-thinking traces accepted",
+    "record": "docs/reviews/2026-11-08-phase1.md"
+  },
+  "comparison_runtime_limit": "Pin the captured transformers5.22.2 and unchanged generation path: observed GenerationConfig/explicit-argument deprecation warning and reference causal-convolution/gated-delta fallback warnings are retained in raw diagnostics. No backend/library update or cross-backend repeatability claim."
+}
