@@ -1,6 +1,7 @@
 # Proposed reference scope for the next stage
 
-This is a reviewable proposal, not an approved plan change or an executable
+The proposal below was written before approval; see the dated approval addendum.
+At proposal time, this was a reviewable proposal, not an approved plan change or an executable
 experiment protocol. No run is authorized by this document. The existing
 Phase 1 research gate remains in force.
 
@@ -55,3 +56,23 @@ review, run the experiment, and assess its actual outcome before Phase 2.
 An alternative is to retain the original replication gate and choose a suitable
 compute/backend strategy. A paid run would separately require a concrete run
 spec, current price estimate and specifically approved hard cost cap.
+
+## Approval addendum — 2026-11-08
+
+The user explicitly approved this proposal: “OK, approved, continue”. This accepts
+the narrower four-problem CPU consistency reference and its local time budget,
+with full source replication deferred. The successor protocol is
+[the CPU consistency reference](../../experiments/20261108-cpu-consistency-reference/protocol.toml),
+using [the first-four selection](cpu-reference-selection.json). Existing protocols,
+negative results and dated review findings remain historical evidence.
+
+Approval permits preparation and, after commitment and independent Claude review,
+one eight-call attempt under that protocol. It does not establish a successful
+reference or authorize advancement on an incomplete result. All eight calls must
+return status ok and pass evidence review before Phase 2. A returned
+finish_reason=length is an explicitly truncated engineering trace and is allowed;
+timeout, resource failure or grader error leaves the oracle incomplete. There is
+no math quality acceptance threshold. Exact BF16 tensor bits and token IDs apply
+only to the same CPU backend, locked environment and decoding configuration.
+Independent future reward/selection/final splits remain required before later
+selection or training; this consumed public evaluation cannot supply them.

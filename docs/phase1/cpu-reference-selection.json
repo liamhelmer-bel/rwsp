@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "parent_selection": "docs/phase1/pilot-selection.json",
+  "parent_selection_sha256": "c8851713157dc182e66360ed124d88b15b04b938d2746d5a1aa1e5d0a1ebf330",
+  "selection_rule": "First four IDs in the previously frozen seed-42 selection order; no new outcome inspection. Public consumed evaluation only.",
+  "parent_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ids": [
+    "test/number_theory/417.json",
+    "test/algebra/224.json",
+    "test/algebra/1199.json",
+    "test/prealgebra/1298.json"
+  ]
+}

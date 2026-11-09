@@ -1,0 +1,254 @@
+{
+  "code_commit": "c75f5e63229c1bc885d1da0cb2dd03721f5e8ae3",
+  "recorded_utc": "2026-11-09",
+  "run_utc": "2026-11-09T02:56:13.405166+00:00",
+  "source_clean_for_attempt": true,
+  "artifacts": [
+    {
+      "path": "artifacts/phase1/cpu-consistency-reference/completions.jsonl",
+      "size_bytes": 209272,
+      "sha256": "ffdfd297a18f6c167ea0011fe378fabe63e31a065ef948951ee7b70f2a28b76a"
+    },
+    {
+      "path": "artifacts/phase1/cpu-consistency-reference/patch-verification.json",
+      "size_bytes": 373,
+      "sha256": "af044a09b942ddae91475293bccaea90ba0351b4ce85e4b906e175b19598c0cd"
+    },
+    {
+      "path": "artifacts/phase1/cpu-consistency-reference/raw-completions.jsonl",
+      "size_bytes": 209272,
+      "sha256": "ffdfd297a18f6c167ea0011fe378fabe63e31a065ef948951ee7b70f2a28b76a"
+    },
+    {
+      "path": "artifacts/phase1/cpu-consistency-reference/summary.json",
+      "size_bytes": 3853,
+      "sha256": "179683736e683e48cbfd51edd081c70cccf4a84facdd172c2e7e019aec191af1"
+    },
+    {
+      "path": "artifacts/phase1/cpu-consistency-reference-runner.json",
+      "size_bytes": 3439,
+      "sha256": "1e190a6b82d8f590802c80d3396ef5c93d83f1e947ec1bfc5ad0476f6f0b1669"
+    },
+    {
+      "path": "artifacts/phase1/cpu-consistency-reference-runner.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "verified_sources": {
+    "rwsp/__init__.py": {
+      "sha256": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+      "size_bytes": 42
+    },
+    "rwsp/__main__.py": {
+      "sha256": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67",
+      "size_bytes": 2259
+    },
+    "rwsp/doctor.py": {
+      "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "size_bytes": 8474
+    },
+    "rwsp/fla_probe.py": {
+      "sha256": "9a231076b3fb8ccb182fbfb99e314395d73865ee3b0b2bd3daeb9467aea5bdaf",
+      "size_bytes": 10555
+    },
+    "rwsp/identification.py": {
+      "sha256": "44c55c61ffbd3cad50d7eacd8b93364936da7360d1a94048a1ed6783c5388d40",
+      "size_bytes": 9003
+    },
+    "rwsp/identification_prepare.py": {
+      "sha256": "2d9d0afb5c08d886b8cad972fd4222d149109fed0cd8a41bcfe79faa0455070a",
+      "size_bytes": 4109
+    },
+    "rwsp/math_grading.py": {
+      "sha256": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+      "size_bytes": 2765
+    },
+    "rwsp/operational.py": {
+      "sha256": "37801e5dec794da62cdd48588aab2b6229a437f31e9509618e14daae86de9eee",
+      "size_bytes": 8602
+    },
+    "rwsp/provenance.py": {
+      "sha256": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079",
+      "size_bytes": 4970
+    },
+    "rwsp/replay.py": {
+      "sha256": "b3f3895ba2485ca4b09feb7d5769655754eab1eca9aa638b17e9e01ff93573d3",
+      "size_bytes": 10447
+    },
+    "rwsp/replay_patch.py": {
+      "sha256": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+      "size_bytes": 4316
+    },
+    "rwsp/replay_stats.py": {
+      "sha256": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+      "size_bytes": 2275
+    },
+    "rwsp/rocm.py": {
+      "sha256": "647e7afc407573f16e83e50feb163fc469f7a359469bda6ad7296d74eac94ace",
+      "size_bytes": 18361
+    },
+    "rwsp/splits.py": {
+      "sha256": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+      "size_bytes": 2562
+    },
+    "rwsp/throughput.py": {
+      "sha256": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74",
+      "size_bytes": 3063
+    },
+    "pyproject.toml": {
+      "sha256": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+      "size_bytes": 557
+    },
+    "uv.lock": {
+      "sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "size_bytes": 189368
+    },
+    "docs/phase1/inputs.json": {
+      "sha256": "e75c97d9ef85af997f4e05d587aaf65917505df938d48e30e7a779145e54ecb6",
+      "size_bytes": 20625
+    },
+    "docs/phase1/cpu-reference-selection.json": {
+      "sha256": "b22a1736dd5b7980835cd595fbb8eb2efc54ecaaa0144355c360f617718d0897",
+      "size_bytes": 516
+    },
+    "experiments/20261108-cpu-consistency-reference/protocol.toml": {
+      "sha256": "7643b61783e7054049536611a101fb7762f2ba68c431df0fc91b451e0f5d7748",
+      "size_bytes": 4945
+    }
+  },
+  "historical_source_verification": "All 20 captured pins independently hashed against exact c75f5e63229c1bc885d1da0cb2dd03721f5e8ae3 git objects while recording this result.",
+  "protocol_sha256": "7643b61783e7054049536611a101fb7762f2ba68c431df0fc91b451e0f5d7748",
+  "source_revision": "4d09ba6d6a7e891dd8063974dfe81b3d78e3494f",
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "dataset_revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+  "seed": 0,
+  "runtime": {
+    "code_commit": "c75f5e63229c1bc885d1da0cb2dd03721f5e8ae3",
+    "source_sha256": {
+      "rwsp/__init__.py": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+      "rwsp/__main__.py": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67",
+      "rwsp/doctor.py": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "rwsp/fla_probe.py": "9a231076b3fb8ccb182fbfb99e314395d73865ee3b0b2bd3daeb9467aea5bdaf",
+      "rwsp/identification.py": "44c55c61ffbd3cad50d7eacd8b93364936da7360d1a94048a1ed6783c5388d40",
+      "rwsp/identification_prepare.py": "2d9d0afb5c08d886b8cad972fd4222d149109fed0cd8a41bcfe79faa0455070a",
+      "rwsp/math_grading.py": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+      "rwsp/operational.py": "37801e5dec794da62cdd48588aab2b6229a437f31e9509618e14daae86de9eee",
+      "rwsp/provenance.py": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079",
+      "rwsp/replay.py": "b3f3895ba2485ca4b09feb7d5769655754eab1eca9aa638b17e9e01ff93573d3",
+      "rwsp/replay_patch.py": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+      "rwsp/replay_stats.py": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+      "rwsp/rocm.py": "647e7afc407573f16e83e50feb163fc469f7a359469bda6ad7296d74eac94ace",
+      "rwsp/splits.py": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+      "rwsp/throughput.py": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74",
+      "pyproject.toml": "bd78157440c1ffaf9c34b4de2e6b1e596e15f4d093c61a7b72138d6b4de07956",
+      "uv.lock": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "docs/phase1/inputs.json": "e75c97d9ef85af997f4e05d587aaf65917505df938d48e30e7a779145e54ecb6",
+      "docs/phase1/cpu-reference-selection.json": "b22a1736dd5b7980835cd595fbb8eb2efc54ecaaa0144355c360f617718d0897",
+      "experiments/20261108-cpu-consistency-reference/protocol.toml": "7643b61783e7054049536611a101fb7762f2ba68c431df0fc91b451e0f5d7748"
+    },
+    "installed_versions": {
+      "hf-xet": "1.8.0",
+      "huggingface-hub": "2.4.0",
+      "mdurl": "0.1.2",
+      "math-verify": "0.9.0",
+      "latex2sympy2-extended": "1.11.0",
+      "h11": "0.16.0",
+      "httpx2": "2.16.0",
+      "pyyaml": "6.0.3",
+      "rich": "15.0.0",
+      "transformers": "5.22.2",
+      "tqdm": "4.70.1",
+      "jinja2": "3.1.6",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "idna": "3.20",
+      "click": "8.5.1",
+      "regex": "2026.11.7",
+      "anyio": "4.16.0",
+      "fsspec": "2026.9.0",
+      "httpcore2": "2.16.0",
+      "sympy": "1.14.0",
+      "filelock": "4.2.9",
+      "markupsafe": "3.0.4",
+      "truststore": "0.10.5",
+      "numpy": "2.3.5",
+      "markdown-it-py": "4.2.0",
+      "tokenizers": "0.23.3",
+      "annotated-doc": "0.0.5",
+      "torch": "2.10.0+cpu",
+      "typer": "0.28.0",
+      "typing-extensions": "4.16.0",
+      "safetensors": "0.8.0",
+      "mpmath": "1.3.0",
+      "antlr4-python3-runtime": "4.13.2",
+      "shellingham": "1.5.4",
+      "networkx": "3.6.1",
+      "packaging": "26.3"
+    },
+    "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+    "executable": "/home/openclaw/repos/rwsp-phase1/.venv/bin/python",
+    "runtime_lock": "uv.lock",
+    "runtime_venv": ".venv"
+  },
+  "hardware_scope": "CPU BF16, four compute/inter-op threads, 24GiB child address-space cap, unified-memory local host. Successful preflight snapshots are not retained by this runner; no new hardware measurement made during recording.",
+  "outcome": {
+    "complete": false,
+    "expected_completions": 8,
+    "completed_completions": 0,
+    "missing_completions": 8,
+    "accuracy": null,
+    "paired_difference": null,
+    "paired_ci95": null,
+    "wall_seconds": 3596.557582657995
+  },
+  "first_call": {
+    "status": "timeout",
+    "prompt_tokens": 45,
+    "generated_tokens": 26483,
+    "generation_seconds": 3590.050935448002,
+    "live_tensor_sha256": {
+      "model.language_model.layers.15.mlp.down_proj.weight": "ef60d2c687bab19464dca9c8bfd7777e46ad226df0c9e25643b0bab04b5a1cca",
+      "model.language_model.layers.19.mlp.down_proj.weight": "638eedeb701b94aa861f4438e615c07ec6c60ee703db1bfee2de577bb6498c3e"
+    },
+    "eos_suppressed_for_throughput": false,
+    "finish_reason": "timeout",
+    "peak_rss_bytes": 4029284352,
+    "repeated_fourgram_position_share": 1.0,
+    "repetitive_end": true,
+    "returncode": 1,
+    "stdout_bytes": 207682,
+    "stderr_bytes": 1359,
+    "id": "test/number_theory/417.json",
+    "arm": "base",
+    "sample": 0,
+    "wall_seconds": 3593.5960430289997,
+    "seed": 0,
+    "observed_generation_tokens_per_second": 7.376775560064635
+  },
+  "patch_verification": {
+    "status": "ok",
+    "verified_tensor_sha256": {
+      "model.language_model.layers.15.mlp.down_proj.weight": "82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53",
+      "model.language_model.layers.19.mlp.down_proj.weight": "8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2"
+    },
+    "diagnostic": "",
+    "stdout_bytes": 291,
+    "stderr_bytes": 0
+  },
+  "tensor_hash_corroboration": {
+    "path": "docs/phase1/patch-integrity-manifest.json",
+    "size_bytes": 2315,
+    "sha256": "4e6f9015bd6d45e781c8c79527a6c3a99b1c87034360a714efce72bb86ab31c5"
+  },
+  "attempt_accounting": "One base call attempted, zero valid completions; remaining seven calls unattempted. Missing8 means eight unavailable valid oracle traces, not eight launched workers. Raw timeout token IDs/text retained, ungraded. No retry.",
+  "scope": "Failed engineering-reference completion gate; no same-backend oracle, quality comparison, accuracy or full replication.",
+  "controller_observations": {
+    "source": "Root controller post-attempt ps and service-state checks",
+    "parent_pid": 2673770,
+    "worker_pid": 2674271,
+    "parent_and_worker_absent": true,
+    "primary_qwen_service_active": true,
+    "scope": "Controller observation reported while recording; no process/service action by evidence writer."
+  }
+}

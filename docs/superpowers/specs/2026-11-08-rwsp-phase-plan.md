@@ -91,6 +91,29 @@ reference result or a documented gap. A failed research gate or material replica
 it is not converted into a win by narrowing the metric after the run. Claude independently
 reviews/tests the code and checks the report's evidence before phase closure.
 
+### Approved scope refinement — 2026-11-08
+
+The user approved the [next-stage decision](../../phase1/next-stage-decision.md)
+(“OK, approved, continue”): full source replication is deferred while a separate
+[four-problem CPU consistency reference](../../../experiments/20261108-cpu-consistency-reference/protocol.toml)
+is prepared. This is explicit human direction on the documented gap, not a
+research pass. Freeze the first four existing seed-42 IDs, exact inputs and CPU
+constants before the attempt; independent Claude review and commitment precede
+execution. Eight greedy BF16 calls use thinking, 32768 output tokens, four CPU
+threads, 3600 seconds per call and 28800 seconds total including preparation;
+stop first failure, no retries. Budget scheduling and cleanup limitations are
+stated in the protocol.
+
+Phase 2 remains blocked until all eight calls return status ok and their evidence
+is independently reviewed. Returned token-length-capped outputs are allowed only
+as explicitly truncated engineering traces; timeout, resource or grader errors
+are incomplete. No quality criterion or source-replication claim applies. The
+oracle requires exact tensor bits and zero token-ID disagreement on the same CPU
+backend, locked environment and decoding settings; it makes no cross-backend
+promise. All Phase 2 isolation/security requirements remain. Independent future
+reward/selection/final manifests are tracked in rwsp-8mu.4.1 and must precede
+selection/training; this public consumed evaluation cannot serve those roles.
+
 ## Phase 2 — isolated environment and trusted verifier (`rwsp-8mu.3`)
 
 Build target/tensor access, compact telemetry, a restricted typed patch interface independent of
