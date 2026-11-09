@@ -2503,6 +2503,20 @@ recorded = "2026-11-09"
 detail = "Actual Claude Opus5.5 auto reviewed 9b4cd1a, GO implementation with no blockers, root wrapper 45.765 seconds. Raw 77790 bytes SHA256 b0604ac13c26ed1825d3a3d4b6174ba844a765705a4fc7dedc332798df078a19. Reviewer checked reward-only transforms, 28 unique numeric prompts, copy balance and finite branches. Optional named stages, nonconstant definition, few-shot confounds, determinism provenance and frozen status incorporated before execution. No target model calls or held-out/final access."
 sources = ["docs/reviews/2026-11-09-task-readiness.md"]
 
+[[nodes]]
+id = "finding-task-readiness-code-review-20261109"
+type = "Finding"
+label = "Actual Claude GO for task-readiness implementation with optional hardening"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed d72688fc94965cd877a272a736b927d45ce76816, GO no blockers. Reran 234 tests and ontology, verified identity-only preflight with no consumption/model calls; accepted deliberate separate controller. Raw 327019 bytes SHA256 b86c504341622198f705c3dd6250c7657f842ae5184238cc320b7515901ea8f6, wrapper 190.269186437 seconds. Root requested optional preflight constants, inherited label-ID guard tests, duplicate row IDs, interrupted flag, real latch order/nonconsumption tests, and separately measured preflight git-child CPU including failures. These preserve frozen protocol bytes; new source commit requires actual Claude recheck before model execution. Final metadata serialization/write and CLI print after final accounting sample remain explicitly unmeasured. No target model calls or held-out/final reads."
+sources = ["docs/reviews/2026-11-09-task-readiness.md"]
+
+[[edges]]
+subject = "finding-task-readiness-code-review-20261109"
+predicate = "part_of"
+object = "exp-task-readiness-v1"
+
 [[edges]]
 subject = "finding-task-readiness-design-review-20261109"
 predicate = "part_of"

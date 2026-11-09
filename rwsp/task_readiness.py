@@ -4,6 +4,7 @@ from collections import Counter
 import json
 import os
 from pathlib import Path
+import resource
 import signal
 import subprocess
 import sys
@@ -30,6 +31,7 @@ def preflight(path):
     required = {'conditions': ['copy', 'numeric', 'fewshot'], 'condition_counts': [12, 32, 32],
         'total_wall_seconds': 300, 'total_cpu_seconds': 1200, 'stage_wall_seconds': 90,
         'stage_cpu_seconds': 360, 'cleanup_wall_reserve': 5, 'cleanup_cpu_reserve': 20,
+        'maximum_prompt_tokens': 512, 'top_tokens': 10, 'prompt_suffix_tokens': 64,
         'copy_min_correct': 10, 'copy_min_correct_per_label': 3,
         'candidate_min_correct_groups': 5, 'candidate_max_correct_groups': 12}
     if any(protocol[k] != v for k, v in required.items()):
@@ -63,6 +65,8 @@ def summarize(records, groups=None):
         per_label={a: {'correct': sum(r['correct'] for r in records if r['gold'] == a),
                        'total': sum(r['gold'] == a for r in records)} for a in 'ABC'},
         unique_prompts=len(prompts), duplicate_prompt_multiplicities={k: v for k, v in prompts.items() if v > 1},
+        duplicate_prompt_row_ids={key: [r['id'] for r in records if r['prompt_sha256'] == key]
+                                  for key, count in prompts.items() if count > 1},
         nonconstant=len({r['prediction'] for r in records}) >= 2)
     return result
 
@@ -89,6 +93,7 @@ def run(path, output, resident_factory=Resident):
     save(output / 'attempt.json', {'protocol': str(path), 'pid': os.getpid(),
         'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
     worker = None; pins = None; costs = []; summaries = {}; worker_cpu = 0.; unknown = False
+    preflight_child_cpu = 0.
     report = {'status': 'incomplete', 'scientific_pass': False, 'final_consumed': False, 'conditions': summaries}
     previous_handler = signal.getsignal(signal.SIGALRM)
 
@@ -97,14 +102,22 @@ def run(path, output, resident_factory=Resident):
 
     try:
         signal.signal(signal.SIGALRM, timeout); signal.setitimer(signal.ITIMER_REAL, 90)
-        protocol, pins, batches, groups, spec, free = preflight(path)
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        preflight_wall = time.monotonic()-started; preflight_cpu = time.process_time()-controller_started
-        costs.append({'stage': 'preflight', 'elapsed_seconds': preflight_wall, 'controller_cpu_seconds': preflight_cpu})
-        if preflight_wall > 90 or preflight_cpu > 360:
+        children_before = resource.getrusage(resource.RUSAGE_CHILDREN)
+        try:
+            protocol, pins, batches, groups, spec, free = preflight(path)
+            code_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+        finally:
+            # Stop sampling before Resident exists: its CPU is charged by Resident.call.
+            children_after = resource.getrusage(resource.RUSAGE_CHILDREN)
+            preflight_child_cpu = max(0., children_after.ru_utime+children_after.ru_stime-
+                                       children_before.ru_utime-children_before.ru_stime)
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            preflight_wall = time.monotonic()-started; preflight_cpu = time.process_time()-controller_started
+            costs.append({'stage': 'preflight', 'elapsed_seconds': preflight_wall,
+                          'controller_cpu_seconds': preflight_cpu, 'child_cpu_seconds': preflight_child_cpu})
+        if preflight_wall > 90 or preflight_cpu+preflight_child_cpu > 360:
             raise ValueError('preflight stage budget exceeded')
-        save(output / 'provenance.json', {'code_commit': subprocess.check_output(
-            ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), 'source_sha256': pins,
+        save(output / 'provenance.json', {'code_commit': code_commit, 'source_sha256': pins,
             'model_revision': protocol['model_revision'], 'seed': 0, 'device': 'cpu',
             'free_memory_bytes_at_start': free, 'cpu_threads': 4})
         diagnostic.consume(path, Path(protocol['local_assets_root']) / 'runs/phase3-consumed', output)
@@ -113,7 +126,7 @@ def run(path, output, resident_factory=Resident):
         def call(stage, job):
             nonlocal worker_cpu
             wall = min(90, 300-(time.monotonic()-started)-5)
-            cpu = min(360, 1200-worker_cpu-(time.process_time()-controller_started)-20)
+            cpu = min(360, 1200-worker_cpu-preflight_child_cpu-(time.process_time()-controller_started)-20)
             if wall <= 0 or cpu < 2:
                 raise ValueError('overall budget cannot admit stage')
             try:
@@ -149,8 +162,10 @@ def run(path, output, resident_factory=Resident):
         if isinstance(error, WorkerFailure):
             unknown = error.unknown_quiescence
             if not any(c.get('failed') for c in costs):
-                costs.append({'stage': 'worker_start', 'failed': True, 'conservative_cpu_seconds': error.conservative_cpu})
+                costs.append({'stage': 'worker_start', 'failed': True, 'elapsed_seconds': error.elapsed,
+                              'worker_cpu_seconds': error.process_cpu, 'conservative_cpu_seconds': error.conservative_cpu})
         if isinstance(error, (KeyboardInterrupt, SystemExit)):
+            report['interrupted'] = True
             unknown = True
             costs.append({'stage': 'interrupt', 'failed': True,
                           'conservative_cpu_seconds': (time.monotonic()-started)*(os.cpu_count() or 1)})
@@ -168,7 +183,7 @@ def run(path, output, resident_factory=Resident):
         controller_cpu = time.process_time()-controller_started
         cleanup_cpu = cleanup_wall*(os.cpu_count() or 1)
         failed_cpu = sum(c.get('conservative_cpu_seconds') or 0 for c in costs if c.get('failed'))
-        total_cpu = worker_cpu+controller_cpu+cleanup_cpu+failed_cpu
+        total_cpu = worker_cpu+controller_cpu+preflight_child_cpu+cleanup_cpu+failed_cpu
         wall = time.monotonic()-started
         if wall > 300 or total_cpu > 1200 or cleanup_wall > 5:
             report.update(status='failed', resource_budget_exceeded=True)
@@ -176,6 +191,8 @@ def run(path, output, resident_factory=Resident):
             successful_worker_cpu_seconds=worker_cpu, cleanup_wall_seconds=cleanup_wall,
             cleanup_cpu_bound=cleanup_cpu, failed_conservative_cpu_seconds=failed_cpu,
             charged_cpu_seconds=total_cpu, gpu_reservation_seconds=0.,
+            preflight_child_cpu_seconds=preflight_child_cpu,
+            accounting_scope='Preflight children measured before Resident; worker CPU measured separately. Final metadata serialization/writes and CLI printing after final sample are unmeasured.',
             accounting_complete=not unknown, unknown_quiescence=unknown)
         if report['status'] != 'complete':
             report.pop('readiness', None)

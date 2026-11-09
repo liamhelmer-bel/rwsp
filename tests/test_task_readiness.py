@@ -71,6 +71,7 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(result['correct_groups'], 16)
         self.assertEqual(result['unique_prompts'], 16)
         self.assertEqual(len(result['duplicate_prompt_multiplicities']),16)
+        self.assertEqual(sorted(next(iter(result['duplicate_prompt_row_ids'].values()))), ['g0-v0','g0-v1'])
         self.assertEqual(result['per_label']['B'], {'correct':32,'total':32})
         self.assertFalse(result['nonconstant'])
 
@@ -137,10 +138,71 @@ class ReadinessTests(unittest.TestCase):
             self.assertFalse(result['accounting_complete'])
             self.assertNotIn('readiness',result)
         with tempfile.TemporaryDirectory() as t, patch.object(study,'preflight',side_effect=ValueError('identity mismatch')):
-            with patch.object(study,'Resident') as worker:
+            with patch.object(study,'Resident') as worker, patch.object(study.diagnostic,'consume') as consume:
                 result = study.run(study.ROOT/study.PROTOCOL,Path(t)/'bad',resident_factory=worker)
                 worker.assert_not_called()
+                consume.assert_not_called()
                 self.assertEqual(result['status'],'failed')
+
+    def test_inherited_label_guard_precedes_model_load(self):
+        import torch  # Import before patch.dict so its native modules remain cached.
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from rwsp import search_target
+        import sys
+        for encodings in ({'A':[33], 'B':[32], 'C':[34]}, {'A':[32,50], 'B':[33], 'C':[34]}):
+            tokenizer = SimpleNamespace(encode=lambda s, **kw: encodings[s])
+            model = Mock()
+            transformers = SimpleNamespace(AutoTokenizer=SimpleNamespace(from_pretrained=lambda *a, **k: tokenizer),
+                                          Qwen3_5ForConditionalGeneration=model)
+            with patch.dict(sys.modules, {'transformers':transformers}), \
+                 patch.object(search_target,'runtime_identity',return_value={}), \
+                 patch.object(search_target,'force_reference_kernels'), \
+                 patch.object(Path,'read_text',return_value='MemAvailable: 999999999 kB'):
+                with self.assertRaisesRegex(ValueError,'label tokenizer IDs differ'):
+                    search_target.TargetRuntime({'device':'cpu','cpu_threads':4,'target_path':'unused'})
+                model.from_pretrained.assert_not_called()
+
+    def test_real_latch_order_and_second_attempt_refused_before_worker(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t); fixture = self.fixture(); fixture[0]['local_assets_root'] = str(root)
+            protocol_path = study.ROOT/study.PROTOCOL
+            events = []
+            def preflight(_): events.append('preflight'); return fixture
+            actual_consume = study.diagnostic.consume
+            def consume(*args):
+                events.append('consume'); actual_consume(*args)
+            def worker(*args,**kwargs):
+                events.append('worker')
+                self.assertTrue((root/'runs/phase3-consumed'/(study.digest(protocol_path)+'.json')).is_file())
+                raise WorkerFailure('synthetic startup stop',conservative_cpu=0)
+            with patch.object(study,'preflight',side_effect=preflight), \
+                 patch.object(study.diagnostic,'consume',side_effect=consume), \
+                 patch.object(study.diagnostic,'verify_sources'):
+                study.run(protocol_path,root/'first',resident_factory=worker)
+                self.assertEqual(events,['preflight','consume','worker'])
+                events.clear()
+                result = study.run(protocol_path,root/'second',resident_factory=worker)
+                self.assertEqual(events,['preflight','consume'])
+                self.assertEqual(result['error_type'],'FileExistsError')
+
+    def test_preflight_child_cpu_on_success_and_failure_and_interrupt_flag(self):
+        from types import SimpleNamespace
+        samples = [SimpleNamespace(ru_utime=2.,ru_stime=1.),SimpleNamespace(ru_utime=2.7,ru_stime=1.3)]
+        with tempfile.TemporaryDirectory() as t, patch.object(study.resource,'getrusage',side_effect=samples):
+            report = self.run_fake(Path(t))
+            self.assertAlmostEqual(report['preflight_child_cpu_seconds'],1.)
+            self.assertAlmostEqual(report['charged_cpu_seconds'],report['successful_worker_cpu_seconds']+
+                report['controller_cpu_seconds']+report['cleanup_cpu_bound']+1.)
+        with tempfile.TemporaryDirectory() as t, \
+             patch.object(study.resource,'getrusage',side_effect=samples), \
+             patch.object(study,'preflight',side_effect=KeyboardInterrupt), \
+             patch.object(study.diagnostic,'consume') as consume:
+            report = study.run(study.ROOT/study.PROTOCOL,Path(t)/'interrupt')
+            consume.assert_not_called()
+            self.assertTrue(report['interrupted'])
+            self.assertAlmostEqual(report['preflight_child_cpu_seconds'],1.)
+            self.assertFalse(report['accounting_complete'])
 
 
 if __name__ == '__main__':
