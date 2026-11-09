@@ -2281,7 +2281,7 @@ label = "Comparison v1 stopped at preregistered reward-only futility gate"
 evidence = "measured_local"
 status = "complete"
 recorded = "2026-11-09"
-detail = "Sole root-authorized attempt at035cdaad013133ce8419b237f4b0046c5d86e8e0 after actual Claude narrow GO. Unchanged reward0/16 semantic groups outside sealed5..12 band;task_uninformative,exit1,scientific_pass false.45.716990202s whole wall,accounting complete,final_consumed false. No adaptive arms/editor calls/GPU worker/held_out/final scoring or selection commit. Protocol attempt consumed; no successor or Phase4 without human direction. Complete means recorded terminated experiment, not scientific gate passed. See report/manifest for costs, runtime, source pins and limits."
+detail = "Sole root-authorized attempt at 035cdaad013133ce8419b237f4b0046c5d86e8e0 after actual Claude narrow GO. Unchanged reward 0/16 semantic groups outside sealed 5..12 band; task_uninformative, exit 1, scientific_pass false. Whole wall 45.716990202 seconds, accounting complete, final_consumed false. No adaptive arms, editor calls, GPU worker, held_out/final scoring or selection commit. Protocol attempt consumed; no successor or Phase 4 without human direction. Complete means a recorded terminated experiment, not a scientific gate pass."
 sources = ["experiments/20261109-phase3-comparison-v1/protocol.toml", "experiments/20261109-phase3-comparison-v1/REPORT.md", "docs/phase3/comparison-v1-manifest.json"]
 
 [[edges]]
@@ -2305,7 +2305,7 @@ type = "Run"
 label = "Sole bounded comparison attempt terminated at reward futility"
 evidence = "measured_local"
 recorded = "2026-11-09"
-detail = "Sole root-authorized attempt at035cdaad013133ce8419b237f4b0046c5d86e8e0 after actual Claude narrow GO. Unchanged reward0/16 semantic groups outside sealed5..12 band;task_uninformative,exit1,scientific_pass false.45.716990202s whole wall,accounting complete,final_consumed false. No adaptive arms/editor calls/GPU worker/held_out/final scoring or selection commit. Protocol attempt consumed; no successor or Phase4 without human direction. Complete means recorded terminated experiment, not scientific gate passed. See report/manifest for costs, runtime, source pins and limits. Local Ryzen AI Max+39532logicalCPU host;CPUtorch2.10.0+cpu,Transformers5.22.2,Python3.11.15;Qwen3.5-0.8B revision2fc06364715b967f1860aea9cf38778875588b17,seed0. All saved source pins independently verified; bulk artifacts remain untracked."
+detail = "Sole root-authorized attempt at 035cdaad013133ce8419b237f4b0046c5d86e8e0 after actual Claude narrow GO. Unchanged reward 0/16 semantic groups outside sealed 5..12 band; task_uninformative, exit 1, scientific_pass false. Whole wall 45.716990202 seconds, accounting complete, final_consumed false. No adaptive arms, editor calls, GPU worker, held_out/final scoring or selection commit. Protocol attempt consumed; no successor or Phase 4 without human direction. Complete means a recorded terminated experiment, not a scientific gate pass. Local Ryzen AI Max+ 395 host, 32 logical CPUs; CPU torch 2.10.0+cpu, Transformers 5.22.2, Python 3.11.15; Qwen3.5-0.8B revision 2fc06364715b967f1860aea9cf38778875588b17, seed 0. All saved source pins independently verified; bulk artifacts remain untracked."
 sources = ["experiments/20261109-phase3-comparison-v1/REPORT.md", "docs/phase3/comparison-v1-manifest.json"]
 
 [[nodes]]
@@ -2314,7 +2314,7 @@ type = "Result"
 label = "Reward task uninformative: no WSP quality comparison reached"
 evidence = "measured_local"
 recorded = "2026-11-09"
-detail = "Unchanged target0/16 both-variants-correct groups;12/32 examples correct,32/32 predictionsA,zero ties. Reward labels12A/12B/8C; diagnostic does not establish cause. Futility stop before adaptive arms,held_out/final. Preparation120.258930100chargedCPU seconds pluscleanup2.033958344, GPUreservation0; wholecontroller9.584355492CPU seconds overlaps ledgerCPU and is not additive.45.716990202s studywall,accountingcomplete true,final_consumed false. No comparative effect/uncertainty, WSP advantage, plainLoRA comparison or deploymentcost conclusion. Negative scientific gate requires human direction before successor/Phase4."
+detail = "Unchanged target 0/16 both-variants-correct groups; 12/32 examples correct, 32/32 predictions A, zero ties. Reward labels 12 A/12 B/8 C; diagnostic does not establish cause. Futility stop before adaptive arms and held_out/final scoring. Preparation 120.258930100 charged CPU-seconds comprises 111.48 stage worker CPU-seconds and approximately 8.778930100 overlapping controller CPU-seconds; cleanup adds 2.033958344 charged CPU-seconds. GPU reservation zero; whole-controller 9.584355492 CPU-seconds overlaps ledger CPU and is not additive. Whole wall 45.716990202 seconds, accounting_complete true, final_consumed false. No comparative effect/uncertainty, WSP advantage, plain LoRA comparison or deployment cost conclusion. Negative scientific gate requires human direction before successor/Phase 4."
 sources = ["experiments/20261109-phase3-comparison-v1/REPORT.md", "docs/phase3/comparison-v1-manifest.json"]
 
 [[edges]]
@@ -2338,10 +2338,24 @@ type = "Finding"
 label = "Actual Claude narrow pre-run GO for frozen single comparison"
 evidence = "design_review_finding"
 recorded = "2026-11-09"
-detail = "Actual Opus5.5 auto review at035cdaad013133ce8419b237f4b0046c5d86e8e0,is_error false,68.854s,GO no blockers. Raw172464bytes SHA256fa716831cf32afa4f3f8f87b87537b2ffedaf19bbc10170f492facdb0900b57a. Rehashed evidence/source pins without model/device/endpoint calls. Recorded implementation_commit/smoke_manifest_sha256 not individually runtime-enforced; per-report hashes and sealed params/data/runtime checks provide actual guard. Keep HEAD unchanged until any bounded fixed selection commit. Operational exclusivity remains assumption not lock."
+detail = "Actual Opus 5.5 auto review at 035cdaad013133ce8419b237f4b0046c5d86e8e0, is_error false; 68.854 seconds external wrapper wall, raw duration_ms 68322 (68.322 seconds); GO, no blockers. Raw 172464 bytes SHA256 fa716831cf32afa4f3f8f87b87537b2ffedaf19bbc10170f492facdb0900b57a. Rehashed evidence/source pins without model/device/endpoint calls. Recorded implementation_commit and smoke_manifest_sha256 are not individually runtime-enforced; per-report hashes and sealed parameters/data/runtime checks provide the actual guard. Keep HEAD unchanged until any bounded fixed selection commit. Operational exclusivity remains an assumption, not a lock."
 sources = ["docs/reviews/2026-11-09-phase3-code.md"]
 
 [[edges]]
 subject = "finding-phase3-comparison-prerun-20261109"
 predicate = "part_of"
 object = "phase-3-orchestrator"
+
+[[nodes]]
+id = "finding-phase3-final-evidence-review-20261109"
+type = "Finding"
+label = "Actual Claude final evidence review GO for engineering and reporting"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus 5.5 auto reviewed exact b13ce31554a9b375072a66144541ae6e910c5066, is_error false, GO with no blockers. Root wrapper wall 79.454177 seconds. Raw 162978 bytes SHA256 9112011aa844aadacdd4a9a760affcd4454b46a07474844ada81fb2854eb4c0d. Scope is engineering/evidence consistency only; reward futility remains a failed scientific gate, no WSP superiority result. Optional timing, overlapping CPU accounting and prose-spacing clarifications incorporated without executable or frozen protocol changes. No further model call; human direction still required before successor or Phase 4."
+sources = ["docs/reviews/2026-11-09-phase3-code.md", "docs/phase3/REPORT.md", "experiments/20261109-phase3-comparison-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-phase3-final-evidence-review-20261109"
+predicate = "derived_from"
+object = "result-phase3-comparison-v1-20261109"

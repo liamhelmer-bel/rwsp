@@ -1,4 +1,5 @@
 {
+  "accounting_note": "Preparation charged CPU120.258930100s comprises111.48 stage worker CPU-seconds plus8.778930100 controller CPU-seconds overlapping the whole-controller CPU measurement; do not add whole-controller CPU to ledger sums.",
   "artifacts": [
     {
       "path": "runs/phase3-comparison-v1/failure_or_futility_cleanup-costs.jsonl",
@@ -58,9 +59,10 @@
       "sha256": "fa716831cf32afa4f3f8f87b87537b2ffedaf19bbc10170f492facdb0900b57a",
       "size_bytes": 172464
     },
-    "duration_seconds": 68.854,
+    "external_wrapper_wall_seconds": 68.854,
     "is_error": false,
     "model": "claude-opus-5-5",
+    "raw_duration_ms": 68322,
     "reviewed_commit": "035cdaad013133ce8419b237f4b0046c5d86e8e0",
     "verdict": "GO one frozen attempt, no blockers"
   },
