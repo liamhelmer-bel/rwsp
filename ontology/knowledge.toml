@@ -2376,7 +2376,7 @@ label = "Completed reward-only prompt token and scoring diagnostic"
 evidence = "measured_local"
 status = "complete"
 recorded = "2026-11-09"
-detail = "One reviewed root execution at dadc2b0 completed74.628805seconds with full accounting; exact production/full-reference/retained parity on32reward examples, all four fixed conditions output32A. Original/alternate/prefill12/32examples0/16groups; cyclic equality-only8/32examples4/16groups. No training, internet acquisition, endpoint or held-out/final access. Descriptive reused-reward diagnostic, no WSP effect or Phase3 scientific pass."
+detail = "One reviewed root execution at dadc2b0 completed in 74.628805 seconds with full accounting; exact production/full-reference/retained parity on 32 reward examples, all four fixed conditions output 32 A. Original/alternate/prefill12/32 examples, 0/16 groups; cyclic equality-only 8/32 examples, 4/16 groups. No training, internet acquisition, endpoint or held-out/final access. Descriptive reused-reward diagnostic, no WSP effect or Phase3 scientific pass."
 sources = ["experiments/20261109-reward-label-diagnostic-v1/protocol.toml", "docs/phase3/reward-diagnostic-design.md"]
 
 [[edges]]
@@ -2400,7 +2400,7 @@ type = "Finding"
 label = "Actual Claude conditional GO for local diagnostic implementation"
 evidence = "design_review_finding"
 recorded = "2026-11-09"
-detail = "Actual Claude Opus5.5 auto reviewed edc7be33e1ba600f135d2f7d0e4e3fa2f889e5ca, is_error false; conditional GO implementation after B1 exact cyclic text/map and B2 retained stage/prefill rendering fixed, incorporated in ff6909b. Raw 87735 bytes SHA2561f6f10a4ac7bbe313ec528775ef5a54ca16010c1b55fd966384d29d86dfedcce; external wrapper45.651725seconds. No model/data access or model calls by reviewer. Code review still required before run."
+detail = "Actual Claude Opus5.5 auto reviewed edc7be33e1ba600f135d2f7d0e4e3fa2f889e5ca, is_error false; conditional GO implementation after B1 exact cyclic text/map and B2 retained stage/prefill rendering fixed, incorporated in ff6909b. Raw 87735 bytes SHA256 1f6f10a4ac7bbe313ec528775ef5a54ca16010c1b55fd966384d29d86dfedcce; external wrapper 45.651725 seconds. No model/data access or model calls by reviewer. Code review still required before run."
 sources = ["docs/reviews/2026-11-09-reward-diagnostic.md"]
 
 [[edges]]
@@ -2414,7 +2414,7 @@ type = "Finding"
 label = "Actual Claude GO for diagnostic code with optional suggestions incorporated"
 evidence = "design_review_finding"
 recorded = "2026-11-09"
-detail = "Actual Claude Opus5.5 auto reviewed81ebb21, is_error false, GO exactly one frozen run/no blockers;226tests13.806seconds, ontology146/196. Raw296109bytes SHA2567d5242200cca98b6b4503d3b066f24153908af35a7eb2b5461834c901163e120; wrapper130.024seconds. EOS fallback and validation, missing synthetic access/hash tests, no protocol mutation and unused argparse removal incorporated. Source recheck required before model execution; no model calls yet."
+detail = "Actual Claude Opus5.5 auto reviewed 81ebb21, is_error false, GO exactly one frozen run/no blockers; 226 tests in 13.806 seconds, ontology 146/196. Raw 296109 bytes SHA256 7d5242200cca98b6b4503d3b066f24153908af35a7eb2b5461834c901163e120; wrapper 130.024 seconds. EOS fallback and validation, missing synthetic access/hash tests, no protocol mutation and unused argparse removal incorporated. Source recheck required before model execution; no model calls yet."
 sources = ["docs/reviews/2026-11-09-reward-diagnostic.md"]
 
 [[edges]]
@@ -2428,7 +2428,7 @@ type = "Run"
 label = "Sole reviewed local reward-label diagnostic run"
 evidence = "measured_local"
 recorded = "2026-11-09"
-detail = "Root ran exact dadc2b0 after actual Claude mini GO, frozen protocol unchanged. Existing local Qwen3.5-0.8B2fc06364715b967f1860aea9cf38778875588b17, seed0, BF16 CPU fourthreads eager/forced reference kernels. One exclusive consumed protocol latch. Wall74.628805seconds, successful worker CPU272.74seconds, controller1.140474seconds, conservative cleanup CPU2.037968seconds, total charged275.918441seconds, GPU0; accounting_complete true, unknown false. No model/data changes, training, editor request, internet input or held-out/final dataset access."
+detail = "Root ran exact dadc2b0 after actual Claude mini GO, frozen protocol unchanged. Existing local Qwen3.5-0.8B revision 2fc06364715b967f1860aea9cf38778875588b17, seed 0, BF16 CPU, four threads eager/forced reference kernels. One exclusive consumed protocol latch. Wall 74.628805 seconds, successful worker CPU 272.74 seconds, controller 1.140474 seconds, conservative cleanup CPU 2.037968 seconds, total charged 275.918441 seconds, GPU 0; accounting_complete true, unknown false. No model/data changes, training, editor request, internet input or held-out/final dataset access."
 sources = ["experiments/20261109-reward-label-diagnostic-v1/REPORT.md", "docs/phase3/reward-diagnostic-manifest.json"]
 
 [[nodes]]
@@ -2437,7 +2437,7 @@ type = "Result"
 label = "Checked scoring paths agree exactly while fixed variants remain constant A"
 evidence = "measured_local"
 recorded = "2026-11-09"
-detail = "32 original prompt IDs/masks and production versus full-sequence reference logits match exactly; retained comparison logits also match, maximum absolute difference0.0. Four fixed conditions each output32A, zero ties. Original/alternate/prefill12/32correct0/16groups; cyclicA means equal so8/32correct4/16equalitygroups. Original three-label full-vocabulary probability mass0.901199..0.959060; prefill0.000012424..0.000023716. Three original greedy anchors emit A then turn/endtext; three prefill anchors emit incomplete arithmetic prose at8tokens. Shared tokenizer/model backend remains unvalidated independently; variants do not establish cause or a ready benchmark. Reused reward only, no generalization estimate, no WSP/LoRA comparison, final unconsumed, scientific gate unpassed."
+detail = "32 original prompt IDs/masks and production versus full-sequence reference logits match exactly; retained comparison logits also match, maximum absolute difference 0.0. Four fixed conditions each output 32 A, zero ties. Original/alternate/prefill12/32correct0/16groups; cyclic A means equal so 8/32 correct, 4/16 equality groups. Original three-label full-vocabulary probability mass 0.901199..0.959060; prefill 0.000012424..0.000023716. Three original greedy anchors emit A then turn/endtext; three prefill anchors emit incomplete arithmetic prose at 8 tokens. Shared tokenizer/model backend remains unvalidated independently; variants do not establish cause or a ready benchmark. Reused reward only, no generalization estimate, no WSP/LoRA comparison, final unconsumed, scientific gate unpassed."
 sources = ["experiments/20261109-reward-label-diagnostic-v1/REPORT.md", "docs/phase3/reward-diagnostic-manifest.json"]
 
 [[edges]]
@@ -2454,3 +2454,17 @@ object = "run-20261109-reward-label-diagnostic-v1"
 subject = "result-reward-label-diagnostic-v1-20261109"
 predicate = "derived_from"
 object = "exp-reward-label-diagnostic-v1"
+
+[[nodes]]
+id = "finding-reward-diagnostic-final-evidence-review-20261109"
+type = "Finding"
+label = "Actual Claude accepts diagnostic engineering and evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed a0ac95c, is_error false, GO engineering/evidence with no blockers. Independently verified 46 source pins, 19 manifest entries, four-condition outputs, exact reference and retained parity, and complete accounting. Raw 182602 bytes SHA256 a8220676b502ee60644bba076863b590fb9df671a8577eeaee22ee2b0dec4503; wrapper 85.396 seconds. Optional wording, frozen tolerance 0.02 versus observed 0.0 and filesystem evidence scope clarified. Absence of held-out/final dataset access is supported by code and synthetic fixture, not a kernel trace. No WSP quality or scientific gate pass."
+sources = ["docs/reviews/2026-11-09-reward-diagnostic.md", "docs/phase3/reward-diagnostic-manifest.json"]
+
+[[edges]]
+subject = "finding-reward-diagnostic-final-evidence-review-20261109"
+predicate = "derived_from"
+object = "result-reward-label-diagnostic-v1-20261109"

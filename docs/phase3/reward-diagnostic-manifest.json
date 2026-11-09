@@ -101,6 +101,11 @@
       "path": "runs/reviews/diagnostic-code-recheck-v1.jsonl",
       "size_bytes": 54301,
       "sha256": "60dde2d284397a44821bad2a33afd9b8a008e44c53433ae58874ad30e1d0a51f"
+    },
+    {
+      "path": "runs/reviews/diagnostic-evidence-v1.jsonl",
+      "size_bytes": 182602,
+      "sha256": "a8220676b502ee60644bba076863b590fb9df671a8577eeaee22ee2b0dec4503"
     }
   ],
   "reference_parity_maximum_absolute_difference": 0.0,
@@ -348,5 +353,13 @@
     "successful_worker_cpu_seconds": 272.74,
     "total_wall_seconds": 74.62880471099925,
     "unknown_quiescence": false
-  }
+  },
+  "evidence_review": {
+    "reviewed_commit": "a0ac95c",
+    "verdict": "GO engineering/evidence, no blockers",
+    "external_wrapper_wall_seconds": 85.396,
+    "is_error": false,
+    "scope": "No scientific gate pass; filesystem access absence supported by code and synthetic fixture, not a kernel trace."
+  },
+  "reference_absolute_tolerance": 0.02
 }
