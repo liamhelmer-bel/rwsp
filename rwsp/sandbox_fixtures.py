@@ -82,15 +82,27 @@ finally:
     for child in children:
         os.waitpid(child, 0)
 ''', ('ok',), 'pid_limit_reached'),
-    Fixture('scratch_limit', b'''import errno, json
+    Fixture('scratch_limit', b'''import errno, json, os
+written = 0
+files = []
 try:
-    with open("/tmp/full", "wb", buffering=0) as stream:
-        for index in range(65):
-            stream.write(b"x" * 1048576)
-    raise AssertionError("scratch limit absent")
+    for number in range(2):
+        count = 0
+        with open("/tmp/full-" + str(number), "wb", buffering=0) as stream:
+            while count < 40 * 1048576:
+                amount = stream.write(b"x" * min(1048576, 40 * 1048576 - count))
+                assert amount > 0
+                count += amount; written += amount
+        files.append(count)
+    raise AssertionError("aggregate scratch cap absent")
 except OSError as error:
-    assert error.errno in (errno.ENOSPC, errno.EFBIG), error.errno
-print(json.dumps({"marker": "scratch_bounded"}))
+    assert error.errno == errno.ENOSPC, error.errno
+sizes = [os.stat("/tmp/full-" + str(number)).st_size for number in range(2)]
+assert len(files) == 1 and files[0] == 40 * 1048576
+assert sum(sizes) == written == 64 * 1048576, (sizes, written)
+assert all(size < 64 * 1048576 for size in sizes)
+print(json.dumps({"marker": "scratch_bounded", "errno": errno.ENOSPC,
+                  "bytes_written": written, "file_sizes": sizes}))
 ''', ('ok',), 'scratch_bounded'),
     Fixture('combined_output_limit', b'''import os
 for index in range(400):
