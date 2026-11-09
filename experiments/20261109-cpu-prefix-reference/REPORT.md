@@ -4,14 +4,16 @@ The single authorized attempt returned all eight valid engineering prefixes in
 226.38406266599486 seconds, with zero missing and no failure. Every record ended
 at the 256-token cap, so all eight are **partial thinking traces**, not completed
 math answers. No math grading, accuracy, quality comparison or bootstrap was
-performed. This is a candidate frozen same-backend reference pending independent
-post-run evidence review; Phase2 exact-repeat and security checks remain.
+performed. Actual independent Claude post-run review accepted these exact eight
+stored traces as the ungraded same-CPU engineering reference; see the
+[review record](../../docs/reviews/2026-11-08-phase1.md). Phase2 exact-repeat and
+security checks remain outstanding. The review authorizes no additional run.
 
 The [protocol](protocol.toml) and [selection](../../docs/phase1/cpu-reference-selection.json)
 were committed and independently reviewed before execution. Actual run source:
 `7af0eeee7e613c0e35ecb435be16fbe744f5067c`; summary UTC:
-`2026-11-09T06:09:03.595662+00:00`. The controller confirmed exit 0 and final
-wrapper output. The [manifest](../../docs/phase1/cpu-prefix-reference-manifest.json)
+`2026-11-09T06:09:03.595662+00:00`. The controller attests exit 0 and final
+wrapper output; the subprocess exit code itself is not recorded in stored bytes. The [manifest](../../docs/phase1/cpu-prefix-reference-manifest.json)
 pins all five artifact files and all 21 captured code/input/selection/protocol/lock
 hashes against exact historical git objects. Raw and validated JSONL are identical;
 no raw prefix text is reproduced in this report.
@@ -41,6 +43,14 @@ manifest. EOS was enabled, not suppressed. Tokens and counts satisfy the frozen
 contract, with common seeds 0/1000/2000/3000 for paired arms. The source-pinned
 CPU generation/template/presence/fallback path was reused without changing
 historical runtime semantics. There was no GPU benchmark or backend change.
+
+The protocol source_revision identifies the upstream published repository
+(`4d09ba6d6a7e891dd8063974dfe81b3d78e3494f`), while the code_commit above
+identifies local executable run source. Phase2 must retain captured Transformers
+5.22.2 and the same locked environment and generation path. Raw diagnostics
+retain the GenerationConfig/explicit-argument deprecation and reference
+causal-convolution/gated-delta fallback warnings. These warnings were observed
+and reviewed; no library or fallback change is implied or authorized.
 
 Phase2 comparison uses `(id,arm,sample)` plus exact `token_ids` and
 `live_tensor_sha256`, under the same pinned CPU environment, generation

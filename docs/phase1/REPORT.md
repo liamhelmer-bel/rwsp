@@ -5,8 +5,9 @@ path. The published math improvement has **not been reproduced**. Full sampled
 and greedy math evaluation, decoding-only quality comparison and complete
 per-problem answer references remain unmeasured. The user approved a narrower four-problem CPU engineering reference, but its
 2026-11-09 UTC attempt failed on the first call. A separately approved ungraded 256-token prefix attempt subsequently returned
-all eight traces; its post-run review and Phase2 repeat/security acceptance
-remain pending. Operational success does not establish research replication.
+all eight traces, now accepted by actual independent Claude post-run review
+as the same-CPU engineering reference. Phase2 repeat/security acceptance remains
+outstanding. Operational success does not establish research replication.
 
 The local identification diagnostic also failed its bounded completion gate:
 its first item timed out after 900 seconds, with zero of four items completed
@@ -121,7 +122,8 @@ returned 8/8 valid length-capped prefixes in 226.384 seconds from 7af0eee on
 live BF16 hashes are pinned in the [manifest](cpu-prefix-reference-manifest.json).
 These are partial thinking traces; no math grader, accuracy or bootstrap was
 used. All 21 historical code/input/lock/selection/protocol hashes were verified.
-The completion gate passed, while independent evidence review and Phase2's
-exact-repeat/isolation acceptance remain. This supplies a candidate short-prefix
+The completion gate passed, and the [independent post-run review](../reviews/2026-11-08-phase1.md)
+accepted these exact eight stored traces. Phase2's exact-repeat/isolation acceptance
+remains outstanding. This supplies an accepted short-prefix
 engineering reference without clearing the earlier long-call failure or full
 replication gap. No further run or retry was selected by this report.

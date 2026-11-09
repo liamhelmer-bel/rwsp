@@ -7,8 +7,10 @@ responds to the [failed long reference](../../experiments/20261108-cpu-consisten
 That failure and its protocol remain unchanged. One authorized prefix attempt
 subsequently returned 8/8 valid length-capped prefixes from committed 7af0eee;
 see the [result report](../../experiments/20261109-cpu-prefix-reference/REPORT.md)
-and [manifest](cpu-prefix-reference-manifest.json). Independent post-run evidence
-review is pending; this is not a quality or completed-answer result.
+and [manifest](cpu-prefix-reference-manifest.json). Actual independent Claude post-run review accepted these exact eight stored
+traces as the same-CPU ungraded engineering reference; see the
+[review record](../reviews/2026-11-08-phase1.md). Phase2 exact-repeat and security
+checks remain outstanding; this is not a quality or completed-answer result.
 
 The new `rwsp.prefix` orchestration reuses the existing trusted
 `rwsp.replay.completion(job)` in a fresh bounded child for every call. This keeps

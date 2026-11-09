@@ -650,7 +650,19 @@
     "sha256": "4e6f9015bd6d45e781c8c79527a6c3a99b1c87034360a714efce72bb86ab31c5"
   },
   "no_grading": "No math grader, answer-key job field, accuracy or bootstrap. Missing/null accuracy is not a computed score; no accuracy field is emitted.",
-  "attempt_accounting": "One authorized attempt, eight child calls, no extra repeat or retry; all valid engineering prefixes. Root controller confirmed exit0 and final wrapper.",
-  "acceptance_status": "Completion gate passed; independent post-run evidence review pending. Phase2 exact-repeat and security acceptance still required.",
-  "scope": "Eight partial thinking token prefixes only; not complete math answers, long-output coverage, quality evidence or full source replication."
+  "attempt_accounting": "One authorized attempt, eight child calls, no extra repeat or retry; all valid engineering prefixes. Root controller attests exit0 and final wrapper; subprocess exit code is not independently recorded in stored artifact bytes.",
+  "acceptance_status": "Actual independent Claude Opus5.5 auto review PASS at bf90717 accepts these exact eight stored traces as the ungraded same-CPU engineering reference; see docs/reviews/2026-11-08-phase1.md. Phase2 exact-repeat and security acceptance still outstanding; no repeat run authorized by review.",
+  "scope": "Eight partial thinking token prefixes only; not complete math answers, long-output coverage, quality evidence or full source replication.",
+  "source_revision_scope": "source_revision identifies the pinned upstream published-source repository. code_commit identifies actual local executable run source,7af0eeee7e613c0e35ecb435be16fbe744f5067c; these are distinct identities.",
+  "post_run_review": {
+    "path": "artifacts/reviews/cpu-prefix-result-claude.json",
+    "size_bytes": 8119,
+    "sha256": "1a9bf2b4b6d474b8c547a5d46cd54050da297ee1d682fb9170bd4fa77284b328",
+    "model": "claude-opus-5-5",
+    "is_error": false,
+    "reviewed_commit": "bf90717",
+    "verdict": "PASS; exact eight stored partial-thinking traces accepted",
+    "record": "docs/reviews/2026-11-08-phase1.md"
+  },
+  "comparison_runtime_limit": "Pin the captured transformers5.22.2 and unchanged generation path: observed GenerationConfig/explicit-argument deprecation warning and reference causal-convolution/gated-delta fallback warnings are retained in raw diagnostics. No backend/library update or cross-backend repeatability claim."
 }
