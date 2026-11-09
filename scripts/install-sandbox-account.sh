@@ -24,10 +24,13 @@ record=$(/usr/bin/getent passwd rwsp-sandbox)
 [ "$(echo "$record" | /usr/bin/cut -d: -f6)" = /nonexistent ] || fail 'Dedicated home mismatch'
 [ "$(echo "$record" | /usr/bin/cut -d: -f7)" = /usr/sbin/nologin ] || fail 'Dedicated login shell mismatch'
 [ "$(/usr/bin/passwd -S rwsp-sandbox | /usr/bin/cut -d' ' -f2)" = L ] || fail 'Dedicated password is not locked'
-# Do not print sudo policy: only reject any effective grant.
-if /usr/bin/sudo -n -l -U rwsp-sandbox >/dev/null 2>&1; then
-    fail 'Dedicated account has sudo privileges'
-fi
+# A sudo -l exit code alone does not distinguish denial on every sudo build.
+# Accept only the exact localized denial, never any grant or unknown/error text.
+sudo_status=0
+sudo_policy=$(LC_ALL=C /usr/bin/sudo -n -l -U rwsp-sandbox 2>&1) || sudo_status=$?
+[ "$sudo_status" -eq 0 ] || [ "$sudo_status" -eq 1 ] || fail 'Cannot inspect dedicated sudo policy'
+expected_denial="User rwsp-sandbox is not allowed to run sudo on $(/usr/bin/hostname)."
+[ "$sudo_policy" = "$expected_denial" ] || fail 'Dedicated sudo policy is granted or indeterminate'
 # Other users must not share its primary gid, even without group-member entries.
 others=$(/usr/bin/getent passwd | /usr/bin/awk -F: '$4 == 975 && $1 != "rwsp-sandbox" {print $1}')
 [ -z "$others" ] || fail 'Dedicated primary group is shared'
