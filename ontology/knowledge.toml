@@ -1495,9 +1495,10 @@ sources = ["docs/phase2/account-provisioning.md", "artifacts/phase2/account-prov
 id = "exp-phase2-sandbox-preflight-v2-20261109"
 type = "Experiment"
 label = "Revised dedicated-account trusted OS isolation preflight"
-evidence = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "Supersedes unexecuted v1 after actual Claude NO-GO; protocol/code commit and independent review precede controller GO. One fixed trusted probe,15s wall/5CPU sec/2GiB/no swap/32PIDs/64MiB scratch/24MiB output; no model/eval/generated code. Dedicated locked nologin975 account, explicit service readonly aliases, fixed privilege drops for candidate and controller-only monitor, sealed root/dev, null stdin, capability/identity checks, trusted pre-GC resource evidence, committed-source provenance and whole-cgroup cleanup. Failed provisioning acceptance must be resolved before launch. No retry or host fallback."
+detail = "Single f025ca9 attempt failed: candidate and monitor setresuid EPERM; no probe assertions, no trusted monitor; cleanup confirmed, no hostile/model execution. Negative recorded before investigation. Supersedes unexecuted v1 after actual Claude NO-GO; protocol/code commit and independent review precede controller GO. One fixed trusted probe,15s wall/5CPU sec/2GiB/no swap/32PIDs/64MiB scratch/24MiB output; no model/eval/generated code. Dedicated locked nologin975 account, explicit service readonly aliases, fixed privilege drops for candidate and controller-only monitor, sealed root/dev, null stdin, capability/identity checks, trusted pre-GC resource evidence, committed-source provenance and whole-cgroup cleanup. Failed provisioning acceptance must be resolved before launch. No retry or host fallback."
 sources = ["experiments/20261109-sandbox-preflight-v2/protocol.toml", "docs/phase2/prerun-review.md", "rwsp/sandbox.py", "rwsp/sandbox_monitor.py"]
 
 [[edges]]
@@ -1590,3 +1591,36 @@ evidence = "design_review_finding"
 recorded = "2026-11-09"
 detail = "Actual Claude atb3154aa read the host cpu.stat and confirmed monitor counters reject dotted core_sched.force_idle_usec; rejected evidence loses its diagnostics. No namespace/service/isolation attempt. Fix supports dotted lowercase counter names with strict duplicates/numeric checks and retains bounded rejected records; boundary digest additionally binds parsing/cleanup local dependencies. V2 protocol unchanged/unexecuted; narrow actual review required before sole attempt.111tests/ontology95nodes126edges passed independent review, insufficient for runtime containment."
 sources = ["docs/reviews/2026-11-09-phase2.md", "docs/phase2/prerun-review.md", "artifacts/reviews/phase2-revised-prerun-claude.json"]
+
+[[nodes]]
+id = "run-20261109-phase2-sandbox-preflight-v2"
+type = "Run"
+label = "Dedicated-account preflight rejected on privilege-drop failure"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "One authorized attempt from f025ca9d64e4897b63873940fbb2e56a9a881c69, exit1 acceptedfalse. Both candidate and monitor setpriv report setresuid EPERM. No probe Python assertions or hostile/model execution. Observed cgroup2GiB/no swap/32PIDs/100%CPU; cleanup inactive+empty confirmed; monitor record missing."
+sources = ["experiments/20261109-sandbox-preflight-v2/REPORT.md", "docs/phase2/sandbox-preflight-v2-manifest.json"]
+
+[[nodes]]
+id = "result-phase2-sandbox-preflight-v2-20261109"
+type = "Result"
+label = "V2 OS isolation gate failed closed before probe assertions"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "acceptedfalse, no containment pass. Raw3846bytes SHAe744f30a73c4e17265eecdb8622125323cc8a2d1cbf1fc99d626b8fbce985010; setresuid permission failures and absent trusted monitor. Cleanup confirmed. Interrupted sentinel is stale within completed negative record, preserved unchanged; no retry. Failure recorded before cause investigation/remedy."
+sources = ["experiments/20261109-sandbox-preflight-v2/REPORT.md", "docs/phase2/sandbox-preflight-v2-manifest.json"]
+
+[[edges]]
+subject = "run-20261109-phase2-sandbox-preflight-v2"
+predicate = "part_of"
+object = "exp-phase2-sandbox-preflight-v2-20261109"
+
+[[edges]]
+subject = "result-phase2-sandbox-preflight-v2-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase2-sandbox-preflight-v2"
+
+[[edges]]
+subject = "result-phase2-sandbox-preflight-v2-20261109"
+predicate = "derived_from"
+object = "exp-phase2-sandbox-preflight-v2-20261109"

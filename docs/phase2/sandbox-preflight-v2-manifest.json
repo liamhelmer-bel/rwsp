@@ -1,0 +1,16 @@
+{
+  "code_commit": "f025ca9d64e4897b63873940fbb2e56a9a881c69",
+  "protocol": {
+    "path": "experiments/20261109-sandbox-preflight-v2/protocol.toml",
+    "sha256": "8a6df8ec75edba3ac02e9988bdb268c34821048320f6f940c7372884342adc70"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/phase2/sandbox-preflight-v2.json",
+      "size_bytes": 3846,
+      "sha256": "e744f30a73c4e17265eecdb8622125323cc8a2d1cbf1fc99d626b8fbce985010"
+    }
+  ],
+  "accepted": false,
+  "scope": "Negative fixed trusted preflight. No hostile fixture/model execution."
+}
