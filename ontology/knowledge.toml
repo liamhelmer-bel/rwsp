@@ -1368,9 +1368,9 @@ id = "exp-phase1-cpu-consistency-reference"
 type = "Experiment"
 label = "Approved first-four CPU baseline/patch consistency reference"
 evidence = "planned"
-status = "planned"
+status = "running"
 recorded = "2026-11-08"
-detail = "Separate successor protocol, not executed. First four IDs from immutable original pilot selection, one greedy completion per base/patch arm, exact published p50c reconstruction and existing pinned model/data. Frozen CPU constants and bounded eight-call budget; all eight returned status-ok records required, length-capped traces explicit. Timeout/resource/grader failure blocks oracle. Same locked CPU backend exact BF16 tensors and token IDs only; full source replication deferred. Commit and independent Claude review required before execution."
+detail = "Separate successor protocol; controller GO after independent Claude pre-run PASS at d0db90b, one attempt starting. First four IDs from immutable original pilot selection, one greedy completion per base/patch arm, exact published p50c reconstruction and existing pinned model/data. Frozen CPU constants and bounded eight-call budget; all eight returned status-ok records required, length-capped traces explicit. Timeout/resource/grader failure blocks oracle. Same locked CPU backend exact BF16 tensors and token IDs only; full source replication deferred. Commit and independent Claude review required before execution."
 sources = ["experiments/20261108-cpu-consistency-reference/protocol.toml", "docs/phase1/cpu-reference-selection.json", "docs/phase1/next-stage-decision.md"]
 
 [[edges]]
