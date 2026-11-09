@@ -1,0 +1,223 @@
+{
+  "adaptive_cpu_seconds": 1200,
+  "adaptive_gpu_seconds": 90,
+  "adaptive_wall_seconds": 300,
+  "alpha_familywise": 0.05,
+  "analytic_variants": [
+    [
+      1,
+      0.975
+    ],
+    [
+      4,
+      0.95
+    ],
+    [
+      8,
+      0.9
+    ]
+  ],
+  "bootstrap_samples": 10000,
+  "bootstrap_seed": 0,
+  "cleanup_wall_reserve": 2,
+  "cpu_lock_sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+  "cpu_python": "environments/phase3-cpu/.venv/bin/python",
+  "data_directory": "artifacts/phase3/arithmetic-v1",
+  "data_manifest": "docs/phase3/data-manifest.json",
+  "data_manifest_sha256": "bb1d76556fabdde2c1b56832d39cf4dadec59b5559498a7ccafc3dcdaec4806e",
+  "decoding_bias_grid": [
+    [
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      -1.0,
+      0.0
+    ],
+    [
+      -1.0,
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      0.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      -1.0,
+      0.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      1.0,
+      0.0
+    ],
+    [
+      -1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0,
+      -1.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      1.0,
+      -1.0,
+      0.0
+    ],
+    [
+      1.0,
+      -1.0,
+      1.0
+    ],
+    [
+      1.0,
+      0.0,
+      -1.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      -1.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "editor_base_url": "http://127.0.0.1:8000/v1",
+  "editor_model": "qwen3.8-27b-rocmfpx",
+  "editor_pin": "docs/phase3/editor-service-pin.json",
+  "editor_pin_sha256": "8e7dec6db3e6a2482530ca5a90ed57e644e99cc51e73f2f96bed639b80215304",
+  "endpoint_output_tokens": 256,
+  "endpoint_prompt_characters": 4096,
+  "endpoint_wall_seconds": 30,
+  "exclusive_editor_use_required": true,
+  "held_out_max_group_regression": 1,
+  "holm_family": [
+    "unchanged",
+    "decoding",
+    "random",
+    "analytic",
+    "lora"
+  ],
+  "host_logical_cpus": 32,
+  "lora_alpha": 4,
+  "lora_batch_size": 2,
+  "lora_checkpoints": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "lora_computation": "BF16 base linear; FP32 linear(linear(x.float(), A), B) * alpha/rank; delta cast BF16 before BF16 addition",
+  "lora_learning_rate": 0.001,
+  "lora_max_epochs": 32,
+  "lora_rank": 4,
+  "lora_training_order": "seed0 torch.randperm once, cycle unchanged every epoch",
+  "lora_weight_decay": 0,
+  "minimum_effect": 0.05,
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "preparation_scope": "Both models resident and deterministic one-reward-input no-update warmup; historical editor startup unknown; no deployment-cost claim.",
+  "primary_final_groups": 64,
+  "probe_cpu_reserve": 120,
+  "probe_wall_reserve": 8,
+  "random_seed_rule": "zero-based valid editor recipe index",
+  "reward_futility_max_groups": 12,
+  "reward_futility_min_groups": 5,
+  "rocm_lock_sha256": "dffe226c2eecd209acd59d73020daf0ef39778ed6693045b61693dcf5496714e",
+  "rocm_python": "environments/phase3-rocm/.venv/bin/python",
+  "schema_version": 1,
+  "seed": 0,
+  "stage_wall_seconds": 90,
+  "target_inputs_manifest": "docs/phase1/inputs.json",
+  "target_inputs_manifest_sha256": "e75c97d9ef85af997f4e05d587aaf65917505df938d48e30e7a779145e54ecb6",
+  "target_path": "artifacts/phase1/target",
+  "target_sha256": "2f655d1e2c7125cb29caa2c1b8290158e0c25d38843c0c0acdf2decdafba765b",
+  "target_spec": "docs/phase2/published-snapshot-spec.json",
+  "target_spec_sha256": "ef5ac526dd6d97c15c2202534b3304c9af10596d6545d3792dae462741cf32fa",
+  "task": "arithmetic-sum-comparison-v1"
+}

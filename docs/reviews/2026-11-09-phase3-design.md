@@ -60,3 +60,14 @@ duplicate normalized inputs. Those are design decisions/source inspection,
 not new measured evidence. Revised design remains subject to actual Claude diff-only
 re-review before implementation proceeds. No human approval is required for these
 routine fixes within the already approved direct-work scope.
+
+Actual Claude diff-only re-review at `4cfaa52ea4d091be8537fa72fdabfa4ed591d8f3`
+returned **GO to implement**, `is_error=false`, model `claude-opus-5-5`.
+Raw artifact `artifacts/reviews/phase3-design-recheck-claude.json`, 8,010 bytes,
+SHA256 `cccb27c0a957130f692c27f4d7f6ed0e7d4ac3ccd6dc26c4e60b6994f0520d4f`.
+It revalidated 127 nodes/171 edges and 160 tests. C1 requires geometric LoRA
+checkpoints until budget exhaustion or a substantial fixed epoch cap; sealed
+parameters now fix steps 1,2,4,...,512 (32 epochs at batch two). No losses or model
+outcomes informed those choices. The common scorer pins FP32 adapter arithmetic
+with its BF16 cast, actual host CPU count is 32, and final reports include unchanged
+accuracy per difficulty bin. Code and pre-run review are still required.

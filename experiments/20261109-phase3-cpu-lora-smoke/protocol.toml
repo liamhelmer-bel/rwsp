@@ -1,0 +1,12 @@
+id = "exp-phase3-cpu-lora-smoke-v1"
+kind = "phase3_lora_smoke"
+parameters = "docs/phase3/comparison-parameters.json"
+parameters_sha256 = "0016e8a6ec66eec1bddaef30ef786780f629f4b7c4150f009f743c26b4fa6b75"
+device = "cpu"
+total_wall_seconds = 120
+max_cpu_seconds = 1200
+min_available_memory_bytes = 8589934592
+steps = 1
+reward_groups = 2
+outcome_policy = "One attempt after actual Claude code review and root exact GO; no tuning from losses. Failure is committed before successor."
+acceptance = "Finite loss/gradients; nonzero finite FP32 adapter update; exact frozen base checksum unchanged; safe adapter save/restore; no endpoint, held_out or final scoring."

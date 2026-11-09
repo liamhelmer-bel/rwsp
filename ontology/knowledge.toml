@@ -2106,3 +2106,61 @@ sources = ["docs/reviews/2026-11-09-phase3-design.md", "docs/phase3/design.md"]
 subject = "finding-phase3-design-review-20261109"
 predicate = "derived_from"
 object = "decision-phase3-bounded-design-20261109"
+
+[[nodes]]
+id = "finding-phase3-design-recheck-20261109"
+type = "Finding"
+label = "Actual Claude GO on revised Phase 3 design"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus 5.5 auto re-reviewed exact 4cfaa52ea4d091be8537fa72fdabfa4ed591d8f3, is_error false, GO to implement; all B1-B4 resolved. Raw 8010 bytes SHA256 cccb27c0a957130f692c27f4d7f6ed0e7d4ac3ccd6dc26c4e60b6994f0520d4f. Ontology 127 nodes/171 edges and 160 tests passed. C1 requires usable geometric LoRA checkpoints before protocol freeze; sealed parameters fix 1,2,4,...,512 steps at batch two, 32 epochs maximum, before any training smoke or outcome. No Phase 3 model, endpoint or training execution."
+sources = ["docs/reviews/2026-11-09-phase3-design.md", "docs/phase3/comparison-parameters.json"]
+
+[[edges]]
+subject = "finding-phase3-design-recheck-20261109"
+predicate = "derived_from"
+object = "decision-phase3-bounded-design-20261109"
+
+[[nodes]]
+id = "artifact-phase3-independent-data-v1"
+type = "Artifact"
+label = "Independent grouped arithmetic data and pre-training parameter seal"
+evidence = "operational_observation"
+recorded = "2026-11-09"
+detail = "Trusted deterministic seed-zero generator wrote 16 reward,16 held_out,64 final semantic groups with two distinct inputs per group and frozen equal difficulty-bin proportions; labels computed exactly, no model scoring or selection. Only manifests are tracked, bulk JSONL under artifacts. Semantic pair keys disjoint; individual sum/addend overlaps disclosed. Parameter seal fixes task/statistics/LoRA schedule and resource caps before any training smoke; actual model readiness and task headroom remain unmeasured."
+sources = ["docs/phase3/data-manifest.json", "docs/phase3/comparison-parameters.json", "rwsp/search_data.py"]
+
+[[edges]]
+subject = "artifact-phase3-independent-data-v1"
+predicate = "part_of"
+object = "phase-3-orchestrator"
+
+[[nodes]]
+id = "exp-phase3-cpu-lora-smoke-v1"
+type = "Experiment"
+label = "Planned one-step CPU target LoRA operational smoke"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-09"
+detail = "Frozen one-step operational smoke under sealed parameters, two reward groups only,120-second total cap; require finite loss/gradients, nonzero FP32 adapter update, unchanged frozen-base checksum and safe save/restore. No endpoint, held_out or final scoring. Actual Claude code/pre-run review and root exact GO still required before any execution; failure must be recorded before remedy. No result yet."
+sources = ["experiments/20261109-phase3-cpu-lora-smoke/protocol.toml", "docs/phase3/comparison-parameters.json"]
+
+[[edges]]
+subject = "exp-phase3-cpu-lora-smoke-v1"
+predicate = "part_of"
+object = "phase-3-orchestrator"
+
+[[nodes]]
+id = "exp-phase3-rocm-lora-smoke-v1"
+type = "Experiment"
+label = "Planned one-step ROCM target LoRA operational smoke"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-09"
+detail = "Frozen one-step operational smoke under sealed parameters, two reward groups only,120-second total cap; require finite loss/gradients, nonzero FP32 adapter update, unchanged frozen-base checksum and safe save/restore. No endpoint, held_out or final scoring. Actual Claude code/pre-run review and root exact GO still required before any execution; failure must be recorded before remedy. No result yet."
+sources = ["experiments/20261109-phase3-rocm-lora-smoke/protocol.toml", "docs/phase3/comparison-parameters.json"]
+
+[[edges]]
+subject = "exp-phase3-rocm-lora-smoke-v1"
+predicate = "part_of"
+object = "phase-3-orchestrator"
