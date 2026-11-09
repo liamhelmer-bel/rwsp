@@ -1,0 +1,34 @@
+# Finite local task-readiness study
+
+The accepted reward-label diagnostic found exact agreement among production, full-logit and retained scores, while every fixed condition selected A for every reward row. This successor asks whether that model can follow explicit label-copy instructions and whether removing arithmetic or adding three fixed demonstrations produces a nonconstant comparison signal. It does not diagnose a causal mechanism or evaluate WSP against LoRA.
+
+This is the last preregistered prompt-readiness trial in this scoring family. There are exactly three conditions and 76 scored rows, with no generation, tuning, retries, training, tool calls by the target, network input, held-out or final access. Existing reward data are reused exploratorily. The preceding diagnostic supplies the original-sum baseline; it is not run again.
+
+## Fixed inputs
+
+`protocol.toml` is authoritative for exact strings. Four copy-instruction forms are each instantiated with A, B and C, in form-major then A/B/C order (12 rows). Gold is the requested letter; every label has four rows.
+
+The numeric condition transforms each of the existing 32 reward rows `Compare a + b with c + d.` into `Compare a+b with c+d.` where the additions in this description mean their evaluated integer totals, not literal operators. Its instruction says “numbers” instead of “sums”; the original A/B/C mapping, IDs and 16 group memberships remain unchanged. For example, `Compare 10 + 15 with 12 + 21.` becomes `Compare 25 with 33.`. Equality variants may collapse to identical prompts. Report unique complete prompt counts and duplicate multiplicities; neither the 32 rows nor the grouped scores represent independent observations.
+
+The few-shot condition keeps all 32 original expressions, IDs, labels and groups. Three immutable worked demonstrations precede each original query, in A, B, C order. Their sum pairs are (2,0), (0,1), (1,1), with keys `sum-000-002`, `sum-000-001`, `sum-001-001`; these are below the original operand-derived minimum sum of 20 and disjoint from every reward group. No other dataset split is inspected to establish this fact. Demonstrations explicitly show the additions, the comparison and final letter.
+
+All prompts use the existing tokenizer's chat template with `add_generation_prompt=True` and `enable_thinking=False`. Score the next-token A/B/C logits at IDs 32/33/34 using stable A-first argmax. Obtain the full-vocabulary last-position logits through the already verified direct-forward helper; record all three constrained logits, constrained prediction and ties, unconstrained top ten tokens with IDs/probabilities, total A/B/C probability mass, prompt/token hashes and the decoded last 64 tokens. This is a constrained single-token prediction, not evidence of successful unrestricted language generation. Copy correctness and semantic comparison correctness coincide with exact-letter correctness under the unchanged map; report each explicitly rather than imply a separate free-text test.
+
+## Fixed decisions
+
+Always report every completed condition, all 76 row outputs, per-gold-label correct/total counts, output-letter counts, ties, probability-mass ranges, unique input counts and duplicate multiplicities. For numeric and few-shot also report original 16-group correctness (both members must be correct).
+
+Apply these branches after all three conditions complete:
+
+1. If both numeric and few-shot are individually constant-letter outputs (whether their letters agree or differ), stop this prompt/scoring family. No full comparison or further adaptive prompt trial follows.
+2. Otherwise copy readiness requires at least 10/12 correct and at least 3/4 correct for each of A, B and C. A comparison condition is a candidate only if it is nonconstant and scores 5 through 12 of the original 16 groups inclusive, and copy readiness passes. Report every candidate; do not choose a winner. Any candidate only justifies drafting a separately reviewed comparison protocol. It never passes the scientific gate or authorizes a model/training run.
+3. If there are no candidates, stop this family as not ready under this protocol. Explicitly distinguish copy failure, constant comparison outputs, fewer than 5 correct groups and more than 12 correct groups. A high score is outside the preregistered difficulty band, not a model failure; do not regenerate easier/harder data or tune prompts.
+4. On malformed inputs, identity/parity failure, nonfinite logits, source changes, resource limits, interruption or unknown accounting, stop and preserve partial evidence. An incomplete run cannot enter a readiness branch. The one-shot protocol remains consumed; no retry.
+
+## Small implementation and execution boundary
+
+Create a small experiment-specific worker that reuses `TargetRuntime`, `token_audit`, `full_logits` and `choose_label`. A small specialized controller reuses the preceding diagnostic's frozen-source verification, preflight identity checks, exclusive JSON writer, durable protocol-digest consumption latch, and summary helper where suitable, plus `Resident` bounded IPC. The old protocol and old results remain untouched. The existing preflight may validate its old immutable protocol as a shared identity prerequisite; additionally pin and validate this new protocol. Source pins cover every `rwsp/*.py`, both protocol files, input/data manifests, target specification and CPU lock. The new controller may not call the old diagnostic run entry point. This keeps the old runner behavior intact and avoids a generic framework.
+
+Use only the immutable CPU environment and local model/reward assets. No GPU model or service changes. Check at least 8 GiB available before load; use four CPU threads. One consumed attempt, at most 300 seconds wall and 1200 CPU seconds including preflight, worker load, all forwards and cleanup. Every stage is at most 90 wall/360 CPU seconds, further reduced by the remaining total less 5 wall/20 CPU seconds cleanup reserve. Full logits are bounded at 512 MiB before allocation, prompts at 512 tokens, IPC at 1 MiB and artifacts at 8 MiB with a 64 KiB final-metadata reserve. Kill and reap the worker on every exit; unknown quiescence precludes a successful result. Use nonsymlink output and registry paths and verify source hashes on exit. Record initialization, per-stage and total controller/worker accounting, provenance and all failures.
+
+The phase sequence is: freeze this design and exact protocol; obtain actual Claude design review; implement only the reviewed boundary and meaningful offline tests; obtain actual Claude code/test review and incorporate suggestions; freeze the implementation commit; let the root run it once; review evidence with actual Claude; record measured findings in the ontology and manifest and validate them. The existing local-experiment authorization covers this work. No model calls occur before the design/code reviews and committed frozen protocol.
