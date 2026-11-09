@@ -46,3 +46,13 @@ transition. Early interruption may lack source/protocol provenance; it consumes
 the attempt and remains incomplete. Fast completion may yield no observed cgroup
 limits; declared caps must not be reported as measurements. No launch occurred
 as part of preparation or independent review.
+
+## Completed single observation
+
+Root's authorized `4ae8fb2` attempt completed with cleanup confirmed. The dump
+reports SETUID absent from effective/permitted sets but present bounding, all
+IDs root, no_new_privs1 and unconfined AppArmor. Actual cgroup caps were observed.
+This does not establish service entry credentials or cause: dump implementation
+must be inspected before interpreting its capability output. See the
+[report](../../experiments/20261109-service-credential-diagnostic/REPORT.md) and
+[manifest](service-credential-diagnostic-manifest.json). No containment pass.

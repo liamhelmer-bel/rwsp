@@ -1629,10 +1629,10 @@ object = "exp-phase2-sandbox-preflight-v2-20261109"
 id = "exp-phase2-service-credential-diagnostic-20261109"
 type = "Experiment"
 label = "Fixed read-only service credentials after v2 privilege-drop failure"
-evidence = "planned"
-status = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "Separate one-attempt diagnostic after consumed v2 setresuid EPERM failure; cause unresolved. Same fixed v2 service properties/read-only aliases but main command only /usr/bin/setpriv --dump --dump --dump, omitting failing ExecStopPost. No root Python, identity mutation, candidate/model/network probe.15sec wall/5CPU sec/2GiB/no swap/32PIDs/100%CPU/24MiB output; committed inputs/project-venv provenance, exclusive artifact reserved before preparation, bounded raw+parsed credentials, whole-cgroup cleanup. Missing monitor expected. Never containment attestation; accepted remains false. Actual Claude GO and root GO precede launch; no retry. Bead rwsp-8mu.3.6."
+detail = "Completed single4ae8fb2 diagnostic: dump reports SETUID absent effective/permitted, present bounding; cleanup confirmed and limits observed. Entry-state/causation not established pending dump-source inspection. Separate one-attempt diagnostic after consumed v2 setresuid EPERM failure; cause unresolved. Same fixed v2 service properties/read-only aliases but main command only /usr/bin/setpriv --dump --dump --dump, omitting failing ExecStopPost. No root Python, identity mutation, candidate/model/network probe.15sec wall/5CPU sec/2GiB/no swap/32PIDs/100%CPU/24MiB output; committed inputs/project-venv provenance, exclusive artifact reserved before preparation, bounded raw+parsed credentials, whole-cgroup cleanup. Missing monitor expected. Never containment attestation; accepted remains false. Actual Claude GO and root GO precede launch; no retry. Bead rwsp-8mu.3.6."
 sources = ["experiments/20261109-service-credential-diagnostic/protocol.toml", "docs/phase2/service-credential-diagnostic.md", "rwsp/service_credentials.py"]
 
 [[edges]]
@@ -1672,3 +1672,36 @@ object = "exp-phase2-service-credential-diagnostic-20261109"
 subject = "exp-phase2-service-credential-diagnostic-20261109"
 predicate = "constrained_by"
 object = "decision-phase2-service-credential-root-go-20261109"
+
+[[nodes]]
+id = "run-20261109-phase2-service-credential-diagnostic"
+type = "Run"
+label = "Single fixed root service credential dump completed"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Single authorized4ae8fb285d50ef450886166c322155bb8bc16398 attempt; raw statusok/completetrue/acceptedfalse/containment_attestationfalse. Root reports CLIexit0/tool0.12s as controller attestation, not raw fields. No identity transition/bwrap/monitor/candidate/model. Cleanup inactive+cgroupempty confirmed, controller_errors empty. Actual memory2147483648/swap0/pids32/cpu100000100000 observed."
+sources = ["experiments/20261109-service-credential-diagnostic/REPORT.md", "docs/phase2/service-credential-diagnostic-manifest.json"]
+
+[[nodes]]
+id = "result-phase2-service-credential-diagnostic-20261109"
+type = "Result"
+label = "Dump reports absent SETUID effective/permitted; entry state unresolved"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Raw7926bytes SHA04952a4913d28a4f199a3e4c7c3613f5acf086d7ba42cb382c627538d45b5c0a. Fixed dump reports all IDsroot, supplementarygroupsnone, NNP1, securebitsnone, AppArmorunconfined. SETUID absent effective/permitted but present bounding; SETGID/SETPCAP present effective/permitted; inheritable SETPCAP,SYS_ADMIN. Dump behavior may affect reported capability state: not yet service-entry or UID-transition evidence, no causal attribution. Limits actually sampled and cleanup confirmed; no containment established. V2 negative unchanged, no retries."
+sources = ["experiments/20261109-service-credential-diagnostic/REPORT.md", "docs/phase2/service-credential-diagnostic-manifest.json"]
+
+[[edges]]
+subject = "run-20261109-phase2-service-credential-diagnostic"
+predicate = "part_of"
+object = "exp-phase2-service-credential-diagnostic-20261109"
+
+[[edges]]
+subject = "result-phase2-service-credential-diagnostic-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase2-service-credential-diagnostic"
+
+[[edges]]
+subject = "result-phase2-service-credential-diagnostic-20261109"
+predicate = "derived_from"
+object = "exp-phase2-service-credential-diagnostic-20261109"
