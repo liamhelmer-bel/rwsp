@@ -1366,7 +1366,7 @@ sources = ["docs/phase1/next-stage-decision.md", "docs/superpowers/specs/2026-11
 [[nodes]]
 id = "exp-phase1-cpu-consistency-reference"
 type = "Experiment"
-label = "Approved first-four CPU baseline/patch consistency reference"
+label = "FAILED gate: approved first-four CPU baseline/patch consistency reference"
 evidence = "measured_local"
 status = "complete"
 recorded = "2026-11-09"

@@ -41,6 +41,8 @@ match the previously independently reviewed patch-integrity manifest, and both
 live base tensor hashes match its original hashes. This corroborates tensor
 integrity, not a completed patch-arm inference or math-quality result.
 
+Worker diagnostics show the CPU reference PyTorch fallback path for causal convolution and gated-delta recurrence, with flash-linear-attention absent. These fallback kernels define this backend; installing an optimized implementation would require a separately pinned protocol. Their contribution to elapsed time was not isolated by profiling.
+
 The observed generation rate was about 7.3768 tokens/s for this one failed
 long math call; it is not a general throughput forecast. The controller verified
 that the parent and worker PIDs were absent after exit and the primary Qwen
