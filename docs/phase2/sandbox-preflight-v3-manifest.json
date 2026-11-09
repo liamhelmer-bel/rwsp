@@ -1,0 +1,16 @@
+{
+  "code_commit": "b208dc114c12c780d7d6d0973eb09b44665e1c6e",
+  "protocol": {
+    "path": "experiments/20261109-sandbox-preflight-v3/protocol.toml",
+    "sha256": "b116f2b933197d598a6fe26f0d8d128cde0ae9f40b560779e82bb2b1c7ab9c11"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/phase2/sandbox-preflight-v3.json",
+      "size_bytes": 8236,
+      "sha256": "7868aef39703d47648721115112a6daf47b6e054d7bc26021ec067a484e23639"
+    }
+  ],
+  "accepted": false,
+  "scope": "Negative fixed trusted probe. No candidate Python, hostile fixture or model execution."
+}

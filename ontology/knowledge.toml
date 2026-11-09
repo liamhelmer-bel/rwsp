@@ -1719,10 +1719,10 @@ sources = ["docs/phase2/service-capability-finding.md", "docs/phase2/service-cre
 id = "exp-phase2-sandbox-preflight-v3-20261109"
 type = "Experiment"
 label = "Trusted successor isolation probe with verified syscall policy"
-evidence = "planned"
-status = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "One fixed trusted probe after recorded v2 failure and completed credential diagnostic. Request CAP_SETUID only for fixed root setup; preserve explicit user, NoNewPrivileges and RestrictSUIDSGID, then drop all candidate/monitor capabilities. Require candidate and monitor Seccomp2 plus exact manager fixed13-call denylist/native ABI/EPERM properties. Same dedicatedUID975 namespaces/read-only mounts/nullstdin,15sec/5CPU/2GiB/no swap/32PIDs/64MiB scratch/24MiB output and confirmed whole-cgroup cleanup. Commit and actual Claude GO plus root GO before one attempt, no retries. No hostile code/model inference or containment result yet; nativeABI property is not empirical compat-escape proof."
+detail = "One fixed trusted probe after recorded v2 failure and completed credential diagnostic. Request CAP_SETUID only for fixed root setup; preserve explicit user, NoNewPrivileges and RestrictSUIDSGID, then drop all candidate/monitor capabilities. Require candidate and monitor Seccomp2 plus exact manager fixed13-call denylist/native ABI/EPERM properties. Same dedicatedUID975 namespaces/read-only mounts/nullstdin,15sec/5CPU/2GiB/no swap/32PIDs/64MiB scratch/24MiB output and confirmed whole-cgroup cleanup. Commit and actual Claude GO plus root GO before one attempt, no retries. Single attempt returned exit1 before candidate Python: bubblewrap required explicit --unshare-user for --disable-userns. Trusted monitor policy verified and whole-cgroup cleanup confirmed; containment not accepted. No hostile code/model inference; nativeABI property is not empirical compat-escape proof."
 sources = ["experiments/20261109-sandbox-preflight-v3/protocol.toml", "experiments/20261109-sandbox-preflight-v3/REPORT.md", "docs/phase2/service-capability-finding.md"]
 
 [[edges]]
@@ -1810,3 +1810,36 @@ object = "run-20261109-phase2-registered-prefix-integration"
 subject = "result-phase2-registered-prefix-integration-20261109"
 predicate = "derived_from"
 object = "exp-phase2-registered-prefix-integration"
+
+[[nodes]]
+id = "run-20261109-phase2-sandbox-preflight-v3"
+type = "Run"
+label = "Single v3 trusted probe terminated at bubblewrap argument validation"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "At b208dc114c12c780d7d6d0973eb09b44665e1c6e after actual Claude GO and root GO, one attempt returned exit1. Candidate Python never ran; no hostile/model execution. Raw manifest pins protocol and output; confirmed inactive unit and empty cgroup. No retry."
+sources = ["docs/phase2/sandbox-preflight-v3-manifest.json", "docs/reviews/2026-11-09-phase2-v3-prerun.md"]
+
+[[nodes]]
+id = "result-phase2-sandbox-preflight-v3-20261109"
+type = "Result"
+label = "V3 candidate argument rejection with verified trusted monitor evidence"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "accepted=false, seccomp_active=false. stderr: bwrap --disable-userns requires --unshare-user. Trusted monitor statusok, exact13-call manager denylist/nativeABI/EPERM verified, own Seccomp2 and zero five capability sets observed. Controller observed 2GiB/no swap/32PIDs/100percent CPU, cleanup confirmed, no controller errors. Candidate assertions unexecuted; no containment claim. Negative recorded before investigation/remedy."
+sources = ["docs/phase2/sandbox-preflight-v3-manifest.json", "experiments/20261109-sandbox-preflight-v3/REPORT.md"]
+
+[[edges]]
+subject = "run-20261109-phase2-sandbox-preflight-v3"
+predicate = "part_of"
+object = "exp-phase2-sandbox-preflight-v3-20261109"
+
+[[edges]]
+subject = "result-phase2-sandbox-preflight-v3-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase2-sandbox-preflight-v3"
+
+[[edges]]
+subject = "result-phase2-sandbox-preflight-v3-20261109"
+predicate = "derived_from"
+object = "exp-phase2-sandbox-preflight-v3-20261109"

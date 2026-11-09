@@ -1,27 +1,7 @@
-# V3 trusted isolation preflight — planned
+# V3 trusted isolation preflight — failed
 
-No v3 probe has run. The consumed v2 preflight failed before its Python
-assertions; its protocol and negative evidence remain unchanged. The separate
-fixed credential diagnostic completed, and executor source/binary inspection
-supports the [capability-loss explanation](../../docs/phase2/service-capability-finding.md).
+One approved attempt at `b208dc114c12c780d7d6d0973eb09b44665e1c6e` returned exit1 and accepted=false. Bubblewrap reported `bwrap: --disable-userns requires --unshare-user`. Candidate Python assertions did not run; no hostile fixture or model ran. No retry. Preserve this consumed protocol and raw record unchanged. This negative is committed before investigation or remedy.
 
-This successor preserves the dedicated non-root candidate, empty supplementary
-groups, namespace and mount isolation, read-only root and device directory,
-null stdin, NoNewPrivileges, RestrictSUIDSGID and resource/cleanup controls. Only
-the fixed trusted root setup receives ambient CAP_SETUID; both launchers still
-clear capabilities before their non-root programs execute.
+The trusted monitor completed and its evidence passed exact manager syscall-policy validation. It observed Seccomp2, all-zero five capability sets, uid1001/gid1004/empty supplementary groups, and NoNewPrivs1. This is monitor evidence only: candidate seccomp_active remains false and containment is not accepted. The main launcher reached bubblewrap, unlike the v2 UID-transition failure; the precise cause and successor are not determined by this report.
 
-The new fixed syscall denylist, native architecture and EPERM policy must appear
-exactly in the manager's properties. The trusted monitor captures those
-properties for its own UUID unit with bounded output/deadline and records its
-own Seccomp mode. The candidate must independently assert filter mode 2 and zero
-capabilities. Mode 2 or a denied syscall alone does not identify this policy;
-missing or mismatched evidence fails closed. Native architecture is a configured
-restriction, not an empirical compatibility-syscall escape test.
-
-Freeze matching code, protocol and planned ontology before actual independent
-Claude review. A root GO then permits one fixed trusted probe, with a new
-exclusive output artifact, 15-second service limit, no retries and confirmed
-whole-cgroup cleanup. No hostile fixture or model inference is included. Record
-any failure before investigating or selecting another remedy. Phase 2 cannot
-close until separate adversarial and whole-phase review gates pass.
+The controller observed 2GiB memory/no swap/32PID/100%CPU limits, no controller errors, and confirmed inactive service with empty/absent cgroup. Raw `artifacts/phase2/sandbox-preflight-v3.json`, 8236 bytes, SHA256 `7868aef39703d47648721115112a6daf47b6e054d7bc26021ec067a484e23639`. See [manifest](../../docs/phase2/sandbox-preflight-v3-manifest.json) and [actual pre-run review](../../docs/reviews/2026-11-09-phase2-v3-prerun.md).
