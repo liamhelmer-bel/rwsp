@@ -10,16 +10,29 @@ from pathlib import Path
 
 def assess_fixture(fixture, record: dict, runtime) -> tuple[bool, str]:
     """Require independent trusted attribution; a generic error never proves a cap."""
-    from rwsp.sandbox_monitor import UNIT_PATTERN
+    from rwsp.sandbox_monitor import UNIT_PATTERN, verify_seccomp
+    from rwsp.sandbox import boundary_digest, syscall_policy_digest
     unit = record.get('unit', '')
     if not UNIT_PATTERN.fullmatch(unit) or record.get('cleanup', {}).get('confirmed') is not True:
         return False, 'whole-cgroup cleanup not proven'
+    if record.get('controller_errors') != []:
+        return False, 'controller infrastructure failure or missing error evidence'
     evidence = record.get('service_evidence', {})
     monitor_hash = hashlib.sha256(Path(__file__).with_name('sandbox_monitor.py').read_bytes()).hexdigest()
     if (evidence.get('status') != 'ok' or evidence.get('unit') != unit
             or evidence.get('cgroup') != '/system.slice/' + unit
             or evidence.get('source_sha256') != monitor_hash):
         return False, 'trusted current-monitor evidence missing or inconsistent'
+    try:
+        verified = verify_seccomp(evidence.get('seccomp'), unit)
+    except (ValueError, TypeError):
+        return False, 'trusted per-run syscall proof missing or inconsistent'
+    if (record.get('seccomp_required') is not True
+            or record.get('seccomp_monitor_verified') is not True
+            or record.get('seccomp_policy_sha256') != syscall_policy_digest()
+            or record.get('boundary_sha256') != boundary_digest(runtime)
+            or record.get('verified_syscall_policy') != verified):
+        return False, 'current per-run syscall policy envelope differs'
     limits = evidence.get('limits', {})
     for key, expected in {'memory.max': runtime.memory_bytes, 'memory.swap.max': 0, 'pids.max': runtime.pids}.items():
         if limits.get(key) != str(expected):

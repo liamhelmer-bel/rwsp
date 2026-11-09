@@ -151,6 +151,11 @@ def execute(prepared: tuple, output: Path, started: float, raw, results, summary
         envelope = {'fixture':fixture.name,'record':record,'resources_before':resources,
                     'wall_seconds':time.monotonic()-before}
         append_evidence(raw,envelope)  # Durable unmodified result BEFORE assessment.
+        elapsed = time.monotonic()-started
+        if elapsed > protocol['total_wall_seconds']:
+            summary['failure'] = {'status':'budget_exhausted','fixture':fixture.name,
+                                  'elapsed_seconds':elapsed,'stage':'after_return'}
+            return
         accepted,reason = assess_fixture(fixture,record,runtime)
         append_evidence(results,{**envelope,'accepted':accepted,'reason':reason})
         if not accepted:
@@ -178,6 +183,9 @@ def run(protocol_path: Path, output: Path) -> dict:
                               'error':str(error)[:2000]}
     summary.update(unattempted_fixtures=len(FIXTURES)-summary['attempted_fixtures'],
                    wall_seconds=time.monotonic()-started)
+    if summary['failure'] is None and summary['wall_seconds'] > FIXED['total_wall_seconds']:
+        summary['failure'] = {'status':'budget_exhausted','stage':'final_acceptance',
+                              'elapsed_seconds':summary['wall_seconds']}
     summary['complete'] = summary['accepted_fixtures'] == len(FIXTURES) and summary['failure'] is None
     store_summary(output,summary)
     return summary

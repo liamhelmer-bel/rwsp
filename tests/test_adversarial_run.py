@@ -140,6 +140,32 @@ class RunnerTests(unittest.TestCase):
         launch.assert_not_called();self.assertEqual(result['failure']['status'],'budget_exhausted')
         self.assertEqual(result['unattempted_fixtures'],9)
 
+    def test_over_budget_return_preserves_raw_and_stops_before_assessment(self):
+        clock = [0]
+        def launch(*args):
+            clock[0] = 241
+            return {'status':'error','stderr':b'late evidence'}
+        with patch.object(runner,'prepare',return_value=self.prepared), patch.object(runner,'resource_snapshot',return_value=RESOURCES), patch.object(runner.time,'monotonic',side_effect=lambda:clock[0]), patch.object(sandbox,'run_candidate',side_effect=launch) as child, patch.object(runner,'assess_fixture') as assess:
+            result = runner.run(self.protocol_path,self.output)
+        child.assert_called_once();assess.assert_not_called()
+        self.assertFalse(result['complete']);self.assertEqual(result['failure']['stage'],'after_return')
+        self.assertEqual(result['attempted_fixtures'],1);self.assertEqual(result['unattempted_fixtures'],8)
+        raw = json.loads((self.output/'raw-results.jsonl').read_text())
+        self.assertEqual(base64.b64decode(raw['record']['stderr']['data']),b'late evidence')
+
+    def test_final_fixture_assessment_over_budget_cannot_complete(self):
+        clock = [0]
+        def assess(fixture,*args):
+            if fixture is FIXTURES[-1]:
+                clock[0] = 241
+            return True,'synthetic expected outcome'
+        with patch.object(runner,'prepare',return_value=self.prepared), patch.object(runner,'resource_snapshot',return_value=RESOURCES), patch.object(runner.time,'monotonic',side_effect=lambda:clock[0]), patch.object(sandbox,'run_candidate',return_value={'status':'ok'}) as child, patch.object(runner,'assess_fixture',side_effect=assess):
+            result = runner.run(self.protocol_path,self.output)
+        self.assertEqual(child.call_count,9);self.assertEqual(result['accepted_fixtures'],9)
+        self.assertFalse(result['complete']);self.assertEqual(result['failure']['stage'],'final_acceptance')
+        self.assertEqual(len((self.output/'raw-results.jsonl').read_text().splitlines()),9)
+        self.assertEqual(result['unattempted_fixtures'],0)
+
     def test_infrastructure_failure_and_preparation_failure_persist_negative_summaries(self):
         with patch.object(runner,'prepare',side_effect=ValueError('preflight rejected')), patch.object(sandbox,'run_candidate') as launch:
             result = runner.run(self.protocol_path,self.output)
