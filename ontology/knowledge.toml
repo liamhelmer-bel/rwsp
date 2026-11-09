@@ -1581,3 +1581,12 @@ object = "run-20261109-phase1-cpu-prefix-reference"
 subject = "result-phase1-cpu-prefix-reference-20261109"
 predicate = "derived_from"
 object = "exp-phase1-cpu-prefix-reference"
+
+[[nodes]]
+id = "finding-phase2-monitor-prerun-nogo-20261109"
+type = "Finding"
+label = "Revised preflight rejected before launch due to host counter parser"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude atb3154aa read the host cpu.stat and confirmed monitor counters reject dotted core_sched.force_idle_usec; rejected evidence loses its diagnostics. No namespace/service/isolation attempt. Fix supports dotted lowercase counter names with strict duplicates/numeric checks and retains bounded rejected records; boundary digest additionally binds parsing/cleanup local dependencies. V2 protocol unchanged/unexecuted; narrow actual review required before sole attempt.111tests/ontology95nodes126edges passed independent review, insufficient for runtime containment."
+sources = ["docs/reviews/2026-11-09-phase2.md", "docs/phase2/prerun-review.md", "artifacts/reviews/phase2-revised-prerun-claude.json"]

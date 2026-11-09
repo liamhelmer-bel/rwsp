@@ -9,3 +9,11 @@ Potential locked-proc mount conflicts are removed by dropping ProtectKernelTunab
 The root filesystem and minimal device directory are explicitly remounted read-only; only the64MiB /tmp scratch permits ordinary file creation. A fixed trusted ExecStopPost monitor captures service result/exit status and cgroup memory/PID/CPU counters before unit garbage collection, into an exclusive controller-only file never mounted to candidate. Its source hash, exact UUID/cgroup and observed limits are checked after whole-cgroup cleanup. Kill/wait errors retain stdout/stderr/cleanup/limit diagnostics and fail closed. Preflight evidence records source/lock/runtime provenance and committed executable inputs; failures keep protocol, boundary and commit identities.
 
 Parser exponent overflow/deep recursion, lineage target/checkpoint consistency and verifier returned-input identity have also been tightened with synthetic checks. No sandbox, hostile fixture or real target-model forward has run. The original committed preflight protocol remains immutable and unexecuted. New v2 protocol/Experiment explicitly supersedes it. A fresh actual Claude review of the combined revisions and a controller GO are required before the sole v2 preflight attempt.
+
+Second actual Claude review atb3154aa returned NO-GO: the local cpu.stat contains
+`core_sched.force_idle_usec`, rejected by the monitor parser; rejected monitor
+diagnostics were also dropped. No probe was attempted. The code-only correction
+accepts bounded dotted lowercase counter keys while retaining duplicate/numeric
+checks, preserves rejected bounded monitor records and binds local parsing/cleanup
+dependencies into the boundary digest. V2 policy values are unchanged; a matching
+fix commit still requires actual narrow Claude GO before its single attempt.

@@ -3,12 +3,13 @@ from dataclasses import replace
 from pathlib import Path
 import subprocess
 import json
+import hashlib
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from rwsp.sandbox import Runtime, boundary_digest, bubblewrap_command, service_command, run_candidate, _capture, _cleanup, frozen_policy, preflight
+from rwsp.sandbox import Runtime, boundary_digest, bubblewrap_command, service_command, run_candidate, _capture, _cleanup, frozen_policy, preflight, _run
 
 
 def runtime():
@@ -98,3 +99,40 @@ class SandboxControllerTests(unittest.TestCase):
         self.assertIn(b'/dev/null', result['stdout'])
         self.assertTrue(result['cleanup']['confirmed'])
         self.assertEqual(result['controller_errors'][0]['error_type'], 'PermissionError')
+
+    def test_dependency_changes_invalidate_boundary_attestation_before_launch(self):
+        config = runtime()
+        accepted = {'accepted': True, 'status': 'ok', 'boundary_sha256': boundary_digest(config),
+                    'cleanup': {'confirmed': True}}
+        original_read = Path.read_bytes
+        for dependency in ('targets.py', 'replay_patch.py', 'rocm.py', '__init__.py'):
+            def altered_read(path):
+                data = original_read(path)
+                return data + b'\n# changed boundary dependency\n' if path.name == dependency else data
+            with self.subTest(dependency=dependency), patch.object(Path, 'read_bytes', altered_read), patch('rwsp.sandbox._run') as launch:
+                with self.assertRaises(ValueError):
+                    run_candidate(config, {'candidate.py': b'pass'}, accepted)
+                launch.assert_not_called()
+
+    def test_rejected_monitor_retains_bounded_error_and_identity_diagnostics(self):
+        monitor_hash = hashlib.sha256(Path(__file__).resolve().parents[1].joinpath('rwsp/sandbox_monitor.py').read_bytes()).hexdigest()
+        # The launch is mocked; only controller file handling/validation executes.
+        for failure in ('monitor', 'identity'):
+            def captured(command, config, unit):
+                self.unit = unit
+                return {'status': 'error', 'observed_limits': {}, 'cleanup': {'confirmed': True},
+                        'stdout': b'', 'stderr': b''}
+            def evidence_bytes(path, cap):
+                self.assertEqual(cap, 32768)
+                record = {'status': 'error', 'unit': self.unit, 'source_sha256': monitor_hash,
+                          'error_type': 'ValueError', 'error': 'dotted counter diagnostic'}
+                if failure == 'identity':
+                    record['source_sha256'] = '0' * 64
+                return json.dumps(record).encode()
+            with self.subTest(failure=failure), patch('rwsp.sandbox._capture', side_effect=captured), patch('rwsp.targets.read_regular', side_effect=evidence_bytes):
+                result = _run(runtime(), {'candidate.py': b'pass'})
+            self.assertEqual(result['status'], 'error')
+            self.assertEqual(result['rejected_service_evidence']['error'], 'dotted counter diagnostic')
+            self.assertEqual(result['rejected_service_evidence']['error_type'], 'ValueError')
+            self.assertIn('reported error' if failure == 'monitor' else 'identity mismatch', result['evidence_error'])
+            self.assertNotIn('service_evidence', result)

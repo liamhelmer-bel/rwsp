@@ -52,7 +52,7 @@ def boundary_digest(runtime: Runtime) -> str:
     policy = {key: str(value) if isinstance(value, Path) else value
               for key, value in vars(runtime).items()}
     policy['source_sha256'] = {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                                for name in ('sandbox.py', 'sandbox_monitor.py')}
+                                for name in ('__init__.py', 'sandbox.py', 'sandbox_monitor.py', 'targets.py', 'replay_patch.py', 'rocm.py')}
     return hashlib.sha256(json.dumps(policy, sort_keys=True).encode()).hexdigest()
 
 
@@ -258,12 +258,18 @@ def _run(runtime: Runtime, files: dict[str, bytes]) -> dict:
         try:
             evidence = strict_json(read_regular(evidence_path, 32768))
             monitor_hash = hashlib.sha256(Path(__file__).with_name('sandbox_monitor.py').read_bytes()).hexdigest()
-            if (not isinstance(evidence, dict) or evidence.get('status') != 'ok'
-                    or evidence.get('unit') != unit or evidence.get('cgroup') != '/system.slice/' + unit
+            # Retain strictly parsed, capped diagnostics even when acceptance fails.
+            result['rejected_service_evidence'] = evidence
+            if (not isinstance(evidence, dict) or evidence.get('unit') != unit
                     or evidence.get('source_sha256') != monitor_hash):
                 raise ValueError('trusted monitor identity mismatch')
-            result['service_evidence'] = evidence
+            if evidence.get('status') != 'ok':
+                raise ValueError('trusted monitor reported error')
+            if evidence.get('cgroup') != '/system.slice/' + unit:
+                raise ValueError('trusted monitor cgroup identity mismatch')
             result['observed_limits'] = evidence['limits']
+            result['service_evidence'] = evidence
+            del result['rejected_service_evidence']
         except (OSError, ValueError, KeyError) as error:
             result.update(status='error', evidence_error=str(error)[:1000])
     result['boundary_sha256'] = boundary_digest(runtime)

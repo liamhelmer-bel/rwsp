@@ -13,6 +13,7 @@ import stat
 import sys
 
 
+COUNTER_KEY_PATTERN = re.compile(r'[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)*')
 UNIT_PATTERN = re.compile(r'rwsp-phase2-sandbox-[0-9a-f]{32}\.service')
 COUNTERS = ('memory.events', 'pids.events', 'cpu.stat')
 LIMITS = ('memory.max', 'memory.swap.max', 'pids.max', 'cpu.max')
@@ -37,7 +38,7 @@ def counters(text: str) -> dict[str, int]:
     result = {}
     for line in text.splitlines():
         key, value = line.split()
-        if key in result or not key.replace('_', '').isalnum() or not value.isdigit():
+        if key in result or not COUNTER_KEY_PATTERN.fullmatch(key) or not re.fullmatch(r'[0-9]+', value):
             raise ValueError('invalid or duplicate cgroup counter')
         result[key] = int(value)
     return result
