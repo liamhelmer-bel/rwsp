@@ -36,3 +36,7 @@ Root independently read the actual Claude PASS and rechecked all eight raw token
 ## Independent documentation disposition
 
 Actual Claude Opus5.5 auto reviewed exact `b3dc57669be0ce9a6093487f09a2095f10d68d32` read-only and returned PASS, `is_error=false`. Raw `artifacts/reviews/phase2-integration-disposition-claude.json`, 5102 bytes, SHA256 `9a620ff578b6a5ed5afd75c463cb155f795f46fc99b1da4391cd3da054a5fbef`. All four documentation suggestions were correctly incorporated; no code, tests or frozen protocol changed, and nothing consequential remained. Ontology validation passed (100 nodes/132 edges); this narrow check did not repeat the full input rehash, tests or inference. Root accepts these documentation dispositions only. This record neither expands the previously accepted short CPU engineering trace scope nor clears subsequent OS/adversarial gates.
+
+## Subsequent Phase2 acceptance
+
+The security/adversarial gates described above as pending were later completed in their own frozen experiments. Actual Claude final review passed exact `8541d0d` and root accepted Phase2 engineering exit only; see the [final record](2026-11-09-phase2-final.md). The integration's original short CPU trace limits remain unchanged.

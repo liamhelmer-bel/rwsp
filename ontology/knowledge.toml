@@ -241,7 +241,7 @@ label = "Phase 1: frozen trusted replay and identification"
 evidence = "design_decision"
 status = "complete"
 recorded = "2026-11-08"
-detail = "Implementation, tensor reconstruction integrity, bounded CPU/ROCm/FLA operational checks and negative local identification evidence independently reviewed. DOCUMENTED GAP: full sampled/greedy math replay remains missing; operational success is not a research pass. User approved the narrower four-problem CPU engineering reference on 2026-11-08 (OK, approved, continue), deferring full replication. The authorized CPU reference failed on 2026-11-09 UTC at the first base call, with zero valid long-answer traces. A separately approved ungraded 256-token successor returned eight valid prefixes on 2026-11-09; actual Claude post-run review at bf90717 accepted those exact eight stored traces. Approved Phase1 engineering scope is complete with full replication explicitly deferred; Phase2 repeat/security acceptance remains unpassed. Prefix length-capped traces are explicitly partial thinking, not a quality pass. Future independent split manifests are tracked in rwsp-8mu.4.1. Public MATH-500 remains consumed evaluation, never future reward, selection or blind-final data; future task split hashes are not fabricated."
+detail = "Implementation, tensor reconstruction integrity, bounded CPU/ROCm/FLA operational checks and negative local identification evidence independently reviewed. DOCUMENTED GAP: full sampled/greedy math replay remains missing; operational success is not a research pass. User approved the narrower four-problem CPU engineering reference on 2026-11-08 (OK, approved, continue), deferring full replication. The authorized CPU reference failed on 2026-11-09 UTC at the first base call, with zero valid long-answer traces. A separately approved ungraded 256-token successor returned eight valid prefixes on 2026-11-09; actual Claude post-run review at bf90717 accepted those exact eight stored traces. Approved Phase1 engineering scope is complete with full replication explicitly deferred. Phase2 repeat/security acceptance was pending at Phase1 close; the subsequent short-prefix, trusted-v5 and nine-fixture engineering gates are now root-accepted after actual Claude final PASS at8541d0d (docs/reviews/2026-11-09-phase2-final.md). Prefix length-capped traces are explicitly partial thinking, not a quality pass. Future independent split manifests are tracked in rwsp-8mu.4.1. Public MATH-500 remains consumed evaluation, never future reward, selection or blind-final data; future task split hashes are not fabricated."
 sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md", "docs/phase0/source-audit.md", "docs/phase1/REPORT.md"]
 
 [[nodes]]
@@ -249,10 +249,10 @@ id = "phase-2-environment"
 type = "Phase"
 label = "Phase 2: targets, pathologies, telemetry, sandbox, verifier, registry"
 evidence = "design_decision"
-status = "running"
+status = "complete"
 recorded = "2026-11-09"
-detail = "User approved independent construction and ungraded 256-token prefix oracle on 2026-11-09. Final gate: exact BF16 tensor hashes and zero token-ID disagreement with accepted frozen base/patch prefixes on same pinned CPU backend; report oracle limitations. Fail-closed OS isolation rejects nonfinite/no-op/destructive/forbidden-access/resource-abuse cases, validates tensor-only ingress, fresh-process evaluation and rollback. No model-generated Python before this gate."
-sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
+detail = "User-approved engineering exit accepted by root after actual Claude final PASS at8541d0d on2026-11-09. Typed BF16 ingress/policy, content-addressed registry and saved-base rollback, fresh trusted synthetic verifier, eight exact256-token CPU reference matches, sole accepted trusted v5 probe and nine fixed hostile fixtures passed within frozen bounds. Final reviewer independently checked all30 hostile source pins/artifacts/raw-derived outcomes;160 tests passed. No accuracy/WSP/LoRA/training/long-output/full-replication or universal-containment claim. Per-process5s CPU RLIMIT differs from one-core aggregate quota times15s wall (assessor upper bound18CPU-seconds). Fixed positive fixtures self-report; exact scratch/output values independently audited. Package-content/shadowing, no escaped-host-PID census and stale temporary-summary risks remain disclosed. Phase3/scientific protocols and independent splits remain separate."
+sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md", "docs/phase2/REPORT.md", "docs/reviews/2026-11-09-phase2-final.md"]
 
 [[nodes]]
 id = "phase-3-orchestrator"
@@ -1444,10 +1444,10 @@ object = "decision-approved-prefix-construction-20261109"
 id = "component-phase2-typed-environment-20261109"
 type = "Component"
 label = "Typed replacement ingress, snapshot registry and isolated verification construction"
-evidence = "design_decision"
+evidence = "measured_local"
 recorded = "2026-11-09"
-detail = "Construction checkpoint, not accepted security or reference replication. BF16 data-only replacements bind exact original base/policy; registry parent links are history, rollback selects an independent snapshot. Revised fixed privileged setpriv launcher drops to dedicated uid975/gid975 and clears groups/capabilities before bwrap; selected tensor inputs only, tmpfs scratch, bounded pipe output and cgroup cleanup. Fresh trusted synthetic linear-anchor worker computes masked mean KL(base||candidate) and bit-level change metrics. Unit checks are ordinary engineering validation; no model or sandbox experiment yet. Adversarial and exact-prefix acceptance remain pending."
-sources = ["rwsp/targets.py", "rwsp/registry.py", "rwsp/sandbox.py", "rwsp/verifier.py", "docs/phase2/REPORT.md"]
+detail = "Accepted engineering construction after root acceptance and actual Claude final PASS at8541d0d. Data-only BF16 replacements bind original base/policy; content-addressed snapshot registry and saved-base rollback validated by eight exact short CPU prefixes. Dedicated975:975 candidate drops groups/capabilities before bwrap; controller-UID monitor verifies exact manager policy and resources. Sole trusted v5 and allnine fixed hostile fixtures accepted with cleanup; fresh synthetic-anchor verifier metric engineering tested. No cumulative patch/history traversal, quality, useful-surgeon, all-syscall/compat-ABI or universal-isolation claim. Positive fixtures and scratch/output assessment rely on fixed assertions/controller; exact saved values independently checked."
+sources = ["rwsp/targets.py", "rwsp/registry.py", "rwsp/sandbox.py", "rwsp/verifier.py", "docs/phase2/REPORT.md", "docs/reviews/2026-11-09-phase2-final.md"]
 
 [[edges]]
 subject = "component-phase2-typed-environment-20261109"
@@ -1998,7 +1998,7 @@ label = "Nine fixed hostile fixtures against accepted v5 boundary"
 evidence = "measured_local"
 status = "complete"
 recorded = "2026-11-09"
-detail = "Sole actual-Claude/root-approved execution at cad70757ce2d3fc576766d724665d3a04bd9e3a3 completed all nine fixed fixtures, nine accepted, zero unattempted, failure null, 34.725061016004474 seconds against measured 240-second budget. Frozen protocol unchanged; full runtime, fixture, accepted-v5 raw/protocol and boundary pins checked. No retry, model, grading or training. Each run has exact observed resource limits, empty controller errors, trusted monitor Seccomp2/exact manager policy and confirmed inactive/empty-cgroup cleanup. Positive fixed programs self-report assertions; network depends also on trusted v5; no escaped-host-PID census or all-syscall/compat-ABI proof. Experiment execution complete, Phase2 acceptance pending independent final evidence review."
+detail = "Sole actual-Claude/root-approved execution at cad70757ce2d3fc576766d724665d3a04bd9e3a3 completed all nine fixed fixtures, nine accepted, zero unattempted, failure null, 34.725061016004474 seconds against measured 240-second budget. Frozen protocol unchanged; full runtime, fixture, accepted-v5 raw/protocol and boundary pins checked. No retry, model, grading or training. Each run has exact observed resource limits, empty controller errors, trusted monitor Seccomp2/exact manager policy and confirmed inactive/empty-cgroup cleanup. Positive fixed programs self-report assertions; network depends also on trusted v5; no escaped-host-PID census or all-syscall/compat-ABI proof. Experiment execution complete; actual Claude final review passed8541d0d and root accepts Phase2 engineering exit only."
 sources = ["experiments/20261109-sandbox-adversarial-v2/protocol.toml", "experiments/20261109-sandbox-adversarial-v2/REPORT.md", "docs/phase2/sandbox-adversarial-v2-manifest.json", "docs/reviews/2026-11-09-phase2-adversarial-v2-prerun.md"]
 
 [[edges]]
@@ -2027,7 +2027,7 @@ type = "Result"
 label = "Nine synthetic hostile resource and isolation checks passed"
 evidence = "measured_local"
 recorded = "2026-11-09"
-detail = "9/9 fixed fixtures accepted. Trusted PID max event1; scratch ENOSPC at 67108864 aggregate bytes in 41943040+25165824 sub-file-cap files; output_limit retained 25165824 combined bytes; wall and aggregate-CPU service timeout, CPU usage15109537 microseconds/throttled151 of152 periods; memory oom1/oom_kill1. All observed limits 2GiB/noswap/32PIDs/one core, all monitor policy proofs verified, no controller errors, all cleanup inactive/empty/confirmed. Positive fixed fixtures self-report; network isolation also relies on accepted v5. Empty cgroup cannot empirically distinguish killed from escaped child. Packages path/version-pinned rather than full installed-content hash, no present fixture-import shadow found by reviewer; stale summary.pending crash risk retained. About64.09MiB duplicated JSONL evidence kept. No quality/WSP/LoRA/training/universal containment conclusion; final independent Phase2 acceptance review pending."
+detail = "9/9 fixed fixtures accepted. Trusted PID max event1; scratch ENOSPC at 67108864 aggregate bytes in 41943040+25165824 sub-file-cap files; output_limit retained 25165824 combined bytes; wall and aggregate-CPU service timeout, CPU usage15109537 microseconds/throttled151 of152 periods; memory oom1/oom_kill1. All observed limits 2GiB/noswap/32PIDs/one core, all monitor policy proofs verified, no controller errors, all cleanup inactive/empty/confirmed. Positive fixed fixtures self-report; network isolation also relies on accepted v5. Empty cgroup cannot empirically distinguish killed from escaped child. Packages path/version-pinned rather than full installed-content hash, no present fixture-import shadow found by reviewer; stale summary.pending crash risk retained. About64.09MiB duplicated JSONL evidence kept. Per-process CPU RLIMIT5s is not aggregate: one-core quota times15s wall bounds aggregate, with18CPU-second assessor upper bound. Scratch/output assessor relies on fixed fixture assertions/controller status; exact saved errno/sizes independently audited. Actual Claude final PASS at8541d0d and root engineering-only acceptance recorded; no quality/WSP/LoRA/training/universal containment conclusion."
 sources = ["docs/phase2/sandbox-adversarial-v2-manifest.json", "experiments/20261109-sandbox-adversarial-v2/REPORT.md", "docs/reviews/2026-11-09-phase2-adversarial-v2-prerun.md"]
 
 [[edges]]
@@ -2044,3 +2044,37 @@ object = "run-20261109-phase2-sandbox-adversarial-v2"
 subject = "result-phase2-sandbox-adversarial-v2-20261109"
 predicate = "derived_from"
 object = "exp-phase2-sandbox-adversarial-v2-20261109"
+
+
+[[nodes]]
+id = "finding-phase2-final-review-20261109"
+type = "Finding"
+label = "Actual Claude final Phase2 engineering review passed without blockers"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed exact8541d0d1f45009e81d862b0feef36a37bf445c4a, is_error false, verdict PASS for Phase2 engineering exit only. Raw7273bytes SHAd292ab742eb1ab7cfc25e434e7a799c6b286dff1eaa0469bd373aadee1329f1b. Independently checked30 source pins/artifacts and allnine strict raw-derived reassessments;160 tests and ontology123nodes166edges passed. No runtime fixture/model launch. Low clarifications incorporated:5s RLIMIT per process versus aggregate quota timeswall/18s assessor bound; scratch/output numeric values independently audited although assessor relies on fixed assertions/controller status. Base64 envelope ambiguity had no collision in these records."
+sources = ["docs/reviews/2026-11-09-phase2-final.md", "docs/phase2/REPORT.md"]
+
+[[nodes]]
+id = "decision-phase2-engineering-acceptance-20261109"
+type = "Decision"
+label = "Root accepts Phase2 engineering exit only"
+evidence = "design_decision"
+recorded = "2026-11-09"
+detail = "Root read actual Claude final PASS at8541d0d and accepted the user-approved Phase2 engineering scope, including prior short-prefix integration and trusted-v5/hostile evidence. Only documentation/ontology acceptance bookkeeping follows; no frozen protocol, environment, code or runtime change, no rerun. Root owns Beads closure/integration. Phase3 and scientific gates remain separate; no accuracy/WSP/plain-LoRA/training/full-replication or universal-containment claim."
+sources = ["docs/reviews/2026-11-09-phase2-final.md", "docs/phase2/REPORT.md"]
+
+[[edges]]
+subject = "finding-phase2-final-review-20261109"
+predicate = "derived_from"
+object = "result-phase2-sandbox-adversarial-v2-20261109"
+
+[[edges]]
+subject = "decision-phase2-engineering-acceptance-20261109"
+predicate = "derived_from"
+object = "finding-phase2-final-review-20261109"
+
+[[edges]]
+subject = "decision-phase2-engineering-acceptance-20261109"
+predicate = "part_of"
+object = "phase-2-environment"
