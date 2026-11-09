@@ -2598,8 +2598,8 @@ type = "Experiment"
 label = "One fixed four-record retrieval readiness study"
 evidence = "planned"
 recorded = "2026-11-09"
-status = "planned"
-detail = "Before target calls, freeze synthetic 36 reward/36 held-out/72 final groups with two reverse-order variants and disjoint keys. Exactly balance gold letter, duplicated letter and queried position. One 72-forward reward condition uses existing pinned CPU target and verified next-token ABC scoring; held-out/final files remain unopened by runtime. Nonconstant output plus 13..27/36 correct groups only nominates a separately reviewed controls/plain-LoRA protocol. Floor/ceiling/constant stop, no adaptive tuning. Total 300 wall/1200 CPU seconds, shared exclusive protocol-SHA latch; no model calls, training or retrieval result yet."
+status = "complete"
+detail = "Before target calls, freeze synthetic 36 reward/36 held-out/72 final groups with two reverse-order variants and disjoint keys. Exactly balance gold letter, duplicated letter and queried position. One 72-forward reward condition uses existing pinned CPU target and verified next-token ABC scoring; held-out/final files remain unopened by runtime. Nonconstant output plus 13..27/36 correct groups only nominates a separately reviewed controls/plain-LoRA protocol. Floor/ceiling/constant stop, no adaptive tuning. Total 300 wall/1200 CPU seconds, shared exclusive protocol-SHA latch; no training. The completed execution and outcome are recorded in separate Run and Result nodes."
 sources = ["docs/phase3/retrieval-readiness-design.md", "docs/phase3/retrieval-data-manifest.json", "experiments/20261109-retrieval-readiness-v1/protocol.toml"]
 
 [[edges]]
@@ -2630,3 +2630,78 @@ sources = ["docs/reviews/2026-11-09-retrieval-readiness.md"]
 subject = "finding-retrieval-readiness-design-review-20261109"
 predicate = "part_of"
 object = "exp-retrieval-readiness-v1"
+
+[[nodes]]
+id = "finding-retrieval-readiness-code-review-20261109"
+type = "Finding"
+label = "Actual Claude GO for retrieval code with optional audit hardening"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed 248e966, GO no blockers. Independently reran 247 tests, ontology and identity-only preflight, verified reward-only access, source/model/lock/data pins, latch and accounting. Raw 313496 bytes SHA256 66e1d54e137fe94edb2273bf8e8f9f96d68eeb09e205f98a4b786de27b7ec050; wrapper 156.131801520 seconds. Root requested optional controller audit and four-thread checks, implemented before execution and exact-source recheck. No model/worker start, latch write or selection/final row-file reads during review."
+sources = ["docs/reviews/2026-11-09-retrieval-readiness.md", "docs/phase3/retrieval-readiness-manifest.json"]
+
+[[nodes]]
+id = "finding-retrieval-readiness-code-recheck-20261109"
+type = "Finding"
+label = "Actual Claude GO on exact hardened retrieval source"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto rechecked exact de1aefd6f47fea4feec6139e383f5c683d978096, GO no blockers. Matched label/token/logit/top-token audit guards to real worker format and verified fail-closed handling; 18 focused tests passed and ontology 160/215 valid. Frozen protocol and accepted old runners unchanged. Raw 95637 bytes SHA256 76719c858cfee49ad8d02e68a0a11cda00be7964cf445635f9d83847db52907a, wrapper 55.191691775 seconds. No worker/model/network calls, latch writes or selection/final row-file reads during review."
+sources = ["docs/reviews/2026-11-09-retrieval-readiness.md", "docs/phase3/retrieval-readiness-manifest.json"]
+
+[[nodes]]
+id = "run-20261109-retrieval-readiness-v1"
+type = "Run"
+label = "Sole frozen local four-record retrieval readiness execution"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Root executed reviewed de1aefd6f47fea4feec6139e383f5c683d978096 once under unchanged protocol SHA256 18f59d63788bda0ae4db1967281569a11d77a91fc2d507804175f9d56d985d86 and exclusive consumed latch. Local Qwen3.5-0.8B revision 2fc06364715b967f1860aea9cf38778875588b17, seed 0, BF16 CPU eager/reference; actual intra-op 4/inter-op 32, deterministic flags false. Wall 18.794871356 seconds, worker CPU 61.09, controller 0.889747905, preflight children 0.039327, conservative cleanup 2.064639520, total charged CPU 64.083714425, GPU 0. Accounting complete, known quiescence; final metadata writes/CLI after last sample unmeasured. 51 source pins verified. No training, editor, target tools, internet data, service changes or runtime selection/final row-file access."
+sources = ["experiments/20261109-retrieval-readiness-v1/REPORT.md", "docs/phase3/retrieval-readiness-manifest.json"]
+
+[[nodes]]
+id = "result-retrieval-readiness-v1-20261109"
+type = "Result"
+label = "Perfect fixed retrieval reward score exceeds readiness ceiling"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "All 72 constrained next-token reward outputs correct and 36/36 groups correct in both reverse orders; 24/24 each A/B/C, 18/18 each query position, duplicated value 24/24 and unique value 48/48, 0 ties, 72 unique prompts. ABC probability mass 0.995510697..0.999153495, label margin 2.625..8.5, 108..119 prompt tokens. Nonconstant but above frozen 13..27/36 candidate band, hence ceiling stop_fixed_task with no candidate/comparison/scientific gate pass. Response 155239 bytes, total run artifacts 166266 bytes. Task-construction constant/majority heuristics each 12/36 are not measured comparison baselines. This task has no observed editing headroom on reward; no free-text, causal, capability-limit, natural-defect, generalization or WSP/LoRA-effect claim. One attempt supplies no empirical noise estimate. Final unconsumed; earlier arithmetic negative evidence preserved."
+sources = ["experiments/20261109-retrieval-readiness-v1/REPORT.md", "docs/phase3/retrieval-readiness-manifest.json"]
+
+[[nodes]]
+id = "decision-retrieval-ceiling-stop-20261109"
+type = "Decision"
+label = "Honor fixed retrieval ceiling stop without task tuning"
+evidence = "design_decision"
+recorded = "2026-11-09"
+detail = "Apply the preregistered ceiling stop to 36/36 correct retrieval reward groups. End this fixed task; nominate no controls/plain-LoRA comparison, no automatic prompt/difficulty tuning, rerun or scientific gate override. Any different task would require a separate design and review; this outcome does not prescribe one."
+sources = ["experiments/20261109-retrieval-readiness-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-retrieval-readiness-code-review-20261109"
+predicate = "part_of"
+object = "exp-retrieval-readiness-v1"
+
+[[edges]]
+subject = "finding-retrieval-readiness-code-recheck-20261109"
+predicate = "part_of"
+object = "exp-retrieval-readiness-v1"
+
+[[edges]]
+subject = "run-20261109-retrieval-readiness-v1"
+predicate = "part_of"
+object = "exp-retrieval-readiness-v1"
+
+[[edges]]
+subject = "result-retrieval-readiness-v1-20261109"
+predicate = "derived_from"
+object = "run-20261109-retrieval-readiness-v1"
+
+[[edges]]
+subject = "result-retrieval-readiness-v1-20261109"
+predicate = "derived_from"
+object = "exp-retrieval-readiness-v1"
+
+[[edges]]
+subject = "decision-retrieval-ceiling-stop-20261109"
+predicate = "derived_from"
+object = "result-retrieval-readiness-v1-20261109"
