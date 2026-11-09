@@ -1,0 +1,26 @@
+id = "exp-phase3-comparison-v1"
+kind = "phase3_comparison"
+parameters = "docs/phase3/comparison-parameters.json"
+parameters_sha256 = "0016e8a6ec66eec1bddaef30ef786780f629f4b7c4150f009f743c26b4fa6b75"
+implementation_commit = "a673ff079e30c2dbe1b23a0df514e429d8b07823"
+total_wall_seconds = 2400
+hypothesis = "A real bounded editor weight edit improves independent grouped arithmetic constrained-label accuracy over unchanged and equal-opportunity controls; no improvement is presumed."
+registered_inputs = "All task/data/model revisions, split hashes, seeds, hyperparameters, geometric LoRA schedule, statistical tests, multiplicity and resource caps remain exactly those sealed in e06cdfa through the pinned parameter/data manifests."
+scoring = "Common CPU three-label constrained greedy argmax; grouped accuracy, not unrestricted natural-language mathematical reasoning. Final evaluated once only after fixed selection manifest is committed and final latch consumed."
+controls = "Unchanged, fixed decoding-only, matched random, analytic, and plain target LoRA. Final compares pre-rejection frozen control candidates; held_out fallback cannot weaken controls."
+selection = "Reward only; reward-only base futility band 5..12 correct of16 groups. Frozen held_out guard allows at most one group regression, is never used adaptively. No held_out/final model scoring on futility exit. Data identity hash validation may read all splits before that exit."
+scientific_gate = "Real non-base editor and held_out pass; >=0.05 paired effect over unchanged/decoding/random/LoRA, nonnegative analytic effect, corrected directional tests in the sealed five-test Holm family, complete final group scores and postcleanup accounting. Unknown cost/quiescence stops and cannot pass."
+compute_scope = "Same physical usable per-arm resource-vector caps:300 wall,1200 CPU,90 active-GPU-reservation seconds. Prepared-model scope, common CPU scoring, serialized active GPU work; idle residency reported symmetrically. Historical editor startup unknown, so no general deployment-cost claim."
+operator_precondition = "Exclusive editor service use; pinned identity is not a lock. Operational slots-idle guards before submitted GPU work; detected outside work or unknown quiescence stops. No hidden endpoint retries."
+output_policy = "One attempt, new output directory under runs/ (no symlink ancestors); root sole executor after actual Claude narrow protocol review and root exact GO. No automatic push. Fixed-path bounded selection-manifest commit is authorized; HEAD/source provenance must remain valid."
+stopping_rule = "Stop on futility, exhausted bounded stage/resource budgets, invalid controls, infrastructure/unknown accounting, or gate failure; persist negative evidence. Negative/inconclusive Phase3 scientific gate requires human direction before Phase4."
+smoke_manifest = "docs/phase3/training-smokes-manifest.json"
+smoke_manifest_sha256 = "e9d8bee98d71d426ec753fe1cac09412d3549fafdbd5ea317cb1b832967e4140"
+
+[[smoke_reports]]
+path = "artifacts/phase3/cpu-lora-smoke-v1/report.json"
+sha256 = "2ff94b4865676c37020a9d3ce1c0ad6e60d3c551021c929fde9e77d7ed5b8d17"
+
+[[smoke_reports]]
+path = "artifacts/phase3/rocm-lora-smoke-v1/report.json"
+sha256 = "b68487578079b3dde9b2b87fdd8feb4856d727452f34be7e78aa012f3b153bcc"

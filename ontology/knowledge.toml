@@ -2138,12 +2138,12 @@ object = "phase-3-orchestrator"
 [[nodes]]
 id = "exp-phase3-cpu-lora-smoke-v1"
 type = "Experiment"
-label = "Planned one-step CPU target LoRA operational smoke"
-evidence = "planned"
-status = "planned"
+label = "CPU one-step target LoRA operational smoke passed"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "Frozen one-step operational smoke under sealed parameters, two reward groups only,120-second total cap; require finite loss/gradients, nonzero FP32 adapter update, unchanged frozen-base checksum and safe save/restore. No endpoint, held_out or final scoring. Actual Claude code/pre-run review and root exact GO still required before any execution; failure must be recorded before remedy. No result yet."
-sources = ["experiments/20261109-phase3-cpu-lora-smoke/protocol.toml", "docs/phase3/comparison-parameters.json"]
+detail = "One root-authorized operational attempt at exact a673ff079e30c2dbe1b23a0df514e429d8b07823 under unchanged e06cdfa protocol and parameters. All four acceptance checks passed on one step/two reward groups. Total wall 6.518441402s, charged CPU 13.934743752s, active-work GPU reservation 0.000000000s; unknown false. CPU charge includes conservative cleanup bounds, not pure measured utilization. No endpoint generation, held_out/final scoring, tuning, quality comparison or WSP advantage claim. Exact free RAM at start not retained; installed package contents version/lock checked rather than fully hashed."
+sources = ["experiments/20261109-phase3-cpu-lora-smoke/protocol.toml", "experiments/20261109-phase3-cpu-lora-smoke/REPORT.md", "docs/phase3/training-smokes-manifest.json"]
 
 [[edges]]
 subject = "exp-phase3-cpu-lora-smoke-v1"
@@ -2153,12 +2153,12 @@ object = "phase-3-orchestrator"
 [[nodes]]
 id = "exp-phase3-rocm-lora-smoke-v1"
 type = "Experiment"
-label = "Planned one-step ROCM target LoRA operational smoke"
-evidence = "planned"
-status = "planned"
+label = "ROCM one-step target LoRA operational smoke passed"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "Frozen one-step operational smoke under sealed parameters, two reward groups only,120-second total cap; require finite loss/gradients, nonzero FP32 adapter update, unchanged frozen-base checksum and safe save/restore. No endpoint, held_out or final scoring. Actual Claude code/pre-run review and root exact GO still required before any execution; failure must be recorded before remedy. No result yet."
-sources = ["experiments/20261109-phase3-rocm-lora-smoke/protocol.toml", "docs/phase3/comparison-parameters.json"]
+detail = "One root-authorized operational attempt at exact a673ff079e30c2dbe1b23a0df514e429d8b07823 under unchanged e06cdfa protocol and parameters. All four acceptance checks passed on one step/two reward groups. Total wall 12.738634629s, charged CPU 13.449433771s, active-work GPU reservation 11.835939282s; unknown false. CPU charge includes conservative cleanup bounds, not pure measured utilization. No endpoint generation, held_out/final scoring, tuning, quality comparison or WSP advantage claim. Exact free RAM at start not retained; installed package contents version/lock checked rather than fully hashed."
+sources = ["experiments/20261109-phase3-rocm-lora-smoke/protocol.toml", "experiments/20261109-phase3-rocm-lora-smoke/REPORT.md", "docs/phase3/training-smokes-manifest.json"]
 
 [[edges]]
 subject = "exp-phase3-rocm-lora-smoke-v1"
@@ -2193,3 +2193,108 @@ sources = ["docs/reviews/2026-11-09-phase3-code.md"]
 subject = "finding-phase3-code-recheck-20261109"
 predicate = "part_of"
 object = "phase-3-orchestrator"
+
+[[nodes]]
+id = "run-20261109-phase3-cpu-lora-smoke-v1"
+type = "Run"
+label = "Sole CPU LoRA smoke execution"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "One root-authorized operational attempt at exact a673ff079e30c2dbe1b23a0df514e429d8b07823 under unchanged e06cdfa protocol and parameters. All four acceptance checks passed on one step/two reward groups. Total wall 6.518441402s, charged CPU 13.934743752s, active-work GPU reservation 0.000000000s; unknown false. CPU charge includes conservative cleanup bounds, not pure measured utilization. No endpoint generation, held_out/final scoring, tuning, quality comparison or WSP advantage claim. Exact free RAM at start not retained; installed package contents version/lock checked rather than fully hashed. Local Ryzen AI Max+395 host,32 logical CPUs; model Qwen/Qwen3.5-0.8B revision 2fc06364715b967f1860aea9cf38778875588b17; seed0. Source/runtime/cost/provenance hashes in manifest."
+sources = ["experiments/20261109-phase3-cpu-lora-smoke/protocol.toml", "experiments/20261109-phase3-cpu-lora-smoke/REPORT.md", "docs/phase3/training-smokes-manifest.json"]
+
+[[nodes]]
+id = "result-phase3-cpu-lora-smoke-v1-20261109"
+type = "Result"
+label = "CPU operational LoRA feasibility checks passed"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "One root-authorized operational attempt at exact a673ff079e30c2dbe1b23a0df514e429d8b07823 under unchanged e06cdfa protocol and parameters. All four acceptance checks passed on one step/two reward groups. Total wall 6.518441402s, charged CPU 13.934743752s, active-work GPU reservation 0.000000000s; unknown false. CPU charge includes conservative cleanup bounds, not pure measured utilization. No endpoint generation, held_out/final scoring, tuning, quality comparison or WSP advantage claim. Exact free RAM at start not retained; installed package contents version/lock checked rather than fully hashed."
+sources = ["experiments/20261109-phase3-cpu-lora-smoke/protocol.toml", "experiments/20261109-phase3-cpu-lora-smoke/REPORT.md", "docs/phase3/training-smokes-manifest.json"]
+
+[[edges]]
+subject = "run-20261109-phase3-cpu-lora-smoke-v1"
+predicate = "part_of"
+object = "exp-phase3-cpu-lora-smoke-v1"
+
+[[edges]]
+subject = "result-phase3-cpu-lora-smoke-v1-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase3-cpu-lora-smoke-v1"
+
+[[edges]]
+subject = "result-phase3-cpu-lora-smoke-v1-20261109"
+predicate = "derived_from"
+object = "exp-phase3-cpu-lora-smoke-v1"
+
+[[nodes]]
+id = "run-20261109-phase3-rocm-lora-smoke-v1"
+type = "Run"
+label = "Sole ROCM LoRA smoke execution"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "One root-authorized operational attempt at exact a673ff079e30c2dbe1b23a0df514e429d8b07823 under unchanged e06cdfa protocol and parameters. All four acceptance checks passed on one step/two reward groups. Total wall 12.738634629s, charged CPU 13.449433771s, active-work GPU reservation 11.835939282s; unknown false. CPU charge includes conservative cleanup bounds, not pure measured utilization. No endpoint generation, held_out/final scoring, tuning, quality comparison or WSP advantage claim. Exact free RAM at start not retained; installed package contents version/lock checked rather than fully hashed. Local Ryzen AI Max+395 host,32 logical CPUs; model Qwen/Qwen3.5-0.8B revision 2fc06364715b967f1860aea9cf38778875588b17; seed0. Source/runtime/cost/provenance hashes in manifest."
+sources = ["experiments/20261109-phase3-rocm-lora-smoke/protocol.toml", "experiments/20261109-phase3-rocm-lora-smoke/REPORT.md", "docs/phase3/training-smokes-manifest.json"]
+
+[[nodes]]
+id = "result-phase3-rocm-lora-smoke-v1-20261109"
+type = "Result"
+label = "ROCM operational LoRA feasibility checks passed"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "One root-authorized operational attempt at exact a673ff079e30c2dbe1b23a0df514e429d8b07823 under unchanged e06cdfa protocol and parameters. All four acceptance checks passed on one step/two reward groups. Total wall 12.738634629s, charged CPU 13.449433771s, active-work GPU reservation 11.835939282s; unknown false. CPU charge includes conservative cleanup bounds, not pure measured utilization. No endpoint generation, held_out/final scoring, tuning, quality comparison or WSP advantage claim. Exact free RAM at start not retained; installed package contents version/lock checked rather than fully hashed."
+sources = ["experiments/20261109-phase3-rocm-lora-smoke/protocol.toml", "experiments/20261109-phase3-rocm-lora-smoke/REPORT.md", "docs/phase3/training-smokes-manifest.json"]
+
+[[edges]]
+subject = "run-20261109-phase3-rocm-lora-smoke-v1"
+predicate = "part_of"
+object = "exp-phase3-rocm-lora-smoke-v1"
+
+[[edges]]
+subject = "result-phase3-rocm-lora-smoke-v1-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase3-rocm-lora-smoke-v1"
+
+[[edges]]
+subject = "result-phase3-rocm-lora-smoke-v1-20261109"
+predicate = "derived_from"
+object = "exp-phase3-rocm-lora-smoke-v1"
+
+[[nodes]]
+id = "finding-phase3-code-mini-recheck-20261109"
+type = "Finding"
+label = "Actual Claude GO for frozen smokes and comparison code"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed exact a673ff0, is_error false;218tests14.03s and ontology133nodes177edges. GO smokes and GO comparison CODE conditional on successful smokes and newly committed activation protocol. Raw97225bytes SHA256848b4e23b742c54745b0d377ef034f81aca7e6650735dfc85ae87c2bdc9cfa3c. Confirmed output/interrupt/final-accounting fixes. Optional interrupt-during-cleanup window retained, not hidden. This review is not execution evidence or comparison authorization."
+sources = ["docs/reviews/2026-11-09-phase3-code.md"]
+
+[[edges]]
+subject = "finding-phase3-code-mini-recheck-20261109"
+predicate = "part_of"
+object = "phase-3-orchestrator"
+
+[[nodes]]
+id = "exp-phase3-comparison-v1"
+type = "Experiment"
+label = "Frozen bounded arithmetic editor versus equal-opportunity controls"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-09"
+detail = "Activation follows both successful one-step operational smokes. Preserves e06cdfa grouped data, task, hashes, model revisions, seeds, hyperparameters, geometric LoRA checkpoints, directional Holm family, minimum effects and caps via pinned parameters. Six arms, common CPU constrained-label scoring,300wall/1200CPU/90activeGPU reservation per adaptive arm,2400s whole study. Reward-only futility and frozen held_out guard precede committed selection/final latch. No presumed improvement or deployment-cost claim. Requires actual Claude narrow protocol review and root exact GO; no comparison or endpoint generation executed. Negative/inconclusive scientific exit stops before Phase4 for human direction."
+sources = ["experiments/20261109-phase3-comparison-v1/protocol.toml", "docs/phase3/comparison-parameters.json", "docs/phase3/data-manifest.json", "docs/phase3/training-smokes-manifest.json"]
+
+[[edges]]
+subject = "exp-phase3-comparison-v1"
+predicate = "part_of"
+object = "phase-3-orchestrator"
+
+[[edges]]
+subject = "exp-phase3-comparison-v1"
+predicate = "depends_on"
+object = "exp-phase3-cpu-lora-smoke-v1"
+
+[[edges]]
+subject = "exp-phase3-comparison-v1"
+predicate = "depends_on"
+object = "exp-phase3-rocm-lora-smoke-v1"

@@ -1,0 +1,140 @@
+{
+  "code_commit": "a673ff079e30c2dbe1b23a0df514e429d8b07823",
+  "data_manifest": {
+    "path": "docs/phase3/data-manifest.json",
+    "sha256": "bb1d76556fabdde2c1b56832d39cf4dadec59b5559498a7ccafc3dcdaec4806e",
+    "size_bytes": 32094
+  },
+  "frozen_inputs_commit": "e06cdfa",
+  "hardware": {
+    "identity": "AMD Ryzen AI Max+ 395 local unified-memory ROCm host (existing machine inventory)",
+    "logical_cpus": 32,
+    "memory_note": "Preflight enforced available-memory thresholds; exact free bytes were not retained in reports.",
+    "observed_free_memory_at_smoke_start": null
+  },
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "operator_service_evidence": [
+    {
+      "path": "artifacts/phase3/rocm-lora-smoke-v1-service-stop.json",
+      "sha256": "b6e83d573c9d0592b3ad7d49d1f318ba67b49ea10b2fe1b0e2e98119f6f35362",
+      "size_bytes": 469
+    },
+    {
+      "path": "artifacts/phase3/rocm-lora-smoke-v1-service-restore.json",
+      "sha256": "9eb6893ded248eec7a2453ace28be611ce0f1ed68ef1b62f2a5417fe2eafde25",
+      "size_bytes": 376
+    }
+  ],
+  "parameters": {
+    "path": "docs/phase3/comparison-parameters.json",
+    "sha256": "0016e8a6ec66eec1bddaef30ef786780f629f4b7c4150f009f743c26b4fa6b75",
+    "size_bytes": 4132
+  },
+  "runs": [
+    {
+      "adapter": {
+        "kind": "lora",
+        "path": "artifacts/phase3/cpu-lora-smoke-v1/adapter/step-1",
+        "sha256": "af2a3f9041da0a5f88d9192574ef6e037d1bf1e5e80892c86eb4038a66e2c74c"
+      },
+      "costs": {
+        "path": "artifacts/phase3/cpu-lora-smoke-v1/costs.jsonl",
+        "sha256": "b3621e624508edb20c220f43e3ba6c0ca9cc272ee1b76d8dcf1521615cfbd2f4",
+        "size_bytes": 1379
+      },
+      "device": "cpu",
+      "id": "run-20261109-phase3-cpu-lora-smoke-v1",
+      "protocol": {
+        "path": "experiments/20261109-phase3-cpu-lora-smoke/protocol.toml",
+        "sha256": "cefd33517e64b399950c5b53ff9f463ea16b3df747c99b531fc89af894e3cf52",
+        "size_bytes": 658
+      },
+      "provenance": {
+        "path": "artifacts/phase3/cpu-lora-smoke-v1/provenance.json",
+        "sha256": "30066c1b1662c02a095bf6c04c9efc1942f5672f4a1351f31f4b04edb6bc40c4",
+        "size_bytes": 4923
+      },
+      "report": {
+        "path": "artifacts/phase3/cpu-lora-smoke-v1/report.json",
+        "sha256": "2ff94b4865676c37020a9d3ce1c0ad6e60d3c551021c929fde9e77d7ed5b8d17",
+        "size_bytes": 1985
+      },
+      "result": {
+        "acceptance_checks": {
+          "adapter_roundtrip": true,
+          "adapter_updated": true,
+          "base_unchanged": true,
+          "gradient_finite": true
+        },
+        "accounting_unknown": false,
+        "charged_cpu_seconds": 13.93474375185367,
+        "gpu_reservation_seconds": 0.0,
+        "status": "ok",
+        "steps": 1,
+        "total_wall_seconds": 6.5184414020041
+      },
+      "runtime": {
+        "lock_sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+        "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+        "torch": "2.10.0+cpu",
+        "transformers": "5.22.2",
+        "triton": null
+      }
+    },
+    {
+      "adapter": {
+        "kind": "lora",
+        "path": "artifacts/phase3/rocm-lora-smoke-v1/adapter/step-1",
+        "sha256": "5294a9c0f1aeab0efe374086ddf40db4f7d4a958b887d6731b4eff7d7c6fc063"
+      },
+      "costs": {
+        "path": "artifacts/phase3/rocm-lora-smoke-v1/costs.jsonl",
+        "sha256": "93bf88a2005a918f53632cbee48e81b4335c1c28b6cf207dc135d572fd6c0543",
+        "size_bytes": 1453
+      },
+      "device": "cuda",
+      "id": "run-20261109-phase3-rocm-lora-smoke-v1",
+      "protocol": {
+        "path": "experiments/20261109-phase3-rocm-lora-smoke/protocol.toml",
+        "sha256": "523ca40bd7f9e120c9154532d709f286fea5c972fb581fd5b734f4b43ec808cd",
+        "size_bytes": 661
+      },
+      "provenance": {
+        "path": "artifacts/phase3/rocm-lora-smoke-v1/provenance.json",
+        "sha256": "6bae5f9af916d56efa03c1731e2be863839702645805993da6c133457fe1d7b5",
+        "size_bytes": 4924
+      },
+      "report": {
+        "path": "artifacts/phase3/rocm-lora-smoke-v1/report.json",
+        "sha256": "b68487578079b3dde9b2b87fdd8feb4856d727452f34be7e78aa012f3b153bcc",
+        "size_bytes": 2081
+      },
+      "result": {
+        "acceptance_checks": {
+          "adapter_roundtrip": true,
+          "adapter_updated": true,
+          "base_unchanged": true,
+          "gradient_finite": true
+        },
+        "accounting_unknown": false,
+        "charged_cpu_seconds": 13.449433770939065,
+        "gpu_reservation_seconds": 11.835939281991159,
+        "status": "ok",
+        "steps": 1,
+        "total_wall_seconds": 12.738634629000444
+      },
+      "runtime": {
+        "lock_sha256": "dffe226c2eecd209acd59d73020daf0ef39778ed6693045b61693dcf5496714e",
+        "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+        "torch": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+        "transformers": "5.22.2",
+        "triton": "3.6.0+rocm7.2.4.git4ed88892"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "One operational step on two reward groups. No endpoint generation, held_out/final scoring, quality comparison, or tuning from outcomes. Charged CPU includes labelled conservative cleanup bounds; GPU numbers are active-work reservation seconds, not measured GPU utilization.",
+  "seed": 0,
+  "target_model": "Qwen/Qwen3.5-0.8B",
+  "target_sha256": "2f655d1e2c7125cb29caa2c1b8290158e0c25d38843c0c0acdf2decdafba765b"
+}
