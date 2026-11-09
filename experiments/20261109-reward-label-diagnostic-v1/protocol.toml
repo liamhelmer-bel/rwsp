@@ -1,6 +1,6 @@
 id = "exp-reward-label-diagnostic-v1"
 kind = "reward_label_diagnostic"
-status = "reviewed-design-awaiting-implementation"
+status = "frozen-for-code-review"
 model = "Qwen/Qwen3.5-0.8B"
 model_revision = "2fc06364715b967f1860aea9cf38778875588b17"
 seed = 0
@@ -62,3 +62,5 @@ previous_attention = "eager"
 original_stage_scope = "Single bounded condition stage includes production and independent full-logit forwards for all 32 examples and retained-record comparison; any failure stops before alternate."
 generation_anchor_ids = ["sum-025-033-v1", "sum-025-033-v0", "sum-026-026-v0"]
 full_logits_memory_dtype_bytes = 4
+previous_provenance = "runs/phase3-comparison-v1/provenance.json"
+previous_provenance_sha256 = "480e33e1e9fafc383b050b22042ad108b7efbcbd74ce6b6059221a079b006c2b"

@@ -2376,7 +2376,7 @@ label = "Planned reward-only prompt token and scoring diagnostic"
 evidence = "planned"
 status = "planned"
 recorded = "2026-11-09"
-detail = "Draft awaiting actual Claude design/code review and committed executable/protocol freeze before root execution. Four fixed conditions original/alternate/cyclic/prefill on existing 32 reward examples; independent full-logit reference and retained-output reproducibility checks; six bounded eight-token greedy prefixes. No new model calls yet, no held-out/final access, no training or WSP effect claim."
+detail = "Actual Claude conditional design GO at edc7be3; exact-template and retained-record/prefill blockers fixed before implementation. Code review and committed executable/protocol freeze required before root execution. Four fixed conditions original/alternate/cyclic/prefill on existing 32 reward examples; independent full-logit reference and retained-output reproducibility checks; six bounded eight-token greedy prefixes. No new model calls yet, no held-out/final access, no training or WSP effect claim."
 sources = ["experiments/20261109-reward-label-diagnostic-v1/protocol.toml", "docs/phase3/reward-diagnostic-design.md"]
 
 [[edges]]
@@ -2393,3 +2393,17 @@ object = "result-phase3-comparison-v1-20261109"
 subject = "exp-reward-label-diagnostic-v1"
 predicate = "part_of"
 object = "phase-3-orchestrator"
+
+[[nodes]]
+id = "finding-reward-diagnostic-design-review-20261109"
+type = "Finding"
+label = "Actual Claude conditional GO for local diagnostic implementation"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed edc7be33e1ba600f135d2f7d0e4e3fa2f889e5ca, is_error false; conditional GO implementation after B1 exact cyclic text/map and B2 retained stage/prefill rendering fixed, incorporated in ff6909b. Raw 87735 bytes SHA2561f6f10a4ac7bbe313ec528775ef5a54ca16010c1b55fd966384d29d86dfedcce; external wrapper45.651725seconds. No model/data access or model calls by reviewer. Code review still required before run."
+sources = ["docs/reviews/2026-11-09-reward-diagnostic.md"]
+
+[[edges]]
+subject = "finding-reward-diagnostic-design-review-20261109"
+predicate = "part_of"
+object = "exp-reward-label-diagnostic-v1"
