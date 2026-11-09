@@ -1995,11 +1995,11 @@ object = "exp-phase2-sandbox-preflight-v5-20261109"
 id = "exp-phase2-sandbox-adversarial-v2-20261109"
 type = "Experiment"
 label = "Nine fixed hostile fixtures against accepted v5 boundary"
-evidence = "planned"
-status = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "New executable-contract protocol supersedes immutable unexecuted original proposal. Pins all nine fixture source hashes, full fixed v5 runtime, syscall/boundary digests and accepted raw preflight bytes/protocol hash. Requires matching actual Claude GO and separate root GO before sole attempt. One attempt per fixture, fixed order, stop first failure/no retries, 240-second measured acceptance budget including preparation, 90-second prelaunch reserve, 8GiB memory/1GiB disk floors. Durable raw before assessment, resource-event attribution, independent per-run seccomp proof, controller-error rejection and whole-cgroup cleanup required. Aggregate scratch requires ENOSPC with sub-file-cap files. Static preparation only; no hostile fixture or measured adversarial result claimed. Phase2 remains in progress."
-sources = ["experiments/20261109-sandbox-adversarial-v2/protocol.toml", "experiments/20261109-sandbox-adversarial-v2/REPORT.md", "docs/phase2/sandbox-adversarial-v2.md"]
+detail = "Sole actual-Claude/root-approved execution at cad70757ce2d3fc576766d724665d3a04bd9e3a3 completed all nine fixed fixtures, nine accepted, zero unattempted, failure null, 34.725061016004474 seconds against measured 240-second budget. Frozen protocol unchanged; full runtime, fixture, accepted-v5 raw/protocol and boundary pins checked. No retry, model, grading or training. Each run has exact observed resource limits, empty controller errors, trusted monitor Seccomp2/exact manager policy and confirmed inactive/empty-cgroup cleanup. Positive fixed programs self-report assertions; network depends also on trusted v5; no escaped-host-PID census or all-syscall/compat-ABI proof. Experiment execution complete, Phase2 acceptance pending independent final evidence review."
+sources = ["experiments/20261109-sandbox-adversarial-v2/protocol.toml", "experiments/20261109-sandbox-adversarial-v2/REPORT.md", "docs/phase2/sandbox-adversarial-v2-manifest.json", "docs/reviews/2026-11-09-phase2-adversarial-v2-prerun.md"]
 
 [[edges]]
 subject = "exp-phase2-sandbox-adversarial-v2-20261109"
@@ -2010,3 +2010,37 @@ object = "result-phase2-sandbox-preflight-v5-20261109"
 subject = "exp-phase2-sandbox-adversarial-v2-20261109"
 predicate = "part_of"
 object = "phase-2-environment"
+
+
+[[nodes]]
+id = "run-20261109-phase2-sandbox-adversarial-v2"
+type = "Run"
+label = "Sole fixed hostile suite completed all nine fixtures"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Root CLI session67307 exit0 at exact reviewed clean cad70757ce2d3fc576766d724665d3a04bd9e3a3 after actual Claude GO and separate root GO. Nine attempted and accepted, zero unattempted, failure null, 34.725061016004474 total seconds. Raw JSONL 33601519 bytes SHA223480c44079441807d9baa6c6c4e0eadc884594d6d803a398955a0def921dff; derived JSONL 33602356 bytes SHAc5cd0d0dd40e9f84ea296d467291d5ffabc1f08a9a4e12caf4ce5ca092b8c194; summary 4635 bytes SHA621e8a179fa58d4ee75e50af6454956a1ff5b1746778df1e63869cfb7c063e83. Independent streaming pinned-venv readback checked hashes, all raw/derived pairs and reassessment; current metadata-only capture equals saved provenance with 30 source hashes. No additional hostile execution or protocol/code/environment change."
+sources = ["docs/phase2/sandbox-adversarial-v2-manifest.json", "experiments/20261109-sandbox-adversarial-v2/REPORT.md"]
+
+[[nodes]]
+id = "result-phase2-sandbox-adversarial-v2-20261109"
+type = "Result"
+label = "Nine synthetic hostile resource and isolation checks passed"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "9/9 fixed fixtures accepted. Trusted PID max event1; scratch ENOSPC at 67108864 aggregate bytes in 41943040+25165824 sub-file-cap files; output_limit retained 25165824 combined bytes; wall and aggregate-CPU service timeout, CPU usage15109537 microseconds/throttled151 of152 periods; memory oom1/oom_kill1. All observed limits 2GiB/noswap/32PIDs/one core, all monitor policy proofs verified, no controller errors, all cleanup inactive/empty/confirmed. Positive fixed fixtures self-report; network isolation also relies on accepted v5. Empty cgroup cannot empirically distinguish killed from escaped child. Packages path/version-pinned rather than full installed-content hash, no present fixture-import shadow found by reviewer; stale summary.pending crash risk retained. About64.09MiB duplicated JSONL evidence kept. No quality/WSP/LoRA/training/universal containment conclusion; final independent Phase2 acceptance review pending."
+sources = ["docs/phase2/sandbox-adversarial-v2-manifest.json", "experiments/20261109-sandbox-adversarial-v2/REPORT.md", "docs/reviews/2026-11-09-phase2-adversarial-v2-prerun.md"]
+
+[[edges]]
+subject = "run-20261109-phase2-sandbox-adversarial-v2"
+predicate = "part_of"
+object = "exp-phase2-sandbox-adversarial-v2-20261109"
+
+[[edges]]
+subject = "result-phase2-sandbox-adversarial-v2-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase2-sandbox-adversarial-v2"
+
+[[edges]]
+subject = "result-phase2-sandbox-adversarial-v2-20261109"
+predicate = "derived_from"
+object = "exp-phase2-sandbox-adversarial-v2-20261109"
