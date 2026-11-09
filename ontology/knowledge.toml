@@ -241,7 +241,7 @@ label = "Phase 1: frozen trusted replay and identification"
 evidence = "design_decision"
 status = "running"
 recorded = "2026-11-08"
-detail = "Implementation, tensor reconstruction integrity, bounded CPU/ROCm/FLA operational checks and negative local identification evidence independently reviewed. DOCUMENTED GAP: full sampled/greedy math replay and frozen per-problem Phase2 oracle remain missing; operational success is not a research pass. Phase remains running because protocol prerequisite rwsp-8sw is open. Human direction tracked in rwsp-8mu.10 is required before advancement. Public MATH-500 remains consumed evaluation, never future reward, selection or blind-final data; future task split hashes are not fabricated."
+detail = "Implementation, tensor reconstruction integrity, bounded CPU/ROCm/FLA operational checks and negative local identification evidence independently reviewed. DOCUMENTED GAP: full sampled/greedy math replay and frozen per-problem Phase2 oracle remain missing; operational success is not a research pass. User approved the narrower four-problem CPU engineering reference on 2026-11-08 (OK, approved, continue), deferring full replication. Phase remains running pending 8/8 returned status-ok traces and independent evidence review; length-capped traces are explicitly truncated, not a quality pass. Future independent split manifests are tracked in rwsp-8mu.4.1. Public MATH-500 remains consumed evaluation, never future reward, selection or blind-final data; future task split hashes are not fabricated."
 sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md", "docs/phase0/source-audit.md", "docs/phase1/REPORT.md"]
 
 [[nodes]]
@@ -1353,3 +1353,37 @@ object = "run-20261108-phase1-identification-diagnostic-r2"
 subject = "result-phase1-identification-diagnostic-r2-20261108"
 predicate = "derived_from"
 object = "exp-phase1-identification-diagnostic-r2"
+
+[[nodes]]
+id = "decision-approved-cpu-reference-20261108"
+type = "Decision"
+label = "Human-approved four-problem CPU engineering reference"
+evidence = "user_requirement"
+recorded = "2026-11-08"
+detail = "User: OK, approved, continue. Accepts the next-stage proposal: full replication deferred; first four frozen seed-42 problems, eight greedy BF16 CPU calls, thinking true, four threads, 32768 tokens, 3600 seconds per call and 28800 total including preparation. No retries; stop first failure. Phase2 stays blocked until all eight status-ok traces and exact tensor/token provenance are independently reviewed. Explicit length truncation is allowed; no quality threshold or WSP benefit claim. Independent future split manifests remain required before selection/training."
+sources = ["docs/phase1/next-stage-decision.md", "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
+
+[[nodes]]
+id = "exp-phase1-cpu-consistency-reference"
+type = "Experiment"
+label = "Approved first-four CPU baseline/patch consistency reference"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-08"
+detail = "Separate successor protocol, not executed. First four IDs from immutable original pilot selection, one greedy completion per base/patch arm, exact published p50c reconstruction and existing pinned model/data. Frozen CPU constants and bounded eight-call budget; all eight returned status-ok records required, length-capped traces explicit. Timeout/resource/grader failure blocks oracle. Same locked CPU backend exact BF16 tensors and token IDs only; full source replication deferred. Commit and independent Claude review required before execution."
+sources = ["experiments/20261108-cpu-consistency-reference/protocol.toml", "docs/phase1/cpu-reference-selection.json", "docs/phase1/next-stage-decision.md"]
+
+[[edges]]
+subject = "exp-phase1-cpu-consistency-reference"
+predicate = "supersedes"
+object = "exp-phase1-greedy-pilot"
+
+[[edges]]
+subject = "exp-phase1-cpu-consistency-reference"
+predicate = "constrained_by"
+object = "decision-approved-cpu-reference-20261108"
+
+[[edges]]
+subject = "exp-phase1-cpu-consistency-reference"
+predicate = "part_of"
+object = "phase-1-replicate"
