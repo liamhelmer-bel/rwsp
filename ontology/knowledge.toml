@@ -1714,3 +1714,23 @@ recorded = "2026-11-09"
 detail = "Diagnostic observed root IDs but no permitted/effective CAP_SETUID, with SYS_ADMIN/SETPCAP inheritable. Primary systemd255 source and installed255.4 executor disassembly match an explicit-user/seccomp setup branch that drops SETUID unless requested ambient; installed setpriv dump precedes mutations. This supports a causal inference, not observation of failed v2 syscall state. Approved successor requests SETUID only for fixed trusted setup while retaining all capability drops before non-root candidate/monitor exec. No remedy or containment success measured yet."
 sources = ["docs/phase2/service-capability-finding.md", "docs/phase2/service-credential-diagnostic-manifest.json"]
 
+
+[[nodes]]
+id = "exp-phase2-sandbox-preflight-v3-20261109"
+type = "Experiment"
+label = "Trusted successor isolation probe with verified syscall policy"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-09"
+detail = "One fixed trusted probe after recorded v2 failure and completed credential diagnostic. Request CAP_SETUID only for fixed root setup; preserve explicit user, NoNewPrivileges and RestrictSUIDSGID, then drop all candidate/monitor capabilities. Require candidate and monitor Seccomp2 plus exact manager fixed13-call denylist/native ABI/EPERM properties. Same dedicatedUID975 namespaces/read-only mounts/nullstdin,15sec/5CPU/2GiB/no swap/32PIDs/64MiB scratch/24MiB output and confirmed whole-cgroup cleanup. Commit and actual Claude GO plus root GO before one attempt, no retries. No hostile code/model inference or containment result yet; nativeABI property is not empirical compat-escape proof."
+sources = ["experiments/20261109-sandbox-preflight-v3/protocol.toml", "experiments/20261109-sandbox-preflight-v3/REPORT.md", "docs/phase2/service-capability-finding.md"]
+
+[[edges]]
+subject = "exp-phase2-sandbox-preflight-v3-20261109"
+predicate = "derived_from"
+object = "result-phase2-sandbox-preflight-v2-20261109"
+
+[[edges]]
+subject = "exp-phase2-sandbox-preflight-v3-20261109"
+predicate = "part_of"
+object = "phase-2-environment"

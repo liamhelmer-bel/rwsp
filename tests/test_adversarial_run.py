@@ -21,7 +21,7 @@ class PreparationTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.runtime = sandbox.Runtime(Path('/usr'),Path('/usr'))
-        self.boundary = 'b'*64;self.policy = 'c'*64
+        self.boundary = 'b'*64;self.policy = sandbox.syscall_policy_digest()
         self.preflight_protocol = self.root/'preflight.toml'
         self.preflight_protocol.write_text('frozen = true\n')
         self.attestation = {'accepted':True,'status':'ok','cleanup':{'confirmed':True},

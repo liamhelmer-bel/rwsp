@@ -136,3 +136,89 @@ class SandboxControllerTests(unittest.TestCase):
             self.assertEqual(result['rejected_service_evidence']['error_type'], 'ValueError')
             self.assertIn('reported error' if failure == 'monitor' else 'identity mismatch', result['evidence_error'])
             self.assertNotIn('service_evidence', result)
+
+
+class SeccompBoundaryTests(unittest.TestCase):
+    def test_setup_ambient_capability_and_fixed_syscall_contract(self):
+        from rwsp.sandbox import syscall_policy_digest
+        from rwsp.sandbox_monitor import SYSCALL_DENYLIST
+        command = service_command(runtime(), Path('/tmp/input'), 'rwsp-phase2-sandbox-' + 'd'*32 + '.service')
+        self.assertIn('--property=AmbientCapabilities=CAP_SETUID', command)
+        self.assertIn('--property=SystemCallFilter=~' + ' '.join(SYSCALL_DENYLIST), command)
+        self.assertIn('--property=SystemCallErrorNumber=EPERM', command)
+        self.assertIn('--property=SystemCallArchitectures=native', command)
+        self.assertIn('--ambient-caps=-all', command)
+        monitor = next(item for item in command if item.startswith('--property=ExecStopPost='))
+        self.assertIn('--ambient-caps=-all', monitor)
+        self.assertIn('--inh-caps=-all', monitor)
+        self.assertIn('--bounding-set=-all', monitor)
+        self.assertEqual(frozen_policy(runtime())['seccomp_policy_sha256'], syscall_policy_digest())
+        previous = syscall_policy_digest()
+        with patch('rwsp.sandbox_monitor.SYSCALL_ERROR', 'EACCES'):
+            self.assertNotEqual(previous, syscall_policy_digest())
+        with patch('rwsp.sandbox_monitor.SYSCALL_DENYLIST', SYSCALL_DENYLIST + ('mount',)):
+            self.assertNotEqual(previous, syscall_policy_digest())
+
+    def test_old_or_inactive_attestation_cannot_reach_candidate_launch(self):
+        from rwsp.sandbox import syscall_policy_digest
+        accepted = {'accepted': True, 'status': 'ok', 'boundary_sha256': boundary_digest(runtime()),
+                    'cleanup': {'confirmed': True}, 'seccomp_required': True, 'seccomp_active': True,
+                    'seccomp_policy_sha256': syscall_policy_digest()}
+        for key, value in [('seccomp_required', False), ('seccomp_active', False), ('seccomp_policy_sha256', '0'*64)]:
+            bad = {**accepted, key: value}
+            with patch('rwsp.sandbox._run') as launch, self.assertRaises(ValueError):
+                run_candidate(runtime(), {'candidate.py': b'pass'}, bad)
+            launch.assert_not_called()
+        old = {key: value for key, value in accepted.items() if not key.startswith('seccomp')}
+        with patch('rwsp.sandbox._run') as launch, self.assertRaises(ValueError):
+            run_candidate(runtime(), {'candidate.py': b'pass'}, old)
+        launch.assert_not_called()
+
+    def test_probe_attestation_requires_candidate_and_monitor_seccomp(self):
+        from rwsp.sandbox import run_probe
+        for candidate, monitor in ((0, True), (1, True), (2, False), (2, True)):
+            record = {'status': 'ok', 'stdout': json.dumps({'probe': 'isolated', 'seccomp': candidate}).encode(),
+                      'seccomp_monitor_verified': monitor, 'observed_limits': {'memory.max': '2147483648',
+                      'memory.swap.max': '0', 'pids.max': '32', 'cpu.max': '100000 100000'},
+                      'service_evidence': {'service_result': 'success', 'exit_code': 'exited', 'exit_status': '0'}}
+            with patch('rwsp.sandbox.audit_candidate_account', return_value={}), patch('rwsp.sandbox.audit_runtime'), patch('rwsp.sandbox._run', return_value=record):
+                result = run_probe(runtime())
+            self.assertEqual(result['accepted'], candidate == 2 and monitor)
+            self.assertEqual(result['seccomp_active'], candidate == 2 and monitor)
+
+    def test_completed_preflight_replaces_interrupted_sentinel(self):
+        from rwsp.sandbox import syscall_policy_digest
+        with tempfile.TemporaryDirectory() as directory:
+            protocol = Path(directory) / 'protocol'; protocol.write_text('fixed')
+            output = Path(directory) / 'result'
+            observed = {'status': 'error', 'accepted': False, 'stdout': b'negative', 'stderr': b'failure',
+                        'seccomp_active': False, 'seccomp_policy_sha256': syscall_policy_digest()}
+            with patch('rwsp.operational.committed_protocol', return_value=frozen_policy(runtime())), patch('rwsp.provenance.capture', return_value={}), patch('rwsp.sandbox.run_probe', return_value=observed):
+                record = preflight(protocol, output)
+            self.assertNotIn('error', record)
+            self.assertEqual(json.loads(output.read_text())['stderr'], 'failure')
+
+    def test_controller_revalidates_monitor_manager_proof_and_keeps_rejection(self):
+        from rwsp.sandbox_monitor import SYSCALL_DENYLIST, systemd_policy_command
+        monitor_hash = hashlib.sha256(Path(__file__).resolve().parents[1].joinpath('rwsp/sandbox_monitor.py').read_bytes()).hexdigest()
+        raw = 'SystemCallFilter=~' + ' '.join(SYSCALL_DENYLIST) + '\nSystemCallArchitectures=native\nSystemCallErrorNumber=1\n'
+        for valid in (True, False):
+            def captured(command, config, unit):
+                self.unit = unit
+                return {'status': 'ok', 'observed_limits': {}, 'stdout': b'', 'stderr': b'',
+                        'cleanup': {'confirmed': True}}
+            def evidence(path, cap):
+                manager = {'status': 'ok', 'returncode': 0, 'command': systemd_policy_command(self.unit),
+                           'stdout': raw if valid else raw.replace('Number=1', 'Number=0')}
+                return json.dumps({'status': 'ok', 'unit': self.unit, 'cgroup': '/system.slice/' + self.unit,
+                                   'source_sha256': monitor_hash, 'limits': {},
+                                   'seccomp': {'monitor_seccomp': 2, 'monitor_status': 'Seccomp: 2',
+                                               'manager': manager}}).encode()
+            with patch('rwsp.sandbox._capture', side_effect=captured), patch('rwsp.targets.read_regular', side_effect=evidence):
+                result = _run(runtime(), {'candidate.py': b'pass'})
+            self.assertEqual(result['seccomp_monitor_verified'], valid)
+            if valid:
+                self.assertIn('service_evidence', result)
+            else:
+                self.assertEqual(result['status'], 'error')
+                self.assertIn('rejected_service_evidence', result)

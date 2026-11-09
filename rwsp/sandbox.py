@@ -19,6 +19,11 @@ import uuid
 
 from rwsp.rocm import systemctl as _systemctl
 
+def syscall_policy_digest() -> str:
+    from rwsp.sandbox_monitor import syscall_policy_digest as policy_digest
+    return policy_digest()
+
+
 CANDIDATE_UID = 975
 CANDIDATE_GID = 975
 
@@ -98,6 +103,7 @@ def service_command(runtime: Runtime, bundle: Path, unit: str, evidence: Path | 
     bindings = [(runtime.python_prefix, alias + '/python'), (runtime.site_packages, alias + '/packages'),
                 (bundle, alias + '/bundle')]
     monitor_command = _drop(1001, 1004) + ['/usr/bin/python3', '-I', str(monitor), unit, str(evidence)]
+    from rwsp.sandbox_monitor import SYSCALL_DENYLIST, SYSCALL_ERROR, SYSCALL_ARCHITECTURES
     properties = {'User': 'root', 'Group': 'root', 'SupplementaryGroups': '',
                   'MemoryMax': str(runtime.memory_bytes), 'MemorySwapMax': '0',
                   'TasksMax': str(runtime.pids), 'CPUQuota': '100%',
@@ -106,6 +112,10 @@ def service_command(runtime: Runtime, bundle: Path, unit: str, evidence: Path | 
                   'TimeoutStopSec': '2', 'KillMode': 'control-group', 'SendSIGKILL': 'yes',
                   'NoNewPrivileges': 'yes', 'UMask': '0077', 'WorkingDirectory': '/',
                   'Slice': 'system.slice', 'RestrictSUIDSGID': 'yes',
+                  'AmbientCapabilities': 'CAP_SETUID',
+                  'SystemCallFilter': '~' + ' '.join(SYSCALL_DENYLIST),
+                  'SystemCallErrorNumber': SYSCALL_ERROR,
+                  'SystemCallArchitectures': SYSCALL_ARCHITECTURES,
                   'BindReadOnlyPaths': ' '.join(str(source) + ':' + dest for source, dest in bindings),
                   'ExecStopPost': ' '.join(monitor_command)}
     command = ['/usr/bin/sudo', '-n', '/usr/bin/systemd-run', '--quiet', '--wait',
@@ -194,9 +204,10 @@ assert os.getgroups() == []
 assert os.readlink('/proc/self/fd/0') == '/dev/null'
 assert resource.getrlimit(resource.RLIMIT_CORE) == (0, 0)
 status = dict(line.split(':', 1) for line in open('/proc/self/status') if ':' in line)
-for field in ('CapEff', 'CapPrm', 'CapBnd', 'CapAmb'):
+for field in ('CapEff', 'CapPrm', 'CapBnd', 'CapAmb', 'CapInh'):
     assert int(status[field].strip(), 16) == 0, field
 assert status['NoNewPrivs'].strip() == '1'
+assert status['Seccomp'].strip() == '2'
 assert resource.getrlimit(resource.RLIMIT_CPU)[0] == 5
 assert resource.getrlimit(resource.RLIMIT_FSIZE)[0] == 67108864
 assert set(os.environ) <= {"PATH", "HOME", "PYTHONHASHSEED", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "LC_CTYPE"}
@@ -233,7 +244,7 @@ root_mounts = [line.split() for line in open("/proc/self/mountinfo") if line.spl
 assert len(root_mounts) == 1 and "ro" in root_mounts[0][5].split(",")
 assert os.readlink("/proc/self/ns/pid") != EXPECTED_HOST_PID
 time.sleep(.5)
-print(json.dumps({"probe": "isolated", "uid": os.geteuid(), "gid": os.getegid(), "groups": os.getgroups(), "pid": os.getpid()}))
+print(json.dumps({"probe": "isolated", "seccomp": 2, "uid": os.geteuid(), "gid": os.getegid(), "groups": os.getgroups(), "pid": os.getpid()}))
 '''
 
 
@@ -267,11 +278,17 @@ def _run(runtime: Runtime, files: dict[str, bytes]) -> dict:
                 raise ValueError('trusted monitor reported error')
             if evidence.get('cgroup') != '/system.slice/' + unit:
                 raise ValueError('trusted monitor cgroup identity mismatch')
+            from rwsp.sandbox_monitor import verify_seccomp
+            result['verified_syscall_policy'] = verify_seccomp(evidence.get('seccomp'), unit)
+            result['seccomp_monitor_verified'] = True
             result['observed_limits'] = evidence['limits']
             result['service_evidence'] = evidence
             del result['rejected_service_evidence']
         except (OSError, ValueError, KeyError) as error:
             result.update(status='error', evidence_error=str(error)[:1000])
+    result['seccomp_required'] = True
+    result['seccomp_policy_sha256'] = syscall_policy_digest()
+    result.setdefault('seccomp_monitor_verified', False)
     result['boundary_sha256'] = boundary_digest(runtime)
     result['input_sha256'] = {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
     return result
@@ -292,13 +309,17 @@ def run_probe(runtime: Runtime) -> dict:
         observed = json.loads(result['stdout'])
     except (ValueError, UnicodeError):
         observed = {}
+    if not isinstance(observed, dict):
+        observed = {}
+    result['seccomp_active'] = (result.get('seccomp_monitor_verified') is True
+                                and type(observed.get('seccomp')) is int and observed.get('seccomp') == 2)
     limits = result['observed_limits']
     evidence = result.get('service_evidence', {})
     expected = {'memory.max': str(runtime.memory_bytes), 'memory.swap.max': '0', 'pids.max': str(runtime.pids)}
     quota = limits.get('cpu.max', '').split()
     cpu_ok = len(quota) == 2 and quota[0].isdigit() and quota[1].isdigit() and int(quota[0]) == int(quota[1])
     result['candidate_account'] = account
-    result['accepted'] = (result['status'] == 'ok' and observed.get('probe') == 'isolated'
+    result['accepted'] = (result['status'] == 'ok' and result['seccomp_active'] is True and observed.get('probe') == 'isolated'
                           and all(limits.get(key) == value for key, value in expected.items()) and cpu_ok
                           and evidence.get('service_result') == 'success' and evidence.get('exit_code') == 'exited'
                           and evidence.get('exit_status') == '0')
@@ -312,6 +333,9 @@ def run_candidate(runtime: Runtime, files: dict[str, bytes], attestation: dict) 
     attacker-controlled controller. The surgeon must never control this argument.
     """
     if (attestation.get('accepted') is not True or attestation.get('status') != 'ok'
+            or attestation.get('seccomp_required') is not True
+            or attestation.get('seccomp_active') is not True
+            or attestation.get('seccomp_policy_sha256') != syscall_policy_digest()
             or attestation.get('boundary_sha256') != boundary_digest(runtime)
             or attestation.get('cleanup', {}).get('confirmed') is not True):
         raise ValueError('accepted current-boundary isolation attestation required')
@@ -359,12 +383,16 @@ def audit_runtime(runtime: Runtime) -> dict:
 
 def frozen_policy(runtime: Runtime) -> dict:
     """The recorded policy and privileged command share this exact fixed contract."""
+    from rwsp.sandbox_monitor import SYSCALL_DENYLIST, syscall_policy_digest as fixed_digest
     return {
-        'id': 'phase2-sandbox-preflight-v2-20261109', 'backend': 'systemd-cgroup-v2-bubblewrap',
+        'id': 'phase2-sandbox-preflight-v3-20261109', 'backend': 'systemd-cgroup-v2-bubblewrap',
         'unit_prefix': 'rwsp-phase2-sandbox-', 'service_user': 'root', 'service_group': 'root',
         'candidate_uid': CANDIDATE_UID, 'candidate_gid': CANDIDATE_GID, 'candidate_supplementary_groups': [],
         'privilege_drop_executable': '/usr/bin/setpriv', 'swap_bytes': 0, 'attempts': 1,
-        'stop_on_failure': True,
+        'stop_on_failure': True, 'service_ambient_capabilities': ['CAP_SETUID'],
+        'seccomp_required': True, 'seccomp_policy_sha256': fixed_digest(),
+        'syscall_denylist': list(SYSCALL_DENYLIST),
+        'syscall_error': 'EPERM', 'syscall_architectures': 'native',
         'python_prefix': str(runtime.python_prefix), 'site_packages': str(runtime.site_packages),
         **{key: value for key, value in vars(runtime).items() if not isinstance(value, Path)},
         'readonly_mount_sources': ['/usr', str(runtime.python_prefix),
@@ -384,6 +412,8 @@ def preflight(protocol_path: Path, output: Path) -> dict:
     # Even an interrupted controller leaves an explicit consumed attempt record.
     with output.open('x') as stream:
         result = {'status': 'error', 'accepted': False, 'error': 'preflight interrupted before result',
+                  'seccomp_required': True, 'seccomp_active': False,
+                  'seccomp_policy_sha256': syscall_policy_digest(),
                   'protocol_sha256': hashlib.sha256(protocol_path.read_bytes()).hexdigest() if protocol_path.is_file() else None,
                   'code_commit': subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=root, capture_output=True, text=True, check=True).stdout.strip()}
         json.dump(result, stream); stream.flush(); os.fsync(stream.fileno())
@@ -403,6 +433,7 @@ def preflight(protocol_path: Path, output: Path) -> dict:
             paths = [root / 'rwsp' / name for name in ('__init__.py', 'sandbox.py', 'sandbox_monitor.py', 'targets.py', 'replay_patch.py', 'rocm.py', 'operational.py', 'provenance.py')]
             provenance = capture(paths + [protocol_path.resolve(), root / 'uv.lock', root / 'scripts/install-sandbox-account.sh'])
             observed = run_probe(runtime)
+            result.pop('error', None)
             result.update(observed)
             result['runtime_provenance'] = provenance
             result['stdout'] = result['stdout'].decode('utf-8', errors='replace')
