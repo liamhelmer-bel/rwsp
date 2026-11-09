@@ -1705,3 +1705,12 @@ object = "run-20261109-phase2-service-credential-diagnostic"
 subject = "result-phase2-service-credential-diagnostic-20261109"
 predicate = "derived_from"
 object = "exp-phase2-service-credential-diagnostic-20261109"
+[[nodes]]
+id = "finding-phase2-systemd-setuid-capability-20261109"
+type = "Finding"
+label = "Executor capability branch explains diagnostic SETUID loss by inference"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Diagnostic observed root IDs but no permitted/effective CAP_SETUID, with SYS_ADMIN/SETPCAP inheritable. Primary systemd255 source and installed255.4 executor disassembly match an explicit-user/seccomp setup branch that drops SETUID unless requested ambient; installed setpriv dump precedes mutations. This supports a causal inference, not observation of failed v2 syscall state. Approved successor requests SETUID only for fixed trusted setup while retaining all capability drops before non-root candidate/monitor exec. No remedy or containment success measured yet."
+sources = ["docs/phase2/service-capability-finding.md", "docs/phase2/service-credential-diagnostic-manifest.json"]
+
