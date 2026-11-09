@@ -1,0 +1,11 @@
+# Task-readiness review
+
+Actual Claude Opus 5.5 in auto mode reviewed design commit `9b4cd1a82ffa8d3db68d3e9e5102430cd5ddd01e` and returned **GO for implementation, no blockers**. Root wrapper wall time was 45.765 seconds. Raw local record: `runs/reviews/readiness-design-v1.jsonl`, 77790 bytes, SHA256 `b0604ac13c26ed1825d3a3d4b6174ba844a765705a4fc7dedc332798df078a19`.
+
+The reviewer checked balanced copy controls, exact transformation and fixed demonstration semantics, finite decision branches and scope limits. The reviewer inspected existing local reward rows only and independently counted 28 unique collapsed prompts. No target model calls, held-out/final data reads or new internet data acquisition occurred. This is design evidence, not an experiment result.
+
+Optional suggestions incorporated before implementation freeze: named stages, exact nonconstant definition, disclosure of C-last/small-sum confounds, actual torch thread/determinism provenance and reviewed protocol status. Code review remains required before the root may execute the one-shot study.
+
+Implementation verification before code review: ontology validator passed (152 nodes, 205 edges); all 234 offline tests passed in 15.395 seconds, including six new readiness tests. No model call occurred. The inherited identity preflight neither consumes nor executes the old diagnostic.
+
+`ripwire . --quality-delta` exited 2 against design HEAD `9b4cd1a`: 25 findings, 8 gating, 17 new-symbol. Five gating findings classify unchanged dynamic tokenizer/worker test methods as dead code; the other three flag duplicated `call`/`run` lifecycle and clone-of-reused-helper. New-symbol findings include dynamic tests/signal callback, condition-row complexity, test-class size and an untracked review JSON summary. This is **not a clean quality gate**. Root explicitly accepted preserving the experiment-specific lifecycle for this final finite trial, so that accepted helpers and old runner behavior remain unchanged; a new controller framework would broaden the reviewed design. Claude code review must judge the duplicated resource-accounting logic for correctness. The new runner still directly reuses existing identity/source/latch/write/summary helpers and the bounded resident worker; no model/runtime implementation was copied.

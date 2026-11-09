@@ -2468,3 +2468,42 @@ sources = ["docs/reviews/2026-11-09-reward-diagnostic.md", "docs/phase3/reward-d
 subject = "finding-reward-diagnostic-final-evidence-review-20261109"
 predicate = "derived_from"
 object = "result-reward-label-diagnostic-v1-20261109"
+
+[[nodes]]
+id = "exp-task-readiness-v1"
+type = "Experiment"
+label = "Finite local label-copy and numeric/few-shot task readiness"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-09"
+detail = "Exactly 12 balanced copy controls plus 32 literal numeric comparisons and 32 original comparisons with three fixed worked demonstrations. Existing reward only, 28 unique numeric prompts preserve original 16 groups. One CPU attempt, 300 wall/1200 CPU seconds; no training, network input, target tool calls or held-out/final reads. Persistent constants stop this family; nonconstant 5..12/16 plus balanced copy readiness only supports a separately reviewed comparison proposal. No adaptive prompt selection or scientific pass. Design GO received; implementation review still required before execution."
+sources = ["experiments/20261109-task-readiness-v1/protocol.toml", "docs/phase3/task-readiness-design.md"]
+
+[[edges]]
+subject = "exp-task-readiness-v1"
+predicate = "constrained_by"
+object = "decision-local-experiment-approval-20261109"
+
+[[edges]]
+subject = "exp-task-readiness-v1"
+predicate = "derived_from"
+object = "result-reward-label-diagnostic-v1-20261109"
+
+[[edges]]
+subject = "exp-task-readiness-v1"
+predicate = "part_of"
+object = "phase-3-orchestrator"
+
+[[nodes]]
+id = "finding-task-readiness-design-review-20261109"
+type = "Finding"
+label = "Actual Claude GO for finite task-readiness implementation"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed 9b4cd1a, GO implementation with no blockers, root wrapper 45.765 seconds. Raw 77790 bytes SHA256 b0604ac13c26ed1825d3a3d4b6174ba844a765705a4fc7dedc332798df078a19. Reviewer checked reward-only transforms, 28 unique numeric prompts, copy balance and finite branches. Optional named stages, nonconstant definition, few-shot confounds, determinism provenance and frozen status incorporated before execution. No target model calls or held-out/final access."
+sources = ["docs/reviews/2026-11-09-task-readiness.md"]
+
+[[edges]]
+subject = "finding-task-readiness-design-review-20261109"
+predicate = "part_of"
+object = "exp-task-readiness-v1"

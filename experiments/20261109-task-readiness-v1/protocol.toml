@@ -1,6 +1,8 @@
 id = "exp-task-readiness-v1"
 kind = "task_readiness"
-status = "frozen-for-design-review"
+hypothesis = "Explicit label copying and fixed numeric/few-shot comparison controls may expose a nonconstant task-readiness signal after the accepted constant-letter diagnostic; all outcomes are descriptive."
+metrics = ["exact_letter_correct", "semantic_correct", "correct_original_groups", "per_gold_label_correct", "output_letter_counts", "ties", "full_vocab_top10", "ABC_probability_mass", "unique_prompt_counts", "duplicate_prompt_multiplicities"]
+status = "reviewed-design-frozen-for-code-review"
 model = "Qwen/Qwen3.5-0.8B"
 model_revision = "2fc06364715b967f1860aea9cf38778875588b17"
 seed = 0
@@ -17,6 +19,7 @@ data_manifest = "docs/phase3/data-manifest.json"
 data_manifest_sha256 = "bb1d76556fabdde2c1b56832d39cf4dadec59b5559498a7ccafc3dcdaec4806e"
 identity_prerequisite_protocol = "experiments/20261109-reward-label-diagnostic-v1/protocol.toml"
 conditions = ["copy", "numeric", "fewshot"]
+stages = ["preflight", "cpu_load", "copy", "numeric", "fewshot", "cleanup"]
 condition_counts = [12, 32, 32]
 reward_groups = 16
 label_ids = [32, 33, 34]
@@ -49,6 +52,8 @@ copy_min_correct = 10
 copy_min_correct_per_label = 3
 candidate_min_correct_groups = 5
 candidate_max_correct_groups = 12
+nonconstant_definition = "At least two distinct predicted letters among a comparison condition's 32 rows."
+fewshot_confounds = "Demonstrations use much smaller operands and the final demonstration answers C; recency and format effects cannot be separated from arithmetic readiness."
 constant_rule = "If numeric and fewshot are each constant-letter outputs, stop this scoring family, regardless of whether the constant letters match."
 candidate_rule = "Only nonconstant conditions in the inclusive 5..12/16 group band with copy >=10/12 and >=3/4 per label are candidates for a separately reviewed comparison protocol; report all candidates without choosing one."
 otherwise_rule = "No candidate: stop this family as not ready; separately report copy failure, constants and scores below/above the band. No adaptive prompt or data revision."
