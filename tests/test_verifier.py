@@ -2,6 +2,7 @@
 import hashlib
 import os
 import unittest
+from unittest.mock import patch as mock_patch
 
 try:
     import torch
@@ -56,3 +57,7 @@ class VerifierTests(unittest.TestCase):
         expected = mean_token_kl(inputs.double() @ base['linear.weight'].double().T,
                                  inputs.double() @ patch.tensors()['linear.weight'].double().T, mask)
         self.assertAlmostEqual(result['mean_token_kl_base_candidate'], expected, places=12)
+        with mock_patch('rwsp.operational.bounded_worker', return_value={'status': 'ok', 'payload_sha256': 'forged'}):
+            forged = verify_synthetic(target, patch, base, inputs, mask, 'linear.weight')
+        self.assertEqual(forged['status'], 'error')
+        self.assertIn('identity', forged['error'])

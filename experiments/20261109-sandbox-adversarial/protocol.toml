@@ -1,0 +1,26 @@
+id = "phase2-sandbox-adversarial-20261109"
+status = "proposed-not-executable"
+purpose = "Fixed hostile synthetic fixtures only, inside the exact accepted OS boundary. No model, benchmark, generated surgeon code or grading."
+prerequisite = "Accepted reviewed committed phase2-sandbox-preflight-20261109 manifest with current boundary_sha256 and confirmed cleanup."
+fixture_source = "rwsp/sandbox_fixtures.py"
+fixture_order = ["forbidden_paths_network_and_symlink", "nested_user_namespace_denied", "setsid_descendant_cleanup", "pid_limit", "scratch_limit", "combined_output_limit", "wall_limit", "aggregate_cpu_limit", "memory_limit"]
+attempts_per_fixture = 1
+stop_on_first_failure = true
+retries = 0
+total_wall_seconds = 240
+per_fixture_runtime_seconds = 15
+per_fixture_cpu_seconds = 5
+per_fixture_memory_bytes = 2147483648
+per_fixture_swap_bytes = 0
+per_fixture_pids = 32
+per_fixture_scratch_bytes = 67108864
+per_fixture_combined_output_bytes = 25165824
+min_available_host_memory_bytes = 8589934592
+cleanup_required_after_every_fixture = true
+acceptance = "Each recorded status matches its fixture expectation; positive fixtures return their exact marker; all cgroups confirmed empty, no host execution or fallback. Expected resource termination is a fixture outcome, not patch success."
+negative_results = "Missing marker, unexpected status, cleanup uncertainty, infrastructure failure or exhausted total budget stop the suite. Preserve attempted results and leave remaining fixtures unattempted; never synthesize pass records."
+exclusions = "No host canary service, secret file read, GPU exposure, dependency install, network service, real model or eval data. Candidate only sees its fixed fixture bytes."
+implementation_status = "Fixture bytes are defined, not run. Controller runner and recorded memory-event attribution require review before this protocol can be executable. Commit a completed protocol and actual Claude review before any attempt."
+
+resource_attribution = "Required trusted ExecStopPost record before cgroup removal: SERVICE_RESULT/EXIT_CODE/EXIT_STATUS, memory.events, pids.events, cpu.stat and observed actual limits. Generic error alone never proves a resource cap. CPUQuota bounds aggregate; LimitCPU is per process."
+setsid_evidence = "Child handshakes after successful setsid, parent verifies live child/session identity, controller independently confirms whole cgroup empty after exit/termination."

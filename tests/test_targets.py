@@ -13,7 +13,7 @@ except ImportError:
     torch = None
 
 from rwsp.targets import (TargetSpec, TensorSpec, canonical_json, tensor_sha256,
-                          validate_patch, validate_patch_bytes)
+                          strict_json, validate_patch, validate_patch_bytes)
 
 
 @unittest.skipIf(torch is None, 'install replay extra')
@@ -105,3 +105,15 @@ class TargetsTests(unittest.TestCase):
                        {'tensors': self.target.tensors * 2}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 dataclasses.replace(self.target, **kwargs)
+
+
+class StrictJsonTests(unittest.TestCase):
+    def test_exponent_overflow_rejected_at_any_depth(self):
+        for payload in (b'1e400', b'-1e400', b'{"nested": [1e400]}'):
+            with self.subTest(payload=payload), self.assertRaisesRegex(ValueError, 'nonfinite'):
+                strict_json(payload)
+        self.assertEqual(strict_json(b'{"finite": 1e300}'), {'finite': 1e300})
+
+    def test_excessive_nesting_normalized_to_value_error(self):
+        with self.assertRaisesRegex(ValueError, 'invalid JSON'):
+            strict_json(b'[' * 10000 + b'0' + b']' * 10000)

@@ -117,13 +117,19 @@ def verify_synthetic(target, patch, base_tensors, inputs, mask, tensor_name: str
         (root / 'base.safetensors').write_bytes(save(base))
         (root / 'patch.safetensors').write_bytes(validated.payload)
         (root / 'patch.json').write_bytes(validated.envelope)
-        (root / 'anchors.safetensors').write_bytes(save({'inputs': inputs, 'mask': mask}))
+        anchor_payload = save({'inputs': inputs, 'mask': mask})
+        (root / 'anchors.safetensors').write_bytes(anchor_payload)
         job = {'directory': directory, 'target': asdict(target), 'tensor_name': tensor_name,
                'source_sha256': source_digest}
         (root / 'job.json').write_bytes(canonical_json(job))
         # This exact trusted entry point is fixed; candidate code is never an argument.
         result = bounded_worker([sys.executable, '-I', str(Path(__file__).resolve()),
                                  '--worker', str(root / 'job.json')], 15, 1048576)
+    if result.get('status') == 'ok':
+        if (result.get('payload_sha256') != validated.payload_sha256
+                or result.get('target_sha256') != target.sha256
+                or result.get('anchor_sha256') != hashlib.sha256(anchor_payload).hexdigest()):
+            result.update(status='error', error='trusted verifier returned mismatched input identity')
     return result
 
 

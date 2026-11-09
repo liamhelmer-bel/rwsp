@@ -43,6 +43,12 @@ def read_regular(path: Path, limit: int) -> bytes:
 
 
 def strict_json(data: bytes):
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError('nonfinite JSON number')
+        return number
+
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -51,9 +57,9 @@ def strict_json(data: bytes):
             result[key] = value
         return result
     try:
-        return json.loads(data, object_pairs_hook=unique,
+        return json.loads(data, object_pairs_hook=unique, parse_float=finite_float,
                           parse_constant=lambda value: (_ for _ in ()).throw(ValueError('nonfinite JSON')))
-    except (UnicodeError, json.JSONDecodeError) as error:
+    except (UnicodeError, json.JSONDecodeError, RecursionError) as error:
         raise ValueError('invalid JSON') from error
 
 

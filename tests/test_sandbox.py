@@ -12,7 +12,8 @@ from rwsp.sandbox import Runtime, boundary_digest, bubblewrap_command, service_c
 
 
 def runtime():
-    return Runtime(Path(sys.base_prefix).resolve(), Path(sys.prefix, 'lib/python3.11/site-packages').resolve())
+    return Runtime(Path('/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu'),
+                   Path('/home/openclaw/repos/rwsp-phase1/.venv/lib/python3.11/site-packages'))
 
 
 class SandboxControllerTests(unittest.TestCase):
@@ -24,10 +25,13 @@ class SandboxControllerTests(unittest.TestCase):
         self.assertIn('--property=MemorySwapMax=0', command)
         self.assertLess(command.index('/usr/bin/setpriv'), command.index('/usr/bin/bwrap'))
         self.assertIn('--clear-groups', command)
-        self.assertIn('--reuid=1001', command)
+        self.assertIn('--reuid=975', command)
         self.assertIn('--property=KillMode=control-group', command)
         self.assertIn('--property=TasksMax=32', command)
-        bubble = bubblewrap_command(config, Path('/explicit/input'))
+        bubble = bubblewrap_command(config, Path('/explicit/input'), 'rwsp-phase2-sandbox-' + 'a' * 32 + '.service')
+        self.assertIn('--remount-ro', bubble)
+        self.assertFalse(any('ProtectKernel' in item for item in command))
+        self.assertTrue(any(item.startswith('--property=ExecStopPost=/usr/bin/setpriv --reuid=1001') for item in command))
         self.assertNotIn('--bind', bubble)
         self.assertIn('--unshare-all', bubble)
         self.assertIn('--clearenv', bubble)
@@ -81,7 +85,16 @@ class SandboxControllerTests(unittest.TestCase):
                 with self.assertRaises(FileExistsError):
                     preflight(Path('/unused'), output)
             other = Path(directory) / 'unexpected.json'
-            with patch('rwsp.operational.committed_protocol', return_value=policy), patch('rwsp.sandbox.run_probe', side_effect=OSError('unavailable')):
+            with patch('rwsp.operational.committed_protocol', return_value=policy), patch('rwsp.provenance.capture', return_value={}), patch('rwsp.sandbox.run_probe', side_effect=OSError('unavailable')):
                 result = preflight(Path('/unused'), other)
                 self.assertFalse(result['accepted'])
                 self.assertEqual(json.loads(other.read_text())['error_type'], 'OSError')
+
+
+    def test_kill_error_retains_output_cleanup_and_null_stdin(self):
+        with patch('rwsp.sandbox._cleanup', return_value={'confirmed': True}), patch('rwsp.sandbox.os.killpg', side_effect=PermissionError('denied')):
+            result = _capture([sys.executable, '-c', 'import os;print(os.readlink("/proc/self/fd/0"))'], runtime(), 'fixture')
+        self.assertEqual(result['status'], 'error')
+        self.assertIn(b'/dev/null', result['stdout'])
+        self.assertTrue(result['cleanup']['confirmed'])
+        self.assertEqual(result['controller_errors'][0]['error_type'], 'PermissionError')

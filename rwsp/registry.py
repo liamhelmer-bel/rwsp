@@ -120,10 +120,15 @@ class Registry:
     def lineage(self, object_id: str) -> tuple[str, ...]:
         """Return selected snapshot first, followed by its ancestors."""
         history = []
+        expected_identity = None
         while object_id is not None:
             if object_id in history or len(history) >= 10000:
                 raise ValueError('cyclic or excessive registry history')
             manifest = self._manifest(object_id)
+            identity = (manifest['target_sha256'], manifest['checkpoint_sha256'])
+            if expected_identity is not None and identity != expected_identity:
+                raise ValueError('registry lineage target/checkpoint mismatch')
+            expected_identity = identity
             history.append(object_id)
             object_id = manifest['parent']
         return tuple(history)

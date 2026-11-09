@@ -1446,7 +1446,7 @@ type = "Component"
 label = "Typed replacement ingress, snapshot registry and isolated verification construction"
 evidence = "design_decision"
 recorded = "2026-11-09"
-detail = "Construction checkpoint, not accepted security or reference replication. BF16 data-only replacements bind exact original base/policy; registry parent links are history, rollback selects an independent snapshot. Fixed privileged setpriv launcher drops uid/gid/groups/capabilities before bwrap; selected tensor inputs only, tmpfs scratch, bounded pipe output and cgroup cleanup. Fresh trusted synthetic linear-anchor worker computes masked mean KL(base||candidate) and bit-level change metrics. Unit checks are ordinary engineering validation; no model or sandbox experiment yet. Adversarial and exact-prefix acceptance remain pending."
+detail = "Construction checkpoint, not accepted security or reference replication. BF16 data-only replacements bind exact original base/policy; registry parent links are history, rollback selects an independent snapshot. Revised fixed privileged setpriv launcher drops to dedicated uid975/gid975 and clears groups/capabilities before bwrap; selected tensor inputs only, tmpfs scratch, bounded pipe output and cgroup cleanup. Fresh trusted synthetic linear-anchor worker computes masked mean KL(base||candidate) and bit-level change metrics. Unit checks are ordinary engineering validation; no model or sandbox experiment yet. Adversarial and exact-prefix acceptance remain pending."
 sources = ["rwsp/targets.py", "rwsp/registry.py", "rwsp/sandbox.py", "rwsp/verifier.py", "docs/phase2/REPORT.md"]
 
 [[edges]]
@@ -1460,7 +1460,7 @@ type = "Experiment"
 label = "One fixed trusted OS isolation preflight"
 evidence = "planned"
 recorded = "2026-11-09"
-detail = "Planned only: frozen fixed probe, one attempt, no model/data/generated code. Protocol and matching code must be committed and independently Claude reviewed before controller GO. 15 seconds wall,5CPU seconds,2GiB memory,zero swap,32PIDs,64MiB scratch,24MiB combined output. Fixed root setpriv launcher drops to uid1001/gid1004 with no supplementary groups before bwrap. Verify actual namespace/filesystem/network/env/identity/resource invariants and empty cgroup; unavailable boundary is a negative result, never fallback host execution."
+detail = "Superseded unexecuted by v2 after actual Claude NO-GO at8ac61ea; no v1 isolation attempt occurred. Original frozen protocol remains unchanged. Planned fixed probe, one attempt, no model/data/generated code. Protocol and matching code must be committed and independently Claude reviewed before controller GO. 15 seconds wall,5CPU seconds,2GiB memory,zero swap,32PIDs,64MiB scratch,24MiB combined output. Fixed root setpriv launcher drops to uid1001/gid1004 with no supplementary groups before bwrap. Verify actual namespace/filesystem/network/env/identity/resource invariants and empty cgroup; unavailable boundary is a negative result, never fallback host execution."
 sources = ["experiments/20261109-sandbox-preflight/protocol.toml", "rwsp/sandbox.py", "docs/phase2/REPORT.md"]
 
 [[edges]]
@@ -1472,3 +1472,54 @@ object = "phase-2-environment"
 subject = "exp-phase2-sandbox-preflight-20261109"
 predicate = "evaluates"
 object = "component-phase2-typed-environment-20261109"
+
+[[nodes]]
+id = "finding-phase2-first-prerun-nogo-20261109"
+type = "Finding"
+label = "Actual Claude NO-GO before first OS preflight"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Reviewed8ac61ea: shared controller/passwordless-sudo account violates independent surgeon ownership; inherited locked proc mounts may conflict with bwrap; stdin inherited. Additional capability/identity assertions, retained failure provenance, rootfs seal, resource attribution, parser exponent/recursion and lineage/returned-identity fixes incorporated in revised construction. Proc conflict is reasoned, not tested. No isolation experiment occurred; v1 protocol superseded unexecuted. New actual review and controller GO remain required."
+sources = ["docs/phase2/prerun-review.md", "artifacts/reviews/phase2-construction-prerun-claude.json"]
+
+[[nodes]]
+id = "artifact-phase2-account-provisioning-negative-20261109"
+type = "Artifact"
+label = "First dedicated-account provisioning acceptance failed"
+evidence = "operational_observation"
+recorded = "2026-11-09"
+detail = "Root applied independently reviewed committed installer5fb695c once. Exit1 Dedicated account has sudo privileges; negative artifact291bytes SHA6f40936ac96142e9ce93ee7a7b0cf8f7956ce7c8f5ccd0875d0922a375356aa4 recorded before remedy atb4d1681. Subsequent root read-only investigation found sudo-list exit0 with explicit denial, so return-code-only check falsely rejected. Account/group975 were created; subsequent reviewed exact-denial verification is recorded separately. No sudoers modification or account deletion."
+sources = ["docs/phase2/account-provisioning.md", "artifacts/phase2/account-provisioning.json"]
+
+[[nodes]]
+id = "exp-phase2-sandbox-preflight-v2-20261109"
+type = "Experiment"
+label = "Revised dedicated-account trusted OS isolation preflight"
+evidence = "planned"
+recorded = "2026-11-09"
+detail = "Supersedes unexecuted v1 after actual Claude NO-GO; protocol/code commit and independent review precede controller GO. One fixed trusted probe,15s wall/5CPU sec/2GiB/no swap/32PIDs/64MiB scratch/24MiB output; no model/eval/generated code. Dedicated locked nologin975 account, explicit service readonly aliases, fixed privilege drops for candidate and controller-only monitor, sealed root/dev, null stdin, capability/identity checks, trusted pre-GC resource evidence, committed-source provenance and whole-cgroup cleanup. Failed provisioning acceptance must be resolved before launch. No retry or host fallback."
+sources = ["experiments/20261109-sandbox-preflight-v2/protocol.toml", "docs/phase2/prerun-review.md", "rwsp/sandbox.py", "rwsp/sandbox_monitor.py"]
+
+[[edges]]
+subject = "exp-phase2-sandbox-preflight-v2-20261109"
+predicate = "supersedes"
+object = "exp-phase2-sandbox-preflight-20261109"
+
+[[edges]]
+subject = "exp-phase2-sandbox-preflight-v2-20261109"
+predicate = "part_of"
+object = "phase-2-environment"
+
+[[edges]]
+subject = "finding-phase2-first-prerun-nogo-20261109"
+predicate = "derived_from"
+object = "component-phase2-typed-environment-20261109"
+
+[[nodes]]
+id = "artifact-phase2-account-provisioning-verified-20261109"
+type = "Artifact"
+label = "Dedicated account verification accepted after reviewed checker correction"
+evidence = "operational_observation"
+recorded = "2026-11-09"
+detail = "At2026-11-09T06:22:56Z independently Claude-reviewed installer6592416 verified existing dedicated UID975/GID975 with locked password, nologin, no shared groups and explicit sudo-policy denial. Exit0; no sudoers/account changes on this verification. Raw481bytes SHA9984c420e540960058504e9b3576c6520e5d1b951553c94a075cd178d8f610a1. First negative remains preserved; this resolves account acceptance only, not sandbox containment."
+sources = ["docs/phase2/account-provisioning.md", "artifacts/phase2/account-provisioning-v2.json"]

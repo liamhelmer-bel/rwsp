@@ -1,4 +1,5 @@
 import hashlib
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -84,3 +85,26 @@ class RegistryTests(unittest.TestCase):
         manifest.write_bytes(manifest.read_bytes() + b' ')
         with self.assertRaises(ValueError):
             self.registry.lineage(object_id)
+
+    def test_hash_correct_lineage_rejects_mismatched_parent_identity(self):
+        parent = self.registry.store(self.patch('a', [1.5, 2.]))
+        child = self.registry.store(self.patch('b', [3.5]), parent=parent)
+        original = json.loads((self.registry.objects / parent / 'manifest.json').read_bytes())
+        child_manifest = json.loads((self.registry.objects / child / 'manifest.json').read_bytes())
+        for field in ('target_sha256', 'checkpoint_sha256'):
+            with self.subTest(field=field):
+                # Forge entirely hash-correct nodes, rather than triggering the simpler
+                # manifest byte-hash check. Identity must be checked on traversal itself.
+                wrong_parent = {**original, field: 'b' * 64}
+                raw_parent = canonical_json(wrong_parent)
+                parent_id = hashlib.sha256(raw_parent).hexdigest()
+                parent_dir = self.registry.objects / parent_id
+                parent_dir.mkdir()
+                (parent_dir / 'manifest.json').write_bytes(raw_parent)
+                raw_child = canonical_json({**child_manifest, 'parent': parent_id})
+                child_id = hashlib.sha256(raw_child).hexdigest()
+                child_dir = self.registry.objects / child_id
+                child_dir.mkdir()
+                (child_dir / 'manifest.json').write_bytes(raw_child)
+                with self.assertRaisesRegex(ValueError, 'lineage target/checkpoint mismatch'):
+                    self.registry.lineage(child_id)
