@@ -2277,12 +2277,12 @@ object = "phase-3-orchestrator"
 [[nodes]]
 id = "exp-phase3-comparison-v1"
 type = "Experiment"
-label = "Frozen bounded arithmetic editor versus equal-opportunity controls"
-evidence = "planned"
-status = "planned"
+label = "Comparison v1 stopped at preregistered reward-only futility gate"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "Activation follows both successful one-step operational smokes. Preserves e06cdfa grouped data, task, hashes, model revisions, seeds, hyperparameters, geometric LoRA checkpoints, directional Holm family, minimum effects and caps via pinned parameters. Six arms, common CPU constrained-label scoring,300wall/1200CPU/90activeGPU reservation per adaptive arm,2400s whole study. Reward-only futility and frozen held_out guard precede committed selection/final latch. No presumed improvement or deployment-cost claim. Requires actual Claude narrow protocol review and root exact GO; no comparison or endpoint generation executed. Negative/inconclusive scientific exit stops before Phase4 for human direction."
-sources = ["experiments/20261109-phase3-comparison-v1/protocol.toml", "docs/phase3/comparison-parameters.json", "docs/phase3/data-manifest.json", "docs/phase3/training-smokes-manifest.json"]
+detail = "Sole root-authorized attempt at035cdaad013133ce8419b237f4b0046c5d86e8e0 after actual Claude narrow GO. Unchanged reward0/16 semantic groups outside sealed5..12 band;task_uninformative,exit1,scientific_pass false.45.716990202s whole wall,accounting complete,final_consumed false. No adaptive arms/editor calls/GPU worker/held_out/final scoring or selection commit. Protocol attempt consumed; no successor or Phase4 without human direction. Complete means recorded terminated experiment, not scientific gate passed. See report/manifest for costs, runtime, source pins and limits."
+sources = ["experiments/20261109-phase3-comparison-v1/protocol.toml", "experiments/20261109-phase3-comparison-v1/REPORT.md", "docs/phase3/comparison-v1-manifest.json"]
 
 [[edges]]
 subject = "exp-phase3-comparison-v1"
@@ -2298,3 +2298,50 @@ object = "exp-phase3-cpu-lora-smoke-v1"
 subject = "exp-phase3-comparison-v1"
 predicate = "depends_on"
 object = "exp-phase3-rocm-lora-smoke-v1"
+
+[[nodes]]
+id = "run-20261109-phase3-comparison-v1"
+type = "Run"
+label = "Sole bounded comparison attempt terminated at reward futility"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Sole root-authorized attempt at035cdaad013133ce8419b237f4b0046c5d86e8e0 after actual Claude narrow GO. Unchanged reward0/16 semantic groups outside sealed5..12 band;task_uninformative,exit1,scientific_pass false.45.716990202s whole wall,accounting complete,final_consumed false. No adaptive arms/editor calls/GPU worker/held_out/final scoring or selection commit. Protocol attempt consumed; no successor or Phase4 without human direction. Complete means recorded terminated experiment, not scientific gate passed. See report/manifest for costs, runtime, source pins and limits. Local Ryzen AI Max+39532logicalCPU host;CPUtorch2.10.0+cpu,Transformers5.22.2,Python3.11.15;Qwen3.5-0.8B revision2fc06364715b967f1860aea9cf38778875588b17,seed0. All saved source pins independently verified; bulk artifacts remain untracked."
+sources = ["experiments/20261109-phase3-comparison-v1/REPORT.md", "docs/phase3/comparison-v1-manifest.json"]
+
+[[nodes]]
+id = "result-phase3-comparison-v1-20261109"
+type = "Result"
+label = "Reward task uninformative: no WSP quality comparison reached"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Unchanged target0/16 both-variants-correct groups;12/32 examples correct,32/32 predictionsA,zero ties. Reward labels12A/12B/8C; diagnostic does not establish cause. Futility stop before adaptive arms,held_out/final. Preparation120.258930100chargedCPU seconds pluscleanup2.033958344, GPUreservation0; wholecontroller9.584355492CPU seconds overlaps ledgerCPU and is not additive.45.716990202s studywall,accountingcomplete true,final_consumed false. No comparative effect/uncertainty, WSP advantage, plainLoRA comparison or deploymentcost conclusion. Negative scientific gate requires human direction before successor/Phase4."
+sources = ["experiments/20261109-phase3-comparison-v1/REPORT.md", "docs/phase3/comparison-v1-manifest.json"]
+
+[[edges]]
+subject = "run-20261109-phase3-comparison-v1"
+predicate = "part_of"
+object = "exp-phase3-comparison-v1"
+
+[[edges]]
+subject = "result-phase3-comparison-v1-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase3-comparison-v1"
+
+[[edges]]
+subject = "result-phase3-comparison-v1-20261109"
+predicate = "derived_from"
+object = "exp-phase3-comparison-v1"
+
+[[nodes]]
+id = "finding-phase3-comparison-prerun-20261109"
+type = "Finding"
+label = "Actual Claude narrow pre-run GO for frozen single comparison"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Opus5.5 auto review at035cdaad013133ce8419b237f4b0046c5d86e8e0,is_error false,68.854s,GO no blockers. Raw172464bytes SHA256fa716831cf32afa4f3f8f87b87537b2ffedaf19bbc10170f492facdb0900b57a. Rehashed evidence/source pins without model/device/endpoint calls. Recorded implementation_commit/smoke_manifest_sha256 not individually runtime-enforced; per-report hashes and sealed params/data/runtime checks provide actual guard. Keep HEAD unchanged until any bounded fixed selection commit. Operational exclusivity remains assumption not lock."
+sources = ["docs/reviews/2026-11-09-phase3-code.md"]
+
+[[edges]]
+subject = "finding-phase3-comparison-prerun-20261109"
+predicate = "part_of"
+object = "phase-3-orchestrator"

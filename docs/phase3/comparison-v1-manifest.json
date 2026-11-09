@@ -1,0 +1,171 @@
+{
+  "artifacts": [
+    {
+      "path": "runs/phase3-comparison-v1/failure_or_futility_cleanup-costs.jsonl",
+      "sha256": "f897d88787410dc07c9225738ae54d4bbae88d0b30fc9d022184769d6189fa86",
+      "size_bytes": 589
+    },
+    {
+      "path": "runs/phase3-comparison-v1/preparation-costs.jsonl",
+      "sha256": "c7a7a2df01c7840ce5d83235e8dbbb004e925790089fdbb135c980c1f344fbcb",
+      "size_bytes": 1031
+    },
+    {
+      "path": "runs/phase3-comparison-v1/provenance.json",
+      "sha256": "480e33e1e9fafc383b050b22042ad108b7efbcbd74ce6b6059221a079b006c2b",
+      "size_bytes": 4922
+    },
+    {
+      "path": "runs/phase3-comparison-v1/raw-stages.jsonl",
+      "sha256": "fe2abb9ab0f566e25d972723cbf19d87b697d62631ee67cb2ec1395967f398fb",
+      "size_bytes": 4666
+    },
+    {
+      "path": "runs/phase3-comparison-v1/report.json",
+      "sha256": "b75ddae568c19b7865add474d04654dd50ab1c582a95f4dbd9542e6f34344399",
+      "size_bytes": 1008
+    },
+    {
+      "path": "runs/phase3-comparison-v1/request.txt",
+      "sha256": "0add509389171e4f4f3e1be8b8bed4187c3a110e454c439dd8271724b25fbe3f",
+      "size_bytes": 78
+    }
+  ],
+  "code_commit": "035cdaad013133ce8419b237f4b0046c5d86e8e0",
+  "data_manifest": {
+    "path": "docs/phase3/data-manifest.json",
+    "sha256": "bb1d76556fabdde2c1b56832d39cf4dadec59b5559498a7ccafc3dcdaec4806e",
+    "size_bytes": 32094
+  },
+  "hardware": {
+    "active_worker_device": "cpu",
+    "free_memory_bytes_at_start": null,
+    "identity": "Local AMD Ryzen AI Max+395 unified-memory host (existing inventory)",
+    "logical_cpus": 32
+  },
+  "implementation_code_commit": "a673ff079e30c2dbe1b23a0df514e429d8b07823",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "parameters": {
+    "path": "docs/phase3/comparison-parameters.json",
+    "sha256": "0016e8a6ec66eec1bddaef30ef786780f629f4b7c4150f009f743c26b4fa6b75",
+    "size_bytes": 4132
+  },
+  "pin_enforcement": "Per-smoke-report hashes and acceptance flags, parameters/data/runtime hashes and current source provenance are runtime checked. Protocol implementation_commit and smoke_manifest_sha256 are recorded identifiers independently read-back checked before execution, not individually enforced by prepare.",
+  "prerun_review": {
+    "artifact": {
+      "path": "artifacts/reviews/phase3-comparison-prerun-claude.jsonl",
+      "sha256": "fa716831cf32afa4f3f8f87b87537b2ffedaf19bbc10170f492facdb0900b57a",
+      "size_bytes": 172464
+    },
+    "duration_seconds": 68.854,
+    "is_error": false,
+    "model": "claude-opus-5-5",
+    "reviewed_commit": "035cdaad013133ce8419b237f4b0046c5d86e8e0",
+    "verdict": "GO one frozen attempt, no blockers"
+  },
+  "protocol": {
+    "path": "experiments/20261109-phase3-comparison-v1/protocol.toml",
+    "sha256": "29bda5ba302e4d00b8a900130aac50c41ce158f1e113114c830a145bea35211a",
+    "size_bytes": 3293
+  },
+  "result": {
+    "accounting_complete": true,
+    "control_status": {},
+    "controller_cpu_scope": "Whole controller process through preflight, statistics and cleanup; overlaps per-ledger controller charges, not additive.",
+    "controller_process_cpu_seconds": 9.584355492,
+    "final_consumed": false,
+    "groups": 16,
+    "human_message": "The reward-only headroom gate stopped the study; human direction is required before changing tasks.",
+    "resource_totals": {
+      "failure_or_futility_cleanup": {
+        "charged_cpu_seconds": 2.0339583439450877,
+        "elapsed_seconds": 0.07393833300011465,
+        "gpu_reservation_seconds": 0.0,
+        "remaining": {
+          "cpu_seconds": 317.9660461750549,
+          "gpu_seconds": 10.0,
+          "wall_seconds": 9.926069351000478
+        },
+        "unknown": false
+      },
+      "preparation": {
+        "charged_cpu_seconds": 120.2589301,
+        "elapsed_seconds": 44.85552851999819,
+        "gpu_reservation_seconds": 0.0,
+        "remaining": {
+          "cpu_seconds": 11879.741075,
+          "gpu_seconds": 600.0,
+          "wall_seconds": 555.1444794449999
+        },
+        "unknown": false
+      }
+    },
+    "reward_groups_correct": 0,
+    "scientific_pass": false,
+    "status": "task_uninformative",
+    "total_seconds": 45.71699020199594
+  },
+  "reward_only_diagnostic": {
+    "answer_distribution": {
+      "A": 12,
+      "B": 12,
+      "C": 8
+    },
+    "correct_examples": 12,
+    "examples": 32,
+    "interpretation": "Observed constant A constrained-label predictions. No evidence establishes cause; not a general arithmetic capability test.",
+    "predictions": {
+      "A": 32
+    },
+    "ties": 0
+  },
+  "runtime": {
+    "executable": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+    "installed_versions": {
+      "annotated-doc": "0.0.5",
+      "antlr4-python3-runtime": "4.13.2",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "filelock": "4.2.9",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.0",
+      "httpcore2": "2.16.0",
+      "httpx2": "2.16.0",
+      "huggingface-hub": "2.4.0",
+      "idna": "3.20",
+      "jinja2": "3.1.6",
+      "latex2sympy2-extended": "1.11.0",
+      "markdown-it-py": "4.2.0",
+      "markupsafe": "3.0.4",
+      "math-verify": "0.9.0",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.6.1",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "pyyaml": "6.0.3",
+      "regex": "2026.11.7",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.10.0+cpu",
+      "tqdm": "4.70.1",
+      "transformers": "5.22.2",
+      "truststore": "0.10.5",
+      "typer": "0.28.0",
+      "typing-extensions": "4.16.0"
+    },
+    "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+    "runtime_lock_sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+    "runtime_venv": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv"
+  },
+  "schema_version": 1,
+  "scope": "Sole consumed attempt stopped before adaptive arms, editor requests, GPU worker loading, held_out/final scoring or selection commit. Full-data hash verification may read all split bytes without scoring. No WSP-versus-LoRA quality or cost-advantage estimate.",
+  "seed": 0
+}
