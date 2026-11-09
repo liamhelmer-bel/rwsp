@@ -1,0 +1,33 @@
+id = "phase2-sandbox-preflight-20261109"
+status = "planned"
+purpose = "Fixed trusted isolation probe only; no model, benchmark, generated code, or grading."
+backend = "systemd-cgroup-v2-bubblewrap"
+unit_prefix = "rwsp-phase2-sandbox-"
+service_user = "root"
+service_group = "root"
+python_prefix = "/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu"
+site_packages = "/home/openclaw/repos/rwsp-phase1/.venv/lib/python3.11/site-packages"
+wall_seconds = 15
+cpu_seconds = 5
+memory_bytes = 2147483648
+swap_bytes = 0
+pids = 32
+scratch_bytes = 67108864
+output_bytes = 25165824
+attempts = 1
+stop_on_failure = true
+network = "private empty network namespace; no host interfaces"
+mounts = "read-only /usr, system library directories, exact Python prefix and site-packages, fixed probe bundle; private proc/dev/tmp; no host home, repo, secrets, model checkpoint, verifier or evaluation data"
+cleanup = "stop whole transient cgroup; verify unit inactive and cgroup absent or unpopulated before consuming any output"
+acceptance = "probe returns expected namespace/uid/environment/file/write/network assertions; output bounded; cleanup confirmed; unavailable backend fails closed"
+follow_up = "Only after accepted preflight may fixed adversarial fixtures execute inside this same boundary. Generated Python remains disabled until reviewed accepted evidence. No retry under this protocol."
+
+readonly_mount_sources = ["/usr", "/lib", "/lib64", "/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu", "/home/openclaw/repos/rwsp-phase1/.venv/lib/python3.11/site-packages", "controller-created-explicit-bundle"]
+readonly_mount_destinations = ["/usr", "/lib", "/lib64", "/runtime", "/packages", "/job"]
+private_mounts = ["proc:/proc", "minimal-dev:/dev", "tmpfs-64MiB:/tmp", "empty:/home/sandbox"]
+
+candidate_uid = 1001
+candidate_gid = 1004
+candidate_supplementary_groups = []
+privilege_drop_executable = "/usr/bin/setpriv"
+privilege_drop = "Fixed absolute setpriv clears groups and all bounding/inheritable/ambient capabilities and drops numeric uid/gid before bwrap; no candidate Python runs as root."
