@@ -71,7 +71,7 @@ def validate_prefix(record: dict, expected_hashes: dict) -> None:
         raise ValueError('prefix EOS behavior not verified')
 
 
-def launch(protocol: dict, job: dict, path: Path, remaining: float) -> dict:
+def launch(protocol: dict, job: dict, path: Path, remaining: float, *, child_script: Path | None = None) -> dict:
     """Resource preflight and one existing bounded fresh-process generation."""
     snapshot = resource_snapshot(ROOT)
     if (snapshot['memory'] is None or snapshot['memory']['available_bytes'] < protocol['min_available_memory_bytes']
@@ -79,7 +79,7 @@ def launch(protocol: dict, job: dict, path: Path, remaining: float) -> dict:
         return {'status':'resource_failure', 'resources_before':snapshot}
     path.write_text(json.dumps(job))
     before = time.monotonic()
-    record = bounded_worker([sys.executable,'-I',str(Path(__file__).resolve()),
+    record = bounded_worker([sys.executable,'-I',str(child_script or Path(__file__).resolve()),
                              '--child',str(path)], min(120,remaining), protocol['max_output_bytes'])
     record.update(wall_seconds=time.monotonic()-before,resources_before=snapshot)
     return record
@@ -122,14 +122,15 @@ def generate(prepared: tuple, output: Path, started: float):
                     return
 
 
-def run(protocol_path: Path, output: Path) -> dict:
+def run(protocol_path: Path, output: Path, *, prepare_inputs=None, generate_records=None,
+        scope: str | None = None) -> dict:
     started = time.monotonic()
     output.mkdir(parents=True,exist_ok=False)
     records, provenance, failure = [], None, None
     try:
-        prepared = prepare(protocol_path)
+        prepared = (prepare_inputs or prepare)(protocol_path)
         provenance = prepared[1]
-        for record in generate(prepared,output,started):
+        for record in (generate_records or generate)(prepared,output,started):
             records.append(record)
     except Exception as error:
         failure = {'status':'error','error_type':type(error).__name__,'error':str(error)[:2000]}
@@ -139,7 +140,7 @@ def run(protocol_path: Path, output: Path) -> dict:
                'missing_prefixes':8-completed, 'failure':failure,
                'wall_seconds':time.monotonic()-started, 'provenance':provenance,
                'protocol_sha256':digest(protocol_path), 'run_utc':datetime.now(timezone.utc).isoformat(),
-               'scope':'Ungraded partial-thinking engineering prefixes only; no quality or replication claim.'}
+               'scope':scope or 'Ungraded partial-thinking engineering prefixes only; no quality or replication claim.'}
     (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 
