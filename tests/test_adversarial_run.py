@@ -152,6 +152,10 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result['attempted_fixtures'],1);self.assertEqual(result['unattempted_fixtures'],8)
         raw = json.loads((self.output/'raw-results.jsonl').read_text())
         self.assertEqual(base64.b64decode(raw['record']['stderr']['data']),b'late evidence')
+        derived = json.loads((self.output/'results.jsonl').read_text())
+        self.assertEqual(derived['record'],raw['record'])
+        self.assertFalse(derived['accepted']);self.assertFalse(derived['assessed'])
+        self.assertEqual(derived['reason'],'budget_exhausted_after_return')
 
     def test_final_fixture_assessment_over_budget_cannot_complete(self):
         clock = [0]

@@ -153,6 +153,8 @@ def execute(prepared: tuple, output: Path, started: float, raw, results, summary
         append_evidence(raw,envelope)  # Durable unmodified result BEFORE assessment.
         elapsed = time.monotonic()-started
         if elapsed > protocol['total_wall_seconds']:
+            append_evidence(results,{**envelope,'accepted':False,'assessed':False,
+                                     'reason':'budget_exhausted_after_return'})
             summary['failure'] = {'status':'budget_exhausted','fixture':fixture.name,
                                   'elapsed_seconds':elapsed,'stage':'after_return'}
             return

@@ -3,6 +3,7 @@ import copy
 import hashlib
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from rwsp.sandbox import Runtime, boundary_digest, syscall_policy_digest
 from rwsp.sandbox_monitor import SYSCALL_DENYLIST, systemd_policy_command, verify_seccomp
@@ -32,6 +33,10 @@ class AdversarialAssessmentTests(unittest.TestCase):
                       boundary_sha256=boundary_digest(runtime),
                       verified_syscall_policy=verify_seccomp(seccomp,unit))
         self.assertTrue(assess_fixture(memory, record, runtime)[0])
+        for error in (KeyError('missing proof field'), AttributeError('malformed proof')):
+            with self.subTest(error=type(error).__name__), patch('rwsp.sandbox_monitor.verify_seccomp',side_effect=error):
+                self.assertEqual(assess_fixture(memory,record,runtime),
+                                 (False,'trusted per-run syscall proof missing or inconsistent'))
         for field,value in [('controller_errors',[{'operation':'killpg','error':'denied'}]),
                             ('seccomp_monitor_verified',False),
                             ('seccomp_policy_sha256','f'*64),

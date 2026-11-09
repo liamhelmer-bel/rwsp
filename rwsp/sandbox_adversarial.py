@@ -25,7 +25,7 @@ def assess_fixture(fixture, record: dict, runtime) -> tuple[bool, str]:
         return False, 'trusted current-monitor evidence missing or inconsistent'
     try:
         verified = verify_seccomp(evidence.get('seccomp'), unit)
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, KeyError, AttributeError):
         return False, 'trusted per-run syscall proof missing or inconsistent'
     if (record.get('seccomp_required') is not True
             or record.get('seccomp_monitor_verified') is not True
