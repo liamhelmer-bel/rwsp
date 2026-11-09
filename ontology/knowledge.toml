@@ -2164,3 +2164,17 @@ sources = ["experiments/20261109-phase3-rocm-lora-smoke/protocol.toml", "docs/ph
 subject = "exp-phase3-rocm-lora-smoke-v1"
 predicate = "part_of"
 object = "phase-3-orchestrator"
+
+[[nodes]]
+id = "finding-phase3-code-prerun-20261109"
+type = "Finding"
+label = "Actual Claude scoped Phase 3 code reviews before execution"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto scoped reviews of exact e66c1a7, all is_error false: runtime GO smokes with operator GPU exclusivity; controller GO smokes but NO GO comparison until cleanup failure preserves negative evidence; data/statistics GO. Initial broad review timed out600s with zero-byte result, not approval. Revision addresses cleanup/report durability, smoke preflight negatives, common endpoint cleanup, idle-probe deadline reserve, rejection labels, provenance HEAD/signing, missing random controls and incomplete final values. Actual recheck and root exact GO remain required; no Phase3 model inference, endpoint, training or smoke execution. Artifact sizes/hashes and reasoned limitations are in the review record."
+sources = ["docs/reviews/2026-11-09-phase3-code.md"]
+
+[[edges]]
+subject = "finding-phase3-code-prerun-20261109"
+predicate = "part_of"
+object = "phase-3-orchestrator"

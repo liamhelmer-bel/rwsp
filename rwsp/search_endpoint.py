@@ -1,5 +1,6 @@
 """One local editor request per JSON command; no discovery or implicit retry."""
 import sys
+import time
 from urllib.request import ProxyHandler, Request, build_opener
 
 from .doctor import NoRedirect, local_base_url, request_json
@@ -24,11 +25,16 @@ def complete(request: dict) -> dict:
     prompt = request['prompt']
     if not isinstance(prompt, str) or len(prompt) > 4096:
         raise ValueError('editor prompt exceeds cap')
-    result = request_json(url + '/chat/completions', min(30., request['timeout']), {
+    deadline = time.monotonic() + min(30., request['timeout'])
+    generation_timeout = deadline-time.monotonic()-2.1
+    if generation_timeout <= 0:
+        raise ValueError('endpoint deadline cannot reserve idle-probe time')
+    result = request_json(url + '/chat/completions', generation_timeout, {
         'model': request['model'], 'messages': [{'role': 'user', 'content': prompt}],
         'max_tokens': 256, 'temperature': 0, 'stream': False,
         'chat_template_kwargs': {'enable_thinking': False}})
-    if not quiescence(url, request['timeout']):
+    remaining = deadline-time.monotonic()
+    if remaining <= 0 or not quiescence(url, remaining):
         raise ValueError('editor server quiescence unconfirmed')
     choices = result.get('choices')
     if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
@@ -46,7 +52,8 @@ def complete(request: dict) -> dict:
     if choices[0].get('finish_reason') != 'stop':
         recipe = None
     return {'status': 'ok', 'completed': True, 'quiescent': True, 'recipe': recipe,
-            'usage': result.get('usage'), 'finish_reason': choices[0].get('finish_reason')}
+            'usage': result.get('usage'), 'finish_reason': choices[0].get('finish_reason'),
+            'rejection':'malformed or unfinished recipe' if recipe is None else None}
 
 
 def main():

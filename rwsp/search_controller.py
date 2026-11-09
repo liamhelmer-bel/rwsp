@@ -7,13 +7,17 @@ from .search_data import load_split
 from .search_ledger import BudgetExhausted, Caps, Ledger
 from .search_messages import editor_prompt, matched_random, validate_message, validate_recipe
 from .search_protocol import ROOT, init_request, prepare, verify_editor_pin
-from .search_state import Selection, consume_final
+from .search_state import Selection, consume_final, write_report
 from .search_commit import commit_selection
 from .search_stats import ARMS, group_scores, summarize_final
 from .search_worker import Resident, WorkerFailure
 from .targets import canonical_json, strict_json
 
 BASE = {'kind': 'base'}
+
+
+class StudyGateFailure(RuntimeError):
+    """An observed ordinary gate failure, without an infrastructure allegation."""
 
 
 class Study:
@@ -28,7 +32,7 @@ class Study:
         self.reward = load_split(self.directory, 'reward')
         self.cpu = self.gpu = self.endpoint = None
         self.shapes = {item['name']: tuple(item['shape']) for item in init_request(params, 'cpu')['target_spec']['target']['tensors']}
-        self.protocol_latch = None
+        self.control_status = {}
         self.raw = (output/'raw-stages.jsonl').open('xb')
 
     def ledger(self, arm, caps=Caps()):
@@ -69,7 +73,8 @@ class Study:
                           failure_cpu_accounting='whole-host conservative bound including cleanup')
             raise
         ledger.charge(stage, elapsed, cpu, gpu=gpu, endpoint=endpoint,
-                      status=result['status'], usage=result.get('usage'), quiescent=True)
+                      status='rejected' if result.get('rejection') or result.get('rejected') else result['status'],
+                      usage=result.get('usage'), quiescent=True)
         self.raw.write(canonical_json({'stage':stage,'result':result})+b'\n')
         self.raw.flush()
         os.fsync(self.raw.fileno())
@@ -127,6 +132,7 @@ class Study:
                 validate_message(message, self.params['target_sha256'])
                 recipe = validate_recipe(message['payload'], self.shapes)
             except ValueError as error:
+                ledger.charge('editor_recipe_schema_rejected',0,0,status='rejected',reason=str(error)[:120])
                 feedback.append({'attempt':attempt,'rejected':str(error)[:120]})
                 continue
             candidate = self.compiled(ledger, recipe, f'editor-{attempt}')
@@ -142,11 +148,17 @@ class Study:
         ledger = self.ledger('random')
         self.selection.add('random', {**BASE, '_template':0, '_bias':[0,0,0]}, base_count, 0)
         if not recipes:
-            raise ValueError('no valid editor recipe; matched random unavailable')
+            self.control_status['random'] = 'missing_no_valid_editor_recipe'
+            raise StudyGateFailure('no valid editor recipe; matched random unavailable')
+        valid = 0
         for index, recipe in enumerate(recipes):
             candidate = self.compiled(ledger, matched_random(recipe, self.shapes, index), f'random-{index}')
             if candidate is not None:
                 self.add('random', candidate, ledger, real=True)
+                valid += 1
+        self.control_status['random'] = 'available' if valid else 'matched_random_all_rejected'
+        if not valid:
+            raise StudyGateFailure('matched_random_all_rejected; no comparable random candidate')
 
     def adapt_analytic(self, base_count):
         ledger = self.ledger('analytic')
@@ -210,6 +222,7 @@ class Study:
                 confusion[by_id[row['id']]+row['prediction']] += 1
             secondary[arm] = {'examples':len(final_rows),'correct_examples':sum(confusion[label+label] for label in 'ABC'),
                               'confusion':confusion,'ties':result['ties']}
+        self.close_worker(self.endpoint, checks, 'endpoint_client_cleanup')
         self.close_worker(self.cpu, checks, 'cpu_cleanup')
         checks.close()
         accounted = self.remaining_total() > 0 and all(ledger.valid() for ledger in self.ledgers.values())
@@ -217,6 +230,8 @@ class Study:
         report = summarize_final(scores,bins,real_edit=self.selection.candidates['editor']['real_edit'],
                     held_out_passed=flags['editor']['accepted'],accounting_complete=accounted)
         return {**report,'selection_commit':committed,'original_code_commit':provenance['code_commit'],
+                'control_status':self.control_status,
+                'matched_random_overlap_policy':'Random columns may overlap editor columns; count and exact factors are matched.',
                 'secondary':secondary,'resource_totals':{arm:ledger.totals for arm,ledger in self.ledgers.items()},
                 'scope':'Quality under usable common caps from prepared services; no deployment-cost advantage claim.',
                 'human_message':'The comparison passed its registered gate.' if report['scientific_pass'] else
@@ -255,7 +270,6 @@ class Study:
         gpu_prep.close()
         self.adapt_lora(base_count)
         self.close_worker(self.gpu, self.ledgers['lora'], 'gpu_cleanup', gpu=True)
-        self.close_worker(self.endpoint, self.ledgers['lora'], 'endpoint_client_cleanup')
         self.ledgers['lora'].close()
         return self.checks()
 
@@ -274,30 +288,64 @@ class Study:
                           cleanup_cpu_accounting='whole-host conservative upper bound')
 
     def close(self):
-        cleanup = None
-        for worker in reversed(self.workers):
+        """Attempt every cleanup and return evidence errors without masking the report."""
+        errors, cleanup = [], None
+        needs_cleanup = any(not getattr(worker,'closed',False) for worker in self.workers)
+        if needs_cleanup:
+            try:
+                cleanup = self.ledger('failure_or_futility_cleanup', Caps(10, 320, 10))
+            except Exception as error:
+                errors.append({'stage':'cleanup_ledger_creation','error':str(error)})
+        for index, worker in enumerate(reversed(self.workers)):
             if getattr(worker, 'closed', False):
                 continue
-            if cleanup is None:
-                cleanup = self.ledger('failure_or_futility_cleanup', Caps(10, 320, 10))
-            self.close_worker(worker, cleanup, 'worker_cleanup', gpu=worker is self.gpu)
-        for ledger in self.ledgers.values():
-            ledger.close()
-        self.raw.close()
+            try:
+                if cleanup is None:
+                    worker.close()  # Keep cleaning even when recording costs has failed.
+                else:
+                    self.close_worker(worker, cleanup, 'worker_cleanup', gpu=worker is self.gpu)
+            except Exception as error:
+                if cleanup is not None:
+                    cleanup.unknown = True
+                errors.append({'stage':'worker_cleanup','worker_index':index,'error':str(error)})
+        for name, ledger in self.ledgers.items():
+            try:
+                ledger.close()
+            except Exception as error:
+                ledger.unknown = True
+                errors.append({'stage':'ledger_cleanup','ledger':name,'error':str(error)})
+        try:
+            self.raw.close()
+        except Exception as error:
+            errors.append({'stage':'raw_log_cleanup','error':str(error)})
+        return errors
 
 
 def run(protocol_path: Path, output: Path, request: str) -> dict:
-    protocol, params, manifest, started = prepare(protocol_path, output)
-    if protocol['kind'] != 'phase3_comparison':
-        raise ValueError('search requires an activated comparison protocol, not a smoke')
-    (output/'request.txt').write_text(request+'\n')
-    study = Study(protocol, params, manifest, output, started)
+    study = None
     try:
+        protocol, params, manifest, started = prepare(protocol_path, output)
+        if protocol['kind'] != 'phase3_comparison':
+            raise ValueError('search requires an activated comparison protocol, not a smoke')
+        (output/'request.txt').write_text(request+'\n')
+        study = Study(protocol, params, manifest, output, started)
         report = study.run_adaptation()
     except Exception as error:
-        report = {'status':'inconclusive','scientific_pass':False,'error_type':type(error).__name__,
-                  'error':str(error),'human_message':'The study stopped at its first failure. Record this result before changing the protocol.'}
-    finally:
-        study.close()
-    (output/'report.json').write_bytes(canonical_json(report))
-    return report
+        gate_failure = isinstance(error,StudyGateFailure)
+        report = {'status':'gate_failed' if gate_failure else 'inconclusive','scientific_pass':False,
+                  'error_type':type(error).__name__,'error':str(error),
+                  'human_message':'The registered gate failed; human direction is required before Phase 4.' if gate_failure else
+                  'The study stopped at its first failure. Record this result before changing the protocol.'}
+    if study is not None:
+        cleanup_errors = study.close()
+        report['control_status'] = study.control_status
+        report['resource_totals'] = {name:ledger.totals for name,ledger in study.ledgers.items()}
+        if cleanup_errors:
+            report.update(status='inconclusive',scientific_pass=False,accounting_complete=False,
+                          cleanup_errors=cleanup_errors,
+                          human_message='Cleanup failed; accounting is unknown. Record the negative evidence before any successor.')
+    else:
+        report.update(stage='preflight_or_initialization',accounting_complete=False,
+                      attempt_latch_status='unknown; inspect protocol latch before any successor')
+    report['final_consumed'] = (output/'FINAL-CONSUMED.json').exists()
+    return write_report(output,report)

@@ -18,14 +18,14 @@ def main(argv=None):
         if args.command == 'search':
             if not args.request.strip() or len(args.request)>4096:
                 raise ValueError('Describe your request in 1–4096 characters.')
-            print('Your request is recorded. Running the registered arithmetic-comparison task within its frozen budget.',flush=True)
+            print('Your request is recorded. This command supports only the registered arithmetic-comparison task; other goals are unsupported. Running within its frozen budget.',flush=True)
             from .search_controller import run
             report = run(args.protocol,args.output,args.request)
         else:
             print('Starting one registered operational training check. No final scoring is permitted.',flush=True)
             from .search_smoke import run_smoke
             report = run_smoke(args.protocol,args.output)
-    except (OSError,ValueError,RuntimeError) as error:
+    except (OSError,ValueError,RuntimeError,KeyError,TypeError) as error:
         print(f'The registered operation stopped: {error}',file=sys.stderr)
         return 1
     print(report.get('human_message',f"Operational check {report.get('status','complete')}."),flush=True)

@@ -55,3 +55,18 @@ def consume_final(output: Path, selection_path: Path, split_manifest_sha256: str
                                     'selection': strict_json(selection_path.read_bytes())}))
         stream.flush()
         os.fsync(stream.fileno())
+
+
+def write_report(output: Path, report: dict) -> dict:
+    """Persist one report, including failures before preparation creates output."""
+    output.mkdir(parents=True, exist_ok=True)
+    with (output/'report.json').open('xb') as stream:
+        stream.write(canonical_json(report))
+        stream.flush()
+        os.fsync(stream.fileno())
+    directory = os.open(output, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+    return report

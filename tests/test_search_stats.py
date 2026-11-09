@@ -118,3 +118,15 @@ class SearchStatsBoundaryTests(unittest.TestCase):
                 self.assertIsNone(report["comparisons"])
         report = summarize_final(None, self.bins, real_edit=True, held_out_passed=True)
         self.assertFalse(report["complete"])
+
+
+class MissingScoresTests(unittest.TestCase):
+    def test_missing_boolean_scores_return_no_partial_aggregates(self):
+        bins = {f'g{i}':BINS[i//16] for i in range(64)}
+        for missing in (None,1,'false'):
+            scores = {arm:{key:True for key in bins} for arm in ARMS}
+            scores['lora']['g0'] = missing
+            report = summarize_final(scores,bins,real_edit=True,held_out_passed=True,accounting_complete=True)
+            self.assertFalse(report['complete'])
+            self.assertIsNone(report['accuracy'])
+            self.assertIsNone(report['comparisons'])

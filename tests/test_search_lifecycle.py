@@ -48,7 +48,8 @@ class LifecycleTests(unittest.TestCase):
         study.params = {'host_logical_cpus':32,'data_manifest_sha256':'a'*64}
         study.ledgers = {}
         study.manifest = {'groups':{'final':{f'g{i}':{'bin':str(i%4)} for i in range(64)}}}
-        study.cpu = None
+        study.cpu = study.endpoint = None
+        study.control_status = {}
         for arm in ARMS:
             study.selection.add(arm,{'kind':'base','_template':0,'_bias':[0,0,0]},8,0)
         (output/'provenance.json').write_bytes(canonical_json({'code_commit':'original','source_sha256':{}}))
@@ -108,7 +109,7 @@ class LifecycleTests(unittest.TestCase):
             git('commit','-qm','Initial')
             pins = {'code.py':hashlib.sha256((root/'code.py').read_bytes()).hexdigest()}
             with patch.object(search_commit,'ROOT',root):
-                result = search_commit.commit_selection({'selected':True},pins)
+                result = search_commit.commit_selection({'selected':True,'original_code_commit':git('rev-parse','HEAD').decode().strip()},pins)
             self.assertEqual(result,git('rev-parse','HEAD').decode().strip())
             self.assertEqual(git('diff-tree','--no-commit-id','--name-only','-r','HEAD').decode().strip(),'docs/phase3/selection-v1.json')
             self.assertEqual((root/'code.py').read_text(),'original\n')
@@ -120,7 +121,7 @@ class LifecycleTests(unittest.TestCase):
             (root/'other').write_text('change')
             subprocess.run(['git','add','other'],cwd=root,check=True)
             with patch.object(search_commit,'ROOT',root), self.assertRaisesRegex(ValueError,'unrelated staged'):
-                search_commit.commit_selection({}, {})
+                search_commit.commit_selection({'original_code_commit':'unused'}, {})
 
 class SmokeLifecycleTests(unittest.TestCase):
     def test_cleanup_is_inside_total_deadline(self):
@@ -167,3 +168,88 @@ class SmokeLifecycleTests(unittest.TestCase):
                 report = search_smoke.run_smoke(Path('protocol'),Path(temporary))
             self.assertEqual(report['status'],'error')
             self.assertGreaterEqual(report['costs']['charged_cpu_seconds'],64)
+
+
+class ReviewRegressionTests(unittest.TestCase):
+    def test_close_failure_still_cleans_rest_and_persists_consumed_report(self):
+        from rwsp import search_controller
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            output.joinpath('FINAL-CONSUMED.json').write_text('{}')
+            calls = []
+            class Worker:
+                closed = False
+                def __init__(self,name,fail=False):
+                    self.name,self.fail = name,fail
+                def close(self):
+                    calls.append(self.name)
+                    if self.fail:
+                        raise RuntimeError('injected close failure')
+                    self.closed = True
+            study = Study.__new__(Study)
+            study.output = output
+            study.params = {'host_logical_cpus':32}
+            study.workers = [Worker('remaining'), Worker('first',True)]
+            study.gpu = None
+            study.control_status = {}
+            study.ledgers = {}
+            study.raw = (output/'raw').open('xb')
+            study.run_adaptation = lambda: {'scientific_pass':True}
+            with patch.object(search_controller,'prepare',return_value=({'kind':'phase3_comparison'},{},{},0)), patch.object(search_controller,'Study',return_value=study):
+                report = search_controller.run(Path('frozen'),output,'goal')
+            self.assertEqual(calls,['first','remaining'])
+            self.assertTrue(study.raw.closed)
+            self.assertTrue(all(ledger.stream.closed for ledger in study.ledgers.values()))
+            self.assertFalse(report['scientific_pass'])
+            self.assertTrue(report['final_consumed'])
+            self.assertFalse(report['accounting_complete'])
+            self.assertEqual(len(report['cleanup_errors']),1)
+            self.assertTrue((output/'report.json').is_file())
+            self.assertTrue(report['resource_totals']['failure_or_futility_cleanup']['unknown'])
+
+    def test_smoke_preflight_failure_after_latch_is_durable(self):
+        from rwsp import search_smoke
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)/'new-output'
+            latch = Path(temporary)/'attempt-latch'
+            def prepare(*args):
+                latch.write_text('consumed')
+                raise ValueError('injected preflight failure after latch')
+            with patch.object(search_smoke,'prepare',side_effect=prepare):
+                report = search_smoke.run_smoke(Path('protocol'),output)
+            self.assertTrue(latch.is_file())
+            self.assertEqual(report['stage'],'preflight')
+            self.assertFalse(report['accounting_complete'])
+            self.assertTrue((output/'report.json').is_file())
+
+    def test_all_rejected_random_is_explicit_gate_failure(self):
+        from rwsp.search_controller import StudyGateFailure
+        with tempfile.TemporaryDirectory() as temporary:
+            study = Study.__new__(Study)
+            study.output = Path(temporary)
+            study.params = {'host_logical_cpus':32}
+            study.ledgers,study.control_status = {},{}
+            study.selection = Selection(study.output)
+            study.shapes = {'w':(2,4)}
+            study.compiled = lambda *args: None
+            recipe = {'scale_columns':[{'tensor':'w','columns':[0],'factors':[.9]}]}
+            with self.assertRaisesRegex(StudyGateFailure,'matched_random_all_rejected'):
+                study.adapt_random([recipe],8)
+            self.assertEqual(study.control_status['random'],'matched_random_all_rejected')
+            self.assertFalse((study.output/'FINAL-CONSUMED.json').exists())
+            study.ledgers['random'].close()
+
+    def test_changed_HEAD_blocks_manifest_before_creation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            with patch.object(search_commit,'ROOT',Path(temporary)), patch.object(search_commit,'_git',side_effect=[b'',b'new-head\n']):
+                with self.assertRaisesRegex(ValueError,'HEAD changed'):
+                    search_commit.commit_selection({'original_code_commit':'original-head'}, {})
+            self.assertFalse((Path(temporary)/search_commit.SELECTION_PATH).exists())
+
+    def test_endpoint_reserves_idle_probe_before_network(self):
+        from rwsp.search_endpoint import complete
+        request = {'base_url':'http://127.0.0.1:8000/v1','model':'local','prompt':'reward','timeout':1}
+        with patch('rwsp.search_endpoint.request_json') as http:
+            with self.assertRaisesRegex(ValueError,'reserve idle-probe'):
+                complete(request)
+        http.assert_not_called()

@@ -109,7 +109,7 @@ class EndpointTests(unittest.TestCase):
     def test_thinking_boolean_and_malformed_completed_reply(self):
         from rwsp.search_endpoint import complete
         result={'choices':[{'message':{'content':'broken'},'finish_reason':'stop'}]}
-        request={'base_url':'http://127.0.0.1:8000/v1','model':'local','prompt':'reward','timeout':1}
+        request={'base_url':'http://127.0.0.1:8000/v1','model':'local','prompt':'reward','timeout':5}
         with patch('rwsp.search_endpoint.request_json',return_value=result) as call, patch('rwsp.search_endpoint.quiescence',return_value=True):
             response=complete(request)
         self.assertIsNone(response['recipe'])
@@ -120,7 +120,7 @@ class EndpointTests(unittest.TestCase):
     def test_unconfirmed_idle_or_unexpected_reasoning_stops(self):
         from rwsp.search_endpoint import complete
         result={'choices':[{'message':{'content':'{}','reasoning_content':'unexpected'},'finish_reason':'stop'}]}
-        request={'base_url':'http://127.0.0.1:8000/v1','model':'local','prompt':'reward','timeout':1}
+        request={'base_url':'http://127.0.0.1:8000/v1','model':'local','prompt':'reward','timeout':5}
         with patch('rwsp.search_endpoint.request_json',return_value=result), patch('rwsp.search_endpoint.quiescence',return_value=True):
             with self.assertRaises(ValueError):
                 complete(request)

@@ -67,7 +67,7 @@ def _complete(scores: dict, group_bins: dict) -> bool:
         if not isinstance(values, dict) or set(values) != set(group_bins):
             return False
         if any(type(value) is not bool for value in values.values()):
-            raise ValueError("group scores must be observed booleans, never missing or numeric")
+            return False
     return True
 
 

@@ -5,13 +5,26 @@ import time
 from .search_ledger import Caps, Ledger
 from .search_protocol import ROOT, init_request, prepare
 from .search_worker import Resident
-from .targets import canonical_json
+from .search_state import write_report
 
 
 def run_smoke(protocol_path: Path, output: Path) -> dict:
     process_started = time.process_time()
     initial_started = time.monotonic()
-    protocol, params, _, started = prepare(protocol_path, output)
+    prepared = False
+    try:
+        protocol, params, _, started = prepare(protocol_path, output)
+        prepared = True
+        return _prepared_smoke(protocol, params, started, output, initial_started, process_started)
+    except Exception as error:
+        return write_report(output, {'status':'error','stage':'initialization_or_reporting' if prepared else 'preflight','error_type':type(error).__name__,
+            'error':str(error),'total_seconds':time.monotonic()-initial_started,
+            'preflight_process_cpu_seconds':time.process_time()-process_started,
+            'accounting_complete':False,'attempt_latch_status':'unknown; inspect protocol latch before any successor',
+            'final_consumed':False})
+
+
+def _prepared_smoke(protocol, params, started, output, initial_started, process_started):
     if protocol['kind'] != 'phase3_lora_smoke' or protocol['steps'] != 1 or protocol['reward_groups'] != 2:
         raise ValueError('not an approved one-step operational smoke')
     device = protocol['device']
@@ -76,5 +89,4 @@ def run_smoke(protocol_path: Path, output: Path) -> dict:
         report.update(status='error',error='full smoke resource cap/accounting failed')
     report['total_seconds'] = time.monotonic()-initial_started
     report['costs'] = ledger.totals
-    (output/'report.json').write_bytes(canonical_json(report))
-    return report
+    return write_report(output,report)
