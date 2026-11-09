@@ -1,12 +1,15 @@
 """Synthetic-only diagnostic checks; no model, endpoint or dataset loading."""
 import tempfile
+import json
+import sys
+import tomllib
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from rwsp import reward_diagnostic as controller
-from rwsp.reward_diagnostic_worker import MAPS, ANCHORS, compare_reference, rendered_inputs
+from rwsp.reward_diagnostic_worker import MAPS, ANCHORS, compare_reference, rendered_inputs, eos_ids
 from rwsp.search_worker import WorkerFailure
 
 
@@ -38,6 +41,69 @@ class DiagnosticTests(unittest.TestCase):
         self.assertFalse(runtime.tokenizer.kwargs['add_special_tokens'])
         with self.assertRaises(ValueError):
             rendered_inputs(runtime, 'x', 'unknown')
+
+    def test_eos_fallback_and_validation(self):
+        model = SimpleNamespace(generation_config=SimpleNamespace(eos_token_id=None),
+                                config=SimpleNamespace(text_config=SimpleNamespace(eos_token_id=248044)))
+        self.assertEqual(eos_ids(model), {248044})
+        model.generation_config.eos_token_id = [248044, 248046]
+        self.assertEqual(eos_ids(model), {248044, 248046})
+        for value in [[], [None], True, -1]:
+            model.generation_config.eos_token_id = value
+            with self.assertRaises(ValueError): eos_ids(model)
+
+    def static_fixture(self, root):
+        """Tiny local files exercise real preflight without model imports or calls."""
+        original = controller.ROOT / controller.PROTOCOL
+        text = original.read_text()
+        protocol = tomllib.loads(text)
+        def write(relative, value):
+            path = root/relative; path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(value if isinstance(value, bytes) else json.dumps(value).encode())
+            return path
+        write('environments/phase3-cpu/uv.lock', b'lock')
+        target = write('artifacts/phase1/target/config.json', b'{}')
+        inputs = write('docs/phase1/inputs.json', {'files':[{'path':'artifacts/phase1/target/config.json',
+            'sha256':controller.digest(target),'size_bytes':2}]})
+        rows = [{'id':i,'input':'10 + 10 versus 10 + 10','answer':a} for i,a in zip(ANCHORS,'ABC')]
+        rows += [{'id':f'zz-{i:02}','input':'10 + 10 versus 10 + 10','answer':'A'} for i in range(29)]
+        reward = write('artifacts/phase3/arithmetic-v1/reward.jsonl',
+                       b'\n'.join(json.dumps(row).encode() for row in rows))
+        groups = {str(i):{'ids':[r['id'] for r in rows[i*2:i*2+2]]} for i in range(16)}
+        manifest = write('docs/phase3/data-manifest.json', {'groups':{'reward':groups}})
+        records = [{'id':r['id'],'logits':[1,0,0],'prediction':'A'} for r in rows]
+        old = write('runs/phase3-comparison-v1/raw-stages.jsonl',
+                    {'stage':'reward_probe','result':{'status':'ok','records':records}})
+        provenance = write('runs/phase3-comparison-v1/provenance.json',
+                           {'source_sha256':{'rwsp/search_target.py':'s','rwsp/search_worker.py':'w'}})
+        write('docs/phase2/published-snapshot-spec.json', {'target':{'tensors':[],'checkpoint_sha256':'x'}})
+        replacements = {'local_assets_root':str(root), 'runtime_python':sys.executable,
+            'runtime_lock_sha256':controller.digest(root/'environments/phase3-cpu/uv.lock'),
+            'target_inputs_manifest_sha256':controller.digest(inputs), 'data_manifest_sha256':controller.digest(manifest),
+            'reward_sha256':controller.digest(reward), 'previous_raw_sha256':controller.digest(old),
+            'previous_provenance_sha256':controller.digest(provenance)}
+        for key,value in replacements.items():
+            text = text.replace(f'{key} = {json.dumps(protocol[key])}', f'{key} = {json.dumps(value)}')
+        return write(controller.PROTOCOL, text.encode()), reward
+
+    def test_preflight_opens_reward_only_and_hash_mismatch_prevents_worker(self):
+        pins = {'rwsp/search_target.py':'s','rwsp/search_worker.py':'w'}
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary); protocol,reward=self.static_fixture(root)
+            opened=[]; actual=controller.read_regular
+            def observe(path, limit):
+                opened.append(Path(path)); return actual(path,limit)
+            with patch.object(controller,'ROOT',root), patch.object(controller,'frozen_sources',return_value=pins), \
+                    patch.object(controller,'read_regular',side_effect=observe):
+                controller.preflight(protocol)
+                self.assertFalse(any(p.name in ('held_out.jsonl','final.jsonl') for p in opened))
+                self.assertTrue(reward.exists())
+                reward.write_text('changed')
+                with patch.object(controller,'Resident') as worker:
+                    result=controller.run(protocol,root/'bad-run',resident_factory=worker)
+                    self.assertEqual(result['status'],'failed')
+                    self.assertIn('reward changed',result['error'])
+                    worker.assert_not_called()
 
     def test_source_change_refused(self):
         with tempfile.TemporaryDirectory() as temporary:

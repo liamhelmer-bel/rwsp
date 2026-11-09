@@ -1,5 +1,4 @@
 """Trusted local diagnostic worker; fixed conditions, no training or tools."""
-import argparse
 import hashlib
 import json
 import sys
@@ -108,12 +107,22 @@ def score_condition(runtime, rows, condition, previous):
     return {'status': 'ok', 'passed': True, 'records': records}
 
 
+def eos_ids(model):
+    """Generation config can omit EOS for this multimodal checkpoint."""
+    value = model.generation_config.eos_token_id
+    if value is None:
+        value = model.config.text_config.eos_token_id
+    values = value if isinstance(value, (list, tuple)) else [value]
+    if not values or any(type(token) is not int or token < 0 for token in values):
+        raise ValueError('missing or invalid EOS token IDs')
+    return set(values)
+
+
 def generate_anchor(runtime, row, condition):
     import torch
     _, encoded = rendered_inputs(runtime, row['input'], condition)
     ids = encoded['input_ids']; generated = []
-    eos = runtime.model.generation_config.eos_token_id
-    eos = set(eos if isinstance(eos, list) else [eos])
+    eos = eos_ids(runtime.model)
     with torch.inference_mode():
         for _ in range(8):
             logits = runtime.model(input_ids=ids, attention_mask=torch.ones_like(ids), use_cache=False,
@@ -130,7 +139,6 @@ def generate_anchor(runtime, row, condition):
 
 
 def main():
-    argparse.ArgumentParser().add_argument('--worker', action='store_true')
     runtime = None
     for line in sys.stdin.buffer:
         try:

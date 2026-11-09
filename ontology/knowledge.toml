@@ -2407,3 +2407,17 @@ sources = ["docs/reviews/2026-11-09-reward-diagnostic.md"]
 subject = "finding-reward-diagnostic-design-review-20261109"
 predicate = "part_of"
 object = "exp-reward-label-diagnostic-v1"
+
+[[nodes]]
+id = "finding-reward-diagnostic-code-review-20261109"
+type = "Finding"
+label = "Actual Claude GO for diagnostic code with optional suggestions incorporated"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed81ebb21, is_error false, GO exactly one frozen run/no blockers;226tests13.806seconds, ontology146/196. Raw296109bytes SHA2567d5242200cca98b6b4503d3b066f24153908af35a7eb2b5461834c901163e120; wrapper130.024seconds. EOS fallback and validation, missing synthetic access/hash tests, no protocol mutation and unused argparse removal incorporated. Source recheck required before model execution; no model calls yet."
+sources = ["docs/reviews/2026-11-09-reward-diagnostic.md"]
+
+[[edges]]
+subject = "finding-reward-diagnostic-code-review-20261109"
+predicate = "part_of"
+object = "exp-reward-label-diagnostic-v1"
