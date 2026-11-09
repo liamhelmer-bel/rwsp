@@ -1,7 +1,7 @@
 # Phase 3: bounded local weight editing versus controls
 
-Status: revised design after actual Claude conditional GO at `3e20567`; no Phase 3 model execution,
-training, data selection or experiment has taken place. Beads `rwsp-8mu.4` and
+Status: actual Claude design re-review GO at `4cfaa52`; deterministic independent data and parameters
+are committed at `e06cdfa`. No Phase 3 model inference, training, selection or experiment has run. Beads `rwsp-8mu.4` and
 its children hold task state. This document specifies interfaces and proposed
 experiments; only subsequently frozen, committed protocols authorize execution.
 
@@ -81,13 +81,20 @@ no partial aggregate or rerun, and successors exclude every group key in that
 split. Only 77 eligible equal-sum keys exist in the current operand range, so repeated
 experiments can exhaust that stratum; a new range is a new protocol. Its files and
 answers never enter editor requests, training batches, patch bundles or feedback.
+Trusted preflight may hash/validate all frozen data identities before the futility
+check; futility forbids held_out/final model scoring or selection, not checksum reads.
+The final latch precedes any final model scoring and follows a literal manifest-only
+Git commit. That bounded callback commits only `docs/phase3/selection-v1.json`,
+rejects unrelated staged changes, disables hooks for this fixed operation, verifies
+the committed blob and revalidates executable/protocol source hashes. The original
+code commit remains in provenance even though the manifest commit changes HEAD.
 Do not print final content during implementation or tests. Trusted generated-data
 construction may write it, but search and training APIs receive reward paths only.
 
 ## Human and machine interfaces
 
 The human boundary accepts a free-text goal with a frozen protocol reference, for
-example `rwsp search --request "Improve short arithmetic comparisons within this
+example `python -m rwsp.search search --request "Improve short arithmetic comparisons within this
 budget" --protocol <path> --output <new-directory>`. It describes the registered
 task, requested action, current stage, remaining budget, candidate rejections and
 results in ordinary language. It must say when a request is unsupported rather
@@ -113,7 +120,7 @@ casts to BF16 and calls existing `targets.validate_patch` and registry APIs. Dri
 changed bits and payload limits are checked after cast. The editor cannot name a
 path, execute Python, choose imports, access model globals or rewrite verifier code.
 A no-op is a rejected candidate; the unchanged checkpoint is always an explicitly
-available selection fallback. Compiler/validation rejections are charged search
+available reward-selection candidate; held_out rejection has a reporting fallback only. Compiler/validation rejections are charged search
 outcomes, not successful evaluations or fabricated zero scores. Infrastructure or
 protocol failures stop the run and preserve missing observations as missing.
 
@@ -137,7 +144,9 @@ The analytic formula, random generator, LoRA learning rate, steps/checkpoint sch
 seed, batch order, allowed recipe vocabulary and templates are committed in the
 comparison protocol before any arm runs. Proposed LoRA defaults are rank=4, alpha=4,
 AdamW lr=0.001, weight_decay=0, seed=0, batch=2, with reward-scored checkpoints
-after steps 1/2/4/8 when admitted by budget. Smokes establish operational ability,
+after steps 1/2/4/8/16/32/64/128/256/512 when admitted by budget, stopping at
+the sealed substantial cap of 32 epochs. This schedule and every hyperparameter
+were committed before either training smoke; smoke losses cannot tune them. Smokes establish operational ability,
 not hyperparameter search. If no editor recipe validates, no matched-random result
 is invented: record the missing match and fail the scientific exit. Analytic telemetry uses reward activations
 only; no ground-truth weight repair is supplied to the editor. Plain LoRA is an
@@ -153,7 +162,9 @@ seconds and 90 seconds of reservation of the same physical integrated GPU.
 Both the editor and plain LoRA have actually usable GPU implementations: the
 editor uses its existing endpoint; LoRA trains in a separate pinned ROCm runtime.
 GPU phases are serial: no endpoint generation while target LoRA trains, and no
-LoRA training while endpoint work remains. GPU reservation spans the full live
+LoRA training while endpoint work remains. Idle model residency is stated separately
+and treated symmetrically: both services may retain weights while synchronized/idle,
+including common-CPU probes. GPU reservation spans the full live
 GPU-work interval, including synchronization, pending work and cleanup, not merely
 client wait or a forward-call timer. Unknown quiescence blocks the next GPU phase. Reward, held_out and final scoring all
 use one common trusted CPU BF16 implementation, not GPU/CPU output comparisons.
@@ -167,9 +178,11 @@ remedy; do not freeze a comparison that knowingly denies LoRA its GPU opportunit
 Quality claims are scoped to these fixed implementations under usable common
 resource caps; they are not claims of equal realized FLOPs or optimal LoRA tuning.
 
-Declare a prepared-service scope: before adaptive clocks begin, both editor and
-LoRA target are resident and ready, with deterministic no-update reward-only warmup
-specified in the protocol. Record LoRA loading/transfer/warmup in a separate bounded
+Declare a prepared-service scope: before each adaptive arm clock begins its model
+is resident and ready, with deterministic no-update reward-only warmup specified
+in the protocol. LoRA preparation occurs immediately before its adaptive arm, after
+editor adaptation, with a charged idle-service guard before GPU loading. This
+ordering reduces simultaneous residency without changing the preparation opportunity. Record LoRA loading/transfer/warmup in a separate bounded
 preparation ledger, alongside known editor configuration and historical startup
 cost as unknown. The existing warm editor must not face a cold LoRA inside its
 90-second allocation. Shared residency/preparation is not free in a deployment
@@ -189,11 +202,12 @@ CPU-second ceiling permits at most 37.5 endpoint seconds before other costs; thr
 30-second calls are maxima, not an entitlement. Admit fewer or shorter calls when
 necessary, and do not launch work that cannot fit. This conservative accounting cannot undercharge
 WSP server CPU. `bounded_worker` alone enforces only wall/output limits; add actual
-CPU enforcement and heartbeat in Phase 3 rather than claiming those exist today.
+CPU enforcement and heartbeat in the Phase 3 resident supervisor. Workers may use
+native threads but spawning subprocesses is rejected; no aggregate child-CPU claim is made.
 Unused resources cannot be transferred between arms. No cost-advantage claim is
 allowed from unknown energy, USD, utilization or startup figures.
 
-A cost ledger records start/end monotonic time, process-tree CPU, endpoint elapsed
+A cost ledger records monotonic elapsed intervals, worker-process CPU including native threads, endpoint elapsed
 and reservation, input/output token counts when reported, output bytes, encoding,
 decoding, transfers, target loading, telemetry, every probe, training/backward,
 selection and final evaluation. Failed/rejected calls and cleanup are charged.

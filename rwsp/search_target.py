@@ -7,8 +7,10 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
 import math
+import os
 from pathlib import Path
 import resource
 import sys
@@ -25,6 +27,39 @@ TEMPLATES = (
 )
 ADAPTER_COMPUTATION = 'BF16 base linear; FP32 linear(linear(x.float(), A), B) * alpha/rank; delta cast BF16 before BF16 addition'
 MAX_ADAPTER_BYTES = 2 * 1024 * 1024
+
+
+def runtime_identity(job):
+    """Verify the resident runtime without spawning forbidden subprocesses."""
+    from importlib.metadata import distributions
+    import re
+    import tomllib
+    from rwsp.provenance import digest
+    lock = Path(job['runtime_lock'])
+    if digest(lock) != job['runtime_lock_sha256'] or Path(sys.prefix).resolve() != Path(job['runtime_venv']).resolve():
+        raise ValueError('worker runtime lock/prefix changed')
+    normalize = lambda name: re.sub(r'[-_.]+', '-', name).lower()
+    locked = tomllib.loads(lock.read_text())['package']
+    installed = {normalize(dist.metadata['Name']):dist.version for dist in distributions()}
+    for name, version in installed.items():
+        allowed = {item['version'] for item in locked if normalize(item['name']) == name}
+        if version not in allowed and not (not allowed and name in {'pip','setuptools','wheel'}):
+            raise ValueError('worker installed distribution differs from lock')
+    if not {'torch','transformers','tokenizers','safetensors','numpy','jinja2','huggingface-hub'} <= installed.keys():
+        raise ValueError('worker required runtime distribution missing')
+    return {'installed_versions':installed,'python':sys.version,'executable':sys.executable,
+            'runtime_lock_sha256':job['runtime_lock_sha256'],'runtime_venv':str(sys.prefix)}
+
+
+def force_reference_kernels():
+    """Unwrap hub-dispatch decorators; use the pinned torch source on both devices."""
+    from transformers.models.qwen3_5 import modeling_qwen3_5 as implementation
+    names = ('causal_conv1d_fn', 'causal_conv1d_update', 'torch_chunk_gated_delta_rule', 'torch_recurrent_gated_delta_rule')
+    for name in names:
+        reference = inspect.unwrap(getattr(implementation, name))
+        if reference.__module__ != implementation.__name__ or reference.__name__ != name:
+            raise ValueError('reference kernel identity mismatch')
+        setattr(implementation, name, reference)
 
 
 def checksum_parameters(model) -> str:
@@ -165,8 +200,11 @@ class TargetRuntime:
     """One prepared resident target; restore exact base before every candidate."""
 
     def __init__(self, job: dict):
+        os.environ['USE_HUB_KERNELS'] = 'NO'
+        self.runtime_pin = runtime_identity(job)
         import torch
         from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
+        force_reference_kernels()
         if job['device'] not in ('cpu', 'cuda'):
             raise ValueError('device must be cpu or cuda (ROCm uses cuda API)')
         if not 1 <= job['cpu_threads'] <= 32:
@@ -248,7 +286,13 @@ class TargetRuntime:
         if self.device != 'cpu':
             raise ValueError('recipe compilation requires CPU backend')
         self.restore()
-        patch = compile_recipe(job['recipe'], self.target_spec, self.original)
+        try:
+            patch = compile_recipe(job['recipe'], self.target_spec, self.original)
+        except ValueError as error:
+            if str(error) in ('no-op replacement refused', 'replacement exceeds relative Frobenius policy',
+                              'nonfinite replacement'):
+                return {'status':'ok','rejected':str(error),'candidate':None,'real_edit':False}
+            raise
         registry = Registry(Path(job['output_dir']) / 'registry')
         object_id = registry.store(patch)
         directory = registry.objects / object_id
@@ -430,7 +474,9 @@ def main(argv=None):
                     raise ValueError('invalid remaining CPU budget')
                 current = resource.getrusage(resource.RUSAGE_SELF)
                 soft, hard = resource.getrlimit(resource.RLIMIT_CPU)
-                limit = math.ceil(current.ru_utime + current.ru_stime + remaining)
+                limit = math.ceil(current.ru_utime + current.ru_stime + remaining - 1.)
+                if soft != resource.RLIM_INFINITY:
+                    limit = min(limit, soft)
                 if hard != resource.RLIM_INFINITY:
                     limit = min(limit, hard)
                 resource.setrlimit(resource.RLIMIT_CPU, (limit, hard))
@@ -443,7 +489,9 @@ def main(argv=None):
                 if runtime is not None:
                     raise ValueError('already prepared')
                 runtime = TargetRuntime(job)
-                result = {'status': 'ready', 'base_hashes': runtime.base_hashes, 'base_checksum': runtime.base_checksum, 'process_cpu_seconds': time.process_time()}
+                result = {'status': 'ready', 'base_hashes': runtime.base_hashes, 'base_checksum': runtime.base_checksum,
+                          'runtime':runtime.runtime_pin,'reference_dispatch':'unwrapped pinned torch conv/chunk/recurrent; hub kernels disabled',
+                          'process_cpu_seconds': time.process_time()}
             else:
                 if runtime is None:
                     raise ValueError('target not prepared')
