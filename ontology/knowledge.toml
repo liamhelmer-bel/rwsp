@@ -2473,10 +2473,10 @@ object = "result-reward-label-diagnostic-v1-20261109"
 id = "exp-task-readiness-v1"
 type = "Experiment"
 label = "Finite local label-copy and numeric/few-shot task readiness"
-evidence = "planned"
-status = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "Exactly 12 balanced copy controls plus 32 literal numeric comparisons and 32 original comparisons with three fixed worked demonstrations. Existing reward only, 28 unique numeric prompts preserve original 16 groups. One CPU attempt, 300 wall/1200 CPU seconds; no training, network input, target tool calls or held-out/final reads. Persistent constants stop this family; nonconstant 5..12/16 plus balanced copy readiness only supports a separately reviewed comparison proposal. No adaptive prompt selection or scientific pass. Design GO received; implementation review still required before execution."
+detail = "Sole root execution at exact reviewed 45eda5e completed: balanced copy 12/12 (4/4 each label); numeric and fixed few-shot each 32 A,12/32 correct,0/16 groups. Numeric 28 unique prompts/four duplicate equality pairs/two ties; few-shot 32 unique/no ties. Frozen branch stop_constant_family, copy_ready true, no candidates. This ends this scoring family; no adaptive prompt trial/full comparison follows. Measured wall 17.789677865 seconds, charged CPU 61.069826073 seconds, unknown false, final unconsumed. Local reused reward only,no causal/capability/generalization or WSP advantage claim; scientific gate remains unpassed. Final metadata and CLI costs after final accounting sample remain explicitly unmeasured."
 sources = ["experiments/20261109-task-readiness-v1/protocol.toml", "docs/phase3/task-readiness-design.md"]
 
 [[edges]]
@@ -2515,6 +2515,53 @@ sources = ["docs/reviews/2026-11-09-task-readiness.md"]
 [[edges]]
 subject = "finding-task-readiness-code-review-20261109"
 predicate = "part_of"
+object = "exp-task-readiness-v1"
+
+[[nodes]]
+id = "finding-task-readiness-code-recheck-20261109"
+type = "Finding"
+label = "Actual Claude GO on exact hardened task-readiness source"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto rechecked exact 45eda5e4bbf3c5910315b3f872fdbdf78ac51f59, GO no blockers. Confirmed frozen protocols unchanged, inherited label guard/tests, fixed constants, interrupt/duplicate IDs, real latch order/refusal, separately charged preflight child CPU before worker. Nine focused tests passed in 1.02 seconds, ontology 153/206. Raw 88945 bytes SHA256 33a31b74f595cccff7d96372e391243d4615b3eadf768fef76d11fec913b7524, wrapper 41.342877772 seconds. No target calls/network; final metadata/CLI cost caveat disclosed."
+sources = ["docs/reviews/2026-11-09-task-readiness.md"]
+
+[[edges]]
+subject = "finding-task-readiness-code-recheck-20261109"
+predicate = "part_of"
+object = "exp-task-readiness-v1"
+
+[[nodes]]
+id = "run-20261109-task-readiness-v1"
+type = "Run"
+label = "Sole frozen local task-readiness execution"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Root executed exact reviewed 45eda5e4bbf3c5910315b3f872fdbdf78ac51f59 with unchanged committed protocol and exclusive protocol-SHA latch. Local Qwen3.5-0.8B revision 2fc06364715b967f1860aea9cf38778875588b17, seed 0, BF16 CPU eager/reference kernels,torch intra-op 4/inter-op 32, deterministic flags false. Measured wall 17.789677865 seconds; worker CPU 57.95, controller 0.927016905, preflight children 0.113486, conservative cleanup 2.079323168, total 61.069826073 CPU seconds, GPU 0. Report accounting_complete true, unknown_quiescence false. Final metadata serialization/write and CLI print after final sample unmeasured. No training, new internet data, target tool calls, service change or held-out/final scoring; final unconsumed."
+sources = ["experiments/20261109-task-readiness-v1/REPORT.md", "docs/phase3/task-readiness-manifest.json"]
+
+[[edges]]
+subject = "run-20261109-task-readiness-v1"
+predicate = "part_of"
+object = "exp-task-readiness-v1"
+
+[[nodes]]
+id = "result-task-readiness-v1-20261109"
+type = "Result"
+label = "Copy controls pass while numeric and few-shot comparisons remain constant A"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "All 76 constrained next-token outputs retained. Copy 12/12, 4/4 each A/B/C; numeric/few-shot both 32 A, 12/32 rows, 0/16 original groups, per-gold A 12/12 B 0/12 C 0/8. Numeric 28 unique prompts with four duplicate equality pairs and two A-first ties; few-shot 32 unique,no ties. A/B/C mass copy 0.620024..0.985966, numeric 0.977702..0.988764, few-shot 0.623179..0.925694. Original diagnostic baseline reused without rerun: 32 A, 12/32, 0/16. Preregistered stop_constant_family, copy_ready true, no candidates. This ends this scoring family; no adaptive prompt trial/full comparison follows. Copying success under constrained scoring does not establish free-text skill; small/C-last demonstrations confound few-shot interpretation. No causal mechanism, capability limit, generalization estimate, WSP/LoRA effect or scientific gate pass."
+sources = ["experiments/20261109-task-readiness-v1/REPORT.md", "docs/phase3/task-readiness-manifest.json"]
+
+[[edges]]
+subject = "result-task-readiness-v1-20261109"
+predicate = "derived_from"
+object = "run-20261109-task-readiness-v1"
+
+[[edges]]
+subject = "result-task-readiness-v1-20261109"
+predicate = "derived_from"
 object = "exp-task-readiness-v1"
 
 [[edges]]

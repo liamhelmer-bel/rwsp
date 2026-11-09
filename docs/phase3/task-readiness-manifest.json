@@ -1,0 +1,332 @@
+{
+  "scope": "One local finite task-readiness study; all 76 constrained next-token outputs saved, reused reward only; no new internet data, tool calls by target, training, held-out/final scoring or WSP effect.",
+  "code_commit": "45eda5e4bbf3c5910315b3f872fdbdf78ac51f59",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "seed": 0,
+  "protocol": {
+    "path": "experiments/20261109-task-readiness-v1/protocol.toml",
+    "size_bytes": 5083,
+    "sha256": "47b117a3d604b5fd639784265fad51ac4982944e2c1a13f9c673fe277af92a22"
+  },
+  "identity_prerequisite_protocol": {
+    "path": "experiments/20261109-reward-label-diagnostic-v1/protocol.toml",
+    "size_bytes": 4061,
+    "sha256": "c25e1dfd9cc126a36dcaaf48492b2dcf38ee7417dc468f1faa36e5515fa57440"
+  },
+  "consumption_latch": {
+    "path": "/home/openclaw/repos/rwsp-phase3/runs/phase3-consumed/47b117a3d604b5fd639784265fad51ac4982944e2c1a13f9c673fe277af92a22.json",
+    "size_bytes": 164,
+    "sha256": "1b77840054646d9a20af0973440061f0677732168fbece4c9b5f06dd5e7d04ad"
+  },
+  "artifacts": [
+    {
+      "path": "runs/task-readiness-v1/attempt.json",
+      "size_bytes": 162,
+      "sha256": "76d9f8f8fdf6d67fff3430d8e8c79a9f5b95146b229ea8da4daa46fe8c0080f5"
+    },
+    {
+      "path": "runs/task-readiness-v1/copy.json",
+      "size_bytes": 19240,
+      "sha256": "e2d5fa2dcf75359de6a902ea85e9007097617bf514a005496beb17f2479a97c7"
+    },
+    {
+      "path": "runs/task-readiness-v1/costs.json",
+      "size_bytes": 584,
+      "sha256": "d55f093f1af4d00476e96cee4219509ee34be4eeb1bc10157672991c9588924b"
+    },
+    {
+      "path": "runs/task-readiness-v1/cpu_load.json",
+      "size_bytes": 1372,
+      "sha256": "b9469910a45d546322b41087c5bf2dfbb5785fc99ca9616b6b34020a124b4734"
+    },
+    {
+      "path": "runs/task-readiness-v1/fewshot.json",
+      "size_bytes": 88511,
+      "sha256": "16a36cc78523add5f2e9fb0abdd01a67f1e8e1531b42fdd738dbdbf1ea8d5593"
+    },
+    {
+      "path": "runs/task-readiness-v1/numeric.json",
+      "size_bytes": 61928,
+      "sha256": "d21f7d393d82a96659416ccb24d1ea874e843ed6d475c4a8d296d0d84a925eed"
+    },
+    {
+      "path": "runs/task-readiness-v1/provenance.json",
+      "size_bytes": 4753,
+      "sha256": "b0f52413f6ee147da726fe1189dd75dd5f8f3e052064022c5d370912a1baa9c6"
+    },
+    {
+      "path": "runs/task-readiness-v1/report.json",
+      "size_bytes": 4225,
+      "sha256": "f0d7bfead22294853034176803a08344925d2ef2935adc13c8ac448fbb79071d"
+    },
+    {
+      "path": "runs/task-readiness-v1/runtime.json",
+      "size_bytes": 1260,
+      "sha256": "af28b5415a50a91172fac73caf870b05428fdda7f687fb84fa3b03b5805fafb1"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "runs/reviews/readiness-design-v1.jsonl",
+      "size_bytes": 77790,
+      "sha256": "b0604ac13c26ed1825d3a3d4b6174ba844a765705a4fc7dedc332798df078a19"
+    },
+    {
+      "path": "runs/reviews/readiness-code-v1.jsonl",
+      "size_bytes": 327019,
+      "sha256": "b86c504341622198f705c3dd6250c7657f842ae5184238cc320b7515901ea8f6"
+    },
+    {
+      "path": "runs/reviews/readiness-code-recheck-v1.jsonl",
+      "size_bytes": 88945,
+      "sha256": "33a31b74f595cccff7d96372e391243d4615b3eadf768fef76d11fec913b7524"
+    }
+  ],
+  "hardware": {
+    "identity": "Local Ryzen AI Max+395 unified-memory host",
+    "logical_cpus": 32,
+    "device": "cpu",
+    "cpu_threads": 4,
+    "torch_interop_threads": 32
+  },
+  "baseline": {
+    "manifest": "docs/phase3/reward-diagnostic-manifest.json",
+    "condition": "original",
+    "rerun": false,
+    "output_letters": {
+      "A": 32
+    },
+    "correct_examples": 12,
+    "examples": 32,
+    "correct_groups": 0,
+    "groups": 16
+  },
+  "source_pins_checked_after_run": 49,
+  "result": {
+    "accounting_complete": true,
+    "accounting_scope": "Preflight children measured before Resident; worker CPU measured separately. Final metadata serialization/writes and CLI printing after final sample are unmeasured.",
+    "charged_cpu_seconds": 61.06982607291267,
+    "cleanup_cpu_bound": 2.079323167912662,
+    "cleanup_wall_seconds": 0.06497884899727069,
+    "conditions": {
+      "copy": {
+        "correct_examples": 12,
+        "duplicate_prompt_multiplicities": {},
+        "duplicate_prompt_row_ids": {},
+        "exact_correct": 12,
+        "examples": 12,
+        "label_probability_mass_range": [
+          0.6200241446495056,
+          0.9859659671783447
+        ],
+        "margin_range": [
+          4.625,
+          9.9375
+        ],
+        "nonconstant": true,
+        "output_letters": {
+          "A": 4,
+          "B": 4,
+          "C": 4
+        },
+        "per_label": {
+          "A": {
+            "correct": 4,
+            "total": 4
+          },
+          "B": {
+            "correct": 4,
+            "total": 4
+          },
+          "C": {
+            "correct": 4,
+            "total": 4
+          }
+        },
+        "semantic_labels": {
+          "A": 4,
+          "B": 4,
+          "C": 4
+        },
+        "ties": 0,
+        "unique_prompts": 12
+      },
+      "fewshot": {
+        "correct_examples": 12,
+        "correct_groups": 0,
+        "duplicate_prompt_multiplicities": {},
+        "duplicate_prompt_row_ids": {},
+        "exact_correct": 12,
+        "examples": 32,
+        "groups": 16,
+        "label_probability_mass_range": [
+          0.6231790781021118,
+          0.9256941676139832
+        ],
+        "margin_range": [
+          0.25,
+          0.625
+        ],
+        "nonconstant": false,
+        "output_letters": {
+          "A": 32
+        },
+        "per_label": {
+          "A": {
+            "correct": 12,
+            "total": 12
+          },
+          "B": {
+            "correct": 0,
+            "total": 12
+          },
+          "C": {
+            "correct": 0,
+            "total": 8
+          }
+        },
+        "semantic_labels": {
+          "A": 32
+        },
+        "ties": 0,
+        "unique_prompts": 32
+      },
+      "numeric": {
+        "correct_examples": 12,
+        "correct_groups": 0,
+        "duplicate_prompt_multiplicities": {
+          "3466edc6967ab98297944fd5e7012f6fd1851175183e996b1ceaf32ee8cb42f7": 2,
+          "4a8f7b92275373d427edeb88d5e507c58eee71cdec26f2a077883976bba2a0a6": 2,
+          "862414a3319a0b1dd3fdd62c90fb54bbf146a4376a62f01b3e43757a5e46eeb9": 2,
+          "a959530c844c89b249b21ac1b10a208a718245f59fa7b142dcbdf225fe7f9760": 2
+        },
+        "duplicate_prompt_row_ids": {
+          "3466edc6967ab98297944fd5e7012f6fd1851175183e996b1ceaf32ee8cb42f7": [
+            "sum-070-070-v0",
+            "sum-070-070-v1"
+          ],
+          "4a8f7b92275373d427edeb88d5e507c58eee71cdec26f2a077883976bba2a0a6": [
+            "sum-054-054-v0",
+            "sum-054-054-v1"
+          ],
+          "862414a3319a0b1dd3fdd62c90fb54bbf146a4376a62f01b3e43757a5e46eeb9": [
+            "sum-074-074-v0",
+            "sum-074-074-v1"
+          ],
+          "a959530c844c89b249b21ac1b10a208a718245f59fa7b142dcbdf225fe7f9760": [
+            "sum-026-026-v0",
+            "sum-026-026-v1"
+          ]
+        },
+        "exact_correct": 12,
+        "examples": 32,
+        "groups": 16,
+        "label_probability_mass_range": [
+          0.9777017831802368,
+          0.9887644648551941
+        ],
+        "margin_range": [
+          0.0,
+          0.875
+        ],
+        "nonconstant": false,
+        "output_letters": {
+          "A": 32
+        },
+        "per_label": {
+          "A": {
+            "correct": 12,
+            "total": 12
+          },
+          "B": {
+            "correct": 0,
+            "total": 12
+          },
+          "C": {
+            "correct": 0,
+            "total": 8
+          }
+        },
+        "semantic_labels": {
+          "A": 32
+        },
+        "ties": 2,
+        "unique_prompts": 28
+      }
+    },
+    "controller_cpu_seconds": 0.927016905,
+    "failed_conservative_cpu_seconds": 0,
+    "final_consumed": false,
+    "gpu_reservation_seconds": 0.0,
+    "preflight_child_cpu_seconds": 0.11348599999999999,
+    "readiness": {
+      "automatic_comparison_authorized": false,
+      "branch": "stop_constant_family",
+      "candidates": [],
+      "conditions": {
+        "fewshot": "constant",
+        "numeric": "constant"
+      },
+      "copy_ready": true,
+      "family_trials_finished": true
+    },
+    "runtime": {
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": false,
+      "deterministic_algorithms": false,
+      "deterministic_warn_only": false,
+      "executable": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+      "installed_versions": {
+        "annotated-doc": "0.0.5",
+        "antlr4-python3-runtime": "4.13.2",
+        "anyio": "4.16.0",
+        "click": "8.5.1",
+        "filelock": "4.2.9",
+        "fsspec": "2026.9.0",
+        "h11": "0.16.0",
+        "hf-xet": "1.8.0",
+        "httpcore2": "2.16.0",
+        "httpx2": "2.16.0",
+        "huggingface-hub": "2.4.0",
+        "idna": "3.20",
+        "jinja2": "3.1.6",
+        "latex2sympy2-extended": "1.11.0",
+        "markdown-it-py": "4.2.0",
+        "markupsafe": "3.0.4",
+        "math-verify": "0.9.0",
+        "mdurl": "0.1.2",
+        "mpmath": "1.3.0",
+        "networkx": "3.6.1",
+        "numpy": "2.3.5",
+        "packaging": "26.3",
+        "pyarrow": "26.0.1",
+        "pygments": "2.21.0",
+        "pyyaml": "6.0.3",
+        "regex": "2026.11.7",
+        "rich": "15.0.0",
+        "safetensors": "0.8.0",
+        "shellingham": "1.5.4",
+        "sympy": "1.14.0",
+        "tokenizers": "0.23.3",
+        "torch": "2.10.0+cpu",
+        "tqdm": "4.70.1",
+        "transformers": "5.22.2",
+        "truststore": "0.10.5",
+        "typer": "0.28.0",
+        "typing-extensions": "4.16.0"
+      },
+      "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+      "runtime_lock_sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "runtime_venv": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv",
+      "torch_interop_threads": 32,
+      "torch_threads": 4
+    },
+    "scientific_pass": false,
+    "status": "complete",
+    "successful_worker_cpu_seconds": 57.95,
+    "total_wall_seconds": 17.789677865002886,
+    "unknown_quiescence": false
+  },
+  "local_evidence_root": "/home/openclaw/repos/rwsp-phase3-readiness"
+}
