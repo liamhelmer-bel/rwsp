@@ -2616,3 +2616,17 @@ object = "decision-retrieval-direction-20261109"
 subject = "exp-retrieval-readiness-v1"
 predicate = "constrained_by"
 object = "decision-local-experiment-approval-20261109"
+
+[[nodes]]
+id = "finding-retrieval-readiness-design-review-20261109"
+type = "Finding"
+label = "Actual Claude GO for fixed retrieval readiness implementation"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus5.5 auto reviewed 8c09315 with generator 0272f52, GO no blockers; wrapper 62.451744956 seconds, raw 104361 bytes SHA256 1216d162d0bd6e04ca38f90fd4d7e518e572895ca76d069b46ebe784c3300a53. Reviewer verified deterministic data/identity, 36-cell factorial balance, constant/majority 12 groups and positional 4 or 2/36 below 13..27 band; high ceiling risk preserved as stop, no tuning. Suggested literal input-to-prompt reuse, reward-only grammar/gold/reverse/group checks, generator source rather than preparation HEAD pin, response sizing and descriptive position/multiplicity counts incorporated in implementation. No target model calls or code GO yet."
+sources = ["docs/reviews/2026-11-09-retrieval-readiness.md"]
+
+[[edges]]
+subject = "finding-retrieval-readiness-design-review-20261109"
+predicate = "part_of"
+object = "exp-retrieval-readiness-v1"
