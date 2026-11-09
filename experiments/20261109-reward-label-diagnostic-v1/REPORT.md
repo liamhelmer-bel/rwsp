@@ -1,0 +1,24 @@
+# Reward-label diagnostic v1
+
+The sole frozen local diagnostic completed in **74.629 seconds**, with complete accounting. All 32 original production predictions and logits matched both the independent full-sequence reference and the retained comparison-v1 outputs **exactly** (maximum absolute logit difference 0.0). Production and independently rendered input token IDs/masks matched. This rules out a discrepancy in the checked rendering, final-position/truncated-logit selection and retained-output reproducibility paths on these reward inputs; the reference still shares the tokenizer, model and backend and does not validate their internals independently.
+
+| Fixed condition | Output letters | Semantic predictions | Individual correct | Both-variant groups correct | Three-label full-vocabulary probability mass range |
+| --- | --- | --- | --- | --- | --- |
+| Original | 32 A | 32 left | 12/32 | 0/16 | 0.901199–0.959060 |
+| Alternate wording | 32 A | 32 left | 12/32 | 0/16 | 0.318750–0.682983 |
+| Cyclic label map | 32 A | 32 equal | 8/32 | 4/16 | 0.835783–0.929004 |
+| Assistant prefill `Answer: ` | 32 A | 32 left | 12/32 | 0/16 | 0.000012424–0.000023716 |
+
+All conditions had zero label ties. Cyclic accuracy comes from always predicting equality, including all four equality groups; it is not evidence of improved arithmetic or a ready benchmark. The letter stays A even when A means equal instead of left. This observation is consistent with output-letter preference or instruction-map noncompliance, but does not causally distinguish them or prove a model-capability limit.
+
+The original rendered assistant suffix is `<|im_start|>assistant\n<think>\n\n</think>\n\n`, after the user turn. Bare A/B/C encode as32/33/34; space-prefixed labels encode as357/417/351. Only bare labels were scored; whitespace encodings are recorded diagnostics, not another scored candidate set. On the original inputs bare labels collectively receive at least90.1% of full-vocabulary probability, so the saved behavior is not explained simply by excluding some dominant non-label token at that position.
+
+Three fixed original greedy anchors each emitted A followed by turn/end-text tokens: `A<|im_end|>\n<|endoftext|>`. Generation used the configured text EOS248044 fallback; it did not stop at turn marker248046, so the displayed snippets include two tokens after that marker. The prefill anchors instead began `13 + 20 = `, `12 + 13 is greater`, and `14 + 12 = ` and reached the8-token cap without EOS. These are incomplete prefixes, not scored mathematical answers. In prefill, forcing the model to choose among bare labels restricts it to a tiny total mass. Appending a trailing space also changes token boundaries, so this condition does not isolate one cause.
+
+Root executed reviewed commit `dadc2b0` once, using the existing immutable CPU environment, pinned local checkpoint and existing32 reward examples/16groups. The protocol was committed before the run and remains unchanged. No model weights or reward data were changed, no training or editor request occurred, and no internet data was acquired. No held-out/final dataset was opened or scored; final remains unconsumed. All conditions are reported, with no winner selection. Results on reused reward data are descriptive and have no independent generalization estimate. **No WSP-versus-LoRA effect or Phase3 scientific pass was measured.**
+
+Charged CPU275.918441seconds comprises successful worker272.74seconds, controller1.140474seconds and conservative cleanup bound2.037968seconds. These components are disjoint charges; cleanup is a bound rather than pure utilization. GPU reservation0; cleanup wall0.063686seconds; unknown_quiescence=false and accounting_complete=true. Total wall74.628805seconds is within600seconds and charged CPU within2400seconds. The local editor service was neither called nor changed.
+
+Actual Claude auto design review required two protocol clarifications, incorporated before implementation. Code review returned GO, and all optional EOS/test/cleanup suggestions were incorporated and re-reviewed: mini recheck at exactdadc2b0 returned GO/no blockers,10focused tests0.700seconds, ontology147nodes197edges; wrapper30.231seconds. Local full suite before execution passed228tests14.251seconds. These are engineering checks, separate from the diagnostic observations. Raw artifact identities, runtime/source pins, reviews and full outputs are in [the manifest](../../docs/phase3/reward-diagnostic-manifest.json).
+
+A bounded next local reward-only readiness study can check explicit label copying and a fixed arithmetic complexity ladder before any new comparison is registered. It is a proposed successor, not an interpretation that rescues the consumed comparison or a scientific gate pass. The user has authorized further local experiments except those combining internet data and tool use; each still needs a frozen protocol and independent review.

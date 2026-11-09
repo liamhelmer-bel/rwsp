@@ -1,0 +1,352 @@
+{
+  "scope": "One local reward-only diagnostic; no adaptation, held-out/final dataset access, external endpoint/tool calls or internet acquisition. No WSP quality comparison.",
+  "code_commit": "dadc2b0adb1b89f69d523e0e99e91fb0738dbab4",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "seed": 0,
+  "protocol": {
+    "path": "experiments/20261109-reward-label-diagnostic-v1/protocol.toml",
+    "size_bytes": 4061,
+    "sha256": "c25e1dfd9cc126a36dcaaf48492b2dcf38ee7417dc468f1faa36e5515fa57440"
+  },
+  "artifacts": [
+    {
+      "path": "runs/reward-label-diagnostic-v1/alternate.json",
+      "size_bytes": 39893,
+      "sha256": "514a3f6bd124ec4225f14e03cd944f1d9aeda3f2a374304113d199620dd98abf"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/attempt.json",
+      "size_bytes": 173,
+      "sha256": "013594416aa07f73314c22f23bfbd344d5af8df90d45258c7e0b2557ce332667"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/costs.json",
+      "size_bytes": 1109,
+      "sha256": "be2c18f82b42a05693498988244a6e134169665cf95528b92b41e9d38f6b746f"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/cpu_load.json",
+      "size_bytes": 1210,
+      "sha256": "b53bd5740f8fc6a19ea4ab7a6eb8cabc312b0d0d15014078e9e97b8c1e0cabc0"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/cyclic.json",
+      "size_bytes": 42942,
+      "sha256": "8f69717a8e9091a271db2c97aead3c2fbb1fbb8042306749161a16a0e6e358a1"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/generate-original-0.json",
+      "size_bytes": 165,
+      "sha256": "f149223bb0c2f293023f7e4aa1f5124a5ac48ae3580b383ca4164dacbffd35ab"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/generate-original-1.json",
+      "size_bytes": 165,
+      "sha256": "ef0ba3f613a200609068987fb5fe3223d6fe794524683b763639b199123ab8f9"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/generate-original-2.json",
+      "size_bytes": 165,
+      "sha256": "918a570cfbea4f0b23e50c11e9141a46a38e27f3be36d4b382cff75a0345ff8d"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/generate-prefill-0.json",
+      "size_bytes": 156,
+      "sha256": "63fb915d39e56b60785e8865238c9f5315306027ac5236086bde794786b9aa39"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/generate-prefill-1.json",
+      "size_bytes": 165,
+      "sha256": "5eeaa31c2363ec15504ad853d9d6e1c6f663334cea42930323780983eb1ab11f"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/generate-prefill-2.json",
+      "size_bytes": 156,
+      "sha256": "c674df6e575a923b573fd38a74b31b18bbbff54cbbf8a91e207039dff19484a8"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/original.json",
+      "size_bytes": 50151,
+      "sha256": "1b8dc4c0542f742ba57dc8e03af9a904fbd6b6cf5801778bdd3570d3cff5e27c"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/prefill.json",
+      "size_bytes": 43840,
+      "sha256": "cdb97a6b43637c53deae2ebd88fe39f24fde38b4a6d90c0b34d20bcf7d516d73"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/provenance.json",
+      "size_bytes": 4440,
+      "sha256": "73e89c150a3158ab515ebd72b5ff8b53d1b2bb37c69be40947f2917cbc2d3c94"
+    },
+    {
+      "path": "runs/reward-label-diagnostic-v1/report.json",
+      "size_bytes": 3502,
+      "sha256": "df2787211ceacde95c663ab6f59aab1965a01fb9d5293ffc4abc306410a09941"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "runs/reviews/diagnostic-design-v1.jsonl",
+      "size_bytes": 87735,
+      "sha256": "1f6f10a4ac7bbe313ec528775ef5a54ca16010c1b55fd966384d29d86dfedcce"
+    },
+    {
+      "path": "runs/reviews/diagnostic-code-v1.jsonl",
+      "size_bytes": 296109,
+      "sha256": "7d5242200cca98b6b4503d3b066f24153908af35a7eb2b5461834c901163e120"
+    },
+    {
+      "path": "runs/reviews/diagnostic-code-recheck-v1.jsonl",
+      "size_bytes": 54301,
+      "sha256": "60dde2d284397a44821bad2a33afd9b8a008e44c53433ae58874ad30e1d0a51f"
+    }
+  ],
+  "reference_parity_maximum_absolute_difference": 0.0,
+  "retained_parity_maximum_absolute_difference": 0.0,
+  "hardware": {
+    "identity": "Local Ryzen AI Max+395 unified-memory host",
+    "logical_cpus": 32,
+    "device": "cpu",
+    "cpu_threads": 4
+  },
+  "result": {
+    "accounting_complete": true,
+    "charged_cpu_seconds": 275.9184413003003,
+    "cleanup_cpu_bound": 2.037967520300299,
+    "cleanup_wall_seconds": 0.06368648500938434,
+    "conditions": {
+      "alternate": {
+        "correct_examples": 12,
+        "correct_groups": 0,
+        "examples": 32,
+        "groups": 16,
+        "label_probability_mass_range": [
+          0.31875044107437134,
+          0.6829833984375
+        ],
+        "margin_range": [
+          0.375,
+          1.375
+        ],
+        "output_letters": {
+          "A": 32
+        },
+        "semantic_labels": {
+          "A": 32
+        },
+        "ties": 0
+      },
+      "cyclic": {
+        "correct_examples": 8,
+        "correct_groups": 4,
+        "examples": 32,
+        "groups": 16,
+        "label_probability_mass_range": [
+          0.8357831239700317,
+          0.9290035367012024
+        ],
+        "margin_range": [
+          0.25,
+          1.0
+        ],
+        "output_letters": {
+          "A": 32
+        },
+        "semantic_labels": {
+          "C": 32
+        },
+        "ties": 0
+      },
+      "original": {
+        "correct_examples": 12,
+        "correct_groups": 0,
+        "examples": 32,
+        "groups": 16,
+        "label_probability_mass_range": [
+          0.901199460029602,
+          0.9590601921081543
+        ],
+        "margin_range": [
+          0.375,
+          0.75
+        ],
+        "output_letters": {
+          "A": 32
+        },
+        "semantic_labels": {
+          "A": 32
+        },
+        "ties": 0
+      },
+      "prefill": {
+        "correct_examples": 12,
+        "correct_groups": 0,
+        "examples": 32,
+        "groups": 16,
+        "label_probability_mass_range": [
+          1.2423540283634793e-05,
+          2.371611299167853e-05
+        ],
+        "margin_range": [
+          0.875,
+          2.09375
+        ],
+        "output_letters": {
+          "A": 32
+        },
+        "semantic_labels": {
+          "A": 32
+        },
+        "ties": 0
+      }
+    },
+    "controller_cpu_seconds": 1.14047378,
+    "failed_conservative_cpu_seconds": 0,
+    "final_consumed": false,
+    "generations": [
+      {
+        "condition": "original",
+        "eos_reached": true,
+        "generated_ids": [
+          32,
+          248046,
+          198,
+          248044
+        ],
+        "generated_text": "A<|im_end|>\n<|endoftext|>",
+        "id": "sum-025-033-v1",
+        "status": "ok"
+      },
+      {
+        "condition": "original",
+        "eos_reached": true,
+        "generated_ids": [
+          32,
+          248046,
+          198,
+          248044
+        ],
+        "generated_text": "A<|im_end|>\n<|endoftext|>",
+        "id": "sum-025-033-v0",
+        "status": "ok"
+      },
+      {
+        "condition": "original",
+        "eos_reached": true,
+        "generated_ids": [
+          32,
+          248046,
+          198,
+          248044
+        ],
+        "generated_text": "A<|im_end|>\n<|endoftext|>",
+        "id": "sum-026-026-v0",
+        "status": "ok"
+      },
+      {
+        "condition": "prefill",
+        "eos_reached": false,
+        "generated_ids": [
+          16,
+          18,
+          478,
+          220,
+          17,
+          15,
+          283,
+          220
+        ],
+        "generated_text": "13 + 20 = ",
+        "id": "sum-025-033-v1",
+        "status": "ok"
+      },
+      {
+        "condition": "prefill",
+        "eos_reached": false,
+        "generated_ids": [
+          16,
+          17,
+          478,
+          220,
+          16,
+          18,
+          369,
+          6826
+        ],
+        "generated_text": "12 + 13 is greater",
+        "id": "sum-025-033-v0",
+        "status": "ok"
+      },
+      {
+        "condition": "prefill",
+        "eos_reached": false,
+        "generated_ids": [
+          16,
+          19,
+          478,
+          220,
+          16,
+          17,
+          283,
+          220
+        ],
+        "generated_text": "14 + 12 = ",
+        "id": "sum-026-026-v0",
+        "status": "ok"
+      }
+    ],
+    "gpu_reservation_seconds": 0.0,
+    "runtime": {
+      "executable": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+      "installed_versions": {
+        "annotated-doc": "0.0.5",
+        "antlr4-python3-runtime": "4.13.2",
+        "anyio": "4.16.0",
+        "click": "8.5.1",
+        "filelock": "4.2.9",
+        "fsspec": "2026.9.0",
+        "h11": "0.16.0",
+        "hf-xet": "1.8.0",
+        "httpcore2": "2.16.0",
+        "httpx2": "2.16.0",
+        "huggingface-hub": "2.4.0",
+        "idna": "3.20",
+        "jinja2": "3.1.6",
+        "latex2sympy2-extended": "1.11.0",
+        "markdown-it-py": "4.2.0",
+        "markupsafe": "3.0.4",
+        "math-verify": "0.9.0",
+        "mdurl": "0.1.2",
+        "mpmath": "1.3.0",
+        "networkx": "3.6.1",
+        "numpy": "2.3.5",
+        "packaging": "26.3",
+        "pyarrow": "26.0.1",
+        "pygments": "2.21.0",
+        "pyyaml": "6.0.3",
+        "regex": "2026.11.7",
+        "rich": "15.0.0",
+        "safetensors": "0.8.0",
+        "shellingham": "1.5.4",
+        "sympy": "1.14.0",
+        "tokenizers": "0.23.3",
+        "torch": "2.10.0+cpu",
+        "tqdm": "4.70.1",
+        "transformers": "5.22.2",
+        "truststore": "0.10.5",
+        "typer": "0.28.0",
+        "typing-extensions": "4.16.0"
+      },
+      "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+      "runtime_lock_sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "runtime_venv": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv"
+    },
+    "scientific_pass": false,
+    "status": "complete",
+    "successful_worker_cpu_seconds": 272.74,
+    "total_wall_seconds": 74.62880471099925,
+    "unknown_quiescence": false
+  }
+}

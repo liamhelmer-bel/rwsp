@@ -2372,11 +2372,11 @@ sources = ["docs/phase3/reward-diagnostic-design.md"]
 [[nodes]]
 id = "exp-reward-label-diagnostic-v1"
 type = "Experiment"
-label = "Planned reward-only prompt token and scoring diagnostic"
-evidence = "planned"
-status = "planned"
+label = "Completed reward-only prompt token and scoring diagnostic"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "Actual Claude conditional design GO at edc7be3; exact-template and retained-record/prefill blockers fixed before implementation. Code review and committed executable/protocol freeze required before root execution. Four fixed conditions original/alternate/cyclic/prefill on existing 32 reward examples; independent full-logit reference and retained-output reproducibility checks; six bounded eight-token greedy prefixes. No new model calls yet, no held-out/final access, no training or WSP effect claim."
+detail = "One reviewed root execution at dadc2b0 completed74.628805seconds with full accounting; exact production/full-reference/retained parity on32reward examples, all four fixed conditions output32A. Original/alternate/prefill12/32examples0/16groups; cyclic equality-only8/32examples4/16groups. No training, internet acquisition, endpoint or held-out/final access. Descriptive reused-reward diagnostic, no WSP effect or Phase3 scientific pass."
 sources = ["experiments/20261109-reward-label-diagnostic-v1/protocol.toml", "docs/phase3/reward-diagnostic-design.md"]
 
 [[edges]]
@@ -2420,4 +2420,37 @@ sources = ["docs/reviews/2026-11-09-reward-diagnostic.md"]
 [[edges]]
 subject = "finding-reward-diagnostic-code-review-20261109"
 predicate = "part_of"
+object = "exp-reward-label-diagnostic-v1"
+
+[[nodes]]
+id = "run-20261109-reward-label-diagnostic-v1"
+type = "Run"
+label = "Sole reviewed local reward-label diagnostic run"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Root ran exact dadc2b0 after actual Claude mini GO, frozen protocol unchanged. Existing local Qwen3.5-0.8B2fc06364715b967f1860aea9cf38778875588b17, seed0, BF16 CPU fourthreads eager/forced reference kernels. One exclusive consumed protocol latch. Wall74.628805seconds, successful worker CPU272.74seconds, controller1.140474seconds, conservative cleanup CPU2.037968seconds, total charged275.918441seconds, GPU0; accounting_complete true, unknown false. No model/data changes, training, editor request, internet input or held-out/final dataset access."
+sources = ["experiments/20261109-reward-label-diagnostic-v1/REPORT.md", "docs/phase3/reward-diagnostic-manifest.json"]
+
+[[nodes]]
+id = "result-reward-label-diagnostic-v1-20261109"
+type = "Result"
+label = "Checked scoring paths agree exactly while fixed variants remain constant A"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "32 original prompt IDs/masks and production versus full-sequence reference logits match exactly; retained comparison logits also match, maximum absolute difference0.0. Four fixed conditions each output32A, zero ties. Original/alternate/prefill12/32correct0/16groups; cyclicA means equal so8/32correct4/16equalitygroups. Original three-label full-vocabulary probability mass0.901199..0.959060; prefill0.000012424..0.000023716. Three original greedy anchors emit A then turn/endtext; three prefill anchors emit incomplete arithmetic prose at8tokens. Shared tokenizer/model backend remains unvalidated independently; variants do not establish cause or a ready benchmark. Reused reward only, no generalization estimate, no WSP/LoRA comparison, final unconsumed, scientific gate unpassed."
+sources = ["experiments/20261109-reward-label-diagnostic-v1/REPORT.md", "docs/phase3/reward-diagnostic-manifest.json"]
+
+[[edges]]
+subject = "run-20261109-reward-label-diagnostic-v1"
+predicate = "part_of"
+object = "exp-reward-label-diagnostic-v1"
+
+[[edges]]
+subject = "result-reward-label-diagnostic-v1-20261109"
+predicate = "derived_from"
+object = "run-20261109-reward-label-diagnostic-v1"
+
+[[edges]]
+subject = "result-reward-label-diagnostic-v1-20261109"
+predicate = "derived_from"
 object = "exp-reward-label-diagnostic-v1"
