@@ -1843,3 +1843,43 @@ object = "run-20261109-phase2-sandbox-preflight-v3"
 subject = "result-phase2-sandbox-preflight-v3-20261109"
 predicate = "derived_from"
 object = "exp-phase2-sandbox-preflight-v3-20261109"
+
+
+[[nodes]]
+id = "finding-phase2-v4-userns-syscall-probe-20261109"
+type = "Finding"
+label = "Explicit bubblewrap user namespace and safe empirical syscall design"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Read installed bubblewrap0.9.0 documentation and upstream argument validation after committed v3 negative: unshare-all uses optional user creation, while disable-userns requires explicit unshare-user. Remedy adds explicit flag without removing controls. Safe native keyctl invalid-option dispatch normally returns EOPNOTSUPP without a key operation; fixed trusted probe will require concrete -1/EPERM, reject unknown/non64bit ABI and combine with exact manager policy plus dual Seccomp2. Unit syscall calls are mocked; no runtime containment/denial result or unique EPERM attribution is claimed."
+sources = ["docs/phase2/sandbox-v4-remedy.md", "rwsp/sandbox.py", "tests/test_sandbox.py", "https://github.com/containers/bubblewrap/blob/v0.9.0/bubblewrap.c#L2543", "https://github.com/torvalds/linux/blob/v6.8/security/keys/keyctl.c#L1901"]
+
+[[edges]]
+subject = "finding-phase2-v4-userns-syscall-probe-20261109"
+predicate = "derived_from"
+object = "result-phase2-sandbox-preflight-v3-20261109"
+
+[[nodes]]
+id = "exp-phase2-sandbox-preflight-v4-20261109"
+type = "Experiment"
+label = "Trusted explicit user namespace and empirical native syscall preflight"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-09"
+detail = "One fixed trusted attempt only after matching committed protocol/code/ontology, actual Claude GO and separate root GO. Explicit unshare-user plus retained disable/assert userns controls, dedicatedUID975 and all prior mounts/limits/cleanup. Require exact fixed thirteen-call manager denylist/nativeABI/EPERM, monitor and candidate Seccomp2, and concrete safe keyctl(-1,0,0,0,0) native return -1/errno1 on approved64bit ABI. Stop and record first failure with no retries. No hostile code/model inference; empirical sample does not cover alternateABI or all denied calls and EPERM alone is not unique attribution. No v4 execution yet."
+sources = ["experiments/20261109-sandbox-preflight-v4/protocol.toml", "experiments/20261109-sandbox-preflight-v4/REPORT.md", "docs/phase2/sandbox-v4-remedy.md"]
+
+[[edges]]
+subject = "exp-phase2-sandbox-preflight-v4-20261109"
+predicate = "derived_from"
+object = "result-phase2-sandbox-preflight-v3-20261109"
+
+[[edges]]
+subject = "exp-phase2-sandbox-preflight-v4-20261109"
+predicate = "supersedes"
+object = "exp-phase2-sandbox-preflight-v3-20261109"
+
+[[edges]]
+subject = "exp-phase2-sandbox-preflight-v4-20261109"
+predicate = "part_of"
+object = "phase-2-environment"

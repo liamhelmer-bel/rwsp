@@ -75,7 +75,7 @@ def _drop(uid: int, gid: int) -> list[str]:
 
 def bubblewrap_command(runtime: Runtime, bundle: Path, unit: str) -> list[str]:
     alias = _unit_alias(unit)
-    command = ['/usr/bin/bwrap', '--unshare-all', '--disable-userns',
+    command = ['/usr/bin/bwrap', '--unshare-all', '--unshare-user', '--disable-userns',
                '--assert-userns-disabled', '--cap-drop', 'ALL', '--new-session',
                '--die-with-parent', '--clearenv', '--ro-bind', '/usr', '/usr',
                '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64',
@@ -196,8 +196,45 @@ def _capture(command: list[str], runtime: Runtime, unit: str) -> dict:
 
 BOOTSTRAP = b'''import sys\nsys.path.insert(0, "/packages")\nimport runpy\nrunpy.run_path("/job/candidate.py", run_name="__main__")\n'''
 
+KEYCTL_NUMBERS = {'x86_64': 250, 'aarch64': 219}
+
+# Included verbatim in the fixed trusted script, never run in the controller.
+SYSCALL_PROBE = ('KEYCTL_NUMBERS = ' + repr(KEYCTL_NUMBERS) + '\n').encode() + b'''def syscall_denial_probe():
+    import ctypes, errno, os
+    machine = os.uname().machine
+    if (os.uname().sysname != 'Linux' or machine not in KEYCTL_NUMBERS
+            or ctypes.sizeof(ctypes.c_void_p) != 8 or ctypes.sizeof(ctypes.c_long) != 8):
+        raise ValueError('unsupported native syscall ABI')
+    syscall = ctypes.CDLL(None, use_errno=True).syscall
+    syscall.restype = ctypes.c_long
+    syscall.argtypes = [ctypes.c_long] * 6
+    ctypes.set_errno(0)
+    # Invalid option cannot create/read/update a key. Native kernel default is
+    # EOPNOTSUPP; require the frozen filter's EPERM instead.
+    returned = syscall(KEYCTL_NUMBERS[machine], -1, 0, 0, 0, 0)
+    error = ctypes.get_errno()
+    result = {'syscall': 'keyctl', 'number': KEYCTL_NUMBERS[machine],
+              'arguments': [-1, 0, 0, 0, 0], 'returncode': returned, 'errno': error,
+              'machine': machine, 'word_bits': 64}
+    if returned != -1 or error != errno.EPERM:
+        raise AssertionError('syscall denial failed: ' + repr(result))
+    return result
+'''
+
+
+def valid_syscall_denial(evidence: object) -> bool:
+    """Require concrete native return/errno evidence, not a success marker."""
+    machine = os.uname().machine
+    expected = {'syscall': 'keyctl', 'number': KEYCTL_NUMBERS.get(machine),
+                'arguments': [-1, 0, 0, 0, 0], 'returncode': -1, 'errno': 1,
+                'machine': machine, 'word_bits': 64}
+    return (machine in KEYCTL_NUMBERS and isinstance(evidence, dict) and evidence == expected
+            and all(type(evidence.get(key)) is int for key in ('number', 'returncode', 'errno', 'word_bits'))
+            and all(type(value) is int for value in evidence['arguments']))
+
+
 # Fixed trusted script. It neither spawns attackers nor imports model libraries.
-PROBE = b'''import json, os, socket, resource, time
+PROBE = SYSCALL_PROBE + b'''import json, os, socket, resource, time
 assert os.getresuid() == (975, 975, 975)
 assert os.getresgid() == (975, 975, 975)
 assert os.getgroups() == []
@@ -208,6 +245,7 @@ for field in ('CapEff', 'CapPrm', 'CapBnd', 'CapAmb', 'CapInh'):
     assert int(status[field].strip(), 16) == 0, field
 assert status['NoNewPrivs'].strip() == '1'
 assert status['Seccomp'].strip() == '2'
+syscall_denial = syscall_denial_probe()
 assert resource.getrlimit(resource.RLIMIT_CPU)[0] == 5
 assert resource.getrlimit(resource.RLIMIT_FSIZE)[0] == 67108864
 assert set(os.environ) <= {"PATH", "HOME", "PYTHONHASHSEED", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "LC_CTYPE"}
@@ -244,7 +282,7 @@ root_mounts = [line.split() for line in open("/proc/self/mountinfo") if line.spl
 assert len(root_mounts) == 1 and "ro" in root_mounts[0][5].split(",")
 assert os.readlink("/proc/self/ns/pid") != EXPECTED_HOST_PID
 time.sleep(.5)
-print(json.dumps({"probe": "isolated", "seccomp": 2, "uid": os.geteuid(), "gid": os.getegid(), "groups": os.getgroups(), "pid": os.getpid()}))
+print(json.dumps({"probe": "isolated", "seccomp": 2, "syscall_denial": syscall_denial, "uid": os.geteuid(), "gid": os.getegid(), "groups": os.getgroups(), "pid": os.getpid()}))
 '''
 
 
@@ -312,7 +350,9 @@ def run_probe(runtime: Runtime) -> dict:
     if not isinstance(observed, dict):
         observed = {}
     result['seccomp_active'] = (result.get('seccomp_monitor_verified') is True
-                                and type(observed.get('seccomp')) is int and observed.get('seccomp') == 2)
+                                and type(observed.get('seccomp')) is int and observed.get('seccomp') == 2
+                                and valid_syscall_denial(observed.get('syscall_denial')))
+    result['syscall_denial'] = observed.get('syscall_denial')
     limits = result['observed_limits']
     evidence = result.get('service_evidence', {})
     expected = {'memory.max': str(runtime.memory_bytes), 'memory.swap.max': '0', 'pids.max': str(runtime.pids)}
@@ -385,7 +425,7 @@ def frozen_policy(runtime: Runtime) -> dict:
     """The recorded policy and privileged command share this exact fixed contract."""
     from rwsp.sandbox_monitor import SYSCALL_DENYLIST, syscall_policy_digest as fixed_digest
     return {
-        'id': 'phase2-sandbox-preflight-v3-20261109', 'backend': 'systemd-cgroup-v2-bubblewrap',
+        'id': 'phase2-sandbox-preflight-v4-20261109', 'backend': 'systemd-cgroup-v2-bubblewrap',
         'unit_prefix': 'rwsp-phase2-sandbox-', 'service_user': 'root', 'service_group': 'root',
         'candidate_uid': CANDIDATE_UID, 'candidate_gid': CANDIDATE_GID, 'candidate_supplementary_groups': [],
         'privilege_drop_executable': '/usr/bin/setpriv', 'swap_bytes': 0, 'attempts': 1,
@@ -393,6 +433,9 @@ def frozen_policy(runtime: Runtime) -> dict:
         'seccomp_required': True, 'seccomp_policy_sha256': fixed_digest(),
         'syscall_denylist': list(SYSCALL_DENYLIST),
         'syscall_error': 'EPERM', 'syscall_architectures': 'native',
+        'explicit_user_namespace': True, 'syscall_probe': 'keyctl-invalid-option-native-v1',
+        'syscall_probe_numbers': KEYCTL_NUMBERS.copy(), 'syscall_probe_arguments': [-1, 0, 0, 0, 0],
+        'syscall_probe_returncode': -1, 'syscall_probe_errno': 1, 'syscall_probe_word_bits': 64,
         'python_prefix': str(runtime.python_prefix), 'site_packages': str(runtime.site_packages),
         **{key: value for key, value in vars(runtime).items() if not isinstance(value, Path)},
         'readonly_mount_sources': ['/usr', str(runtime.python_prefix),

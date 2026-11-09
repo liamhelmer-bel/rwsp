@@ -35,6 +35,9 @@ class SandboxControllerTests(unittest.TestCase):
         self.assertTrue(any(item.startswith('--property=ExecStopPost=/usr/bin/setpriv --reuid=1001') for item in command))
         self.assertNotIn('--bind', bubble)
         self.assertIn('--unshare-all', bubble)
+        self.assertEqual(bubble.count('--unshare-user'), 1)
+        self.assertLess(bubble.index('--unshare-user'), bubble.index('--disable-userns'))
+        self.assertNotIn('--unshare-user-try', bubble)
         self.assertIn('--clearenv', bubble)
         self.assertIn('--disable-userns', bubble)
         self.assertNotIn(str(Path.home()), bubble)
@@ -176,8 +179,10 @@ class SeccompBoundaryTests(unittest.TestCase):
 
     def test_probe_attestation_requires_candidate_and_monitor_seccomp(self):
         from rwsp.sandbox import run_probe
+        denial = syscall_denial_record()
         for candidate, monitor in ((0, True), (1, True), (2, False), (2, True)):
-            record = {'status': 'ok', 'stdout': json.dumps({'probe': 'isolated', 'seccomp': candidate}).encode(),
+            record = {'status': 'ok', 'stdout': json.dumps({'probe': 'isolated', 'seccomp': candidate,
+                                                                         'syscall_denial': denial}).encode(),
                       'seccomp_monitor_verified': monitor, 'observed_limits': {'memory.max': '2147483648',
                       'memory.swap.max': '0', 'pids.max': '32', 'cpu.max': '100000 100000'},
                       'service_evidence': {'service_result': 'success', 'exit_code': 'exited', 'exit_status': '0'}}
@@ -222,3 +227,73 @@ class SeccompBoundaryTests(unittest.TestCase):
             else:
                 self.assertEqual(result['status'], 'error')
                 self.assertIn('rejected_service_evidence', result)
+
+
+def syscall_denial_record(machine=None):
+    import os
+    from rwsp.sandbox import KEYCTL_NUMBERS
+    machine = machine or os.uname().machine
+    return {'syscall': 'keyctl', 'number': KEYCTL_NUMBERS[machine], 'arguments': [-1, 0, 0, 0, 0],
+            'returncode': -1, 'errno': 1, 'machine': machine, 'word_bits': 64}
+
+
+class SyscallDenialProbeTests(unittest.TestCase):
+    def probe_function(self):
+        from rwsp.sandbox import SYSCALL_PROBE
+        namespace = {}
+        # Only define the fixed trusted helper. Every subsequent native call is mocked.
+        exec(compile(SYSCALL_PROBE, '<fixed-syscall-probe>', 'exec'), namespace)
+        return namespace['syscall_denial_probe']
+
+    def test_fixed_native_arguments_and_errno_capture_without_live_syscall(self):
+        from types import SimpleNamespace
+        import ctypes
+        for machine, number in [('x86_64', 250), ('aarch64', 219)]:
+            with patch('os.uname', return_value=SimpleNamespace(machine=machine, sysname='Linux')), patch('ctypes.CDLL') as load, patch('ctypes.get_errno', return_value=1), patch('ctypes.set_errno') as clear:
+                syscall = load.return_value.syscall
+                syscall.return_value = -1
+                result = self.probe_function()()
+            self.assertEqual(result, syscall_denial_record(machine))
+            load.assert_called_once_with(None, use_errno=True)
+            syscall.assert_called_once_with(number, -1, 0, 0, 0, 0)
+            self.assertIs(syscall.restype, ctypes.c_long)
+            self.assertEqual(syscall.argtypes, [ctypes.c_long] * 6)
+            clear.assert_called_once_with(0)
+
+    def test_kernel_default_unimplemented_and_unexpected_success_fail_closed(self):
+        import errno
+        for returned, error in [(-1, errno.EOPNOTSUPP), (-1, errno.EINVAL), (-1, errno.ENOSYS), (0, 0), (0, errno.EPERM)]:
+            with patch('ctypes.CDLL') as load, patch('ctypes.get_errno', return_value=error):
+                load.return_value.syscall.return_value = returned
+                with self.assertRaisesRegex(AssertionError, 'syscall denial failed'):
+                    self.probe_function()()
+
+    def test_unsupported_native_abi_cannot_load_or_invoke_syscall(self):
+        from types import SimpleNamespace
+        for machine, bits in [('riscv64', 8), ('x86_64', 4)]:
+            with patch('os.uname', return_value=SimpleNamespace(machine=machine, sysname='Linux')), patch('ctypes.sizeof', return_value=bits), patch('ctypes.CDLL') as load:
+                with self.assertRaisesRegex(ValueError, 'unsupported native syscall ABI'):
+                    self.probe_function()()
+                load.assert_not_called()
+
+    def test_controller_requires_concrete_exact_native_evidence(self):
+        from rwsp.sandbox import valid_syscall_denial, run_probe
+        good = syscall_denial_record()
+        self.assertTrue(valid_syscall_denial(good))
+        bad_records = [None, True, {'denied': True}]
+        for key, value in [('returncode', 0), ('errno', 95), ('errno', True), ('number', 0),
+                           ('arguments', [-1, 0, 0, 0, 1]), ('word_bits', 32), ('machine', 'unknown')]:
+            bad_records.append({**good, key: value})
+        bad_records.append({key: value for key, value in good.items() if key != 'errno'})
+        for denial in bad_records:
+            self.assertFalse(valid_syscall_denial(denial))
+            record = {'status': 'ok', 'stdout': json.dumps({'probe': 'isolated', 'seccomp': 2,
+                        'syscall_denial': denial}).encode(), 'seccomp_monitor_verified': True,
+                      'observed_limits': {'memory.max': '2147483648', 'memory.swap.max': '0',
+                                          'pids.max': '32', 'cpu.max': '100000 100000'},
+                      'service_evidence': {'service_result': 'success', 'exit_code': 'exited', 'exit_status': '0'}}
+            with patch('rwsp.sandbox.audit_candidate_account', return_value={}), patch('rwsp.sandbox.audit_runtime'), patch('rwsp.sandbox._run', return_value=record):
+                result = run_probe(runtime())
+            self.assertFalse(result['accepted'])
+            self.assertFalse(result['seccomp_active'])
+            self.assertEqual(result['syscall_denial'], denial)
