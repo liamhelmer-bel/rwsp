@@ -1439,3 +1439,28 @@ object = "decision-approved-cpu-reference-20261108"
 subject = "phase-2-environment"
 predicate = "constrained_by"
 object = "decision-approved-prefix-construction-20261109"
+
+[[nodes]]
+id = "exp-phase1-cpu-prefix-reference"
+type = "Experiment"
+label = "Ungraded first-four CPU prefix engineering reference"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-09"
+detail = "Approved response to failed long CPU reference, not a rewrite or retry. Eight greedy base/patch calls on original first four IDs, 256 tokens, thinking true, pinned BF16 CPU four compute/inter-op threads, presence 1.5 and enabled EOS. 120 seconds per call and 1200 total including preparation; no retries, stop first failure. No math grading/accuracy/bootstrap, no quality or replication claim. Raw records precede validation; all eight valid returned EOS/length prefixes and independent evidence review required for final exact-token/tensor Phase2 reference. Independent construction already authorized; security gate unchanged. Not executed."
+sources = ["experiments/20261109-cpu-prefix-reference/protocol.toml", "docs/phase1/prefix-reference-preparation.md", "docs/phase2/proposed-engineering-gate.md"]
+
+[[edges]]
+subject = "exp-phase1-cpu-prefix-reference"
+predicate = "derived_from"
+object = "result-phase1-cpu-consistency-reference-20261109"
+
+[[edges]]
+subject = "exp-phase1-cpu-prefix-reference"
+predicate = "constrained_by"
+object = "decision-approved-prefix-construction-20261109"
+
+[[edges]]
+subject = "exp-phase1-cpu-prefix-reference"
+predicate = "part_of"
+object = "phase-1-replicate"
