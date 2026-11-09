@@ -104,7 +104,7 @@ threads, 3600 seconds per call and 28800 seconds total including preparation;
 stop first failure, no retries. Budget scheduling and cleanup limitations are
 stated in the protocol.
 
-Phase 2 remains blocked until all eight calls return status ok and their evidence
+Under this historical refinement, Phase 2 remained blocked until all eight calls returned status ok and their evidence
 is independently reviewed. Returned token-length-capped outputs are allowed only
 as explicitly truncated engineering traces; timeout, resource or grader errors
 are incomplete. No quality criterion or source-replication claim applies. The
@@ -113,6 +113,12 @@ backend, locked environment and decoding settings; it makes no cross-backend
 promise. All Phase 2 isolation/security requirements remain. Independent future
 reward/selection/final manifests are tracked in rwsp-8mu.4.1 and must precede
 selection/training; this public consumed evaluation cannot serve those roles.
+
+### Approved construction and prefix-reference refinement — 2026-11-09 UTC
+
+The long CPU reference failed its first baseline call; its negative evidence remains immutable. The user approved the [reviewed engineering-gate revision](../../phase2/proposed-engineering-gate.md) with “approved, proceed”. This supersedes the restriction on beginning Phase 2 construction. Build independent target/typed ingress, registry, isolation and verifier components now; keep reference-dependent integration at final acceptance. No generated Python before a proven fail-closed OS boundary, and no phase-complete claim before security and exact reference checks.
+
+The separate reference is ungraded: first four frozen problems, one greedy base/patch prefix each, 256 tokens per call, 120 seconds per call and 1200 seconds total including preparation; stop first failure, no retries. Preserve the same pinned CPU BF16 environment, fallback kernels, four compute/interop threads, thinking/template/presence settings, raw tokens, tensor bits and provenance. Returned stop/EOS or capped prefixes are valid partial thinking traces; timeout is failure. Commit new protocol/Experiment and obtain actual Claude pre-run review. No accuracy/quality/replication claim. Full source replication and independent future selection/training data requirements remain deferred/unwaived respectively.
 
 ## Phase 2 — isolated environment and trusted verifier (`rwsp-8mu.3`)
 
@@ -124,8 +130,8 @@ credentials, network and resources before enabling generated Python. Report actu
 tensors/elements, drift and masked per-token KL in a named direction. Search uses reward data;
 held-out selection is preregistered and final evaluation stays outside the search loop.
 
-Exit: agreement with the frozen Phase 1 per-problem baseline/patch reference outputs within
-preregistered tolerances, and successful rejection of nonfinite, no-op, destructive,
+Exit: agreement with the accepted frozen 256-token per-problem baseline/patch prefix oracle,
+with exact BF16 tensor hashes and zero token-ID disagreement on the same pinned CPU backend, and successful rejection of nonfinite, no-op, destructive,
 forbidden-access and resource-abuse cases; fresh-process evaluations and rollback tests pass.
 Claude reviews the security boundary, runs adversarial tests and verifies fixes before closure.
 

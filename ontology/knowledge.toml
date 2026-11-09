@@ -249,9 +249,9 @@ id = "phase-2-environment"
 type = "Phase"
 label = "Phase 2: targets, pathologies, telemetry, sandbox, verifier, registry"
 evidence = "design_decision"
-status = "planned"
-recorded = "2026-11-08"
-detail = "Gate: verifier agrees within Phase 1 preregistered tolerances with frozen per-problem baseline/patch references from the source-pinned runner; report oracle limitations. Fail-closed OS isolation rejects nonfinite/no-op/destructive/forbidden-access/resource-abuse cases, validates tensor-only ingress, fresh-process evaluation and rollback. No model-generated Python before this gate."
+status = "running"
+recorded = "2026-11-09"
+detail = "User approved independent construction and ungraded 256-token prefix oracle on 2026-11-09. Final gate: exact BF16 tensor hashes and zero token-ID disagreement with accepted frozen base/patch prefixes on same pinned CPU backend; report oracle limitations. Fail-closed OS isolation rejects nonfinite/no-op/destructive/forbidden-access/resource-abuse cases, validates tensor-only ingress, fresh-process evaluation and rollback. No model-generated Python before this gate."
 sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
 
 [[nodes]]
@@ -1420,3 +1420,22 @@ object = "run-20261109-phase1-cpu-consistency-reference"
 subject = "result-phase1-cpu-consistency-reference-20261109"
 predicate = "derived_from"
 object = "exp-phase1-cpu-consistency-reference"
+
+[[nodes]]
+id = "decision-approved-prefix-construction-20261109"
+type = "Decision"
+label = "Approved independent Phase2 construction and ungraded prefix reference"
+evidence = "user_requirement"
+recorded = "2026-11-09"
+detail = "User: approved, proceed. Accepts reviewed engineering gate revision after failed long CPU reference. Independent Phase2 construction starts now; exact-reference/security checks remain final acceptance. Separate ungraded first-four baseline/patch reference:256tokens,8calls,120s/call,1200s total including preparation,stop first failure,no retries. New frozen protocol and actual Claude review precede execution. Same pinned BF16 CPU backend and exact token/tensor agreement, no quality/replication claim. No generated Python before proven fail-closed OS isolation; synthetic anchors and independent future split rules retained."
+sources = ["docs/phase2/proposed-engineering-gate.md", "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
+
+[[edges]]
+subject = "decision-approved-prefix-construction-20261109"
+predicate = "supersedes"
+object = "decision-approved-cpu-reference-20261108"
+
+[[edges]]
+subject = "phase-2-environment"
+predicate = "constrained_by"
+object = "decision-approved-prefix-construction-20261109"

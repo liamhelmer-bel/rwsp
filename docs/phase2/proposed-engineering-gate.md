@@ -1,6 +1,6 @@
 # Proposed separation of construction and reference acceptance
 
-Status: proposed, pending human direction; no new model run or Phase 2 implementation authorized by this document.
+Status: approved by the user on 2026-11-09 UTC: “approved, proceed”. Independent Phase 2 construction and the bounded prefix reference are authorized; protocol commitment and actual Claude pre-run review remain required before model runs.
 
 The CPU reference timed out on its first baseline call: 26,483 generated tokens in 3590.05 generation seconds, no EOS, repetitive ending. Zero of eight valid traces exist; the patch arm was not attempted. The negative result is committed at 87ed8a9. Full source replication and math-quality claims remain deferred.
 
@@ -23,3 +23,7 @@ This proposal requires direction because the currently committed phase plan expl
 Independent Claude review accepted this as a proposal, with these incorporated requirements: no math grading, accuracy or bootstrap metrics for thinking prefixes; only token IDs, tensor identity, lengths, termination, repetition and resource/provenance telemetry. Returned stop/EOS or length-capped prefixes are valid, timeouts are failures. Preserve the same pinned CPU packages, reference fallback kernels, chat template, 4 compute/interop threads and presence penalty 1.5. The new Experiment links to the failed result as a response; it must not hide or rewrite that negative result. No optional extra repeat is included in the proposed eight calls; Phase 2 reference comparison itself tests repeatability.
 
 Escape/abuse fixtures run only inside the constructed fail-closed sandbox. KL construction checks use synthetic anchors; independent real data requires its own frozen manifest. Any real-model construction smoke gets a committed bounded protocol first. On approval, amend both Phase 2 entry and exit criteria and add an ontology Decision before implementation. The prefix run requires a small ungraded path rather than silently grading partial thinking with the existing math runner.
+
+## Approval record — 2026-11-09 UTC
+
+The user approved this reviewed revision with “approved, proceed”. This supersedes the earlier implementation-entry restriction, while preserving failed experiment evidence and all final exact-reference/security gates. Full replication remains deferred. The controller will create phase child beads, use the fresh Phase 2 builder, and obtain actual Claude auto reviews and rechecks of fixes. No further human confirmation is needed for construction or the specified local prefix attempt.
