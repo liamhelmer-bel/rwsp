@@ -30,7 +30,7 @@ def load_target(arm: str | None):
     return model,hashes
 
 
-def completion(job: dict) -> dict:
+def completion(job: dict, *, target_loader=load_target) -> dict:
     """Trusted fixed model code only; benchmark gold is absent from this job."""
     import torch
     from transformers import AutoTokenizer, LogitsProcessor, GenerationConfig
@@ -47,7 +47,7 @@ def completion(job: dict) -> dict:
         edit=ROOT/'artifacts/phase1/upstream/exp8_math/runs/p50c/edit'
         tensors=reconstruct_patch(path/SAFETENSORS_NAME,edit/'edit.npz',edit/'manifest.json')
         return {'status':'ok','verified_tensor_sha256':{name:bit_digest(tensor.view(torch.uint16).numpy()) for name,tensor in tensors.items()}}
-    model,tensor_hashes=load_target(job.get('arm'))
+    model,tensor_hashes=target_loader(job.get('arm'))
     tok = AutoTokenizer.from_pretrained(path,local_files_only=True,trust_remote_code=False)
     prompt=job['problem'] if job.get('action')=='throughput' else job['problem']+'\n'+INSTRUCTION
     inputs = tok.apply_chat_template([{'role':'user','content':prompt}],
