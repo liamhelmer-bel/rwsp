@@ -3,8 +3,9 @@
 Phase 1 established pinned trusted replay adapters and a local target execution
 path. The published math improvement has **not been reproduced**. Full sampled
 and greedy math evaluation, decoding-only quality comparison and per-problem
-reference outputs remain unmeasured. Phase 2 stays gated for human direction;
-operational success does not clear the research gate.
+reference outputs remain unmeasured. The user approved a narrower four-problem CPU engineering reference, but its
+2026-11-09 UTC attempt failed on the first call. No frozen reference oracle
+exists; operational success does not clear the research gate.
 
 The local identification diagnostic also failed its bounded completion gate:
 its first item timed out after 900 seconds, with zero of four items completed
@@ -96,5 +97,19 @@ The [independent review record](../reviews/2026-11-08-phase1.md) records actual
 Claude Opus 5.5 auto-mode findings, corrections and rechecks. The full local test
 suite uses the pinned CPU replay environment and requires neither ignored model
 artifacts nor an active endpoint/GPU. The [next-stage proposal](next-stage-decision.md)
-is reviewable only: the missing full replay and frozen per-problem oracle require
-human direction before a revised reference scope or Phase 2 progression.
+was explicitly approved by the user (see its dated addendum), deferring full
+replication. That approval did not turn an incomplete attempt into a reference.
+
+The [approved CPU reference attempt](../../experiments/20261108-cpu-consistency-reference/REPORT.md)
+failed negatively on 2026-11-09 UTC: the first base generation returned a timeout
+after 3590.051 generation seconds, with 26,483 tokens retained and no EOS.
+Total runner time was 3596.558 seconds. Zero of eight valid traces completed;
+seven calls were unattempted, and all eight valid oracle entries remain missing.
+The raw timeout output was retained without grading; accuracy and paired effects
+are unavailable, not zero. Local repetition was flagged (fourgram position share
+1.0). Tensor-only reconstruction and live base hashes passed, but there was no
+patch-arm completion. The [attempt manifest](cpu-consistency-reference-manifest.json)
+preserves exact raw files and historical code/input provenance. No retry or
+remedy was selected by this report. Independent read-only Phase 2 design does
+not require waiting on inference; implementing or claiming its consistency gate
+still requires a reviewed reference decision. Full replication remains deferred.

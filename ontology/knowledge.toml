@@ -241,7 +241,7 @@ label = "Phase 1: frozen trusted replay and identification"
 evidence = "design_decision"
 status = "running"
 recorded = "2026-11-08"
-detail = "Implementation, tensor reconstruction integrity, bounded CPU/ROCm/FLA operational checks and negative local identification evidence independently reviewed. DOCUMENTED GAP: full sampled/greedy math replay and frozen per-problem Phase2 oracle remain missing; operational success is not a research pass. User approved the narrower four-problem CPU engineering reference on 2026-11-08 (OK, approved, continue), deferring full replication. Phase remains running pending 8/8 returned status-ok traces and independent evidence review; length-capped traces are explicitly truncated, not a quality pass. Future independent split manifests are tracked in rwsp-8mu.4.1. Public MATH-500 remains consumed evaluation, never future reward, selection or blind-final data; future task split hashes are not fabricated."
+detail = "Implementation, tensor reconstruction integrity, bounded CPU/ROCm/FLA operational checks and negative local identification evidence independently reviewed. DOCUMENTED GAP: full sampled/greedy math replay and frozen per-problem Phase2 oracle remain missing; operational success is not a research pass. User approved the narrower four-problem CPU engineering reference on 2026-11-08 (OK, approved, continue), deferring full replication. The authorized CPU reference failed on 2026-11-09 UTC at the first base call, with zero valid traces; no oracle exists. Phase remains running pending a reviewed reference decision; length-capped traces are explicitly truncated, not a quality pass. Future independent split manifests are tracked in rwsp-8mu.4.1. Public MATH-500 remains consumed evaluation, never future reward, selection or blind-final data; future task split hashes are not fabricated."
 sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md", "docs/phase0/source-audit.md", "docs/phase1/REPORT.md"]
 
 [[nodes]]
@@ -1367,11 +1367,11 @@ sources = ["docs/phase1/next-stage-decision.md", "docs/superpowers/specs/2026-11
 id = "exp-phase1-cpu-consistency-reference"
 type = "Experiment"
 label = "Approved first-four CPU baseline/patch consistency reference"
-evidence = "planned"
-status = "running"
-recorded = "2026-11-08"
-detail = "Separate successor protocol; controller GO after independent Claude pre-run PASS at d0db90b, one attempt starting. First four IDs from immutable original pilot selection, one greedy completion per base/patch arm, exact published p50c reconstruction and existing pinned model/data. Frozen CPU constants and bounded eight-call budget; all eight returned status-ok records required, length-capped traces explicit. Timeout/resource/grader failure blocks oracle. Same locked CPU backend exact BF16 tensors and token IDs only; full source replication deferred. Commit and independent Claude review required before execution."
-sources = ["experiments/20261108-cpu-consistency-reference/protocol.toml", "docs/phase1/cpu-reference-selection.json", "docs/phase1/next-stage-decision.md"]
+evidence = "measured_local"
+status = "complete"
+recorded = "2026-11-09"
+detail = "One authorized successor attempt from c75f5e6 completed negatively on 2026-11-09 UTC: first base call returned timeout with 26483 retained tokens, zero of eight valid traces, remaining seven unattempted. Accuracy unavailable; no oracle or retry. Experiment record complete does not mean completion gate passed. First four IDs from immutable original pilot selection, one greedy completion per base/patch arm, exact published p50c reconstruction and existing pinned model/data. Frozen CPU constants and bounded eight-call budget; all eight returned status-ok records required, length-capped traces explicit. Timeout/resource/grader failure blocks oracle. Same locked CPU backend exact BF16 tensors and token IDs only; full source replication deferred. Commit and independent Claude review required before execution."
+sources = ["experiments/20261108-cpu-consistency-reference/protocol.toml", "docs/phase1/cpu-reference-selection.json", "docs/phase1/next-stage-decision.md", "experiments/20261108-cpu-consistency-reference/REPORT.md", "docs/phase1/cpu-consistency-reference-manifest.json"]
 
 [[edges]]
 subject = "exp-phase1-cpu-consistency-reference"
@@ -1387,3 +1387,36 @@ object = "decision-approved-cpu-reference-20261108"
 subject = "exp-phase1-cpu-consistency-reference"
 predicate = "part_of"
 object = "phase-1-replicate"
+
+[[nodes]]
+id = "run-20261109-phase1-cpu-consistency-reference"
+type = "Run"
+label = "CPU reference stopped after first base max-time timeout"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "One authorized attempt from c75f5e63229c1bc885d1da0cb2dd03721f5e8ae3, summary UTC 2026-11-09T02:56:13.405166+00:00. First base problem test/number_theory/417.json, seed 0, 45 prompt tokens and 26483 generated tokens retained. Generation 3590.050935448002 seconds, call 3593.5960430289997 seconds, total 3596.557582657995 seconds. Worker returned code 1 with timeout, not parent SIGKILL. Raw text/token IDs preserved and not graded. Exact historical 20 provenance pins verified; reconstructed edited and live base hashes match prior patch-integrity evidence. No retry."
+sources = ["docs/phase1/cpu-consistency-reference-manifest.json", "experiments/20261108-cpu-consistency-reference/REPORT.md"]
+
+[[nodes]]
+id = "result-phase1-cpu-consistency-reference-20261109"
+type = "Result"
+label = "Zero of eight valid CPU oracle traces; accuracy unavailable"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Completion gate failed at first base call before EOS or 32768-token cap. One call attempted, seven unattempted; zero valid completions and eight missing oracle entries. Local repeated-fourgram position share 1.0 and repetitive_end true are sequence diagnostics, not accuracy. No grading or paired effect/CI; missing accuracy is not zero. Successful tensor integrity is not a patch-arm result. Full replication remains deferred and no Phase2 exact-token oracle exists. Read-only independent Phase2 design is not blocked by inference; implementation gates are not bypassed. Negative evidence recorded before remedy."
+sources = ["docs/phase1/cpu-consistency-reference-manifest.json", "experiments/20261108-cpu-consistency-reference/REPORT.md", "docs/phase1/REPORT.md"]
+
+[[edges]]
+subject = "run-20261109-phase1-cpu-consistency-reference"
+predicate = "part_of"
+object = "exp-phase1-cpu-consistency-reference"
+
+[[edges]]
+subject = "result-phase1-cpu-consistency-reference-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase1-cpu-consistency-reference"
+
+[[edges]]
+subject = "result-phase1-cpu-consistency-reference-20261109"
+predicate = "derived_from"
+object = "exp-phase1-cpu-consistency-reference"
