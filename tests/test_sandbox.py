@@ -297,3 +297,54 @@ class SyscallDenialProbeTests(unittest.TestCase):
             self.assertFalse(result['accepted'])
             self.assertFalse(result['seccomp_active'])
             self.assertEqual(result['syscall_denial'], denial)
+
+
+class BootstrapEnvironmentTests(unittest.TestCase):
+    def test_documented_pwd_removed_and_all_values_fixed_before_candidate(self):
+        import os
+        from rwsp.sandbox import BOOTSTRAP, CANDIDATE_ENV
+        inherited = {**CANDIDATE_ENV, 'PWD': '/job', 'HOME': 'untrusted-old-value',
+                     'LC_CTYPE': 'C.utf8'}
+        observed = []
+        with patch.dict(os.environ, inherited, clear=True), patch.object(sys, 'path', sys.path.copy()), patch('runpy.run_path', side_effect=lambda *args, **kwargs: observed.append(dict(os.environ))) as candidate:
+            # Execute only the fixed trusted bootstrap; candidate execution is mocked.
+            exec(compile(BOOTSTRAP, '<fixed-bootstrap>', 'exec'), {})
+            self.assertEqual(dict(os.environ), CANDIDATE_ENV)
+        candidate.assert_called_once_with('/job/candidate.py', run_name='__main__')
+        self.assertEqual(observed, [CANDIDATE_ENV])
+        self.assertNotIn('PWD', observed[0])
+
+    def test_unknown_secret_name_blocks_candidate_without_value_diagnostic(self):
+        import os
+        from rwsp.sandbox import BOOTSTRAP, CANDIDATE_ENV
+        secret = 'never-include-this-value-in-diagnostics'
+        with patch.dict(os.environ, {**CANDIDATE_ENV, 'PWD': '/job', 'HF_TOKEN': secret}, clear=True), patch('runpy.run_path') as candidate:
+            with self.assertRaises(ValueError) as failure:
+                exec(compile(BOOTSTRAP, '<fixed-bootstrap>', 'exec'), {})
+        candidate.assert_not_called()
+        self.assertEqual(str(failure.exception), "unexpected environment keys: ['HF_TOKEN']")
+        self.assertNotIn(secret, str(failure.exception))
+
+    def test_launcher_uses_exact_same_fixed_environment(self):
+        from rwsp.sandbox import CANDIDATE_ENV
+        command = bubblewrap_command(runtime(), Path('/explicit/input'), 'rwsp-phase2-sandbox-' + 'a'*32 + '.service')
+        configured = {command[i+1]: command[i+2] for i, value in enumerate(command) if value == '--setenv'}
+        self.assertEqual(configured, CANDIDATE_ENV)
+        self.assertEqual(set(CANDIDATE_ENV), {'PATH', 'HOME', 'PYTHONHASHSEED', 'OMP_NUM_THREADS',
+                                               'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'LC_CTYPE'})
+
+    def test_progress_survives_later_failure_and_contains_only_fixed_evidence(self):
+        import io
+        from rwsp.sandbox import PROBE_PROGRESS
+        namespace = {}; stream = io.StringIO()
+        exec(compile(PROBE_PROGRESS, '<fixed-probe-progress>', 'exec'), namespace)
+        with patch.object(sys, 'stderr', stream):
+            namespace['probe_stage']('identity-capabilities-seccomp-mode')
+            namespace['probe_stage']('native-syscall-denial', syscall_denial_record())
+            with self.assertRaisesRegex(AssertionError, 'later trusted check'):
+                raise AssertionError('later trusted check')
+        records = [json.loads(line) for line in stream.getvalue().splitlines()]
+        self.assertEqual(records[0], {'completed_check': 'identity-capabilities-seccomp-mode'})
+        self.assertEqual(records[1], {'completed_check': 'native-syscall-denial',
+                                       'syscall_denial': syscall_denial_record()})
+        self.assertLess(len(stream.getvalue()), 1024)

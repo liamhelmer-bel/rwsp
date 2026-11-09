@@ -1916,3 +1916,43 @@ object = "run-20261109-phase2-sandbox-preflight-v4"
 subject = "result-phase2-sandbox-preflight-v4-20261109"
 predicate = "derived_from"
 object = "exp-phase2-sandbox-preflight-v4-20261109"
+
+
+[[nodes]]
+id = "finding-phase2-v5-bootstrap-environment-20261109"
+type = "Finding"
+label = "Bubblewrap post-clearenv PWD and fixed bootstrap normalization"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "After recorded v4 environment assertion failure, inspected v0.9.0 bubblewrap source: it writes PWD after argument-time clearenv. This supports likely cause but v4 unexpected names were not observed. Fixed bootstrap rejects unknown names except documented PWD before candidate, then clears and installs exact existing-seven-key mapping, including explicit LC_CTYPE. Probe keeps exact environment assertion with name-only unknown diagnostics and adds bounded stderr stage records with nonsensitive concrete syscall evidence. Remaining fixed assertions align with launcher by inspection; none relaxed and no live proof claimed."
+sources = ["docs/phase2/sandbox-v5-remedy.md", "rwsp/sandbox.py", "tests/test_sandbox.py", "https://github.com/containers/bubblewrap/blob/v0.9.0/bubblewrap.c#L3070", "https://docs.python.org/3.11/using/cmdline.html#envvar-PYTHONCOERCECLOCALE"]
+
+[[edges]]
+subject = "finding-phase2-v5-bootstrap-environment-20261109"
+predicate = "derived_from"
+object = "result-phase2-sandbox-preflight-v4-20261109"
+
+[[nodes]]
+id = "exp-phase2-sandbox-preflight-v5-20261109"
+type = "Experiment"
+label = "Trusted fixed bootstrap environment isolation preflight"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-09"
+detail = "One fixed trusted attempt only after matching committed protocol/code/ontology, actual Claude GO and separate root GO. Bootstrap rejects unknown entry names except documented bubblewrap PWD without values, clears environment and installs exact fixed seven-key mapping shared with launcher/probe; candidate PWD absent. Bounded stderr stage records retain partial nonsensitive evidence without acceptance. Retain all v4 user namespace/capability/mount/resource/cleanup and manager/dualSeccomp2/concrete native keyctl gates. Stop and record first failure, no retries or hostile/model execution. No v5 execution yet."
+sources = ["experiments/20261109-sandbox-preflight-v5/protocol.toml", "experiments/20261109-sandbox-preflight-v5/REPORT.md", "docs/phase2/sandbox-v5-remedy.md"]
+
+[[edges]]
+subject = "exp-phase2-sandbox-preflight-v5-20261109"
+predicate = "derived_from"
+object = "result-phase2-sandbox-preflight-v4-20261109"
+
+[[edges]]
+subject = "exp-phase2-sandbox-preflight-v5-20261109"
+predicate = "supersedes"
+object = "exp-phase2-sandbox-preflight-v4-20261109"
+
+[[edges]]
+subject = "exp-phase2-sandbox-preflight-v5-20261109"
+predicate = "part_of"
+object = "phase-2-environment"

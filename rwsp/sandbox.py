@@ -83,12 +83,11 @@ def bubblewrap_command(runtime: Runtime, bundle: Path, unit: str) -> list[str]:
                '--ro-bind', alias + '/packages', '/packages',
                '--ro-bind', alias + '/bundle', '/job', '--proc', '/proc', '--dev', '/dev',
                '--size', str(runtime.scratch_bytes), '--tmpfs', '/tmp',
-               '--dir', '/home', '--dir', '/home/sandbox', '--chdir', '/job',
-               '--setenv', 'PATH', '/runtime/bin:/usr/bin', '--setenv', 'HOME', '/home/sandbox',
-               '--setenv', 'PYTHONHASHSEED', '0', '--setenv', 'OMP_NUM_THREADS', '1',
-               '--setenv', 'MKL_NUM_THREADS', '1', '--setenv', 'OPENBLAS_NUM_THREADS', '1',
-               '--remount-ro', '/dev', '--remount-ro', '/', '/runtime/bin/python3.11', '-I', '-S', '/job/bootstrap.py']
-    return command
+               '--dir', '/home', '--dir', '/home/sandbox', '--chdir', '/job']
+    for name, value in CANDIDATE_ENV.items():
+        command += ['--setenv', name, value]
+    return command + ['--remount-ro', '/dev', '--remount-ro', '/',
+                      '/runtime/bin/python3.11', '-I', '-S', '/job/bootstrap.py']
 
 
 def service_command(runtime: Runtime, bundle: Path, unit: str, evidence: Path | None = None) -> list[str]:
@@ -194,7 +193,23 @@ def _capture(command: list[str], runtime: Runtime, unit: str) -> dict:
             'cleanup': cleanup, 'unit': unit, 'cgroup': cgroup, 'observed_limits': observed_limits, 'controller_errors': controller_errors}
 
 
-BOOTSTRAP = b'''import sys\nsys.path.insert(0, "/packages")\nimport runpy\nrunpy.run_path("/job/candidate.py", run_name="__main__")\n'''
+CANDIDATE_ENV = {'PATH': '/runtime/bin:/usr/bin', 'HOME': '/home/sandbox',
+                 'PYTHONHASHSEED': '0', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1',
+                 'OPENBLAS_NUM_THREADS': '1', 'LC_CTYPE': 'C.UTF-8'}
+ENVIRONMENT_SOURCE = ('CANDIDATE_ENV = ' + repr(CANDIDATE_ENV) + '\n').encode()
+
+BOOTSTRAP = ENVIRONMENT_SOURCE + b'''import os, sys
+# Bubblewrap writes PWD after --clearenv. Reject other unknown names before
+# candidate execution, then replace every value with the fixed environment.
+unexpected = sorted(set(os.environ) - set(CANDIDATE_ENV) - {'PWD'})
+if unexpected:
+    raise ValueError('unexpected environment keys: ' + repr(unexpected))
+os.environ.clear()
+os.environ.update(CANDIDATE_ENV)
+sys.path.insert(0, "/packages")
+import runpy
+runpy.run_path("/job/candidate.py", run_name="__main__")
+'''
 
 KEYCTL_NUMBERS = {'x86_64': 250, 'aarch64': 219}
 
@@ -233,8 +248,16 @@ def valid_syscall_denial(evidence: object) -> bool:
             and all(type(value) is int for value in evidence['arguments']))
 
 
+PROBE_PROGRESS = b'''def probe_stage(name, syscall_denial=None):
+    import json, sys
+    record = {'completed_check': name}
+    if syscall_denial is not None:
+        record['syscall_denial'] = syscall_denial
+    print(json.dumps(record, sort_keys=True), file=sys.stderr, flush=True)
+'''
+
 # Fixed trusted script. It neither spawns attackers nor imports model libraries.
-PROBE = SYSCALL_PROBE + b'''import json, os, socket, resource, time
+PROBE = ENVIRONMENT_SOURCE + SYSCALL_PROBE + PROBE_PROGRESS + b'''import json, os, socket, resource, time
 assert os.getresuid() == (975, 975, 975)
 assert os.getresgid() == (975, 975, 975)
 assert os.getgroups() == []
@@ -245,10 +268,15 @@ for field in ('CapEff', 'CapPrm', 'CapBnd', 'CapAmb', 'CapInh'):
     assert int(status[field].strip(), 16) == 0, field
 assert status['NoNewPrivs'].strip() == '1'
 assert status['Seccomp'].strip() == '2'
+probe_stage('identity-capabilities-seccomp-mode')
 syscall_denial = syscall_denial_probe()
+probe_stage('native-syscall-denial', syscall_denial)
 assert resource.getrlimit(resource.RLIMIT_CPU)[0] == 5
 assert resource.getrlimit(resource.RLIMIT_FSIZE)[0] == 67108864
-assert set(os.environ) <= {"PATH", "HOME", "PYTHONHASHSEED", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "LC_CTYPE"}
+unexpected = sorted(set(os.environ) - set(CANDIDATE_ENV))
+assert not unexpected, ('unexpected_environment_keys', unexpected)
+assert dict(os.environ) == CANDIDATE_ENV, 'environment differs from fixed policy'
+probe_stage('limits-environment')
 interfaces = [line.split(":")[0].strip() for line in open("/proc/net/dev") if ":" in line]
 assert interfaces == ["lo"], interfaces
 assert set(os.listdir("/job")) == {"bootstrap.py", "candidate.py"}
@@ -263,6 +291,7 @@ except OSError:
     pass
 finally:
     s.close()
+probe_stage('paths-network')
 try:
     open("/job/forbidden", "w"); raise AssertionError("input writable")
 except OSError:
@@ -281,6 +310,7 @@ assert os.readlink("/proc/self/ns/mnt") != EXPECTED_HOST_MNT
 root_mounts = [line.split() for line in open("/proc/self/mountinfo") if line.split()[4] == "/"]
 assert len(root_mounts) == 1 and "ro" in root_mounts[0][5].split(",")
 assert os.readlink("/proc/self/ns/pid") != EXPECTED_HOST_PID
+probe_stage('filesystem-namespaces')
 time.sleep(.5)
 print(json.dumps({"probe": "isolated", "seccomp": 2, "syscall_denial": syscall_denial, "uid": os.geteuid(), "gid": os.getegid(), "groups": os.getgroups(), "pid": os.getpid()}))
 '''
@@ -425,7 +455,7 @@ def frozen_policy(runtime: Runtime) -> dict:
     """The recorded policy and privileged command share this exact fixed contract."""
     from rwsp.sandbox_monitor import SYSCALL_DENYLIST, syscall_policy_digest as fixed_digest
     return {
-        'id': 'phase2-sandbox-preflight-v4-20261109', 'backend': 'systemd-cgroup-v2-bubblewrap',
+        'id': 'phase2-sandbox-preflight-v5-20261109', 'backend': 'systemd-cgroup-v2-bubblewrap',
         'unit_prefix': 'rwsp-phase2-sandbox-', 'service_user': 'root', 'service_group': 'root',
         'candidate_uid': CANDIDATE_UID, 'candidate_gid': CANDIDATE_GID, 'candidate_supplementary_groups': [],
         'privilege_drop_executable': '/usr/bin/setpriv', 'swap_bytes': 0, 'attempts': 1,
@@ -436,6 +466,8 @@ def frozen_policy(runtime: Runtime) -> dict:
         'explicit_user_namespace': True, 'syscall_probe': 'keyctl-invalid-option-native-v1',
         'syscall_probe_numbers': KEYCTL_NUMBERS.copy(), 'syscall_probe_arguments': [-1, 0, 0, 0, 0],
         'syscall_probe_returncode': -1, 'syscall_probe_errno': 1, 'syscall_probe_word_bits': 64,
+        'environment_policy': 'fixed-bootstrap-v1', 'candidate_environment': CANDIDATE_ENV.copy(),
+        'bootstrap_removed_environment_keys': ['PWD'], 'probe_progress': 'stderr-stage-json-v1',
         'python_prefix': str(runtime.python_prefix), 'site_packages': str(runtime.site_packages),
         **{key: value for key, value in vars(runtime).items() if not isinstance(value, Path)},
         'readonly_mount_sources': ['/usr', str(runtime.python_prefix),
