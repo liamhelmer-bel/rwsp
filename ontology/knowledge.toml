@@ -241,7 +241,7 @@ label = "Phase 1: frozen trusted replay and identification"
 evidence = "design_decision"
 status = "running"
 recorded = "2026-11-08"
-detail = "Implementation, tensor reconstruction integrity, bounded CPU/ROCm/FLA operational checks and negative local identification evidence independently reviewed. DOCUMENTED GAP: full sampled/greedy math replay and frozen per-problem Phase2 oracle remain missing; operational success is not a research pass. User approved the narrower four-problem CPU engineering reference on 2026-11-08 (OK, approved, continue), deferring full replication. The authorized CPU reference failed on 2026-11-09 UTC at the first base call, with zero valid traces; no oracle exists. Phase remains running pending a reviewed reference decision; length-capped traces are explicitly truncated, not a quality pass. Future independent split manifests are tracked in rwsp-8mu.4.1. Public MATH-500 remains consumed evaluation, never future reward, selection or blind-final data; future task split hashes are not fabricated."
+detail = "Implementation, tensor reconstruction integrity, bounded CPU/ROCm/FLA operational checks and negative local identification evidence independently reviewed. DOCUMENTED GAP: full sampled/greedy math replay remains missing; operational success is not a research pass. User approved the narrower four-problem CPU engineering reference on 2026-11-08 (OK, approved, continue), deferring full replication. The authorized CPU reference failed on 2026-11-09 UTC at the first base call, with zero valid long-answer traces. A separately approved ungraded 256-token successor returned eight valid prefixes on 2026-11-09; post-run review pending. Phase remains running pending that review; Phase2 repeat/security acceptance remains unpassed. Prefix length-capped traces are explicitly partial thinking, not a quality pass. Future independent split manifests are tracked in rwsp-8mu.4.1. Public MATH-500 remains consumed evaluation, never future reward, selection or blind-final data; future task split hashes are not fabricated."
 sources = ["docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md", "docs/phase0/source-audit.md", "docs/phase1/REPORT.md"]
 
 [[nodes]]
@@ -1444,11 +1444,11 @@ object = "decision-approved-prefix-construction-20261109"
 id = "exp-phase1-cpu-prefix-reference"
 type = "Experiment"
 label = "Ungraded first-four CPU prefix engineering reference"
-evidence = "planned"
-status = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-09"
-detail = "Approved response to failed long CPU reference, not a rewrite or retry. Eight greedy base/patch calls on original first four IDs, 256 tokens, thinking true, pinned BF16 CPU four compute/inter-op threads, presence 1.5 and enabled EOS. 120 seconds per call and 1200 total including preparation; no retries, stop first failure. No math grading/accuracy/bootstrap, no quality or replication claim. Raw records precede validation; all eight valid returned EOS/length prefixes and independent evidence review required for final exact-token/tensor Phase2 reference. Independent construction already authorized; security gate unchanged. Not executed."
-sources = ["experiments/20261109-cpu-prefix-reference/protocol.toml", "docs/phase1/prefix-reference-preparation.md", "docs/phase2/proposed-engineering-gate.md"]
+detail = "Approved response to failed long CPU reference, not a rewrite or retry. Eight greedy base/patch calls on original first four IDs, 256 tokens, thinking true, pinned BF16 CPU four compute/inter-op threads, presence 1.5 and enabled EOS. 120 seconds per call and 1200 total including preparation; no retries, stop first failure. No math grading/accuracy/bootstrap, no quality or replication claim. Raw records precede validation; all eight valid returned EOS/length prefixes and independent evidence review required for final exact-token/tensor Phase2 reference. Independent construction already authorized; security gate unchanged. Single reviewed authorized 7af0eee attempt returned all eight valid length-capped prefixes, zero missing, 226.38406266599486 total seconds. Completion gate passed; post-run review pending. No math grading or accuracy. Phase2 repeat/security acceptance remains."
+sources = ["experiments/20261109-cpu-prefix-reference/protocol.toml", "docs/phase1/prefix-reference-preparation.md", "docs/phase2/proposed-engineering-gate.md", "experiments/20261109-cpu-prefix-reference/REPORT.md", "docs/phase1/cpu-prefix-reference-manifest.json"]
 
 [[edges]]
 subject = "exp-phase1-cpu-prefix-reference"
@@ -1464,3 +1464,36 @@ object = "decision-approved-prefix-construction-20261109"
 subject = "exp-phase1-cpu-prefix-reference"
 predicate = "part_of"
 object = "phase-1-replicate"
+
+[[nodes]]
+id = "run-20261109-phase1-cpu-prefix-reference"
+type = "Run"
+label = "Eight bounded CPU baseline/patch prefixes returned"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Single authorized attempt from 7af0eeee7e613c0e35ecb435be16fbe744f5067c, summary UTC 2026-11-09T06:09:03.595662+00:00; controller exit 0. Eight calls, all 256tokens and finish_reason length, 2048 total generated tokens, 226.38406266599486 seconds including preparation. All 21 captured provenance pins verified against historical objects, raw/validated JSONL identical. Every live base/edited hash corroborated by prior patch-integrity evidence. No grader, answer-key job data or retry."
+sources = ["docs/phase1/cpu-prefix-reference-manifest.json", "experiments/20261109-cpu-prefix-reference/REPORT.md"]
+
+[[nodes]]
+id = "result-phase1-cpu-prefix-reference-20261109"
+type = "Result"
+label = "Eight ungraded partial-thinking prefixes; completion gate passed"
+evidence = "measured_local"
+recorded = "2026-11-09"
+detail = "Eight valid of eight expected, zero missing, no failure; all 256-token capped partial thinking, no EOS termination. No math grading/accuracy/bootstrap or quality claim. Total generation 160.9315803960053 seconds, maximum worker RSS 2378104832 bytes, local repetition flags false/share 0.0. Candidate frozen same-backend exact-token/tensor reference pending independent post-run evidence review; Phase2 repeatability/security gates remain. Short-prefix success does not clear failed long-answer gate, full replication or other-backend/long-context coverage."
+sources = ["docs/phase1/cpu-prefix-reference-manifest.json", "experiments/20261109-cpu-prefix-reference/REPORT.md"]
+
+[[edges]]
+subject = "run-20261109-phase1-cpu-prefix-reference"
+predicate = "part_of"
+object = "exp-phase1-cpu-prefix-reference"
+
+[[edges]]
+subject = "result-phase1-cpu-prefix-reference-20261109"
+predicate = "derived_from"
+object = "run-20261109-phase1-cpu-prefix-reference"
+
+[[edges]]
+subject = "result-phase1-cpu-prefix-reference-20261109"
+predicate = "derived_from"
+object = "exp-phase1-cpu-prefix-reference"

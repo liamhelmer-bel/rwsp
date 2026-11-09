@@ -4,7 +4,11 @@ The user approved the [engineering-gate revision](../phase2/proposed-engineering
 on 2026-11-09 UTC: “approved, proceed”. The
 [new protocol](../../experiments/20261109-cpu-prefix-reference/protocol.toml)
 responds to the [failed long reference](../../experiments/20261108-cpu-consistency-reference/REPORT.md).
-That failure and its protocol remain unchanged. No prefix experiment has run.
+That failure and its protocol remain unchanged. One authorized prefix attempt
+subsequently returned 8/8 valid length-capped prefixes from committed 7af0eee;
+see the [result report](../../experiments/20261109-cpu-prefix-reference/REPORT.md)
+and [manifest](cpu-prefix-reference-manifest.json). Independent post-run evidence
+review is pending; this is not a quality or completed-answer result.
 
 The new `rwsp.prefix` orchestration reuses the existing trusted
 `rwsp.replay.completion(job)` in a fresh bounded child for every call. This keeps
