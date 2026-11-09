@@ -2582,3 +2582,37 @@ object = "exp-task-readiness-v1"
 subject = "finding-task-readiness-design-review-20261109"
 predicate = "part_of"
 object = "exp-task-readiness-v1"
+
+[[nodes]]
+id = "decision-retrieval-direction-20261109"
+type = "Decision"
+label = "User selected fixed retrieval readiness direction A"
+evidence = "user_requirement"
+recorded = "2026-11-09"
+detail = "User chose A: a separate fixed key-value retrieval task on the existing local target, with WSP/plain-LoRA considered only after readiness. This preserves the arithmetic-family stop and does not approve a Phase 4 override. Standing local experiment approval excludes experiments combining internet data and tool use without further human approval."
+sources = ["docs/phase3/retrieval-readiness-design.md"]
+
+[[nodes]]
+id = "exp-retrieval-readiness-v1"
+type = "Experiment"
+label = "One fixed four-record retrieval readiness study"
+evidence = "planned"
+recorded = "2026-11-09"
+status = "planned"
+detail = "Before target calls, freeze synthetic 36 reward/36 held-out/72 final groups with two reverse-order variants and disjoint keys. Exactly balance gold letter, duplicated letter and queried position. One 72-forward reward condition uses existing pinned CPU target and verified next-token ABC scoring; held-out/final files remain unopened by runtime. Nonconstant output plus 13..27/36 correct groups only nominates a separately reviewed controls/plain-LoRA protocol. Floor/ceiling/constant stop, no adaptive tuning. Total 300 wall/1200 CPU seconds, shared exclusive protocol-SHA latch; no model calls, training or retrieval result yet."
+sources = ["docs/phase3/retrieval-readiness-design.md", "docs/phase3/retrieval-data-manifest.json", "experiments/20261109-retrieval-readiness-v1/protocol.toml"]
+
+[[edges]]
+subject = "exp-retrieval-readiness-v1"
+predicate = "part_of"
+object = "phase-3-orchestrator"
+
+[[edges]]
+subject = "exp-retrieval-readiness-v1"
+predicate = "derived_from"
+object = "decision-retrieval-direction-20261109"
+
+[[edges]]
+subject = "exp-retrieval-readiness-v1"
+predicate = "constrained_by"
+object = "decision-local-experiment-approval-20261109"

@@ -1,0 +1,1059 @@
+{
+  "code_commit": "0272f5256bfcd0f99c3c8bc8ffabb0d544cbd95f",
+  "disjointness": {
+    "distinct_keys": 576,
+    "overlapping_keys": 0
+  },
+  "generator": "rwsp.retrieval_data.prepare",
+  "generator_source_sha256": "b084aa560022301d99b369f93b13b9506763e450a19127a45cbeba67245acfcf",
+  "group_counts": {
+    "final": 72,
+    "held_out": 36,
+    "reward": 36
+  },
+  "groups": {
+    "final": [
+      {
+        "id": "retrieval-final-000",
+        "row_ids": [
+          "retrieval-final-000-order-0",
+          "retrieval-final-000-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-001",
+        "row_ids": [
+          "retrieval-final-001-order-0",
+          "retrieval-final-001-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-002",
+        "row_ids": [
+          "retrieval-final-002-order-0",
+          "retrieval-final-002-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-003",
+        "row_ids": [
+          "retrieval-final-003-order-0",
+          "retrieval-final-003-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-004",
+        "row_ids": [
+          "retrieval-final-004-order-0",
+          "retrieval-final-004-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-005",
+        "row_ids": [
+          "retrieval-final-005-order-0",
+          "retrieval-final-005-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-006",
+        "row_ids": [
+          "retrieval-final-006-order-0",
+          "retrieval-final-006-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-007",
+        "row_ids": [
+          "retrieval-final-007-order-0",
+          "retrieval-final-007-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-008",
+        "row_ids": [
+          "retrieval-final-008-order-0",
+          "retrieval-final-008-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-009",
+        "row_ids": [
+          "retrieval-final-009-order-0",
+          "retrieval-final-009-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-010",
+        "row_ids": [
+          "retrieval-final-010-order-0",
+          "retrieval-final-010-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-011",
+        "row_ids": [
+          "retrieval-final-011-order-0",
+          "retrieval-final-011-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-012",
+        "row_ids": [
+          "retrieval-final-012-order-0",
+          "retrieval-final-012-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-013",
+        "row_ids": [
+          "retrieval-final-013-order-0",
+          "retrieval-final-013-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-014",
+        "row_ids": [
+          "retrieval-final-014-order-0",
+          "retrieval-final-014-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-015",
+        "row_ids": [
+          "retrieval-final-015-order-0",
+          "retrieval-final-015-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-016",
+        "row_ids": [
+          "retrieval-final-016-order-0",
+          "retrieval-final-016-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-017",
+        "row_ids": [
+          "retrieval-final-017-order-0",
+          "retrieval-final-017-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-018",
+        "row_ids": [
+          "retrieval-final-018-order-0",
+          "retrieval-final-018-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-019",
+        "row_ids": [
+          "retrieval-final-019-order-0",
+          "retrieval-final-019-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-020",
+        "row_ids": [
+          "retrieval-final-020-order-0",
+          "retrieval-final-020-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-021",
+        "row_ids": [
+          "retrieval-final-021-order-0",
+          "retrieval-final-021-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-022",
+        "row_ids": [
+          "retrieval-final-022-order-0",
+          "retrieval-final-022-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-023",
+        "row_ids": [
+          "retrieval-final-023-order-0",
+          "retrieval-final-023-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-024",
+        "row_ids": [
+          "retrieval-final-024-order-0",
+          "retrieval-final-024-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-025",
+        "row_ids": [
+          "retrieval-final-025-order-0",
+          "retrieval-final-025-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-026",
+        "row_ids": [
+          "retrieval-final-026-order-0",
+          "retrieval-final-026-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-027",
+        "row_ids": [
+          "retrieval-final-027-order-0",
+          "retrieval-final-027-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-028",
+        "row_ids": [
+          "retrieval-final-028-order-0",
+          "retrieval-final-028-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-029",
+        "row_ids": [
+          "retrieval-final-029-order-0",
+          "retrieval-final-029-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-030",
+        "row_ids": [
+          "retrieval-final-030-order-0",
+          "retrieval-final-030-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-031",
+        "row_ids": [
+          "retrieval-final-031-order-0",
+          "retrieval-final-031-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-032",
+        "row_ids": [
+          "retrieval-final-032-order-0",
+          "retrieval-final-032-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-033",
+        "row_ids": [
+          "retrieval-final-033-order-0",
+          "retrieval-final-033-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-034",
+        "row_ids": [
+          "retrieval-final-034-order-0",
+          "retrieval-final-034-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-035",
+        "row_ids": [
+          "retrieval-final-035-order-0",
+          "retrieval-final-035-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-036",
+        "row_ids": [
+          "retrieval-final-036-order-0",
+          "retrieval-final-036-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-037",
+        "row_ids": [
+          "retrieval-final-037-order-0",
+          "retrieval-final-037-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-038",
+        "row_ids": [
+          "retrieval-final-038-order-0",
+          "retrieval-final-038-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-039",
+        "row_ids": [
+          "retrieval-final-039-order-0",
+          "retrieval-final-039-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-040",
+        "row_ids": [
+          "retrieval-final-040-order-0",
+          "retrieval-final-040-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-041",
+        "row_ids": [
+          "retrieval-final-041-order-0",
+          "retrieval-final-041-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-042",
+        "row_ids": [
+          "retrieval-final-042-order-0",
+          "retrieval-final-042-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-043",
+        "row_ids": [
+          "retrieval-final-043-order-0",
+          "retrieval-final-043-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-044",
+        "row_ids": [
+          "retrieval-final-044-order-0",
+          "retrieval-final-044-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-045",
+        "row_ids": [
+          "retrieval-final-045-order-0",
+          "retrieval-final-045-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-046",
+        "row_ids": [
+          "retrieval-final-046-order-0",
+          "retrieval-final-046-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-047",
+        "row_ids": [
+          "retrieval-final-047-order-0",
+          "retrieval-final-047-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-048",
+        "row_ids": [
+          "retrieval-final-048-order-0",
+          "retrieval-final-048-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-049",
+        "row_ids": [
+          "retrieval-final-049-order-0",
+          "retrieval-final-049-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-050",
+        "row_ids": [
+          "retrieval-final-050-order-0",
+          "retrieval-final-050-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-051",
+        "row_ids": [
+          "retrieval-final-051-order-0",
+          "retrieval-final-051-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-052",
+        "row_ids": [
+          "retrieval-final-052-order-0",
+          "retrieval-final-052-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-053",
+        "row_ids": [
+          "retrieval-final-053-order-0",
+          "retrieval-final-053-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-054",
+        "row_ids": [
+          "retrieval-final-054-order-0",
+          "retrieval-final-054-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-055",
+        "row_ids": [
+          "retrieval-final-055-order-0",
+          "retrieval-final-055-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-056",
+        "row_ids": [
+          "retrieval-final-056-order-0",
+          "retrieval-final-056-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-057",
+        "row_ids": [
+          "retrieval-final-057-order-0",
+          "retrieval-final-057-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-058",
+        "row_ids": [
+          "retrieval-final-058-order-0",
+          "retrieval-final-058-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-059",
+        "row_ids": [
+          "retrieval-final-059-order-0",
+          "retrieval-final-059-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-060",
+        "row_ids": [
+          "retrieval-final-060-order-0",
+          "retrieval-final-060-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-061",
+        "row_ids": [
+          "retrieval-final-061-order-0",
+          "retrieval-final-061-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-062",
+        "row_ids": [
+          "retrieval-final-062-order-0",
+          "retrieval-final-062-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-063",
+        "row_ids": [
+          "retrieval-final-063-order-0",
+          "retrieval-final-063-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-064",
+        "row_ids": [
+          "retrieval-final-064-order-0",
+          "retrieval-final-064-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-065",
+        "row_ids": [
+          "retrieval-final-065-order-0",
+          "retrieval-final-065-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-066",
+        "row_ids": [
+          "retrieval-final-066-order-0",
+          "retrieval-final-066-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-067",
+        "row_ids": [
+          "retrieval-final-067-order-0",
+          "retrieval-final-067-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-068",
+        "row_ids": [
+          "retrieval-final-068-order-0",
+          "retrieval-final-068-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-069",
+        "row_ids": [
+          "retrieval-final-069-order-0",
+          "retrieval-final-069-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-070",
+        "row_ids": [
+          "retrieval-final-070-order-0",
+          "retrieval-final-070-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-final-071",
+        "row_ids": [
+          "retrieval-final-071-order-0",
+          "retrieval-final-071-order-1"
+        ]
+      }
+    ],
+    "held_out": [
+      {
+        "id": "retrieval-held_out-000",
+        "row_ids": [
+          "retrieval-held_out-000-order-0",
+          "retrieval-held_out-000-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-001",
+        "row_ids": [
+          "retrieval-held_out-001-order-0",
+          "retrieval-held_out-001-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-002",
+        "row_ids": [
+          "retrieval-held_out-002-order-0",
+          "retrieval-held_out-002-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-003",
+        "row_ids": [
+          "retrieval-held_out-003-order-0",
+          "retrieval-held_out-003-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-004",
+        "row_ids": [
+          "retrieval-held_out-004-order-0",
+          "retrieval-held_out-004-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-005",
+        "row_ids": [
+          "retrieval-held_out-005-order-0",
+          "retrieval-held_out-005-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-006",
+        "row_ids": [
+          "retrieval-held_out-006-order-0",
+          "retrieval-held_out-006-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-007",
+        "row_ids": [
+          "retrieval-held_out-007-order-0",
+          "retrieval-held_out-007-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-008",
+        "row_ids": [
+          "retrieval-held_out-008-order-0",
+          "retrieval-held_out-008-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-009",
+        "row_ids": [
+          "retrieval-held_out-009-order-0",
+          "retrieval-held_out-009-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-010",
+        "row_ids": [
+          "retrieval-held_out-010-order-0",
+          "retrieval-held_out-010-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-011",
+        "row_ids": [
+          "retrieval-held_out-011-order-0",
+          "retrieval-held_out-011-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-012",
+        "row_ids": [
+          "retrieval-held_out-012-order-0",
+          "retrieval-held_out-012-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-013",
+        "row_ids": [
+          "retrieval-held_out-013-order-0",
+          "retrieval-held_out-013-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-014",
+        "row_ids": [
+          "retrieval-held_out-014-order-0",
+          "retrieval-held_out-014-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-015",
+        "row_ids": [
+          "retrieval-held_out-015-order-0",
+          "retrieval-held_out-015-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-016",
+        "row_ids": [
+          "retrieval-held_out-016-order-0",
+          "retrieval-held_out-016-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-017",
+        "row_ids": [
+          "retrieval-held_out-017-order-0",
+          "retrieval-held_out-017-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-018",
+        "row_ids": [
+          "retrieval-held_out-018-order-0",
+          "retrieval-held_out-018-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-019",
+        "row_ids": [
+          "retrieval-held_out-019-order-0",
+          "retrieval-held_out-019-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-020",
+        "row_ids": [
+          "retrieval-held_out-020-order-0",
+          "retrieval-held_out-020-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-021",
+        "row_ids": [
+          "retrieval-held_out-021-order-0",
+          "retrieval-held_out-021-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-022",
+        "row_ids": [
+          "retrieval-held_out-022-order-0",
+          "retrieval-held_out-022-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-023",
+        "row_ids": [
+          "retrieval-held_out-023-order-0",
+          "retrieval-held_out-023-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-024",
+        "row_ids": [
+          "retrieval-held_out-024-order-0",
+          "retrieval-held_out-024-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-025",
+        "row_ids": [
+          "retrieval-held_out-025-order-0",
+          "retrieval-held_out-025-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-026",
+        "row_ids": [
+          "retrieval-held_out-026-order-0",
+          "retrieval-held_out-026-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-027",
+        "row_ids": [
+          "retrieval-held_out-027-order-0",
+          "retrieval-held_out-027-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-028",
+        "row_ids": [
+          "retrieval-held_out-028-order-0",
+          "retrieval-held_out-028-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-029",
+        "row_ids": [
+          "retrieval-held_out-029-order-0",
+          "retrieval-held_out-029-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-030",
+        "row_ids": [
+          "retrieval-held_out-030-order-0",
+          "retrieval-held_out-030-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-031",
+        "row_ids": [
+          "retrieval-held_out-031-order-0",
+          "retrieval-held_out-031-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-032",
+        "row_ids": [
+          "retrieval-held_out-032-order-0",
+          "retrieval-held_out-032-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-033",
+        "row_ids": [
+          "retrieval-held_out-033-order-0",
+          "retrieval-held_out-033-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-034",
+        "row_ids": [
+          "retrieval-held_out-034-order-0",
+          "retrieval-held_out-034-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-held_out-035",
+        "row_ids": [
+          "retrieval-held_out-035-order-0",
+          "retrieval-held_out-035-order-1"
+        ]
+      }
+    ],
+    "reward": [
+      {
+        "id": "retrieval-reward-000",
+        "row_ids": [
+          "retrieval-reward-000-order-0",
+          "retrieval-reward-000-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-001",
+        "row_ids": [
+          "retrieval-reward-001-order-0",
+          "retrieval-reward-001-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-002",
+        "row_ids": [
+          "retrieval-reward-002-order-0",
+          "retrieval-reward-002-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-003",
+        "row_ids": [
+          "retrieval-reward-003-order-0",
+          "retrieval-reward-003-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-004",
+        "row_ids": [
+          "retrieval-reward-004-order-0",
+          "retrieval-reward-004-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-005",
+        "row_ids": [
+          "retrieval-reward-005-order-0",
+          "retrieval-reward-005-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-006",
+        "row_ids": [
+          "retrieval-reward-006-order-0",
+          "retrieval-reward-006-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-007",
+        "row_ids": [
+          "retrieval-reward-007-order-0",
+          "retrieval-reward-007-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-008",
+        "row_ids": [
+          "retrieval-reward-008-order-0",
+          "retrieval-reward-008-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-009",
+        "row_ids": [
+          "retrieval-reward-009-order-0",
+          "retrieval-reward-009-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-010",
+        "row_ids": [
+          "retrieval-reward-010-order-0",
+          "retrieval-reward-010-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-011",
+        "row_ids": [
+          "retrieval-reward-011-order-0",
+          "retrieval-reward-011-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-012",
+        "row_ids": [
+          "retrieval-reward-012-order-0",
+          "retrieval-reward-012-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-013",
+        "row_ids": [
+          "retrieval-reward-013-order-0",
+          "retrieval-reward-013-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-014",
+        "row_ids": [
+          "retrieval-reward-014-order-0",
+          "retrieval-reward-014-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-015",
+        "row_ids": [
+          "retrieval-reward-015-order-0",
+          "retrieval-reward-015-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-016",
+        "row_ids": [
+          "retrieval-reward-016-order-0",
+          "retrieval-reward-016-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-017",
+        "row_ids": [
+          "retrieval-reward-017-order-0",
+          "retrieval-reward-017-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-018",
+        "row_ids": [
+          "retrieval-reward-018-order-0",
+          "retrieval-reward-018-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-019",
+        "row_ids": [
+          "retrieval-reward-019-order-0",
+          "retrieval-reward-019-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-020",
+        "row_ids": [
+          "retrieval-reward-020-order-0",
+          "retrieval-reward-020-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-021",
+        "row_ids": [
+          "retrieval-reward-021-order-0",
+          "retrieval-reward-021-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-022",
+        "row_ids": [
+          "retrieval-reward-022-order-0",
+          "retrieval-reward-022-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-023",
+        "row_ids": [
+          "retrieval-reward-023-order-0",
+          "retrieval-reward-023-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-024",
+        "row_ids": [
+          "retrieval-reward-024-order-0",
+          "retrieval-reward-024-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-025",
+        "row_ids": [
+          "retrieval-reward-025-order-0",
+          "retrieval-reward-025-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-026",
+        "row_ids": [
+          "retrieval-reward-026-order-0",
+          "retrieval-reward-026-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-027",
+        "row_ids": [
+          "retrieval-reward-027-order-0",
+          "retrieval-reward-027-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-028",
+        "row_ids": [
+          "retrieval-reward-028-order-0",
+          "retrieval-reward-028-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-029",
+        "row_ids": [
+          "retrieval-reward-029-order-0",
+          "retrieval-reward-029-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-030",
+        "row_ids": [
+          "retrieval-reward-030-order-0",
+          "retrieval-reward-030-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-031",
+        "row_ids": [
+          "retrieval-reward-031-order-0",
+          "retrieval-reward-031-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-032",
+        "row_ids": [
+          "retrieval-reward-032-order-0",
+          "retrieval-reward-032-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-033",
+        "row_ids": [
+          "retrieval-reward-033-order-0",
+          "retrieval-reward-033-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-034",
+        "row_ids": [
+          "retrieval-reward-034-order-0",
+          "retrieval-reward-034-order-1"
+        ]
+      },
+      {
+        "id": "retrieval-reward-035",
+        "row_ids": [
+          "retrieval-reward-035-order-0",
+          "retrieval-reward-035-order-1"
+        ]
+      }
+    ]
+  },
+  "preparation_scope": "Trusted generation/hash preparation reads all synthetic splits; runtime opens reward only.",
+  "schema_version": 1,
+  "seed": 20261109,
+  "split_manifest": {
+    "schema_version": 1,
+    "splits": {
+      "final": {
+        "count": 144,
+        "sha256": "26c7917e1ed576bbc61d71b2bf472b251f93bec79750257fbb3818cda8f4a461",
+        "size_bytes": 38160
+      },
+      "held_out": {
+        "count": 72,
+        "sha256": "4684e20939070da37bc44a95f5c8c49e74c87a9db45dbc18036514233fb63d4a",
+        "size_bytes": 19296
+      },
+      "reward": {
+        "count": 72,
+        "sha256": "b2eab6cc1045919cbd23e4f0298a73fd707880128bf0b9f1c695e2e9ef7e0ecc",
+        "size_bytes": 19152
+      }
+    }
+  },
+  "split_paths": {
+    "final": "artifacts/phase3/retrieval-v1/final.jsonl",
+    "held_out": "artifacts/phase3/retrieval-v1/held_out.jsonl",
+    "reward": "artifacts/phase3/retrieval-v1/reward.jsonl"
+  },
+  "variants_per_group": 2
+}
