@@ -2085,10 +2085,24 @@ type = "Decision"
 label = "Draft Phase 3 short-answer comparison and transport-neutral frontend"
 evidence = "design_decision"
 recorded = "2026-11-09"
-detail = "Begin design under the approved Phase 3 scope after Phase 2 engineering acceptance. Draft retains the pinned unmodified Qwen3.5-0.8B target and proposes independently generated arithmetic-comparison groups, constrained one-token answers, reward-only editor feedback, three bounded typed scale-column recipes, unchanged/decoding/random/analytic/plain target-LoRA controls and a full resource-vector ledger. Group equivalent sums together across decompositions and reversal. Future split hashes and separately frozen smoke/comparison protocols must precede execution. GPU equivalence unresolved means no cost-advantage claim and an inconclusive scientific exit if full-compute matching cannot be justified. Actual Claude design review is pending. No Phase 3 model run, data selection or training has occurred."
+detail = "Begin design under the approved Phase 3 scope after Phase 2 engineering acceptance. Draft retains the pinned unmodified Qwen3.5-0.8B target and proposes independently generated arithmetic-comparison groups, constrained one-token answers, reward-only editor feedback, three bounded typed scale-column recipes, unchanged/decoding/random/analytic/plain target-LoRA controls and a full resource-vector ledger. Group equivalent sums together across decompositions and reversal. Future split hashes and separately frozen smoke/comparison protocols must precede execution. Actual Claude conditional GO at 3e20567 found four design blockers; revised design requires non-base superiority over unchanged, explicit held_out guard, separately smoke-gated usable GPU LoRA opportunity, and reward-only difficulty/futility/power rules. Same physical GPU caps and common CPU scoring replace any unverified generation-rate-to-training conversion. Unknown full costs still preclude cost claims; unknown server quiescence stops. Actual diff-only re-review pending. No Phase 3 model run, data selection or training has occurred."
 sources = ["docs/phase3/design.md", "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
 
 [[edges]]
 subject = "decision-phase3-bounded-design-20261109"
 predicate = "part_of"
 object = "phase-3-orchestrator"
+
+[[nodes]]
+id = "finding-phase3-design-review-20261109"
+type = "Finding"
+label = "Actual Claude conditional design review and blocker dispositions"
+evidence = "design_review_finding"
+recorded = "2026-11-09"
+detail = "Actual Claude Opus 5.5 auto reviewed exact 3e2056706e557ac0b4e86cb7240fd62b30e8a771, is_error false, CONDITIONAL GO. Raw 10246 bytes, SHA256 2509112383a5f68e3f9cc97431794006eb6e1cefe864397fd11a61cc6316d59f. Ontology 126 nodes/170 edges and 160 tests passed. Four blockers: unchanged fallback could win, undefined held_out check, CPU-only LoRA lacked editor GPU opportunity, task headroom/power unspecified. Revised design addresses all, pending diff-only actual review. Lower findings incorporated or explicitly qualified: no generation speed ratio can bound training compute, and client timeout with unknown server cancellation must stop. This is design/source inspection, not operational or measured training evidence. No Phase 3 model execution, training or data selection yet."
+sources = ["docs/reviews/2026-11-09-phase3-design.md", "docs/phase3/design.md"]
+
+[[edges]]
+subject = "finding-phase3-design-review-20261109"
+predicate = "derived_from"
+object = "decision-phase3-bounded-design-20261109"
