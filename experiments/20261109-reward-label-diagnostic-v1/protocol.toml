@@ -1,6 +1,6 @@
 id = "exp-reward-label-diagnostic-v1"
 kind = "reward_label_diagnostic"
-status = "draft-awaiting-design-review"
+status = "reviewed-design-awaiting-implementation"
 model = "Qwen/Qwen3.5-0.8B"
 model_revision = "2fc06364715b967f1860aea9cf38778875588b17"
 seed = 0
@@ -48,3 +48,17 @@ baseline = "Exact original production scorer and retained unchanged comparison-v
 stopping_rule = "One attempt; stop on token/logit/prediction mismatch, nonfinite outputs, identity mismatch, resource limit, interrupt or unknown accounting; save partial evidence; no retry."
 network_policy = "No internet data acquisition, external endpoints or model tool calls. Existing local model/reward files only. Any future experiment combining internet data and tool use requires separate human approval."
 scientific_scope = "Diagnostic only; no WSP-versus-LoRA effect, generalization estimate, scientific gate pass or automatic prompt selection."
+
+cyclic_template = "Compare the sums. Answer only B if the left sum is greater, C if the right sum is greater, or A if equal.\n{input}"
+cyclic_letter_to_original = {A = "C", B = "A", C = "B"}
+original_letter_to_original = {A = "A", B = "B", C = "C"}
+prefill_rendering = "Append literal prefill to apply_chat_template(tokenize=False,add_generation_prompt=True,enable_thinking=False) text, then tokenize entire text with add_special_tokens=False; never append separately encoded IDs."
+previous_stage = "reward_probe"
+previous_candidate = "base with zero adapters"
+previous_template = 0
+previous_dtype = "bfloat16"
+previous_cpu_threads = 4
+previous_attention = "eager"
+original_stage_scope = "Single bounded condition stage includes production and independent full-logit forwards for all 32 examples and retained-record comparison; any failure stops before alternate."
+generation_anchor_ids = ["sum-025-033-v1", "sum-025-033-v0", "sum-026-026-v0"]
+full_logits_memory_dtype_bytes = 4
