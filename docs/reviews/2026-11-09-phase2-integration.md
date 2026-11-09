@@ -21,3 +21,14 @@ experiments/20261109-registered-prefix-integration/protocol.toml, from the proje
 including prep, no retry, stop first failure. This is engineering consistency
 only. V2 sandbox setprivEPERM remains unresolved and is not waived; no generated
 or hostile code runs here. No quality, accuracy or WSP benefit claim.
+
+
+## Actual independent post-run review
+
+Claude Opus5.5 auto reviewed exact evidence checkpoint `4ce5f0d` read-only and returned **PASS**, `is_error=false`, accepting the trusted registry/rollback engineering gate only. Raw `artifacts/reviews/phase2-integration-postrun-claude.json`, 8186 bytes, SHA256 `7329795453a91cc2cc02aa121e38858a67346a3c175078081664b2f19a3dab3f`. No critical, high or medium findings. It independently checked all six stored file pins, 31 run source pins, 21 historical git pins, five historical artifacts, all 94 input hashes, all eight exact token arrays and decoded texts, actual prompt hashes, counts/termination/live tensor states, distinct worker PIDs, registry manifest/envelope/payload tensor-header byte hashes and four rollback records. It ran 123 tests and ontology validation (100 nodes/132 edges), both passing. No model, service, namespace or hostile fixture ran in this review.
+
+All low documentation suggestions were incorporated: resolved shared writable artifact storage is explicit; the earlier builder check is described as a controller audit; compact-JSON token hash encoding is documented; pending and pre-run wording is updated. The reviewer retained the disclosed process-exit limitation without requiring a change: exit0/session15094 is controller-attested, not independently embedded in stored run bytes. The reviewer wrote temporary audit scripts under `/tmp/rwsp-audit-4ce5f0d/`; no tracked code or protocol changed. The exact reviewed checkpoint remains identifiable independently of this documentation disposition.
+
+The payload matches the oracle's edited tensors on the same CPU runtime, so the result checks integration plumbing rather than numerical robustness. Rollback to saved base is demonstrated; snapshot-to-snapshot rollback and history traversal are not. No sandbox, quality, training, long-output or replication gate is cleared. No rerun is authorized.
+
+Root independently read the actual Claude PASS and rechecked all eight raw token/identity keys, then accepted the trusted integration gate with the same short CPU trace scope. No extra model forward or rerun occurred. Phase2 remains in progress pending v3 OS security, adversarial acceptance and whole-phase actual independent review.

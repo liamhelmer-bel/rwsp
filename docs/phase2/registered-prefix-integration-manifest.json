@@ -132,31 +132,6 @@
     "failure": null,
     "wall_seconds": 143.31431243599945
   },
-  "independent_audit": {
-    "current_source_pins": 31,
-    "historical_git_pins": 21,
-    "historical_artifacts": 5,
-    "input_files_hashed": 94,
-    "raw_equals_validated": true,
-    "exact_token_arrays": 8,
-    "fresh_worker_pids": [
-      336420,
-      338059,
-      339452,
-      341736,
-      344562,
-      345860,
-      347780,
-      350289
-    ],
-    "same_model_base_rollbacks": 4,
-    "registered_patch_arms": 4,
-    "registry_identity_verified": true,
-    "payload_tensor_hashes_verified": {
-      "model.language_model.layers.15.mlp.down_proj.weight": "82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53",
-      "model.language_model.layers.19.mlp.down_proj.weight": "8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2"
-    }
-  },
   "prefix_metadata": [
     {
       "id": "test/number_theory/417.json",
@@ -407,6 +382,44 @@
   "total_generation_seconds": 105.65786213299725,
   "maximum_peak_rss_bytes": 2398691328,
   "attempt_accounting": "Root attests one authorized attempt and exit0 (tool session15094); exitcode itself is not independently stored in raw artifacts. Eight distinct child PIDs, no repeat/rerun in this audit.",
-  "acceptance_status": "8/8 engineering agreement audited; independent post-run actual Claude review pending.",
-  "scope": "Ungraded exact 256-token engineering consistency through trusted typed registry/rollback only. No sandbox, task accuracy, training, WSP benefit, long-output, or full replication claim."
+  "acceptance_status": "Actual independent Claude Opus5.5 auto PASS at4ce5f0d accepts exact trusted registered-ingress/rollback engineering gate; OS/adversarial acceptance remains separately gated.",
+  "scope": "Ungraded exact 256-token engineering consistency through trusted typed registry/rollback only. No sandbox, task accuracy, training, WSP benefit, long-output, or full replication claim.",
+  "resolved_artifact_storage": "/home/openclaw/repos/rwsp-phase1/artifacts/phase2/registered-prefix-integration",
+  "storage_scope": "artifacts is a symlink to shared writable phase1 storage; hashes pin observed bytes, not immutable storage. Rehash before future reuse.",
+  "controller_audit": {
+    "current_source_pins": 31,
+    "historical_git_pins": 21,
+    "historical_artifacts": 5,
+    "input_files_hashed": 94,
+    "raw_equals_validated": true,
+    "exact_token_arrays": 8,
+    "fresh_worker_pids": [
+      336420,
+      338059,
+      339452,
+      341736,
+      344562,
+      345860,
+      347780,
+      350289
+    ],
+    "same_model_base_rollbacks": 4,
+    "registered_patch_arms": 4,
+    "registry_identity_verified": true,
+    "payload_tensor_hashes_verified": {
+      "model.language_model.layers.15.mlp.down_proj.weight": "82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53",
+      "model.language_model.layers.19.mlp.down_proj.weight": "8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2"
+    }
+  },
+  "token_hash_encoding": "SHA256 of UTF8 json.dumps(token_ids,separators=(comma,colon)), no spaces or newline; full exact arrays remain in pinned JSONL.",
+  "post_run_review": {
+    "path": "artifacts/reviews/phase2-integration-postrun-claude.json",
+    "size_bytes": 8186,
+    "sha256": "7329795453a91cc2cc02aa121e38858a67346a3c175078081664b2f19a3dab3f",
+    "model": "claude-opus-5-5",
+    "is_error": false,
+    "reviewed_commit": "4ce5f0d",
+    "verdict": "PASS for trusted registry/rollback engineering gate only",
+    "record": "docs/reviews/2026-11-09-phase2-integration.md"
+  }
 }
