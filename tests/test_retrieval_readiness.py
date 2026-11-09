@@ -27,6 +27,14 @@ def data(root):
     return manifest, rows, groups, attributes
 
 
+def audited_record(row, predicted):
+    return record(row, predicted) | {'prompt': row['prompt'],
+        'label_encodings': {label: [token] for label, token in zip('ABC', (32, 33, 34), strict=True)},
+        'prompt_token_ids': [101, 102], 'logits': [0., 1., 0.],
+        'top_tokens': [{'id': token, 'text': str(token), 'logit': 0., 'probability': .1}
+                       for token in range(10)]}
+
+
 class RetrievalReadinessTests(unittest.TestCase):
     def test_reward_only_invariants_and_unchanged_prompt(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -73,6 +81,38 @@ class RetrievalReadinessTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'byte identity'):
                 load_reward(path, manifest, '0' * 64)
 
+    def test_controller_rejects_malformed_worker_audits(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            _, rows, _, _ = data(Path(temporary))
+            records = [audited_record(row, row['answer']) for row in rows]
+            study.validate_records(records, rows)
+            mutations = {
+                'label_swap': {'label_encodings': {'A': [33], 'B': [32], 'C': [34]}},
+                'label_multitoken': {'label_encodings': {'A': [32, 50], 'B': [33], 'C': [34]}},
+                'missing_label': {'label_encodings': {'A': [32], 'B': [33]}},
+                'float_label_id': {'label_encodings': {'A': [32.], 'B': [33], 'C': [34]}},
+                'empty_tokens': {'prompt_token_ids': []},
+                'excess_tokens': {'prompt_token_ids': [1] * 513},
+                'invalid_token': {'prompt_token_ids': [-1]},
+                'boolean_token': {'prompt_token_ids': [True]},
+                'missing_logits': {'logits': None},
+                'logit_count': {'logits': [0., 1.]},
+                'logit_nan': {'logits': [0., float('nan'), 1.]},
+                'logit_inf': {'logits': [0., float('inf'), 1.]},
+                'boolean_logit': {'logits': [0., True, 1.]},
+                'top_count': {'top_tokens': records[0]['top_tokens'][:9]},
+                'bad_top_entry': {'top_tokens': [{}] * 10},
+                'top_nonfinite': {'top_tokens': [dict(records[0]['top_tokens'][0], logit=float('nan'))] * 10},
+            }
+            for name, change in mutations.items():
+                changed = copy.deepcopy(records)
+                changed[0].update(change)
+                with self.subTest(mutation=name), self.assertRaisesRegex(ValueError, 'worker'):
+                    study.validate_records(changed, rows)
+            for count in (1, 512):
+                records[0]['prompt_token_ids'] = [1] * count
+                study.validate_records(records, rows)
+
     def test_fixed_boundary_branches_and_overlapping_reasons(self):
         for count in (0, 12, 13, 27, 28, 36):
             outcome = study.decision({'nonconstant': True, 'correct_groups': count})
@@ -87,7 +127,7 @@ class RetrievalReadinessTests(unittest.TestCase):
         _, rows, groups, attributes = data(root)
         return protocol(), {}, {'retrieval': rows}, groups, attributes, {'tensors': [], 'checkpoint_sha256': 'x'}, 10 * 2**30
 
-    def fake_run(self, root, *, failure=None, source_failure=False, mutate=None, consume=None):
+    def fake_run(self, root, *, failure=None, source_failure=False, mutate=None, consume=None, runtime_threads=4):
         fixture = self.fixture(root)
         fixture[0]['consumed_protocol_directory'] = str(root / 'latches')
         events = []
@@ -99,10 +139,10 @@ class RetrievalReadinessTests(unittest.TestCase):
                 self_test.assertLessEqual(limits['seconds'], 90)
                 self_test.assertLessEqual(limits['cpu_seconds'], 360)
                 if job['action'] == 'init':
-                    return {'runtime': {}}, .01, .01
+                    return {'runtime': {'torch_threads': runtime_threads}}, .01, .01
                 if failure:
                     raise failure
-                records = [record(row, row['answer']) | {'prompt': row['prompt']} for row in job['rows']]
+                records = [audited_record(row, row['answer']) for row in job['rows']]
                 if mutate:
                     mutate(records)
                 return {'records': records}, .01, .01
@@ -130,9 +170,10 @@ class RetrievalReadinessTests(unittest.TestCase):
             self.assertLess(costs[2]['response_bytes'], 1048576)
 
     def test_unknown_failure_and_source_changes_remove_verdict(self):
-        for options in ({'source_failure': True},
+        for options in ({'source_failure': True}, {'runtime_threads': 8},
                         {'failure': WorkerFailure('deadline', conservative_cpu=500, unknown_quiescence=True)},
                         {'mutate': lambda records: records[0].update(gold='Z')},
+                        {'mutate': lambda records: records[0].update(prompt_token_ids=[])},
                         {'mutate': lambda records: records[1].update(id=records[0]['id'])},
                         {'mutate': lambda records: records[0].update(prompt='different')},
                         {'mutate': lambda records: records[0].update(extra='x' * 1048576)}):
@@ -141,6 +182,8 @@ class RetrievalReadinessTests(unittest.TestCase):
                 self.assertEqual(report['status'], 'failed')
                 self.assertNotIn('readiness', report)
                 self.assertEqual(events[-1], 'closed')
+                if 'runtime_threads' in options:
+                    self.assertEqual(report['error'], 'worker CPU thread count differs')
                 if 'failure' in options:
                     self.assertEqual(report['failed_conservative_cpu_seconds'], 500)
                     self.assertFalse(report['accounting_complete'])

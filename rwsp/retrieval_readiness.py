@@ -1,6 +1,7 @@
 """One frozen, reward-only retrieval readiness attempt; no adaptive tuning."""
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import resource
@@ -91,10 +92,34 @@ def preflight(path):
     return protocol, pins, {'retrieval': rows}, groups, attributes, spec, free
 
 
+def validate_audit(record):
+    """Cross-check the pinned scorer's evidence before admitting a verdict."""
+    encodings = record.get('label_encodings')
+    if not isinstance(encodings, dict) or any(encodings.get(label) != [token] or type(encodings[label][0]) is not int
+            for label, token in zip('ABC', (32, 33, 34), strict=True)):
+        raise ValueError('worker label encodings differ')
+    tokens = record.get('prompt_token_ids')
+    if not isinstance(tokens, list) or not 1 <= len(tokens) <= 512 or any(
+            type(token) is not int or token < 0 for token in tokens):
+        raise ValueError('worker prompt token audit differs')
+    def finite(value):
+        return type(value) in (int, float) and math.isfinite(value)
+    logits = record.get('logits')
+    if not isinstance(logits, list) or len(logits) != 3 or not all(map(finite, logits)):
+        raise ValueError('worker label logits audit differs')
+    top = record.get('top_tokens')
+    if not isinstance(top, list) or len(top) != 10 or any(
+            not isinstance(entry, dict) or type(entry.get('id')) is not int or entry['id'] < 0 or
+            not isinstance(entry.get('text'), str) or not finite(entry.get('logit')) or
+            not finite(entry.get('probability')) for entry in top):
+        raise ValueError('worker top-token audit differs')
+
+
 def validate_records(records, rows):
     if len(records) != 72 or [record['id'] for record in records] != [row['id'] for row in rows]:
         raise ValueError('worker record IDs/count/order differ')
     for record, row in zip(records, rows, strict=True):
+        validate_audit(record)
         predicted = record['prediction']
         if predicted not in 'ABC' or len(predicted) != 1 or record['gold'] != row['answer'] or record['prompt'] != row['input']:
             raise ValueError('worker prompt/gold/prediction differs')
@@ -196,6 +221,8 @@ def run(path, output, resident_factory=Resident):
             'target_path': str(Path(protocol['local_assets_root']) / protocol['target_path']),
             'expected_base_hashes': {x['name']: x['base_sha256'] for x in spec['tensors']},
             'checkpoint_sha256': spec['checkpoint_sha256']})
+        if init['runtime'].get('torch_threads') != 4:
+            raise ValueError('worker CPU thread count differs')
         report['runtime'] = init['runtime']
         save(output / 'runtime.json', init['runtime'])
         for condition in protocol['conditions']:
