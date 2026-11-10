@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from rwsp.compositional_data import allocation, execute, prepare, render, STATES
+from rwsp.compositional_data import allocation, execute, prepare, render, STATES, heuristic_audit
 
 
 class CompositionalDataTests(unittest.TestCase):
@@ -55,3 +55,41 @@ class CompositionalDataTests(unittest.TestCase):
                 self.assertEqual(len(raw.splitlines()), count)
             with self.assertRaises(FileExistsError):
                 prepare(left)
+
+    def test_regeneration_matches_committed_manifest_without_frozen_split_reads(self):
+        import json
+        root = Path(__file__).resolve().parent.parent
+        committed = json.loads((root/'docs/phase3/compositional-data-manifest.json').read_text())
+        with tempfile.TemporaryDirectory() as directory:
+            regenerated = prepare(Path(directory)/'new-data')
+        self.assertEqual({key: value for key, value in regenerated.items() if key != 'code_commit'},
+                         {key: value for key, value in committed.items() if key != 'code_commit'})
+
+    def test_heuristic_audit_against_independent_table_and_all_position_subsets(self):
+        from collections import defaultdict
+        table = {'T': (1, 2, 0), 'F': (2, 1, 0)}
+        def run(word, start):
+            for operation in word:
+                start = table[operation][start]
+            return start
+        words = [word for word, _ in allocation()[0]['reward']]
+        operations = {'ignore_all': lambda word: '', 'first_only': lambda word: word[0],
+            'last_only': lambda word: word[-1], 'prefix_three': lambda word: word[:3],
+            'suffix_three': lambda word: word[-3:], 'ignore_turn': lambda word: word.replace('T', ''),
+            'ignore_flip': lambda word: word.replace('F', ''), 'sorted_operations': lambda word: ''.join(sorted(word))}
+        def score(transform):
+            correct = [[run(transform(word), start) == run(word, start) for start in range(3)] for word in words]
+            return {'correct_rows': 2*sum(sum(row) for row in correct), 'correct_groups': sum(all(row) for row in correct)}
+        expected = {name: score(transform) for name, transform in operations.items()}
+        masks = [score(lambda word, positions=positions: ''.join(word[index] for index in positions))
+                 for length in range(7) for positions in itertools.combinations(range(7), length)]
+        expected['best_fixed_proper_subsequence_oracle'] = {key: max(item[key] for item in masks) for key in ('correct_groups', 'correct_rows')}
+        by_count, by_count_start = defaultdict(Counter), defaultdict(Counter)
+        for word in words:
+            by_count[word.count('T')][tuple(run(word, start) for start in range(3))] += 1
+            for start in range(3):
+                by_count_start[word.count('T'), start][run(word, start)] += 1
+        expected['best_count_only_oracle'] = {'correct_rows': 2*sum(max(cell.values()) for cell in by_count_start.values()),
+            'correct_groups': sum(max(cell.values()) for cell in by_count.values())}
+        expected['constant_answer_letter'] = {'correct_rows': 48, 'correct_groups': 0}
+        self.assertEqual(heuristic_audit(words), expected)

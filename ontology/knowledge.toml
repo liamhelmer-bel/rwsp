@@ -43,6 +43,20 @@ Result = ["measured_local", "measured_rented_gpu", "replicated_local"]
 # ---------------------------------------------------------------- source material
 
 [[nodes]]
+id = "finding-compositional-design-review-20261110"
+type = "Finding"
+label = "Actual Claude approves fixed finite-state composition design"
+evidence = "design_review_finding"
+recorded = "2026-11-10"
+detail = "Actual Claude Opus5.5 auto reviewed59dd9fc, GO implementation,no blockers. Four generator tests passed; independent temporary regeneration matched split hashes/size/balance/gold and shortcut bounds. Raw131190bytes SHA2562320915179a70b58f0f974206280298557d218e6ddd2edff7f17e4e20e36d592,wrapper78.036059616seconds. Reviewer considers floor plausible,not observed. Optional generator-source-vs-preparation-HEAD clarification, independent audit/hash tests, fitted count+first+last+start96/144 memorization caveat, B=jade/A-tie reporting and budget scope incorporated. No target/model/worker/network/latch calls or frozen held_out/final row reads. Code review required before any execution; no observed headroom,editing effect or scientific pass."
+sources = ["docs/reviews/2026-11-10-compositional-readiness.md", "docs/phase3/compositional-readiness-design.md"]
+
+[[edges]]
+subject = "finding-compositional-design-review-20261110"
+predicate = "part_of"
+object = "exp-compositional-readiness-v1"
+
+[[nodes]]
 id = "decision-compositional-direction-20261110"
 type = "Decision"
 label = "User selects distinct offline research task after retrieval ceiling"
