@@ -38,6 +38,7 @@
   ],
   "audit": {
     "independent_packaging": "Standard-library table oracle recomputed all144 golds, stable ABC argmaxes/ties/correctness, softmax/mass consistency, token-ID hashes, full grouped/label/start/option/function summaries and construction controls;54 source pins checked against run commit and disk;13 model assets rehashed; protocol/review/latch identities and CPU sum checked. No model call or frozen held_out/final row reads.",
+    "prompt_sha256_scope": "Chat-templated prompt bytes, not raw input text; evidence reviewer independently reconstructed all144 hashes.",
     "record_count": 144,
     "scored_response_bytes": 367868,
     "total_run_artifact_bytes": 379396
@@ -125,8 +126,27 @@
     }
   },
   "evidence_review": {
+    "exit_code": 0,
+    "external_wrapper_wall_seconds": 168.931132768,
+    "independent_review_scope": "All reward results,54 source pins,7 run artifacts and all94 target-input manifest files independently reconstructed or rehashed. No target call or actual held_out/final row-file access.",
+    "is_error": false,
+    "model": "claude-opus-5-5",
     "model_rerun_authorized": false,
-    "status": "pending"
+    "permission_mode": "auto",
+    "raw": {
+      "path": "runs/reviews/compositional-evidence-v1.jsonl",
+      "sha256": "d915297e96f47f05cf4b11292ebc401c16589785c810957ebfc9f5ca7eba5927",
+      "size_bytes": 296714
+    },
+    "reviewed_commit": "ae5c26fe6964f3ddbebb5ce093d0e392aae6605b",
+    "stage": "evidence",
+    "status": "accepted",
+    "summary": {
+      "path": "runs/reviews/compositional-evidence-v1-summary.json",
+      "sha256": "153df36a36c3bb8488b4d5bec924525fdcb36698b916d233b9b1897872af730a",
+      "size_bytes": 8465
+    },
+    "verdict": "GO, no blockers"
   },
   "hardware": {
     "device": "cpu",
@@ -378,6 +398,26 @@
         "size_bytes": 7653
       },
       "verdict": "GO, no blockers"
+    },
+    {
+      "exit_code": 0,
+      "external_wrapper_wall_seconds": 168.931132768,
+      "is_error": false,
+      "model": "claude-opus-5-5",
+      "permission_mode": "auto",
+      "raw": {
+        "path": "runs/reviews/compositional-evidence-v1.jsonl",
+        "sha256": "d915297e96f47f05cf4b11292ebc401c16589785c810957ebfc9f5ca7eba5927",
+        "size_bytes": 296714
+      },
+      "reviewed_commit": "ae5c26fe6964f3ddbebb5ce093d0e392aae6605b",
+      "stage": "evidence",
+      "summary": {
+        "path": "runs/reviews/compositional-evidence-v1-summary.json",
+        "sha256": "153df36a36c3bb8488b4d5bec924525fdcb36698b916d233b9b1897872af730a",
+        "size_bytes": 8465
+      },
+      "verdict": "GO, no blockers"
     }
   ],
   "runtime": {
@@ -431,7 +471,7 @@
     "torch_interop_threads": 32,
     "torch_threads": 4
   },
-  "scope": "One consumed reward-only constrained-next-token attempt. Stop constant+insufficient_structure. No task tuning/retry, comparison nomination, scientific pass, capability/causal/generalization/WSP/LoRA claim. Engineering/review hours excluded; final metadata writes/CLI after last accounting sample unmeasured.",
+  "scope": "One consumed reward-only constrained-next-token attempt. Stop constant+insufficient_structure. No task tuning/retry, comparison nomination, scientific pass, capability/causal/generalization/WSP/LoRA claim. Engineering/review hours excluded; final metadata writes/CLI after last accounting sample unmeasured. Fixed three-state permutations have only six functions,all present,so unseen-function generalization is impossible here.",
   "seed": 0,
   "source_pins_checked_after_run": 54,
   "source_sha256": {

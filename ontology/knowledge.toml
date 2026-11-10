@@ -75,7 +75,7 @@ type = "Decision"
 label = "Honor consumed composition stop without tuning or automatic comparison"
 evidence = "design_decision"
 recorded = "2026-11-10"
-detail = "Honor frozen stop_fixed_task on constant and insufficient_structure. No candidate or same-task comparison follows; no rerun/tuning of consumed protocol. A genuinely new research direction requires a new decision. The practical89..129/144 band is resource feasibility,not significance or exclusion of all shortcuts. Any later comparison needs a new reviewed frozen protocol on its approved same task/distribution within remaining reviewed runtime budget. Evidence review pending; no scientific success claim."
+detail = "Honor frozen stop_fixed_task on constant and insufficient_structure. No candidate or same-task comparison follows; no rerun/tuning of consumed protocol. A genuinely new research direction requires a new decision. The practical89..129/144 band is resource feasibility,not significance or exclusion of all shortcuts. Any later comparison needs a new reviewed frozen protocol on its approved same task/distribution within remaining reviewed runtime budget. Actual Claude evidence review GO at ae5c26fe6964f3ddbebb5ce093d0e392aae6605b; no scientific success claim."
 sources = ["experiments/20261110-compositional-readiness-v1/REPORT.md"]
 
 [[edges]]
@@ -2825,3 +2825,22 @@ object = "exp-retrieval-readiness-v1"
 subject = "result-compositional-readiness-v1-20261110"
 predicate = "derived_from"
 object = "exp-compositional-readiness-v1"
+
+[[nodes]]
+id = "finding-compositional-evidence-review-20261110"
+type = "Finding"
+label = "Actual Claude accepts stopped compositional evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-10"
+detail = "Actual Claude Opus5.5 auto evidence review of ae5c26fe6964f3ddbebb5ce093d0e392aae6605b: GO,no blockers. Final raw296714bytes SHA256d915297e96f47f05cf4b11292ebc401c16589785c810957ebfc9f5ca7eba5927; final summary8465bytes SHA256153df36a36c3bb8488b4d5bec924525fdcb36698b916d233b9b1897872af730a; wrapper168.931132768seconds,exit0,is_errorfalse. Independently reconstructed all reward results,54 pins,7 run artifacts and all94 target-input manifest files. Fifteen focused tests,ontology and diff checks passed. No target/network calls,edits,latch writes or actual held_out/final row opens. Prompt hash covers chat-templated prompt,not raw input. Fixed three-state permutation domain contains only six functions,all present: unseen-function generalization impossible here. Acceptance validates reporting and frozen stop,not capability,cause,editing,WSP superiority or scientific success."
+sources = ["docs/reviews/2026-11-10-compositional-readiness.md", "docs/phase3/compositional-readiness-manifest.json"]
+
+[[edges]]
+subject = "finding-compositional-evidence-review-20261110"
+predicate = "part_of"
+object = "exp-compositional-readiness-v1"
+
+[[edges]]
+subject = "finding-compositional-evidence-review-20261110"
+predicate = "verifies"
+object = "result-compositional-readiness-v1-20261110"
