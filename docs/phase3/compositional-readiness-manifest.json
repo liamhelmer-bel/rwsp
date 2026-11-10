@@ -1,0 +1,498 @@
+{
+  "artifacts": [
+    {
+      "path": "runs/compositional-readiness-v1/attempt.json",
+      "sha256": "62e2bff8a3201a2283fabed3e5a628bacfe15e7c2ba5d582e03ed55483d8d08f",
+      "size_bytes": 53
+    },
+    {
+      "path": "runs/compositional-readiness-v1/composition.json",
+      "sha256": "0d8bf286cff4472c5801c558e428dd6085d759fb2e2bd2b95f54efbad60b6dea",
+      "size_bytes": 367868
+    },
+    {
+      "path": "runs/compositional-readiness-v1/costs.json",
+      "sha256": "2af6e1cb15189e836a4ebbeb33b12e7a6aef4058b4f5c177ace47c4e36fe3e6e",
+      "size_bytes": 506
+    },
+    {
+      "path": "runs/compositional-readiness-v1/cpu_load.json",
+      "sha256": "b9469910a45d546322b41087c5bf2dfbb5785fc99ca9616b6b34020a124b4734",
+      "size_bytes": 1372
+    },
+    {
+      "path": "runs/compositional-readiness-v1/provenance.json",
+      "sha256": "a69dcd3d1621ddcdcfa187be6ca57a27dc545568deb789287cca12ef6cab95ed",
+      "size_bytes": 5222
+    },
+    {
+      "path": "runs/compositional-readiness-v1/report.json",
+      "sha256": "54f5a9cfcac8e4ed3c400e02b79abdfc93f09eca61765f67685403ceed1429b0",
+      "size_bytes": 3115
+    },
+    {
+      "path": "runs/compositional-readiness-v1/runtime.json",
+      "sha256": "af28b5415a50a91172fac73caf870b05428fdda7f687fb84fa3b03b5805fafb1",
+      "size_bytes": 1260
+    }
+  ],
+  "audit": {
+    "independent_packaging": "Standard-library table oracle recomputed all144 golds, stable ABC argmaxes/ties/correctness, softmax/mass consistency, token-ID hashes, full grouped/label/start/option/function summaries and construction controls;54 source pins checked against run commit and disk;13 model assets rehashed; protocol/review/latch identities and CPU sum checked. No model call or frozen held_out/final row reads.",
+    "record_count": 144,
+    "scored_response_bytes": 367868,
+    "total_run_artifact_bytes": 379396
+  },
+  "baseline": {
+    "construction_only": true,
+    "measured_comparison": false,
+    "reward_heuristics": {
+      "best_count_only_oracle": {
+        "correct_groups": 12,
+        "correct_rows": 72
+      },
+      "best_fixed_proper_subsequence_oracle": {
+        "correct_groups": 9,
+        "correct_rows": 74
+      },
+      "constant_answer_letter": {
+        "correct_groups": 0,
+        "correct_rows": 48
+      },
+      "first_only": {
+        "correct_groups": 1,
+        "correct_rows": 38
+      },
+      "ignore_all": {
+        "correct_groups": 4,
+        "correct_rows": 48
+      },
+      "ignore_flip": {
+        "correct_groups": 4,
+        "correct_rows": 48
+      },
+      "ignore_turn": {
+        "correct_groups": 8,
+        "correct_rows": 48
+      },
+      "last_only": {
+        "correct_groups": 3,
+        "correct_rows": 50
+      },
+      "prefix_three": {
+        "correct_groups": 5,
+        "correct_rows": 46
+      },
+      "sorted_operations": {
+        "correct_groups": 6,
+        "correct_rows": 36
+      },
+      "suffix_three": {
+        "correct_groups": 4,
+        "correct_rows": 50
+      }
+    },
+    "scope": "Count-only oracle and best fixed proper subsequence are reward-maximized optimistic construction bounds, not measured target or editing baselines. All correct algebraic algorithms are allowed."
+  },
+  "code_commit": "6350b838306458ad888e1250fe557aaf0536acb4",
+  "consumption_latch": {
+    "path": "/home/openclaw/repos/rwsp-phase3/runs/phase3-consumed/69ffa87472a9e78498afc530d7f76405b41485605b78a2cf031dc801de2fda4e.json",
+    "sha256": "76834c116fa2e05fc4d5c4869884e0e550cc24e22435a0dabfdc36056ff0b52b",
+    "size_bytes": 177
+  },
+  "data_manifest": {
+    "path": "docs/phase3/compositional-data-manifest.json",
+    "sha256": "7c5936f4cd7de318f44c031438b7da0d8b4ee05ec4558a33eb9a2b4356f6b588",
+    "size_bytes": 36903
+  },
+  "dataset_identities": {
+    "schema_version": 1,
+    "splits": {
+      "final": {
+        "count": 288,
+        "sha256": "16f6271e53190f83d5311eb5b89a88ed079cf7766cdd8a24c6cbe209e427d3bd",
+        "size_bytes": 127872
+      },
+      "held_out": {
+        "count": 144,
+        "sha256": "bb303f04eca2f7eb54a1c40761099d581328336a626742278e677cc61708f54c",
+        "size_bytes": 64368
+      },
+      "reward": {
+        "count": 144,
+        "sha256": "c74e24c57abdf8ac2ca9e263a0e4dbff1fe6022209909f4e9d4daf2f193038b0",
+        "size_bytes": 64080
+      }
+    }
+  },
+  "evidence_review": {
+    "model_rerun_authorized": false,
+    "status": "pending"
+  },
+  "hardware": {
+    "device": "cpu",
+    "free_memory_bytes_at_start": 81962188800,
+    "identity": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "logical_cpus_inferred_from_cleanup_bound": 32,
+    "torch_interop_threads": 32,
+    "torch_threads": 4
+  },
+  "local_evidence_root": "/home/openclaw/repos/rwsp-phase3-compositional",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "model_asset_files_rehashed": 13,
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "protocol": {
+    "path": "experiments/20261110-compositional-readiness-v1/protocol.toml",
+    "sha256": "69ffa87472a9e78498afc530d7f76405b41485605b78a2cf031dc801de2fda4e",
+    "size_bytes": 4564
+  },
+  "result": {
+    "accounting_complete": true,
+    "accounting_scope": "Runtime/preflight/target preparation, controller, worker and conservative cleanup. Engineering/review hours excluded. Final metadata writes and CLI after last sample unmeasured.",
+    "charged_cpu_seconds": 116.8317438561293,
+    "cleanup_cpu_bound": 2.0626295041292906,
+    "cleanup_wall_seconds": 0.06445717200404033,
+    "conditions": {
+      "composition": {
+        "ABC_probability_mass_range": [
+          0.9517782330513,
+          0.9718155860900879
+        ],
+        "A_from_ties": 0,
+        "correct_groups": 0,
+        "correct_rows": 48,
+        "correct_rows_per_group": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "error_groups": 24,
+        "group_mean_correctness": 0.3333333333333333,
+        "label_margin_range": [
+          1.625,
+          2.375
+        ],
+        "nonconstant": false,
+        "output_letter_counts": {
+          "A": 144
+        },
+        "per_function": {
+          "012": {
+            "correct": 8,
+            "total": 24
+          },
+          "021": {
+            "correct": 8,
+            "total": 24
+          },
+          "102": {
+            "correct": 8,
+            "total": 24
+          },
+          "120": {
+            "correct": 8,
+            "total": 24
+          },
+          "201": {
+            "correct": 8,
+            "total": 24
+          },
+          "210": {
+            "correct": 8,
+            "total": 24
+          }
+        },
+        "per_gold_label": {
+          "A": {
+            "correct": 48,
+            "total": 48
+          },
+          "B": {
+            "correct": 0,
+            "total": 48
+          },
+          "C": {
+            "correct": 0,
+            "total": 48
+          }
+        },
+        "per_option_map": {
+          "0": {
+            "correct": 24,
+            "total": 72
+          },
+          "1": {
+            "correct": 24,
+            "total": 72
+          }
+        },
+        "per_start": {
+          "0": {
+            "correct": 16,
+            "total": 48
+          },
+          "1": {
+            "correct": 16,
+            "total": 48
+          },
+          "2": {
+            "correct": 16,
+            "total": 48
+          }
+        },
+        "prompt_token_count_range": [
+          115,
+          120
+        ],
+        "ties": 0,
+        "total_groups": 24,
+        "total_rows": 144,
+        "unique_prompts": 144
+      }
+    },
+    "controller_cpu_seconds": 0.9328673519999999,
+    "failed_conservative_cpu_seconds": 0,
+    "final_consumed": false,
+    "gpu_reservation_seconds": 0.0,
+    "preflight_child_cpu_seconds": 0.05624699999999999,
+    "readiness": {
+      "automatic_comparison_authorized": false,
+      "branch": "stop_fixed_task",
+      "fixed_task_finished": true,
+      "scientific_gate_passed": false,
+      "stop_reasons": [
+        "constant",
+        "insufficient_structure"
+      ]
+    },
+    "runtime": {
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": false,
+      "deterministic_algorithms": false,
+      "deterministic_warn_only": false,
+      "executable": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+      "installed_versions": {
+        "annotated-doc": "0.0.5",
+        "antlr4-python3-runtime": "4.13.2",
+        "anyio": "4.16.0",
+        "click": "8.5.1",
+        "filelock": "4.2.9",
+        "fsspec": "2026.9.0",
+        "h11": "0.16.0",
+        "hf-xet": "1.8.0",
+        "httpcore2": "2.16.0",
+        "httpx2": "2.16.0",
+        "huggingface-hub": "2.4.0",
+        "idna": "3.20",
+        "jinja2": "3.1.6",
+        "latex2sympy2-extended": "1.11.0",
+        "markdown-it-py": "4.2.0",
+        "markupsafe": "3.0.4",
+        "math-verify": "0.9.0",
+        "mdurl": "0.1.2",
+        "mpmath": "1.3.0",
+        "networkx": "3.6.1",
+        "numpy": "2.3.5",
+        "packaging": "26.3",
+        "pyarrow": "26.0.1",
+        "pygments": "2.21.0",
+        "pyyaml": "6.0.3",
+        "regex": "2026.11.7",
+        "rich": "15.0.0",
+        "safetensors": "0.8.0",
+        "shellingham": "1.5.4",
+        "sympy": "1.14.0",
+        "tokenizers": "0.23.3",
+        "torch": "2.10.0+cpu",
+        "tqdm": "4.70.1",
+        "transformers": "5.22.2",
+        "truststore": "0.10.5",
+        "typer": "0.28.0",
+        "typing-extensions": "4.16.0"
+      },
+      "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+      "runtime_lock_sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "runtime_venv": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv",
+      "torch_interop_threads": 32,
+      "torch_threads": 4
+    },
+    "scientific_pass": false,
+    "status": "complete",
+    "successful_worker_cpu_seconds": 113.78,
+    "total_wall_seconds": 31.707189704000484,
+    "unknown_quiescence": false
+  },
+  "reviews": [
+    {
+      "external_wrapper_wall_seconds": 78.036059616,
+      "model": "claude-opus-5-5",
+      "permission_mode": "auto",
+      "raw": {
+        "path": "runs/reviews/compositional-design-v1.jsonl",
+        "sha256": "2320915179a70b58f0f974206280298557d218e6ddd2edff7f17e4e20e36d592",
+        "size_bytes": 131190
+      },
+      "reviewed_commit": "59dd9fcfb544934f442125a6d1eb27c3ecea7d5c",
+      "stage": "design",
+      "summary": {
+        "path": "runs/reviews/compositional-design-v1-summary.json",
+        "sha256": "d5769f85b78db0f72f24316982f6ea0375b48ce10aa36bf5aa147b01d5ebab0a",
+        "size_bytes": 7142
+      },
+      "verdict": "GO, no blockers"
+    },
+    {
+      "external_wrapper_wall_seconds": 94.35638123,
+      "model": "claude-opus-5-5",
+      "permission_mode": "auto",
+      "raw": {
+        "path": "runs/reviews/compositional-code-v1.jsonl",
+        "sha256": "7b1ac6e8976aea48834a4838b5d7f1a9472d3074c14329f42b9fc4478705345d",
+        "size_bytes": 302443
+      },
+      "reviewed_commit": "6350b838306458ad888e1250fe557aaf0536acb4",
+      "stage": "code",
+      "summary": {
+        "path": "runs/reviews/compositional-code-v1-summary.json",
+        "sha256": "912a840b0071d13c636ae5ecace793e95ecd13ac256c8e5dc200d71e2aaf1e71",
+        "size_bytes": 7653
+      },
+      "verdict": "GO, no blockers"
+    }
+  ],
+  "runtime": {
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "deterministic_algorithms": false,
+    "deterministic_warn_only": false,
+    "executable": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+    "installed_versions": {
+      "annotated-doc": "0.0.5",
+      "antlr4-python3-runtime": "4.13.2",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "filelock": "4.2.9",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.0",
+      "httpcore2": "2.16.0",
+      "httpx2": "2.16.0",
+      "huggingface-hub": "2.4.0",
+      "idna": "3.20",
+      "jinja2": "3.1.6",
+      "latex2sympy2-extended": "1.11.0",
+      "markdown-it-py": "4.2.0",
+      "markupsafe": "3.0.4",
+      "math-verify": "0.9.0",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.6.1",
+      "numpy": "2.3.5",
+      "packaging": "26.3",
+      "pyarrow": "26.0.1",
+      "pygments": "2.21.0",
+      "pyyaml": "6.0.3",
+      "regex": "2026.11.7",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.10.0+cpu",
+      "tqdm": "4.70.1",
+      "transformers": "5.22.2",
+      "truststore": "0.10.5",
+      "typer": "0.28.0",
+      "typing-extensions": "4.16.0"
+    },
+    "python": "3.11.15 (main, May 10 2026, 19:28:18) [Clang 22.1.3 ]",
+    "runtime_lock_sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+    "runtime_venv": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv",
+    "torch_interop_threads": 32,
+    "torch_threads": 4
+  },
+  "scope": "One consumed reward-only constrained-next-token attempt. Stop constant+insufficient_structure. No task tuning/retry, comparison nomination, scientific pass, capability/causal/generalization/WSP/LoRA claim. Engineering/review hours excluded; final metadata writes/CLI after last accounting sample unmeasured.",
+  "seed": 0,
+  "source_pins_checked_after_run": 54,
+  "source_sha256": {
+    "docs/phase1/inputs.json": "e75c97d9ef85af997f4e05d587aaf65917505df938d48e30e7a779145e54ecb6",
+    "docs/phase2/published-snapshot-spec.json": "ef5ac526dd6d97c15c2202534b3304c9af10596d6545d3792dae462741cf32fa",
+    "docs/phase3/compositional-data-manifest.json": "7c5936f4cd7de318f44c031438b7da0d8b4ee05ec4558a33eb9a2b4356f6b588",
+    "environments/phase3-cpu/uv.lock": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+    "experiments/20261110-compositional-readiness-v1/protocol.toml": "69ffa87472a9e78498afc530d7f76405b41485605b78a2cf031dc801de2fda4e",
+    "rwsp/__init__.py": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+    "rwsp/__main__.py": "41f32fcf1fcc11c12ac0ce1156e1181556f4f49d5c072f056887a668ef053e67",
+    "rwsp/adversarial_run.py": "7098a22d1047ca6ab67215ec9fbd84d2fa9d06fec5486988fae4a352f6d4fec5",
+    "rwsp/compositional_data.py": "bc4a77f9a5dbb2a246e07d8afbc2890dba18a4f28b3d96aa98a26c623a92a196",
+    "rwsp/compositional_readiness.py": "91260c5af2e506b8869ce32f9c972f01369204a9133a16a387e08e975c2d3548",
+    "rwsp/doctor.py": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+    "rwsp/fla_probe.py": "9a231076b3fb8ccb182fbfb99e314395d73865ee3b0b2bd3daeb9467aea5bdaf",
+    "rwsp/identification.py": "44c55c61ffbd3cad50d7eacd8b93364936da7360d1a94048a1ed6783c5388d40",
+    "rwsp/identification_prepare.py": "2d9d0afb5c08d886b8cad972fd4222d149109fed0cd8a41bcfe79faa0455070a",
+    "rwsp/integration.py": "ffc2c52b68312e35b572b90a7bf714119e9ad74c6530aa91b5fbc58b9ef152f1",
+    "rwsp/math_grading.py": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+    "rwsp/operational.py": "37801e5dec794da62cdd48588aab2b6229a437f31e9509618e14daae86de9eee",
+    "rwsp/prefix.py": "25d5c3829beea89b33a76aa95117f40c4dab33a7a28ffd08bcd6299c1137b6e9",
+    "rwsp/provenance.py": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079",
+    "rwsp/readiness_lifecycle.py": "88f3b990ba035a14e34f0c303f29b37e5b3f6563d6c1a9c414fd9aaeb1139f5a",
+    "rwsp/registry.py": "72ad9ec9478c5e3bd9bc2adfc86021afc371746df23f1580ca951bed2fe5d384",
+    "rwsp/replay.py": "0aeb97e15cef4024626565288920b84f53629ca99df92214a31f1c1a6fdb1e6a",
+    "rwsp/replay_patch.py": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+    "rwsp/replay_stats.py": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+    "rwsp/retrieval_data.py": "b084aa560022301d99b369f93b13b9506763e450a19127a45cbeba67245acfcf",
+    "rwsp/retrieval_readiness.py": "146f598b6602424b64b793c8a2d4cdf47dc72b0042f771c6e64fda7929944041",
+    "rwsp/retrieval_reward.py": "e683dd1581eea3c9375eef6ee86e99f2153aeece7b4cd7be6a7025b666a7ed96",
+    "rwsp/reward_diagnostic.py": "e1b4b1dba40f803b8b3461595ef804b331b7dd102432cf3330bf89f08cc9f9f3",
+    "rwsp/reward_diagnostic_worker.py": "18fe87ba217f17c5e03b189d07f4447971aa6913015ea0a2ecb3a6583b48f96b",
+    "rwsp/rocm.py": "647e7afc407573f16e83e50feb163fc469f7a359469bda6ad7296d74eac94ace",
+    "rwsp/sandbox.py": "ee25916050eed8b9a1652436ba4de6c4f429bdea21a4441d9a6a9415c555a290",
+    "rwsp/sandbox_adversarial.py": "e481553b882c4389f7cc790b522da808d266aa322de4ac05bf1cd51188053c3f",
+    "rwsp/sandbox_fixtures.py": "992d460f6e06283e9971957c8b9ca69d2523b7653948307169f477b87956d78c",
+    "rwsp/sandbox_monitor.py": "1ea40e64b0c0b53d8e071f6c835adf8a0ed9145cf43500a3cbf1a9f8cadcebcd",
+    "rwsp/search.py": "322eace467cb277939c06cac8cc415d172dc2b5c56d4e8368200484e938771e7",
+    "rwsp/search_commit.py": "e5503bf7632e66489d3be7bd8725062c6401744b2ab395fe90a49f40b3cbe3b0",
+    "rwsp/search_controller.py": "f7cfddc713a8ccb49710876dd9840c02f3f7f09609cd382c16e9ac9df3cf93c3",
+    "rwsp/search_data.py": "39bf83875c75ec22a6e8cf396aa863f9c85a375bd8712961d535133def7989c9",
+    "rwsp/search_endpoint.py": "0797b949960b9ea9d0303d97d43df7f280d51b8690671c1e818a9041de0372e4",
+    "rwsp/search_ledger.py": "40065058af5867293ee620a1212673ea8ed78ae49bf6c123f484ce96c2ed9409",
+    "rwsp/search_messages.py": "09ddeb60fe555bfead9ea2a9aae3ce3f2599e1dfb8afec82b7d8f631eccb232d",
+    "rwsp/search_protocol.py": "b867637b67d659fe962ccdba5b4e3ab6c5de4309abd758d91503b6cecbe3c308",
+    "rwsp/search_smoke.py": "2f5b0b8607bbdcb0be2948924458ab3ca1d63d2483fc67c0f9161fd511fd09f7",
+    "rwsp/search_state.py": "7369f94772020ca9fd46ea553a4079eaaa65cd2580c1b9d87c5d1ee8192cf85a",
+    "rwsp/search_stats.py": "826b8d7aa4d0c97d2becdea02cc1f4bbee5dd0541f459e97c3bf22a2621f9f8e",
+    "rwsp/search_target.py": "c30a4ca2db03ab48dbdf1bfe3e1776668b25ae63d1ca49851830c232277d6d77",
+    "rwsp/search_worker.py": "4b67b8aedf255c2c163e4d361af7f9c27f6d73db68797c080f87536ee48be031",
+    "rwsp/service_credentials.py": "1181a372c83ba254166ffeba38511e965fd544c7a7eb2702ade24c7ee71f27da",
+    "rwsp/splits.py": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+    "rwsp/targets.py": "2f037de52cd11347505436dce2f736c1f7bca7974712eee4edf3801efef98116",
+    "rwsp/task_readiness.py": "675766fc2846029f238f1244c21ffa5b73c6a29b05be36c35f77b01d342caa64",
+    "rwsp/task_readiness_worker.py": "0e035f71edac616b9d04ee4dc979d1e87b45e0a4c9a5d6e64db80083985316a2",
+    "rwsp/throughput.py": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74",
+    "rwsp/verifier.py": "b6e1be98a0707988f4dafd3c48b4c626f34979cf2afa096281b9b0d8b7ee9cbf"
+  },
+  "target_asset_manifest": {
+    "path": "docs/phase1/inputs.json",
+    "sha256": "e75c97d9ef85af997f4e05d587aaf65917505df938d48e30e7a779145e54ecb6",
+    "size_bytes": 20625
+  }
+}

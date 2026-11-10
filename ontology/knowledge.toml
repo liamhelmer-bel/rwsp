@@ -43,6 +43,64 @@ Result = ["measured_local", "measured_rented_gpu", "replicated_local"]
 # ---------------------------------------------------------------- source material
 
 [[nodes]]
+id = "finding-compositional-code-review-20261110"
+type = "Finding"
+label = "Actual Claude approves one frozen composition attempt"
+evidence = "design_review_finding"
+recorded = "2026-11-10"
+detail = "Actual Claude Opus5.5 auto reviewed6350b838306458ad888e1250fe557aaf0536acb4: GO one local attempt, no blockers. Raw302443bytes SHA2567b1ac6e8976aea48834a4838b5d7f1a9472d3074c14329f42b9fc4478705345d; wrapper94.356381230seconds. 263 full tests,15 focused tests,ontology and54-pin reward-only preflight passed. Optional masked preflight cause, conservative interrupt accounting and no standalone overall-alarm test are documented limitations, unchanged after run; existing timeout kill/reap coverage retained. This is review evidence, not measured headroom."
+sources = ["docs/reviews/2026-11-10-compositional-readiness.md"]
+
+[[nodes]]
+id = "run-20261110-compositional-readiness-v1"
+type = "Run"
+label = "Sole CPU reward-only composition readiness attempt"
+evidence = "measured_local"
+recorded = "2026-11-10"
+detail = "Completed2026-11-10 at6350b838306458ad888e1250fe557aaf0536acb4 with frozen protocol69ffa87472a9e78498afc530d7f76405b41485605b78a2cf031dc801de2fda4e and pinned Qwen3.5-0.8B revision2fc06364715b967f1860aea9cf38778875588b17. CPU BF16 four intraop/32interop threads;31.707189704wall,116.831743856charged CPU,zero GPU. Accounting complete under reviewed runtime convention,engineering/review hours and final metadata/CLI excluded. Cleanup20CPU is admission reserve,total1200CPU cap enforced. Durable shared latch consumed. Seven artifacts379396bytes;54 source pins and13 model files independently rehashed. No target rerun or actual held_out/final row opens during packaging; access scope supported by code/provenance,not kernel trace."
+sources = ["docs/phase3/compositional-readiness-manifest.json"]
+
+[[nodes]]
+id = "result-compositional-readiness-v1-20261110"
+type = "Result"
+label = "Constant A fails fixed composition readiness"
+evidence = "measured_local"
+recorded = "2026-11-10"
+detail = "All144 reward predictions A,no ties;48/144correct,group-mean1/3,each24groups2/6correct,zero all-six-correct groups,24errorgroups. ABCmass0.9517782330513..0.9718155860900879;label margin1.625..2.375;prompttokens115..120. Independent reward table oracle/logit/token/group/count/pin audit agrees. Frozen reasons constant and insufficient_structure. No candidate,comparison,editing,training,scientific pass or final consumption. One fixed synthetic distribution,not capability/causal/WSP/generalization evidence; no replication estimate. Prior consumed results preserved."
+sources = ["experiments/20261110-compositional-readiness-v1/REPORT.md"]
+
+[[nodes]]
+id = "decision-compositional-stop-20261110"
+type = "Decision"
+label = "Honor consumed composition stop without tuning or automatic comparison"
+evidence = "design_decision"
+recorded = "2026-11-10"
+detail = "Honor frozen stop_fixed_task on constant and insufficient_structure. No candidate or same-task comparison follows; no rerun/tuning of consumed protocol. A genuinely new research direction requires a new decision. The practical89..129/144 band is resource feasibility,not significance or exclusion of all shortcuts. Any later comparison needs a new reviewed frozen protocol on its approved same task/distribution within remaining reviewed runtime budget. Evidence review pending; no scientific success claim."
+sources = ["experiments/20261110-compositional-readiness-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-compositional-code-review-20261110"
+predicate = "part_of"
+object = "exp-compositional-readiness-v1"
+
+[[edges]]
+subject = "run-20261110-compositional-readiness-v1"
+predicate = "part_of"
+object = "exp-compositional-readiness-v1"
+
+[[edges]]
+subject = "result-compositional-readiness-v1-20261110"
+predicate = "derived_from"
+object = "run-20261110-compositional-readiness-v1"
+
+[[edges]]
+subject = "decision-compositional-stop-20261110"
+predicate = "derived_from"
+object = "result-compositional-readiness-v1-20261110"
+
+
+
+[[nodes]]
 id = "finding-compositional-design-review-20261110"
 type = "Finding"
 label = "Actual Claude approves fixed finite-state composition design"
@@ -70,9 +128,9 @@ id = "exp-compositional-readiness-v1"
 type = "Experiment"
 label = "One fixed reward-only finite-state composition readiness study"
 evidence = "planned"
-status = "planned"
+status = "complete"
 recorded = "2026-11-10"
-detail = "Before any target calls, freeze seven-operation noncommuting TURN/FLIP programs over three named states, 24 reward/24 held_out/48 final program groups, six grouped start/table/option variants each. Hash-order allocation balances all six extensional functions; words are disjoint but functions intentionally shared. No unseen-function generalization. Natural target error/editability hypothesis remains unmeasured. Primary readiness uses group-mean row accuracy: 89..129/144 plus nonconstant output and at least three error groups, practical resource cutoffs above construction heuristic74/144 with at least15 row errors. No significance/scientific pass. One300wall/1200CPU reward attempt; total conditional direction envelope7200wall/28800CPU. Full same-task controls/plain-LoRA need separate frozen reviewed protocol. Runtime/review reward only; trusted prep hashes all synthetic splits. Design/code/evidence Claude review required; no implementation or model access before design GO."
+detail = "Consumed once at6350b83; separate Run/Result record the negative stop. Original preregistration: before any target calls, freeze seven-operation noncommuting TURN/FLIP programs over three named states, 24 reward/24 held_out/48 final program groups, six grouped start/table/option variants each. Hash-order allocation balances all six extensional functions; words are disjoint but functions intentionally shared. No unseen-function generalization. Natural target error/editability hypothesis remains unmeasured. Primary readiness uses group-mean row accuracy: 89..129/144 plus nonconstant output and at least three error groups, practical resource cutoffs above construction heuristic74/144 with at least15 row errors. No significance/scientific pass. One300wall/1200CPU reward attempt; total conditional direction envelope7200wall/28800CPU. Full same-task controls/plain-LoRA need separate frozen reviewed protocol. Runtime/review reward only; trusted prep hashes all synthetic splits. Design/code/evidence Claude review required; no implementation or model access before design GO."
 sources = ["docs/phase3/compositional-readiness-design.md", "docs/phase3/compositional-data-manifest.json", "experiments/20261110-compositional-readiness-v1/protocol.toml"]
 
 [[edges]]
@@ -2762,3 +2820,8 @@ sources = ["docs/reviews/2026-11-09-retrieval-readiness.md", "docs/phase3/retrie
 subject = "finding-retrieval-readiness-final-evidence-review-20261109"
 predicate = "part_of"
 object = "exp-retrieval-readiness-v1"
+
+[[edges]]
+subject = "result-compositional-readiness-v1-20261110"
+predicate = "derived_from"
+object = "exp-compositional-readiness-v1"
