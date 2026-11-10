@@ -43,6 +43,35 @@ Result = ["measured_local", "measured_rented_gpu", "replicated_local"]
 # ---------------------------------------------------------------- source material
 
 [[nodes]]
+id = "decision-compositional-direction-20261110"
+type = "Decision"
+label = "User selects distinct offline research task after retrieval ceiling"
+evidence = "user_requirement"
+recorded = "2026-11-10"
+detail = "User selected direction A: design a distinct research task with measurable editing headroom if present. Preserve consumed arithmetic-family and fixed-retrieval stops, use fresh builder and actual Claude reviews. Standing local experiment approval applies; no internet-data-plus-tools experiment or paid resource without required explicit approval. Finite-state composition is the subsequent design choice, not itself an observed defect or user-specified mechanism."
+sources = ["docs/phase3/compositional-readiness-design.md"]
+
+[[nodes]]
+id = "exp-compositional-readiness-v1"
+type = "Experiment"
+label = "One fixed reward-only finite-state composition readiness study"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-10"
+detail = "Before any target calls, freeze seven-operation noncommuting TURN/FLIP programs over three named states, 24 reward/24 held_out/48 final program groups, six grouped start/table/option variants each. Hash-order allocation balances all six extensional functions; words are disjoint but functions intentionally shared. No unseen-function generalization. Natural target error/editability hypothesis remains unmeasured. Primary readiness uses group-mean row accuracy: 89..129/144 plus nonconstant output and at least three error groups, practical resource cutoffs above construction heuristic74/144 with at least15 row errors. No significance/scientific pass. One300wall/1200CPU reward attempt; total conditional direction envelope7200wall/28800CPU. Full same-task controls/plain-LoRA need separate frozen reviewed protocol. Runtime/review reward only; trusted prep hashes all synthetic splits. Design/code/evidence Claude review required; no implementation or model access before design GO."
+sources = ["docs/phase3/compositional-readiness-design.md", "docs/phase3/compositional-data-manifest.json", "experiments/20261110-compositional-readiness-v1/protocol.toml"]
+
+[[edges]]
+subject = "exp-compositional-readiness-v1"
+predicate = "part_of"
+object = "phase-3-orchestrator"
+
+[[edges]]
+subject = "exp-compositional-readiness-v1"
+predicate = "constrained_by"
+object = "decision-compositional-direction-20261110"
+
+[[nodes]]
 id = "paper-sparks-wsp"
 type = "Paper"
 label = "Sparks of Weight-Space Programming (authors' research post)"

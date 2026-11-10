@@ -1,0 +1,1183 @@
+{
+  "code_commit": "f8a000014efacbf7d06a4f0df7f8e0660fd95fa8",
+  "disjoint_program_words": 96,
+  "eligible_function_counts": {
+    "012": 21,
+    "021": 21,
+    "102": 21,
+    "120": 22,
+    "201": 21,
+    "210": 22
+  },
+  "eligible_words": 128,
+  "generator": "rwsp.compositional_data.prepare",
+  "generator_source_sha256": "bc4a77f9a5dbb2a246e07d8afbc2890dba18a4f28b3d96aa98a26c623a92a196",
+  "group_counts": {
+    "final": 48,
+    "held_out": 24,
+    "reward": 24
+  },
+  "groups": {
+    "final": [
+      {
+        "id": "fsm-final-000",
+        "row_ids": [
+          "fsm-final-000-start-0-variant-0",
+          "fsm-final-000-start-0-variant-1",
+          "fsm-final-000-start-1-variant-0",
+          "fsm-final-000-start-1-variant-1",
+          "fsm-final-000-start-2-variant-0",
+          "fsm-final-000-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-001",
+        "row_ids": [
+          "fsm-final-001-start-0-variant-0",
+          "fsm-final-001-start-0-variant-1",
+          "fsm-final-001-start-1-variant-0",
+          "fsm-final-001-start-1-variant-1",
+          "fsm-final-001-start-2-variant-0",
+          "fsm-final-001-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-002",
+        "row_ids": [
+          "fsm-final-002-start-0-variant-0",
+          "fsm-final-002-start-0-variant-1",
+          "fsm-final-002-start-1-variant-0",
+          "fsm-final-002-start-1-variant-1",
+          "fsm-final-002-start-2-variant-0",
+          "fsm-final-002-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-003",
+        "row_ids": [
+          "fsm-final-003-start-0-variant-0",
+          "fsm-final-003-start-0-variant-1",
+          "fsm-final-003-start-1-variant-0",
+          "fsm-final-003-start-1-variant-1",
+          "fsm-final-003-start-2-variant-0",
+          "fsm-final-003-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-004",
+        "row_ids": [
+          "fsm-final-004-start-0-variant-0",
+          "fsm-final-004-start-0-variant-1",
+          "fsm-final-004-start-1-variant-0",
+          "fsm-final-004-start-1-variant-1",
+          "fsm-final-004-start-2-variant-0",
+          "fsm-final-004-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-005",
+        "row_ids": [
+          "fsm-final-005-start-0-variant-0",
+          "fsm-final-005-start-0-variant-1",
+          "fsm-final-005-start-1-variant-0",
+          "fsm-final-005-start-1-variant-1",
+          "fsm-final-005-start-2-variant-0",
+          "fsm-final-005-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-006",
+        "row_ids": [
+          "fsm-final-006-start-0-variant-0",
+          "fsm-final-006-start-0-variant-1",
+          "fsm-final-006-start-1-variant-0",
+          "fsm-final-006-start-1-variant-1",
+          "fsm-final-006-start-2-variant-0",
+          "fsm-final-006-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-007",
+        "row_ids": [
+          "fsm-final-007-start-0-variant-0",
+          "fsm-final-007-start-0-variant-1",
+          "fsm-final-007-start-1-variant-0",
+          "fsm-final-007-start-1-variant-1",
+          "fsm-final-007-start-2-variant-0",
+          "fsm-final-007-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-008",
+        "row_ids": [
+          "fsm-final-008-start-0-variant-0",
+          "fsm-final-008-start-0-variant-1",
+          "fsm-final-008-start-1-variant-0",
+          "fsm-final-008-start-1-variant-1",
+          "fsm-final-008-start-2-variant-0",
+          "fsm-final-008-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-009",
+        "row_ids": [
+          "fsm-final-009-start-0-variant-0",
+          "fsm-final-009-start-0-variant-1",
+          "fsm-final-009-start-1-variant-0",
+          "fsm-final-009-start-1-variant-1",
+          "fsm-final-009-start-2-variant-0",
+          "fsm-final-009-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-010",
+        "row_ids": [
+          "fsm-final-010-start-0-variant-0",
+          "fsm-final-010-start-0-variant-1",
+          "fsm-final-010-start-1-variant-0",
+          "fsm-final-010-start-1-variant-1",
+          "fsm-final-010-start-2-variant-0",
+          "fsm-final-010-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-011",
+        "row_ids": [
+          "fsm-final-011-start-0-variant-0",
+          "fsm-final-011-start-0-variant-1",
+          "fsm-final-011-start-1-variant-0",
+          "fsm-final-011-start-1-variant-1",
+          "fsm-final-011-start-2-variant-0",
+          "fsm-final-011-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-012",
+        "row_ids": [
+          "fsm-final-012-start-0-variant-0",
+          "fsm-final-012-start-0-variant-1",
+          "fsm-final-012-start-1-variant-0",
+          "fsm-final-012-start-1-variant-1",
+          "fsm-final-012-start-2-variant-0",
+          "fsm-final-012-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-013",
+        "row_ids": [
+          "fsm-final-013-start-0-variant-0",
+          "fsm-final-013-start-0-variant-1",
+          "fsm-final-013-start-1-variant-0",
+          "fsm-final-013-start-1-variant-1",
+          "fsm-final-013-start-2-variant-0",
+          "fsm-final-013-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-014",
+        "row_ids": [
+          "fsm-final-014-start-0-variant-0",
+          "fsm-final-014-start-0-variant-1",
+          "fsm-final-014-start-1-variant-0",
+          "fsm-final-014-start-1-variant-1",
+          "fsm-final-014-start-2-variant-0",
+          "fsm-final-014-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-015",
+        "row_ids": [
+          "fsm-final-015-start-0-variant-0",
+          "fsm-final-015-start-0-variant-1",
+          "fsm-final-015-start-1-variant-0",
+          "fsm-final-015-start-1-variant-1",
+          "fsm-final-015-start-2-variant-0",
+          "fsm-final-015-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-016",
+        "row_ids": [
+          "fsm-final-016-start-0-variant-0",
+          "fsm-final-016-start-0-variant-1",
+          "fsm-final-016-start-1-variant-0",
+          "fsm-final-016-start-1-variant-1",
+          "fsm-final-016-start-2-variant-0",
+          "fsm-final-016-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-017",
+        "row_ids": [
+          "fsm-final-017-start-0-variant-0",
+          "fsm-final-017-start-0-variant-1",
+          "fsm-final-017-start-1-variant-0",
+          "fsm-final-017-start-1-variant-1",
+          "fsm-final-017-start-2-variant-0",
+          "fsm-final-017-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-018",
+        "row_ids": [
+          "fsm-final-018-start-0-variant-0",
+          "fsm-final-018-start-0-variant-1",
+          "fsm-final-018-start-1-variant-0",
+          "fsm-final-018-start-1-variant-1",
+          "fsm-final-018-start-2-variant-0",
+          "fsm-final-018-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-019",
+        "row_ids": [
+          "fsm-final-019-start-0-variant-0",
+          "fsm-final-019-start-0-variant-1",
+          "fsm-final-019-start-1-variant-0",
+          "fsm-final-019-start-1-variant-1",
+          "fsm-final-019-start-2-variant-0",
+          "fsm-final-019-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-020",
+        "row_ids": [
+          "fsm-final-020-start-0-variant-0",
+          "fsm-final-020-start-0-variant-1",
+          "fsm-final-020-start-1-variant-0",
+          "fsm-final-020-start-1-variant-1",
+          "fsm-final-020-start-2-variant-0",
+          "fsm-final-020-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-021",
+        "row_ids": [
+          "fsm-final-021-start-0-variant-0",
+          "fsm-final-021-start-0-variant-1",
+          "fsm-final-021-start-1-variant-0",
+          "fsm-final-021-start-1-variant-1",
+          "fsm-final-021-start-2-variant-0",
+          "fsm-final-021-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-022",
+        "row_ids": [
+          "fsm-final-022-start-0-variant-0",
+          "fsm-final-022-start-0-variant-1",
+          "fsm-final-022-start-1-variant-0",
+          "fsm-final-022-start-1-variant-1",
+          "fsm-final-022-start-2-variant-0",
+          "fsm-final-022-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-023",
+        "row_ids": [
+          "fsm-final-023-start-0-variant-0",
+          "fsm-final-023-start-0-variant-1",
+          "fsm-final-023-start-1-variant-0",
+          "fsm-final-023-start-1-variant-1",
+          "fsm-final-023-start-2-variant-0",
+          "fsm-final-023-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-024",
+        "row_ids": [
+          "fsm-final-024-start-0-variant-0",
+          "fsm-final-024-start-0-variant-1",
+          "fsm-final-024-start-1-variant-0",
+          "fsm-final-024-start-1-variant-1",
+          "fsm-final-024-start-2-variant-0",
+          "fsm-final-024-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-025",
+        "row_ids": [
+          "fsm-final-025-start-0-variant-0",
+          "fsm-final-025-start-0-variant-1",
+          "fsm-final-025-start-1-variant-0",
+          "fsm-final-025-start-1-variant-1",
+          "fsm-final-025-start-2-variant-0",
+          "fsm-final-025-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-026",
+        "row_ids": [
+          "fsm-final-026-start-0-variant-0",
+          "fsm-final-026-start-0-variant-1",
+          "fsm-final-026-start-1-variant-0",
+          "fsm-final-026-start-1-variant-1",
+          "fsm-final-026-start-2-variant-0",
+          "fsm-final-026-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-027",
+        "row_ids": [
+          "fsm-final-027-start-0-variant-0",
+          "fsm-final-027-start-0-variant-1",
+          "fsm-final-027-start-1-variant-0",
+          "fsm-final-027-start-1-variant-1",
+          "fsm-final-027-start-2-variant-0",
+          "fsm-final-027-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-028",
+        "row_ids": [
+          "fsm-final-028-start-0-variant-0",
+          "fsm-final-028-start-0-variant-1",
+          "fsm-final-028-start-1-variant-0",
+          "fsm-final-028-start-1-variant-1",
+          "fsm-final-028-start-2-variant-0",
+          "fsm-final-028-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-029",
+        "row_ids": [
+          "fsm-final-029-start-0-variant-0",
+          "fsm-final-029-start-0-variant-1",
+          "fsm-final-029-start-1-variant-0",
+          "fsm-final-029-start-1-variant-1",
+          "fsm-final-029-start-2-variant-0",
+          "fsm-final-029-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-030",
+        "row_ids": [
+          "fsm-final-030-start-0-variant-0",
+          "fsm-final-030-start-0-variant-1",
+          "fsm-final-030-start-1-variant-0",
+          "fsm-final-030-start-1-variant-1",
+          "fsm-final-030-start-2-variant-0",
+          "fsm-final-030-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-031",
+        "row_ids": [
+          "fsm-final-031-start-0-variant-0",
+          "fsm-final-031-start-0-variant-1",
+          "fsm-final-031-start-1-variant-0",
+          "fsm-final-031-start-1-variant-1",
+          "fsm-final-031-start-2-variant-0",
+          "fsm-final-031-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-032",
+        "row_ids": [
+          "fsm-final-032-start-0-variant-0",
+          "fsm-final-032-start-0-variant-1",
+          "fsm-final-032-start-1-variant-0",
+          "fsm-final-032-start-1-variant-1",
+          "fsm-final-032-start-2-variant-0",
+          "fsm-final-032-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-033",
+        "row_ids": [
+          "fsm-final-033-start-0-variant-0",
+          "fsm-final-033-start-0-variant-1",
+          "fsm-final-033-start-1-variant-0",
+          "fsm-final-033-start-1-variant-1",
+          "fsm-final-033-start-2-variant-0",
+          "fsm-final-033-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-034",
+        "row_ids": [
+          "fsm-final-034-start-0-variant-0",
+          "fsm-final-034-start-0-variant-1",
+          "fsm-final-034-start-1-variant-0",
+          "fsm-final-034-start-1-variant-1",
+          "fsm-final-034-start-2-variant-0",
+          "fsm-final-034-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-035",
+        "row_ids": [
+          "fsm-final-035-start-0-variant-0",
+          "fsm-final-035-start-0-variant-1",
+          "fsm-final-035-start-1-variant-0",
+          "fsm-final-035-start-1-variant-1",
+          "fsm-final-035-start-2-variant-0",
+          "fsm-final-035-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-036",
+        "row_ids": [
+          "fsm-final-036-start-0-variant-0",
+          "fsm-final-036-start-0-variant-1",
+          "fsm-final-036-start-1-variant-0",
+          "fsm-final-036-start-1-variant-1",
+          "fsm-final-036-start-2-variant-0",
+          "fsm-final-036-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-037",
+        "row_ids": [
+          "fsm-final-037-start-0-variant-0",
+          "fsm-final-037-start-0-variant-1",
+          "fsm-final-037-start-1-variant-0",
+          "fsm-final-037-start-1-variant-1",
+          "fsm-final-037-start-2-variant-0",
+          "fsm-final-037-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-038",
+        "row_ids": [
+          "fsm-final-038-start-0-variant-0",
+          "fsm-final-038-start-0-variant-1",
+          "fsm-final-038-start-1-variant-0",
+          "fsm-final-038-start-1-variant-1",
+          "fsm-final-038-start-2-variant-0",
+          "fsm-final-038-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-039",
+        "row_ids": [
+          "fsm-final-039-start-0-variant-0",
+          "fsm-final-039-start-0-variant-1",
+          "fsm-final-039-start-1-variant-0",
+          "fsm-final-039-start-1-variant-1",
+          "fsm-final-039-start-2-variant-0",
+          "fsm-final-039-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-040",
+        "row_ids": [
+          "fsm-final-040-start-0-variant-0",
+          "fsm-final-040-start-0-variant-1",
+          "fsm-final-040-start-1-variant-0",
+          "fsm-final-040-start-1-variant-1",
+          "fsm-final-040-start-2-variant-0",
+          "fsm-final-040-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-041",
+        "row_ids": [
+          "fsm-final-041-start-0-variant-0",
+          "fsm-final-041-start-0-variant-1",
+          "fsm-final-041-start-1-variant-0",
+          "fsm-final-041-start-1-variant-1",
+          "fsm-final-041-start-2-variant-0",
+          "fsm-final-041-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-042",
+        "row_ids": [
+          "fsm-final-042-start-0-variant-0",
+          "fsm-final-042-start-0-variant-1",
+          "fsm-final-042-start-1-variant-0",
+          "fsm-final-042-start-1-variant-1",
+          "fsm-final-042-start-2-variant-0",
+          "fsm-final-042-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-043",
+        "row_ids": [
+          "fsm-final-043-start-0-variant-0",
+          "fsm-final-043-start-0-variant-1",
+          "fsm-final-043-start-1-variant-0",
+          "fsm-final-043-start-1-variant-1",
+          "fsm-final-043-start-2-variant-0",
+          "fsm-final-043-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-044",
+        "row_ids": [
+          "fsm-final-044-start-0-variant-0",
+          "fsm-final-044-start-0-variant-1",
+          "fsm-final-044-start-1-variant-0",
+          "fsm-final-044-start-1-variant-1",
+          "fsm-final-044-start-2-variant-0",
+          "fsm-final-044-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-045",
+        "row_ids": [
+          "fsm-final-045-start-0-variant-0",
+          "fsm-final-045-start-0-variant-1",
+          "fsm-final-045-start-1-variant-0",
+          "fsm-final-045-start-1-variant-1",
+          "fsm-final-045-start-2-variant-0",
+          "fsm-final-045-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-046",
+        "row_ids": [
+          "fsm-final-046-start-0-variant-0",
+          "fsm-final-046-start-0-variant-1",
+          "fsm-final-046-start-1-variant-0",
+          "fsm-final-046-start-1-variant-1",
+          "fsm-final-046-start-2-variant-0",
+          "fsm-final-046-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-final-047",
+        "row_ids": [
+          "fsm-final-047-start-0-variant-0",
+          "fsm-final-047-start-0-variant-1",
+          "fsm-final-047-start-1-variant-0",
+          "fsm-final-047-start-1-variant-1",
+          "fsm-final-047-start-2-variant-0",
+          "fsm-final-047-start-2-variant-1"
+        ]
+      }
+    ],
+    "held_out": [
+      {
+        "id": "fsm-held_out-000",
+        "row_ids": [
+          "fsm-held_out-000-start-0-variant-0",
+          "fsm-held_out-000-start-0-variant-1",
+          "fsm-held_out-000-start-1-variant-0",
+          "fsm-held_out-000-start-1-variant-1",
+          "fsm-held_out-000-start-2-variant-0",
+          "fsm-held_out-000-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-001",
+        "row_ids": [
+          "fsm-held_out-001-start-0-variant-0",
+          "fsm-held_out-001-start-0-variant-1",
+          "fsm-held_out-001-start-1-variant-0",
+          "fsm-held_out-001-start-1-variant-1",
+          "fsm-held_out-001-start-2-variant-0",
+          "fsm-held_out-001-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-002",
+        "row_ids": [
+          "fsm-held_out-002-start-0-variant-0",
+          "fsm-held_out-002-start-0-variant-1",
+          "fsm-held_out-002-start-1-variant-0",
+          "fsm-held_out-002-start-1-variant-1",
+          "fsm-held_out-002-start-2-variant-0",
+          "fsm-held_out-002-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-003",
+        "row_ids": [
+          "fsm-held_out-003-start-0-variant-0",
+          "fsm-held_out-003-start-0-variant-1",
+          "fsm-held_out-003-start-1-variant-0",
+          "fsm-held_out-003-start-1-variant-1",
+          "fsm-held_out-003-start-2-variant-0",
+          "fsm-held_out-003-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-004",
+        "row_ids": [
+          "fsm-held_out-004-start-0-variant-0",
+          "fsm-held_out-004-start-0-variant-1",
+          "fsm-held_out-004-start-1-variant-0",
+          "fsm-held_out-004-start-1-variant-1",
+          "fsm-held_out-004-start-2-variant-0",
+          "fsm-held_out-004-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-005",
+        "row_ids": [
+          "fsm-held_out-005-start-0-variant-0",
+          "fsm-held_out-005-start-0-variant-1",
+          "fsm-held_out-005-start-1-variant-0",
+          "fsm-held_out-005-start-1-variant-1",
+          "fsm-held_out-005-start-2-variant-0",
+          "fsm-held_out-005-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-006",
+        "row_ids": [
+          "fsm-held_out-006-start-0-variant-0",
+          "fsm-held_out-006-start-0-variant-1",
+          "fsm-held_out-006-start-1-variant-0",
+          "fsm-held_out-006-start-1-variant-1",
+          "fsm-held_out-006-start-2-variant-0",
+          "fsm-held_out-006-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-007",
+        "row_ids": [
+          "fsm-held_out-007-start-0-variant-0",
+          "fsm-held_out-007-start-0-variant-1",
+          "fsm-held_out-007-start-1-variant-0",
+          "fsm-held_out-007-start-1-variant-1",
+          "fsm-held_out-007-start-2-variant-0",
+          "fsm-held_out-007-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-008",
+        "row_ids": [
+          "fsm-held_out-008-start-0-variant-0",
+          "fsm-held_out-008-start-0-variant-1",
+          "fsm-held_out-008-start-1-variant-0",
+          "fsm-held_out-008-start-1-variant-1",
+          "fsm-held_out-008-start-2-variant-0",
+          "fsm-held_out-008-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-009",
+        "row_ids": [
+          "fsm-held_out-009-start-0-variant-0",
+          "fsm-held_out-009-start-0-variant-1",
+          "fsm-held_out-009-start-1-variant-0",
+          "fsm-held_out-009-start-1-variant-1",
+          "fsm-held_out-009-start-2-variant-0",
+          "fsm-held_out-009-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-010",
+        "row_ids": [
+          "fsm-held_out-010-start-0-variant-0",
+          "fsm-held_out-010-start-0-variant-1",
+          "fsm-held_out-010-start-1-variant-0",
+          "fsm-held_out-010-start-1-variant-1",
+          "fsm-held_out-010-start-2-variant-0",
+          "fsm-held_out-010-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-011",
+        "row_ids": [
+          "fsm-held_out-011-start-0-variant-0",
+          "fsm-held_out-011-start-0-variant-1",
+          "fsm-held_out-011-start-1-variant-0",
+          "fsm-held_out-011-start-1-variant-1",
+          "fsm-held_out-011-start-2-variant-0",
+          "fsm-held_out-011-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-012",
+        "row_ids": [
+          "fsm-held_out-012-start-0-variant-0",
+          "fsm-held_out-012-start-0-variant-1",
+          "fsm-held_out-012-start-1-variant-0",
+          "fsm-held_out-012-start-1-variant-1",
+          "fsm-held_out-012-start-2-variant-0",
+          "fsm-held_out-012-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-013",
+        "row_ids": [
+          "fsm-held_out-013-start-0-variant-0",
+          "fsm-held_out-013-start-0-variant-1",
+          "fsm-held_out-013-start-1-variant-0",
+          "fsm-held_out-013-start-1-variant-1",
+          "fsm-held_out-013-start-2-variant-0",
+          "fsm-held_out-013-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-014",
+        "row_ids": [
+          "fsm-held_out-014-start-0-variant-0",
+          "fsm-held_out-014-start-0-variant-1",
+          "fsm-held_out-014-start-1-variant-0",
+          "fsm-held_out-014-start-1-variant-1",
+          "fsm-held_out-014-start-2-variant-0",
+          "fsm-held_out-014-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-015",
+        "row_ids": [
+          "fsm-held_out-015-start-0-variant-0",
+          "fsm-held_out-015-start-0-variant-1",
+          "fsm-held_out-015-start-1-variant-0",
+          "fsm-held_out-015-start-1-variant-1",
+          "fsm-held_out-015-start-2-variant-0",
+          "fsm-held_out-015-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-016",
+        "row_ids": [
+          "fsm-held_out-016-start-0-variant-0",
+          "fsm-held_out-016-start-0-variant-1",
+          "fsm-held_out-016-start-1-variant-0",
+          "fsm-held_out-016-start-1-variant-1",
+          "fsm-held_out-016-start-2-variant-0",
+          "fsm-held_out-016-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-017",
+        "row_ids": [
+          "fsm-held_out-017-start-0-variant-0",
+          "fsm-held_out-017-start-0-variant-1",
+          "fsm-held_out-017-start-1-variant-0",
+          "fsm-held_out-017-start-1-variant-1",
+          "fsm-held_out-017-start-2-variant-0",
+          "fsm-held_out-017-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-018",
+        "row_ids": [
+          "fsm-held_out-018-start-0-variant-0",
+          "fsm-held_out-018-start-0-variant-1",
+          "fsm-held_out-018-start-1-variant-0",
+          "fsm-held_out-018-start-1-variant-1",
+          "fsm-held_out-018-start-2-variant-0",
+          "fsm-held_out-018-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-019",
+        "row_ids": [
+          "fsm-held_out-019-start-0-variant-0",
+          "fsm-held_out-019-start-0-variant-1",
+          "fsm-held_out-019-start-1-variant-0",
+          "fsm-held_out-019-start-1-variant-1",
+          "fsm-held_out-019-start-2-variant-0",
+          "fsm-held_out-019-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-020",
+        "row_ids": [
+          "fsm-held_out-020-start-0-variant-0",
+          "fsm-held_out-020-start-0-variant-1",
+          "fsm-held_out-020-start-1-variant-0",
+          "fsm-held_out-020-start-1-variant-1",
+          "fsm-held_out-020-start-2-variant-0",
+          "fsm-held_out-020-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-021",
+        "row_ids": [
+          "fsm-held_out-021-start-0-variant-0",
+          "fsm-held_out-021-start-0-variant-1",
+          "fsm-held_out-021-start-1-variant-0",
+          "fsm-held_out-021-start-1-variant-1",
+          "fsm-held_out-021-start-2-variant-0",
+          "fsm-held_out-021-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-022",
+        "row_ids": [
+          "fsm-held_out-022-start-0-variant-0",
+          "fsm-held_out-022-start-0-variant-1",
+          "fsm-held_out-022-start-1-variant-0",
+          "fsm-held_out-022-start-1-variant-1",
+          "fsm-held_out-022-start-2-variant-0",
+          "fsm-held_out-022-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-held_out-023",
+        "row_ids": [
+          "fsm-held_out-023-start-0-variant-0",
+          "fsm-held_out-023-start-0-variant-1",
+          "fsm-held_out-023-start-1-variant-0",
+          "fsm-held_out-023-start-1-variant-1",
+          "fsm-held_out-023-start-2-variant-0",
+          "fsm-held_out-023-start-2-variant-1"
+        ]
+      }
+    ],
+    "reward": [
+      {
+        "id": "fsm-reward-000",
+        "row_ids": [
+          "fsm-reward-000-start-0-variant-0",
+          "fsm-reward-000-start-0-variant-1",
+          "fsm-reward-000-start-1-variant-0",
+          "fsm-reward-000-start-1-variant-1",
+          "fsm-reward-000-start-2-variant-0",
+          "fsm-reward-000-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-001",
+        "row_ids": [
+          "fsm-reward-001-start-0-variant-0",
+          "fsm-reward-001-start-0-variant-1",
+          "fsm-reward-001-start-1-variant-0",
+          "fsm-reward-001-start-1-variant-1",
+          "fsm-reward-001-start-2-variant-0",
+          "fsm-reward-001-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-002",
+        "row_ids": [
+          "fsm-reward-002-start-0-variant-0",
+          "fsm-reward-002-start-0-variant-1",
+          "fsm-reward-002-start-1-variant-0",
+          "fsm-reward-002-start-1-variant-1",
+          "fsm-reward-002-start-2-variant-0",
+          "fsm-reward-002-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-003",
+        "row_ids": [
+          "fsm-reward-003-start-0-variant-0",
+          "fsm-reward-003-start-0-variant-1",
+          "fsm-reward-003-start-1-variant-0",
+          "fsm-reward-003-start-1-variant-1",
+          "fsm-reward-003-start-2-variant-0",
+          "fsm-reward-003-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-004",
+        "row_ids": [
+          "fsm-reward-004-start-0-variant-0",
+          "fsm-reward-004-start-0-variant-1",
+          "fsm-reward-004-start-1-variant-0",
+          "fsm-reward-004-start-1-variant-1",
+          "fsm-reward-004-start-2-variant-0",
+          "fsm-reward-004-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-005",
+        "row_ids": [
+          "fsm-reward-005-start-0-variant-0",
+          "fsm-reward-005-start-0-variant-1",
+          "fsm-reward-005-start-1-variant-0",
+          "fsm-reward-005-start-1-variant-1",
+          "fsm-reward-005-start-2-variant-0",
+          "fsm-reward-005-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-006",
+        "row_ids": [
+          "fsm-reward-006-start-0-variant-0",
+          "fsm-reward-006-start-0-variant-1",
+          "fsm-reward-006-start-1-variant-0",
+          "fsm-reward-006-start-1-variant-1",
+          "fsm-reward-006-start-2-variant-0",
+          "fsm-reward-006-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-007",
+        "row_ids": [
+          "fsm-reward-007-start-0-variant-0",
+          "fsm-reward-007-start-0-variant-1",
+          "fsm-reward-007-start-1-variant-0",
+          "fsm-reward-007-start-1-variant-1",
+          "fsm-reward-007-start-2-variant-0",
+          "fsm-reward-007-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-008",
+        "row_ids": [
+          "fsm-reward-008-start-0-variant-0",
+          "fsm-reward-008-start-0-variant-1",
+          "fsm-reward-008-start-1-variant-0",
+          "fsm-reward-008-start-1-variant-1",
+          "fsm-reward-008-start-2-variant-0",
+          "fsm-reward-008-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-009",
+        "row_ids": [
+          "fsm-reward-009-start-0-variant-0",
+          "fsm-reward-009-start-0-variant-1",
+          "fsm-reward-009-start-1-variant-0",
+          "fsm-reward-009-start-1-variant-1",
+          "fsm-reward-009-start-2-variant-0",
+          "fsm-reward-009-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-010",
+        "row_ids": [
+          "fsm-reward-010-start-0-variant-0",
+          "fsm-reward-010-start-0-variant-1",
+          "fsm-reward-010-start-1-variant-0",
+          "fsm-reward-010-start-1-variant-1",
+          "fsm-reward-010-start-2-variant-0",
+          "fsm-reward-010-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-011",
+        "row_ids": [
+          "fsm-reward-011-start-0-variant-0",
+          "fsm-reward-011-start-0-variant-1",
+          "fsm-reward-011-start-1-variant-0",
+          "fsm-reward-011-start-1-variant-1",
+          "fsm-reward-011-start-2-variant-0",
+          "fsm-reward-011-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-012",
+        "row_ids": [
+          "fsm-reward-012-start-0-variant-0",
+          "fsm-reward-012-start-0-variant-1",
+          "fsm-reward-012-start-1-variant-0",
+          "fsm-reward-012-start-1-variant-1",
+          "fsm-reward-012-start-2-variant-0",
+          "fsm-reward-012-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-013",
+        "row_ids": [
+          "fsm-reward-013-start-0-variant-0",
+          "fsm-reward-013-start-0-variant-1",
+          "fsm-reward-013-start-1-variant-0",
+          "fsm-reward-013-start-1-variant-1",
+          "fsm-reward-013-start-2-variant-0",
+          "fsm-reward-013-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-014",
+        "row_ids": [
+          "fsm-reward-014-start-0-variant-0",
+          "fsm-reward-014-start-0-variant-1",
+          "fsm-reward-014-start-1-variant-0",
+          "fsm-reward-014-start-1-variant-1",
+          "fsm-reward-014-start-2-variant-0",
+          "fsm-reward-014-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-015",
+        "row_ids": [
+          "fsm-reward-015-start-0-variant-0",
+          "fsm-reward-015-start-0-variant-1",
+          "fsm-reward-015-start-1-variant-0",
+          "fsm-reward-015-start-1-variant-1",
+          "fsm-reward-015-start-2-variant-0",
+          "fsm-reward-015-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-016",
+        "row_ids": [
+          "fsm-reward-016-start-0-variant-0",
+          "fsm-reward-016-start-0-variant-1",
+          "fsm-reward-016-start-1-variant-0",
+          "fsm-reward-016-start-1-variant-1",
+          "fsm-reward-016-start-2-variant-0",
+          "fsm-reward-016-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-017",
+        "row_ids": [
+          "fsm-reward-017-start-0-variant-0",
+          "fsm-reward-017-start-0-variant-1",
+          "fsm-reward-017-start-1-variant-0",
+          "fsm-reward-017-start-1-variant-1",
+          "fsm-reward-017-start-2-variant-0",
+          "fsm-reward-017-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-018",
+        "row_ids": [
+          "fsm-reward-018-start-0-variant-0",
+          "fsm-reward-018-start-0-variant-1",
+          "fsm-reward-018-start-1-variant-0",
+          "fsm-reward-018-start-1-variant-1",
+          "fsm-reward-018-start-2-variant-0",
+          "fsm-reward-018-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-019",
+        "row_ids": [
+          "fsm-reward-019-start-0-variant-0",
+          "fsm-reward-019-start-0-variant-1",
+          "fsm-reward-019-start-1-variant-0",
+          "fsm-reward-019-start-1-variant-1",
+          "fsm-reward-019-start-2-variant-0",
+          "fsm-reward-019-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-020",
+        "row_ids": [
+          "fsm-reward-020-start-0-variant-0",
+          "fsm-reward-020-start-0-variant-1",
+          "fsm-reward-020-start-1-variant-0",
+          "fsm-reward-020-start-1-variant-1",
+          "fsm-reward-020-start-2-variant-0",
+          "fsm-reward-020-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-021",
+        "row_ids": [
+          "fsm-reward-021-start-0-variant-0",
+          "fsm-reward-021-start-0-variant-1",
+          "fsm-reward-021-start-1-variant-0",
+          "fsm-reward-021-start-1-variant-1",
+          "fsm-reward-021-start-2-variant-0",
+          "fsm-reward-021-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-022",
+        "row_ids": [
+          "fsm-reward-022-start-0-variant-0",
+          "fsm-reward-022-start-0-variant-1",
+          "fsm-reward-022-start-1-variant-0",
+          "fsm-reward-022-start-1-variant-1",
+          "fsm-reward-022-start-2-variant-0",
+          "fsm-reward-022-start-2-variant-1"
+        ]
+      },
+      {
+        "id": "fsm-reward-023",
+        "row_ids": [
+          "fsm-reward-023-start-0-variant-0",
+          "fsm-reward-023-start-0-variant-1",
+          "fsm-reward-023-start-1-variant-0",
+          "fsm-reward-023-start-1-variant-1",
+          "fsm-reward-023-start-2-variant-0",
+          "fsm-reward-023-start-2-variant-1"
+        ]
+      }
+    ]
+  },
+  "preparation_scope": "Trusted synthetic preparation hashes all splits; runtime/reviews open reward rows only.",
+  "program_length": 7,
+  "reward_construction_heuristics": {
+    "best_count_only_oracle": {
+      "correct_groups": 12,
+      "correct_rows": 72
+    },
+    "best_fixed_proper_subsequence_oracle": {
+      "correct_groups": 9,
+      "correct_rows": 74
+    },
+    "constant_answer_letter": {
+      "correct_groups": 0,
+      "correct_rows": 48
+    },
+    "first_only": {
+      "correct_groups": 1,
+      "correct_rows": 38
+    },
+    "ignore_all": {
+      "correct_groups": 4,
+      "correct_rows": 48
+    },
+    "ignore_flip": {
+      "correct_groups": 4,
+      "correct_rows": 48
+    },
+    "ignore_turn": {
+      "correct_groups": 8,
+      "correct_rows": 48
+    },
+    "last_only": {
+      "correct_groups": 3,
+      "correct_rows": 50
+    },
+    "prefix_three": {
+      "correct_groups": 5,
+      "correct_rows": 46
+    },
+    "sorted_operations": {
+      "correct_groups": 6,
+      "correct_rows": 36
+    },
+    "suffix_three": {
+      "correct_groups": 4,
+      "correct_rows": 50
+    }
+  },
+  "schema_version": 1,
+  "seed": 20261110,
+  "selected_function_counts": {
+    "final": {
+      "012": 8,
+      "021": 8,
+      "102": 8,
+      "120": 8,
+      "201": 8,
+      "210": 8
+    },
+    "held_out": {
+      "012": 4,
+      "021": 4,
+      "102": 4,
+      "120": 4,
+      "201": 4,
+      "210": 4
+    },
+    "reward": {
+      "012": 4,
+      "021": 4,
+      "102": 4,
+      "120": 4,
+      "201": 4,
+      "210": 4
+    }
+  },
+  "semantic_scope": "Program words disjoint; all six extensional functions intentionally shared.",
+  "split_manifest": {
+    "schema_version": 1,
+    "splits": {
+      "final": {
+        "count": 288,
+        "sha256": "16f6271e53190f83d5311eb5b89a88ed079cf7766cdd8a24c6cbe209e427d3bd",
+        "size_bytes": 127872
+      },
+      "held_out": {
+        "count": 144,
+        "sha256": "bb303f04eca2f7eb54a1c40761099d581328336a626742278e677cc61708f54c",
+        "size_bytes": 64368
+      },
+      "reward": {
+        "count": 144,
+        "sha256": "c74e24c57abdf8ac2ca9e263a0e4dbff1fe6022209909f4e9d4daf2f193038b0",
+        "size_bytes": 64080
+      }
+    }
+  },
+  "unused_program_words": 32,
+  "variants_per_group": 6
+}
