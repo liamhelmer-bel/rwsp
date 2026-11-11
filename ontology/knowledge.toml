@@ -2844,3 +2844,37 @@ object = "exp-compositional-readiness-v1"
 subject = "finding-compositional-evidence-review-20261110"
 predicate = "verifies"
 object = "result-compositional-readiness-v1-20261110"
+
+[[nodes]]
+id = "decision-reasoning-direction-20261111"
+type = "Decision"
+label = "User authorizes bounded reasoning-enabled evaluation"
+evidence = "user_requirement"
+recorded = "2026-11-11"
+detail = "User chose A after fixed composition stop: design a bounded reasoning-enabled evaluation. This explicitly permits a new declared scoring/reasoning scope on the existing stopped composition task, not changing or rerunning its consumed protocol. Preserve all previous negative/ceiling results. Fresh builder and actual Claude auto design/code/evidence reviews remain required. Standing local-run approval applies; no internet-data-plus-tools experiment or paid resource without required explicit approval."
+sources = ["docs/phase3/reasoning-readiness-design.md"]
+
+[[nodes]]
+id = "exp-reasoning-readiness-v1"
+type = "Experiment"
+label = "Fixed twelve-row reasoning-enabled composition readiness"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-11"
+detail = "Before target access, freeze twelve transformed reward rows from six first-hash source word/function strata; starts0,0,2,1,2,1 balance starts and final states, both option maps. No observed-model sample selection. True greedy autoregressive generation with open-think prefix,256newtokens, explicit EOS248044/248046 and strict post-close Answer: ABC parser; malformed/truncated predictions null. Joint prompt/prefix/generation/parser changes cannot identify thinking cause. One600wall/2400CPU attempt,90wall/360CPU per row,incremental artifacts,exclusive latch,no retry. Candidate only12valid EOS,nonconstant,8..10correct and errors in2pairs; tiny descriptive resource rule,no scientific pass or automatic comparison. Runtime/review reward only; prior held_out/final identities metadata only. Design/code/evidence actualClaude reviews required before execution/reporting."
+sources = ["experiments/20261111-reasoning-readiness-v1/protocol.toml", "docs/phase3/reasoning-data-manifest.json", "docs/phase3/reasoning-readiness-design.md"]
+
+[[edges]]
+subject = "exp-reasoning-readiness-v1"
+predicate = "part_of"
+object = "phase-3-orchestrator"
+
+[[edges]]
+subject = "exp-reasoning-readiness-v1"
+predicate = "constrained_by"
+object = "decision-reasoning-direction-20261111"
+
+[[edges]]
+subject = "exp-reasoning-readiness-v1"
+predicate = "uses"
+object = "exp-compositional-readiness-v1"

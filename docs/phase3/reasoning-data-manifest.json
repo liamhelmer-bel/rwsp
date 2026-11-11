@@ -1,0 +1,118 @@
+{
+  "gold_counts": {
+    "A": 4,
+    "B": 4,
+    "C": 4
+  },
+  "groups": [
+    {
+      "function": "012",
+      "source_group_id": "fsm-reward-000",
+      "source_row_ids": [
+        "fsm-reward-000-start-0-variant-0",
+        "fsm-reward-000-start-0-variant-1"
+      ],
+      "start": 0,
+      "word": "TTTFTFT"
+    },
+    {
+      "function": "021",
+      "source_group_id": "fsm-reward-004",
+      "source_row_ids": [
+        "fsm-reward-004-start-0-variant-0",
+        "fsm-reward-004-start-0-variant-1"
+      ],
+      "start": 0,
+      "word": "TTTTFTT"
+    },
+    {
+      "function": "102",
+      "source_group_id": "fsm-reward-008",
+      "source_row_ids": [
+        "fsm-reward-008-start-2-variant-0",
+        "fsm-reward-008-start-2-variant-1"
+      ],
+      "start": 2,
+      "word": "FTTFTFT"
+    },
+    {
+      "function": "120",
+      "source_group_id": "fsm-reward-012",
+      "source_row_ids": [
+        "fsm-reward-012-start-1-variant-0",
+        "fsm-reward-012-start-1-variant-1"
+      ],
+      "start": 1,
+      "word": "FFFTFTT"
+    },
+    {
+      "function": "201",
+      "source_group_id": "fsm-reward-016",
+      "source_row_ids": [
+        "fsm-reward-016-start-2-variant-0",
+        "fsm-reward-016-start-2-variant-1"
+      ],
+      "start": 2,
+      "word": "TFFFTTF"
+    },
+    {
+      "function": "210",
+      "source_group_id": "fsm-reward-020",
+      "source_row_ids": [
+        "fsm-reward-020-start-1-variant-0",
+        "fsm-reward-020-start-1-variant-1"
+      ],
+      "start": 1,
+      "word": "TFTFTFT"
+    }
+  ],
+  "option_map_counts": {
+    "0": 6,
+    "1": 6
+  },
+  "preparation_base_commit": "cd1867c",
+  "prior_subset_reference": {
+    "correct_rows": 4,
+    "fully_correct_groups": 0,
+    "predictions": "12 A",
+    "scope": "Reused prior144A result on these exact source row IDs; changed prompt/decoding/scorer here, unequal compute, no causal or matched baseline claim."
+  },
+  "prompt_replace_from": "Return only the answer letter A, B, or C.",
+  "prompt_replace_to": "Work through the state updates briefly in your reasoning. After reasoning, return exactly one line: Answer: A, Answer: B, or Answer: C.",
+  "reward": {
+    "count": 12,
+    "path": "artifacts/phase3/reasoning-v1/reward.jsonl",
+    "sha256": "943bc1dc5db033013b57539b4170d454bad29c02c303045bf979f797028b5f38",
+    "size_bytes": 6468
+  },
+  "schema_version": 1,
+  "selection": "First allocated reward word in each lexicographically sorted extensional-function stratum; lexicographically first six-start vector with two occurrences of every start and final state; both option variants. No measured prediction used.",
+  "source_data_manifest": "docs/phase3/compositional-data-manifest.json",
+  "source_data_manifest_sha256": "7c5936f4cd7de318f44c031438b7da0d8b4ee05ec4558a33eb9a2b4356f6b588",
+  "source_final_sha256": "16f6271e53190f83d5311eb5b89a88ed079cf7766cdd8a24c6cbe209e427d3bd",
+  "source_generator_sha256": "bc4a77f9a5dbb2a246e07d8afbc2890dba18a4f28b3d96aa98a26c623a92a196",
+  "source_group_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "source_held_out_sha256": "bb303f04eca2f7eb54a1c40761099d581328336a626742278e677cc61708f54c",
+  "source_reward_sha256": "c74e24c57abdf8ac2ca9e263a0e4dbff1fe6022209909f4e9d4daf2f193038b0",
+  "split_scope": "Only twelve transformed reward rows written. Existing source held_out/final identities retained as metadata; actual held_out/final files never opened. No training or generalization evaluation. Any later comparison needs separately frozen transformed splits.",
+  "start_counts": {
+    "0": 4,
+    "1": 4,
+    "2": 4
+  },
+  "start_vector": [
+    0,
+    0,
+    2,
+    1,
+    2,
+    1
+  ]
+}
