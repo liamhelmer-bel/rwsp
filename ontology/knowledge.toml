@@ -2878,3 +2878,17 @@ object = "decision-reasoning-direction-20261111"
 subject = "exp-reasoning-readiness-v1"
 predicate = "uses"
 object = "exp-compositional-readiness-v1"
+
+[[nodes]]
+id = "finding-reasoning-design-review-20261111"
+type = "Finding"
+label = "Actual Claude accepts bounded reasoning design"
+evidence = "design_review_finding"
+recorded = "2026-11-11"
+detail = "Actual Claude Opus5.5 auto reviewed a172f7e: GO implementation,no blockers. Final raw166065bytes SHA2560ec2002e8d23eebfcf6e6d527927857518daaa31cb9e9cf2157fd1960dcf37b3; summary8311bytes SHA256b354fb34dffba697ef2976e00547711816a2e048df9da365941f22f20304445b; wrapper105.266823471seconds,exit0. Independently reconstructed fixed reward bytes/selection/golds and token/template semantics, no target/network/worker calls,latch writes or actual held_out/final row reads. Requirements: independently tested pure reconstruction,token-position parser,special IDs,effective merged config refusal,exact old lifecycle defaults tests. Reviewed pre-execution24GiB AS revision replaces proposed16GiB without consuming protocol. Code GO required before execution; no measured capability or scientific claim."
+sources = ["docs/reviews/2026-11-11-reasoning-readiness.md"]
+
+[[edges]]
+subject = "finding-reasoning-design-review-20261111"
+predicate = "part_of"
+object = "exp-reasoning-readiness-v1"

@@ -84,6 +84,26 @@ def load_reward(path, manifest, expected_sha):
     return [{**row, 'prompt': row['input']} for row in rows], groups, attributes
 
 
+def model_identity(protocol):
+    """Verify local asset listing/hashes and available memory, without loading models."""
+    inputs = strict_json(read_regular(ROOT / protocol['target_inputs_manifest'], 1048576))
+    target = Path(protocol['local_assets_root']) / protocol['target_path']
+    listed = [item for item in inputs['files'] if Path(item['path']).parent == Path(protocol['target_path'])]
+    if not listed or {item.name for item in target.iterdir() if item.name != '.cache'} != {Path(item['path']).name for item in listed}:
+        raise ValueError('target file listing changed')
+    for item in listed:
+        candidate = target / Path(item['path']).name
+        if candidate.is_symlink() or not candidate.is_file() or candidate.stat().st_size != item['size_bytes'] or digest(candidate) != item['sha256']:
+            raise ValueError('target file identity changed')
+    free = int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines()
+                    if line.startswith('MemAvailable:'))) * 1024
+    if free < protocol['minimum_free_memory_bytes']:
+        raise ValueError('free-memory floor not met')
+    spec = strict_json(read_regular(ROOT / 'docs/phase2/published-snapshot-spec.json', 1048576))['target']
+    return target, free, spec
+
+
+
 def preflight(path):
     """Check committed protocol/source/model/environment and reward only."""
     if path.resolve() != (ROOT / PROTOCOL).resolve():
@@ -107,20 +127,7 @@ def preflight(path):
         if info['sha256'] != protocol[split + '_sha256'] or info['count'] != count:
             raise ValueError('split identity metadata differs')
     rows, groups, attributes = load_reward(ROOT / protocol['reward_path'], manifest, protocol['reward_sha256'])
-    inputs = strict_json(read_regular(ROOT / protocol['target_inputs_manifest'], 1048576))
-    target = Path(protocol['local_assets_root']) / protocol['target_path']
-    listed = [item for item in inputs['files'] if Path(item['path']).parent == Path(protocol['target_path'])]
-    if not listed or {item.name for item in target.iterdir() if item.name != '.cache'} != {Path(item['path']).name for item in listed}:
-        raise ValueError('target file listing changed')
-    for item in listed:
-        candidate = target / Path(item['path']).name
-        if candidate.is_symlink() or not candidate.is_file() or candidate.stat().st_size != item['size_bytes'] or digest(candidate) != item['sha256']:
-            raise ValueError('target file identity changed')
-    free = int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines()
-                    if line.startswith('MemAvailable:'))) * 1024
-    if free < protocol['minimum_free_memory_bytes']:
-        raise ValueError('free-memory floor not met')
-    spec = strict_json(read_regular(ROOT / 'docs/phase2/published-snapshot-spec.json', 1048576))['target']
+    target, free, spec = model_identity(protocol)
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     return {'protocol_path': path, 'latch_directory': Path(protocol['consumed_protocol_directory']),
         'python': Path(protocol['runtime_python']), 'pins': pins, 'rows': rows, 'groups': groups, 'attributes': attributes,

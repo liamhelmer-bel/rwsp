@@ -1,6 +1,6 @@
 id = "exp-reasoning-readiness-v1"
 kind = "reasoning_enabled_composition_readiness"
-status = "design-frozen-pending-review"
+status = "implementation-pending-code-review"
 hypothesis = "Short greedy autoregressive reasoning and strict final extraction may produce useful nonconstant answers; joint scoring changes, no causal thinking-only claim."
 authorized_scope = "User A2026-11-11 explicitly authorizes new reasoning/scoring scope on stopped composition task; all previous consumed protocols and results preserved."
 data_manifest = "docs/phase3/reasoning-data-manifest.json"
@@ -64,7 +64,7 @@ target_inputs_manifest = "docs/phase1/inputs.json"
 target_inputs_manifest_sha256 = "e75c97d9ef85af997f4e05d587aaf65917505df938d48e30e7a779145e54ecb6"
 cpu_threads = 4
 minimum_free_memory_bytes = 8589934592
-maximum_worker_address_bytes = 17179869184
+maximum_worker_address_bytes = 25769803776
 total_wall_seconds = 600
 total_cpu_seconds = 2400
 stage_wall_seconds = 90
@@ -80,3 +80,5 @@ maximum_artifact_bytes = 8388608
 final_metadata_reserve_bytes = 65536
 provenance = "Commit/check sources before and after; pinned model/runtime, actual flags/threads/settings, prompt/generated IDs and hashes, peakRSS; charge worker/controller/preflight children/conservative cleanup."
 accounting_scope = "Runtime/preflight/target preparation only; engineering/review hours excluded. Final metadata writes/CLI after last sample unmeasured."
+
+pre_execution_revision = "Actual Claude design GO at a172f7e; before any target calls, use previously operational24GiB worker AS bound instead of novel16GiB. No consumed protocol changed."
