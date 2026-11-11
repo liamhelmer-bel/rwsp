@@ -2926,7 +2926,7 @@ type = "Decision"
 label = "Honor fixed reasoning scoring stop without budget or prompt tuning"
 evidence = "design_decision"
 recorded = "2026-11-11"
-detail = "Apply preregistered complete-run stop because all12short continuations truncate and no valid final answer exists. Do not rerun,resume,increase tokens,tune prompt/parser,nominate editing/comparison or advance scientific gate. Preserve earlier consumed results. Next human research-direction choice tracked by rwsp-8mu.4.16;standing local-experiment authorization persists but this stop does not select or authorize a new study. Actual Claude evidence review remains pending."
+detail = "Apply preregistered complete-run stop because all12short continuations truncate and no valid final answer exists. Do not rerun,resume,increase tokens,tune prompt/parser,nominate editing/comparison or advance scientific gate. Preserve earlier consumed results. Next human research-direction choice tracked by rwsp-8mu.4.16;standing local-experiment authorization persists but this stop does not select or authorize a new study. Subsequent actual Claude evidence acceptance validates reporting without changing this stop."
 sources = ["experiments/20261111-reasoning-readiness-v1/REPORT.md"]
 
 [[edges]]
@@ -2952,4 +2952,24 @@ object = "exp-reasoning-readiness-v1"
 [[edges]]
 subject = "decision-reasoning-contract-stop-20261111"
 predicate = "derived_from"
+object = "result-reasoning-readiness-v1-20261111"
+
+
+[[nodes]]
+id = "finding-reasoning-evidence-review-20261111"
+type = "Finding"
+label = "Actual Claude accepts truncated reasoning evidence and frozen stop"
+evidence = "design_review_finding"
+recorded = "2026-11-11"
+detail = "Actual Claude Opus5.5 auto reviewed evidence6f6ecb0f831a77ecfefab6e525de7da7bd534f46: GO reporting,no blockers. Final raw227644bytes SHA2564e9256fcc4bfaab16e1448a8f490813bfe770834e0b626042460e6b91a5fcbdc; summary8011bytes SHA256d1ee567e8d212344129f5d2f4c2d19067718f0df8a8af00e17f14470abecb145; wrapper119.346456806seconds,exit0,is_errorfalse. Identities finalized after wrapper completion. Independently verified18artifacts,13assets,58source pins,oracle/selection,prompt/generatedIDs/parser/accounting;13focused tests,ontology181/241 and diff passed. No model construction,generation,network,edits,latch writes or actual held_out/final row reads. Optional docs clarify all unfinished texts contain unextracted Answer: marker,early/loadRSS2240032768versus row max3031232512,and immutable historical protocol status. Acceptance preserves zero contract successes with semantic accuracy missing and fixed stop;no scientific/capability/causal/WSP claim or rerun."
+sources = ["docs/reviews/2026-11-11-reasoning-readiness.md", "docs/phase3/reasoning-readiness-manifest.json", "experiments/20261111-reasoning-readiness-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-reasoning-evidence-review-20261111"
+predicate = "part_of"
+object = "exp-reasoning-readiness-v1"
+
+[[edges]]
+subject = "finding-reasoning-evidence-review-20261111"
+predicate = "verifies"
 object = "result-reasoning-readiness-v1-20261111"

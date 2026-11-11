@@ -134,9 +134,11 @@
   "generated_token_total": 3072,
   "hardware": {
     "device": "cpu",
+    "early_load_peak_rss_bytes": 2240032768,
     "free_memory_bytes_at_start": 79873064960,
     "identity": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
     "peak_rss_bytes": 3031232512,
+    "peak_rss_sample_scope": "runtime peak RSS is early/load sample2240032768; headline peak_rss_bytes3031232512 is maximum across completed row samples.",
     "torch_interop_threads": 32,
     "torch_threads": 4,
     "worker_address_space_limit_bytes": [
@@ -145,9 +147,12 @@
     ]
   },
   "interpretation": {
+    "answer_marker_handling": "All12 unfinished texts contain Answer:; no final answer extracted without EOS/closing-think contract. Reasoning not quoted or graded.",
+    "answer_marker_in_unfinished_prose_count": 12,
     "constant_flag_meaning": "Frozen flag means fewer than2 distinct valid letters; no valid letters here, not constant-letter responses.",
     "next_direction_bead": "rwsp-8mu.4.16",
     "no_causal_or_capability_claim": true,
+    "protocol_status_note": "Frozen implementation-pending-code-review is historical pre-execution metadata; chronological design/code/evidence acceptance is documented without altering consumed protocol.",
     "scientific_gate_passed": false,
     "semantic_accuracy": null,
     "semantic_accuracy_reason": "No valid final answers; do not interpret contract success zero as measured semantic accuracy zero.",
@@ -564,8 +569,28 @@
       "wrapper_wall_seconds": 105.26682347099995
     },
     "evidence": {
+      "exit_code": 0,
+      "hash_finalization": "Final raw and summary identities recorded only after wrapper completion; interim reviewer snapshot size is superseded.",
+      "independent_review_scope": "Verified all18 run artifacts,13 assets,58 source pins,selection/oracle,prompt/generated IDs/parser/accounting;13 focused tests,ontology and diff checks passed. Reward/tokenizer/evidence only; no model construction,generation,network,latch writes or actual held_out/final row reads.",
+      "is_error": false,
+      "model": "claude-opus-5-5",
       "model_rerun_authorized": false,
-      "status": "pending"
+      "permission_mode": "auto",
+      "raw": {
+        "path": "runs/reviews/reasoning-evidence-v1.jsonl",
+        "sha256": "4e9256fcc4bfaab16e1448a8f490813bfe770834e0b626042460e6b91a5fcbdc",
+        "size_bytes": 227644
+      },
+      "reviewed_commit": "6f6ecb0f831a77ecfefab6e525de7da7bd534f46",
+      "stage": "evidence",
+      "status": "accepted",
+      "summary": {
+        "path": "runs/reviews/reasoning-evidence-v1-summary.json",
+        "sha256": "d1ee567e8d212344129f5d2f4c2d19067718f0df8a8af00e17f14470abecb145",
+        "size_bytes": 8011
+      },
+      "verdict": "GO, no blockers",
+      "wrapper_wall_seconds": 119.34645680600079
     }
   },
   "reward": {
