@@ -2859,7 +2859,7 @@ id = "exp-reasoning-readiness-v1"
 type = "Experiment"
 label = "Fixed twelve-row reasoning-enabled composition readiness"
 evidence = "planned"
-status = "planned"
+status = "complete"
 recorded = "2026-11-11"
 detail = "Before target access, freeze twelve transformed reward rows from six first-hash source word/function strata; starts0,0,2,1,2,1 balance starts and final states, both option maps. No observed-model sample selection. True greedy autoregressive generation with open-think prefix,256newtokens, explicit EOS248044/248046 and strict post-close Answer: ABC parser; malformed/truncated predictions null. Joint prompt/prefix/generation/parser changes cannot identify thinking cause. One600wall/2400CPU attempt,90wall/360CPU per row,incremental artifacts,exclusive latch,no retry. Candidate only12valid EOS,nonconstant,8..10correct and errors in2pairs; tiny descriptive resource rule,no scientific pass or automatic comparison. Runtime/review reward only; prior held_out/final identities metadata only. Design/code/evidence actualClaude reviews required before execution/reporting."
 sources = ["experiments/20261111-reasoning-readiness-v1/protocol.toml", "docs/phase3/reasoning-data-manifest.json", "docs/phase3/reasoning-readiness-design.md"]
@@ -2892,3 +2892,64 @@ sources = ["docs/reviews/2026-11-11-reasoning-readiness.md"]
 subject = "finding-reasoning-design-review-20261111"
 predicate = "part_of"
 object = "exp-reasoning-readiness-v1"
+
+[[nodes]]
+id = "finding-reasoning-code-review-20261111"
+type = "Finding"
+label = "Actual Claude approves one bounded reasoning attempt"
+evidence = "design_review_finding"
+recorded = "2026-11-11"
+detail = "Actual Claude Opus5.5 auto reviewed7986c8b59c713e44f4a50cca9097ace06b8b479f: GO one execution,no blockers. Raw285161bytes SHA2565a3b6c1ba231243e1b7a8267808ac547b8a6373b868ff4bd2882590982e9d6d6; wrapper117.780350216seconds,exit0,is_errorfalse. 276full tests,13focused tests,ontology,diff,real identity-only preflight and local tokenizer/config merge passed. No model construction,worker/network calls,latch writes or actual held_out/final row reads. Optional marker-tokenization/truncation/timing documentation incorporated after run; nonblocking exact256EOS test clarification deferred,executed tests unchanged. This is review evidence,not measured capability."
+sources = ["docs/reviews/2026-11-11-reasoning-readiness.md", "docs/phase3/reasoning-readiness-manifest.json"]
+
+[[nodes]]
+id = "run-20261111-reasoning-readiness-v1"
+type = "Run"
+label = "Sole fixed CPU autoregressive reasoning reward attempt"
+evidence = "measured_local"
+recorded = "2026-11-11"
+detail = "Completed at7986c8b59c713e44f4a50cca9097ace06b8b479f,protocol8f3b195244179eeb06069ae65878d758700f714cef54b68b498c11e99e1a9f47,Qwen3.5-0.8B revision2fc06364715b967f1860aea9cf38778875588b17. CPU BF16 four intraop/32interop threads,24GiB AS cap,seed0;174.040436885wall/683.308963868charged CPU,zero GPU,complete accounting under reviewed convention excluding engineering/reviews/final metadata and CLI. Shared latch consumed.18artifacts92257bytes;58source pins and13model files independently checked after run. Only reward/tokenizer/evidence opened during packaging,no generation/rerun or actual held_out/final row reads. Runtime access scope supported by code/provenance,not kernel trace."
+sources = ["docs/phase3/reasoning-readiness-manifest.json"]
+
+[[nodes]]
+id = "result-reasoning-readiness-v1-20261111"
+type = "Result"
+label = "All twelve short reasoning continuations truncate before a final answer"
+evidence = "measured_local"
+recorded = "2026-11-11"
+detail = "All12continuations reach256generatedtokens,3072total,no EOS or generated think close/open. All predictions null;0/12successful output contracts,valid-only semantic accuracy missing rather than0%.132..135prompttokens;row stage wall13.897687178..14.284619347seconds,not wall timeout. Zero valid letters makes frozen nonconstant=false: raw constant stop means fewer than2valid letters,not constant-letter responses. Frozen stop reasons output_contract,constant,insufficient_structure;zero successful pairs,six contract-error pairs. Independent table oracle/tokenizer/hash/source/model/accounting audit agrees. Tiny consumed reward,joint scoring changes,unequal-compute historical4/12constantA reference; no matched causal comparison,reasoning-incapacity,generalization,editing,WSP/LoRA or scientific-pass claim. No replication estimate;final unconsumed."
+sources = ["experiments/20261111-reasoning-readiness-v1/REPORT.md", "docs/phase3/reasoning-readiness-manifest.json"]
+
+[[nodes]]
+id = "decision-reasoning-contract-stop-20261111"
+type = "Decision"
+label = "Honor fixed reasoning scoring stop without budget or prompt tuning"
+evidence = "design_decision"
+recorded = "2026-11-11"
+detail = "Apply preregistered complete-run stop because all12short continuations truncate and no valid final answer exists. Do not rerun,resume,increase tokens,tune prompt/parser,nominate editing/comparison or advance scientific gate. Preserve earlier consumed results. Next human research-direction choice tracked by rwsp-8mu.4.16;standing local-experiment authorization persists but this stop does not select or authorize a new study. Actual Claude evidence review remains pending."
+sources = ["experiments/20261111-reasoning-readiness-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-reasoning-code-review-20261111"
+predicate = "part_of"
+object = "exp-reasoning-readiness-v1"
+
+[[edges]]
+subject = "run-20261111-reasoning-readiness-v1"
+predicate = "part_of"
+object = "exp-reasoning-readiness-v1"
+
+[[edges]]
+subject = "result-reasoning-readiness-v1-20261111"
+predicate = "derived_from"
+object = "run-20261111-reasoning-readiness-v1"
+
+[[edges]]
+subject = "result-reasoning-readiness-v1-20261111"
+predicate = "derived_from"
+object = "exp-reasoning-readiness-v1"
+
+[[edges]]
+subject = "decision-reasoning-contract-stop-20261111"
+predicate = "derived_from"
+object = "result-reasoning-readiness-v1-20261111"
