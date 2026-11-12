@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "tool": "ripwire . --quality-delta",
+  "exit_code": 2,
+  "baseline": {
+    "baseline": "git-HEAD",
+    "regressions": "32",
+    "minor": "0",
+    "acked": "0",
+    "preexisting-worse": "18",
+    "new-symbol": "14",
+    "gating": "18",
+    "at": "b2e53b5e2+dirty"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "kind": "complexity",
+      "sym": "git",
+      "was": "2",
+      "now": "16",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:109",
+      "gating": "1",
+      "author_disposition": "Actual new bounded selector-based Git capture has branches for stream caps, deadlines, wait status and cleanup. Baseline location belongs to unchanged historical v2 helper because tool merges simple names. Retain the bounded capture rather than unbounded subprocess.run; actual Claude must audit cleanup and necessity.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 2,
+      "kind": "complexity",
+      "sym": "inputs",
+      "was": "0",
+      "now": "34",
+      "p": "docs/phase4/rocm-next-identity-design-inputs.json:5",
+      "gating": "1",
+      "author_disposition": "Actual new serial admission function verifies separately pinned source, drivers, clean HEAD, frozen protocol/recipe, actual review/raw and human release. Reported baseline docs inputs symbol is unchanged name collision. Retained explicit sequential invariants for review; no clean quality claim.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 3,
+      "kind": "complexity",
+      "sym": "launch",
+      "was": "3",
+      "now": "26",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/guard.py:330",
+      "gating": "1",
+      "author_disposition": "Real new service lifecycle complexity retained for ownership of one fixed service client, timeout, bounded static early failure, cleanup, absence and immediate independent postcheck. Broad catch emits static incomplete reason and never accepts unknown cleanup or failure; arbitrary stderr is discarded, not converted into success. Actual Claude must assess adequacy.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 4,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::FrozenBindingTests::FrozenBindingTests",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:104",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 5,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::FrozenBindingTests::test_real_full_toml_source_reviews_and_private_synthetic_approval",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:105",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 6,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::PreludeTests::PreludeTests",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:28",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 7,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::PreludeTests::call",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:35",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 8,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::PreludeTests::imported",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:57",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 9,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::PreludeTests::test_any_retained_capability_or_missing_nnp_prevents_repository_read",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:85",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 10,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::PreludeTests::test_drop_clock_and_privilege_order_before_repository_read",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:71",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 11,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::PreludeTests::test_each_credential_failure_prevents_repository_read",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:80",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 12,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::PreludeTests::test_no_repository_operation_in_root_prelude",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:94",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 13,
+      "kind": "dead-code",
+      "sym": "launch",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/guard.py:330",
+      "gating": "1",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 14,
+      "kind": "dead-code",
+      "sym": "postcheck",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/guard.py:405",
+      "gating": "1",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 15,
+      "kind": "dead-code",
+      "sym": "unit_gate",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/guard.py:286",
+      "author_disposition": "Dynamic runpy dispatch invokes launch/unit_gate/postcheck; unittest invokes synthetic fixture classes/test methods and injected mock import calls. Static reachability cannot see these declared entry points; retain and explicitly exercise synthetic tests.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 16,
+      "kind": "duplication",
+      "members": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::PreludeTests::call | experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::PreludeTests::operation",
+      "tokens": "82",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:35",
+      "author_disposition": "Source/metadata validation is reused from the accepted historical external guard as an independent stdlib preimport/postcheck verifier. Importing old experiment code adds an unpinned executable dependency; importing rwsp before verifying its source would cross the boundary being checked. Historical files remain unchanged. The one new common guard prevents three full copies in this experiment.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 17,
+      "kind": "duplication",
+      "members": "bounded | bounded | bounded | bounded",
+      "tokens": "232",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:29",
+      "gating": "1",
+      "author_disposition": "Source/metadata validation is reused from the accepted historical external guard as an independent stdlib preimport/postcheck verifier. Importing old experiment code adds an unpinned executable dependency; importing rwsp before verifying its source would cross the boundary being checked. Historical files remain unchanged. The one new common guard prevents three full copies in this experiment.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 18,
+      "kind": "duplication",
+      "members": "canonical | canonical_json",
+      "tokens": "27",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/guard.py:103",
+      "gating": "1",
+      "author_disposition": "Small stdlib canonical JSON implementation is intentionally duplicated because independent guard/postcheck must validate source before repository imports and postcheck must remain repository-import-free. No source module can be imported safely to reuse this helper at that boundary.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 19,
+      "kind": "duplication",
+      "members": "check | check | check | check",
+      "tokens": "19",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:24",
+      "gating": "1",
+      "author_disposition": "Source/metadata validation is reused from the accepted historical external guard as an independent stdlib preimport/postcheck verifier. Importing old experiment code adds an unpinned executable dependency; importing rwsp before verifying its source would cross the boundary being checked. Historical files remain unchanged. The one new common guard prevents three full copies in this experiment.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 20,
+      "kind": "duplication",
+      "members": "read | read | read",
+      "tokens": "146",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/external-postcheck.py:23",
+      "gating": "1",
+      "author_disposition": "Three tiny entry loaders intentionally each read and authenticate the shared guard before loading it. They cannot load an unauthenticated common helper to perform its own bootstrap authentication. Duplication is confined to fixed script identity and bootstrap read/pin checks; shared substantive guard is single copy.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 21,
+      "kind": "duplication",
+      "members": "source_before_imports | source_before_imports | source_before_imports | source_before_imports",
+      "tokens": "496",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:55",
+      "gating": "1",
+      "author_disposition": "Source/metadata validation is reused from the accepted historical external guard as an independent stdlib preimport/postcheck verifier. Importing old experiment code adds an unpinned executable dependency; importing rwsp before verifying its source would cross the boundary being checked. Historical files remain unchanged. The one new common guard prevents three full copies in this experiment.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 22,
+      "kind": "error-masking",
+      "sym": "launch",
+      "was": "0",
+      "now": "1",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/guard.py:330",
+      "gating": "1",
+      "author_disposition": "Real new service lifecycle complexity retained for ownership of one fixed service client, timeout, bounded static early failure, cleanup, absence and immediate independent postcheck. Broad catch emits static incomplete reason and never accepts unknown cleanup or failure; arbitrary stderr is discarded, not converted into success. Actual Claude must assess adequacy.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 23,
+      "kind": "error-masking",
+      "sym": "postcheck",
+      "was": "0",
+      "now": "1",
+      "p": "docs/phase4/rocm-image-identity-run-manifest.json:97",
+      "gating": "1",
+      "author_disposition": "Fail-closed independent postcheck intentionally records static POSTCHECK_FAILURE instead of arbitrary exception strings. It starts incomplete and cannot become PASS after a failure. Reported historical JSON baseline location is unchanged tool name collision.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 24,
+      "kind": "new-clone-of-reused-helper",
+      "sym": "bounded | bounded | bounded | bounded",
+      "was": "0",
+      "now": "4",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:29",
+      "gating": "1",
+      "author_disposition": "Source/metadata validation is reused from the accepted historical external guard as an independent stdlib preimport/postcheck verifier. Importing old experiment code adds an unpinned executable dependency; importing rwsp before verifying its source would cross the boundary being checked. Historical files remain unchanged. The one new common guard prevents three full copies in this experiment.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 25,
+      "kind": "new-clone-of-reused-helper",
+      "sym": "canonical | canonical_json",
+      "was": "0",
+      "now": "192",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/guard.py:103",
+      "gating": "1",
+      "author_disposition": "Small stdlib canonical JSON implementation is intentionally duplicated because independent guard/postcheck must validate source before repository imports and postcheck must remain repository-import-free. No source module can be imported safely to reuse this helper at that boundary.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 26,
+      "kind": "new-clone-of-reused-helper",
+      "sym": "check | check | check | check",
+      "was": "0",
+      "now": "7",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:24",
+      "gating": "1",
+      "author_disposition": "Source/metadata validation is reused from the accepted historical external guard as an independent stdlib preimport/postcheck verifier. Importing old experiment code adds an unpinned executable dependency; importing rwsp before verifying its source would cross the boundary being checked. Historical files remain unchanged. The one new common guard prevents three full copies in this experiment.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 27,
+      "kind": "new-clone-of-reused-helper",
+      "sym": "read | read | read",
+      "was": "0",
+      "now": "4",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/external-postcheck.py:23",
+      "gating": "1",
+      "author_disposition": "Three tiny entry loaders intentionally each read and authenticate the shared guard before loading it. They cannot load an unauthenticated common helper to perform its own bootstrap authentication. Duplication is confined to fixed script identity and bootstrap read/pin checks; shared substantive guard is single copy.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 28,
+      "kind": "verbosity",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::FrozenBindingTests::FrozenBindingTests",
+      "was": "0",
+      "now": "70",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:104",
+      "author_disposition": "Source/metadata validation is reused from the accepted historical external guard as an independent stdlib preimport/postcheck verifier. Importing old experiment code adds an unpinned executable dependency; importing rwsp before verifying its source would cross the boundary being checked. Historical files remain unchanged. The one new common guard prevents three full copies in this experiment.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 29,
+      "kind": "verbosity",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::FrozenBindingTests::test_real_full_toml_source_reviews_and_private_synthetic_approval",
+      "was": "0",
+      "now": "69",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:105",
+      "author_disposition": "Source/metadata validation is reused from the accepted historical external guard as an independent stdlib preimport/postcheck verifier. Importing old experiment code adds an unpinned executable dependency; importing rwsp before verifying its source would cross the boundary being checked. Historical files remain unchanged. The one new common guard prevents three full copies in this experiment.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 30,
+      "kind": "verbosity",
+      "sym": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py::PreludeTests::PreludeTests",
+      "was": "0",
+      "now": "74",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/synthetic-check.py:28",
+      "author_disposition": "Source/metadata validation is reused from the accepted historical external guard as an independent stdlib preimport/postcheck verifier. Importing old experiment code adds an unpinned executable dependency; importing rwsp before verifying its source would cross the boundary being checked. Historical files remain unchanged. The one new common guard prevents three full copies in this experiment.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 31,
+      "kind": "verbosity",
+      "sym": "inputs",
+      "was": "50",
+      "now": "68",
+      "p": "docs/phase4/rocm-next-identity-design-inputs.json:5",
+      "gating": "1",
+      "author_disposition": "Actual new serial admission function verifies separately pinned source, drivers, clean HEAD, frozen protocol/recipe, actual review/raw and human release. Reported baseline docs inputs symbol is unchanged name collision. Retained explicit sequential invariants for review; no clean quality claim.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    },
+    {
+      "row": 32,
+      "kind": "verbosity",
+      "sym": "launch",
+      "was": "12",
+      "now": "73",
+      "p": "experiments/20261112-rocm-podman-source-intake-v1/guard.py:330",
+      "gating": "1",
+      "author_disposition": "Real new service lifecycle complexity retained for ownership of one fixed service client, timeout, bounded static early failure, cleanup, absence and immediate independent postcheck. Broad catch emits static incomplete reason and never accepts unknown cleanup or failure; arbitrary stderr is discarded, not converted into success. Actual Claude must assess adequacy.",
+      "review_state": "PENDING_ACTUAL_CLAUDE"
+    }
+  ],
+  "scope": "All production driver/test additions are new experiment files. No accepted rwsp/tests or historical experiment files changed. Simple-symbol collisions cause apparent preexisting regressions; substantive new debt is nevertheless explicitly dispositioned row by row.",
+  "actual_review_state": "PENDING"
+}

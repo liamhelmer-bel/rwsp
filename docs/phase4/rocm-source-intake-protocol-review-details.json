@@ -1,0 +1,102 @@
+{
+  "actual_final_verdict": "## Verdict: GO for immutable `8bc1d5213ab7f5695a0d1b388a0fbefe44319977`\n\nI found no blockers. This is a GO for the protocol and driver only. Human approval for internet and tools is still absent, so nothing is authorized to run. I modified no tracked files and touched no future ROOT, network or live service.\n\n### Privilege boundary: accepted\n- **Root code:** only the pinned interpreter runs as root, with `-I -B -S -c` and an inline stdlib constant. `recipe.service_argv` after `--` equals `unit_argv` (checked True).\n- **Order before any repo read:** `sys._rwsp_source_started` is set first. Then the environment is cleared and set to HOME/LANG/PATH, rlimits, affinity and umask are applied, and the drop runs `setgroups([1002,1004,1005])` \u2192 `setresgid(1004\u00d73)` \u2192 `setresuid(1001\u00d73)`.\n- **Verified before `import runpy`:** all IDs and groups, then CapEff/Prm/Inh/Amb all zero, CapBnd `0xc0` (SETGID bit 6 and SETUID bit 7 only), and NoNewPrivs 1. There is no keepcaps, recovery or execv. With User=0, CapabilityBoundingSet set to SETUID+SETGID and no SecureBits, the full `setresuid` clears permitted and effective capabilities.\n- **Unprivileged gate** (`unit-gate.py`, `guard.py:286`):\n  - The loader checks executable, flags (isolated, no_site, no bytecode, no optimize), `argv` length 1, `__file__`, credentials, and the pins for itself and `guard.py`.\n  - `guard.py:293-322` then runs, in order: interpreter pin, all 178 source files, the release, own and shared driver pins, recipe freeze, clean HEAD and ancestry, protocol freeze and gate comment, review and raw, CODE map, historical protocols, approval, `orig_argv`, the INVOCATION record, `limits`, `_self_credentials`, and the live cgroup.\n  - All of that passes before the exclusive 0600 `write(EXTERNAL)` at `:323`. After that come `admission()` and then `main()` in the same process.\n  - The controller PID is `os.getpid()`, so there is no PID-discovery race. The worker bootstrap in `c.bootstrap(True)` is unchanged.\n- **Platform trust:** the interpreter and stdlib files run as root are user-owned. That is the platform trust you accepted, and it gives no escalation beyond the existing `sudo -n` path.\n\n### Clock boundary: accepted\n- **Main 180s:** starts at the first prelude statement and covers the prelude, gate and admission (gate check `0 <= now - started < 180`, `deadline = started + 180`). The manager's `RuntimeMaxSec=180s` starts slightly earlier, which makes it stricter, not looser.\n- **Outer 190s:** starts at `launched`, just before the service starts, and cannot be extended. Manager kill at 180s plus `TimeoutStopSec=5s` is 185s, which is under 190s. A late cleanup fails closed as incomplete.\n- **Prelaunch and postcheck:** prelaunch has its own 45s and the independent postcheck its own 30s. Unknown counters are null and overlapping CPU totals are never added.\n\n### Quality rows: all 33 accounted for\n| Group | Rows | Disposition |\n|---|---|---|\n| Dynamic runpy/unittest reachability (false dead code) | 4\u201315 | Accept. They are reached through `runpy.run_path` entry points and unittest discovery. |\n| Necessary stdlib duplication before import and in the postcheck | 17, 19, 21, 24, 26 (`bounded`/`check`/`source_before_imports`) and 18, 25 (`canonical`) | Accept. The guard and postcheck must not import the source they verify. Simple-name collisions with v2 inflate the preexisting counts. |\n| Tiny loaders that each verify pins | 20, 27 | Accept. Each loader must authenticate `guard.py` before `run_path`. |\n| Test helper duplication and verbosity | 16, 28\u201330 | Accept as fixture-only code. |\n| Real new admission and lifecycle complexity | 1 (`git`), 2 and 31 (`inputs`), 3 and 32 (`launch`) | Accept. It is serial and fail-closed with bounded streams and deadlines. Suggestion: split `inputs` into pin, freeze and review helpers in a successor. |\n| Bounded static failure channels | 22 (`launch` `except BaseException` \u2192 static incomplete, cleanup still runs, arbitrary stderr discarded), 23 (`postcheck` starts incomplete and records static `POSTCHECK_FAILURE`) | Accept. Neither path can report success. |\n| 33rd row: `rows` verbosity 226\u2192324 at `rocm-go-metadata-run-manifest.json:28` | 33 | Accept as an explicit nonblocking metadata exception. It comes from the quality JSON's own rows and the tool's simple-name conflation; no code changed. |\n\n### Nonblocking limitations and suggestions\n1. **The atime issue is broader than strict-atime.** I measured it on a synthetic `/tmp` file on a `relatime` mount: the full `stat_result` comparison was **False on the first read** of a newly written file and True on the second.\n   - **Effect:** a root release that root never reads back will probably make the launch loader raise `entry file changed`.\n   - **Why it isn't a blocker:** the failure happens before `guard.py` runs, before INVOCATION is written and before any network access. Nothing is consumed and there is no safety or authorization defect.\n   - **Postreview author limitation:**\n     - Root's setup should read back the release and all five drivers after writing them, and launch within 24h.\n     - If the loader still fails, that is not a retry: a reviewed successor is needed, either one that compares `guard.bounded`'s keys without atime, or a frozen read-back step in the setup.\n2. **`TasksMax=2` relies on git not spawning threads.** There are 591 index entries. Git's preload-index only spawns threads at \u22651000 entries, so this holds with margin. A successor checkout must stay under 1000 tracked files, or the gate's `git status` would fail after INVOCATION is written.\n3. **`identity.source_commit` requires a `.git` gitdir pointer.** The future fixed ROOT therefore has to be a worktree checkout, not a plain clone. The recipe should say this explicitly.\n4. **Loader `json.loads` is not strict.** The guard re-parses everything with `strict()` before any decision, so this is cosmetic.\n\n### Evidence\n- HEAD is `8bc1d52\u2026`, the tree is clean, and the `rwsp`/`tests` diff from `b2e53b5` is empty. This rests on your prior confirmation; I did not redo the large sweeps.\n- The five synthetic checks pass in 0.058s under my own audit hook, which blocks future-ROOT and network access: `FUTURE-ROOT/NET ATTEMPTS: []`.\n- `runs/` is git-ignored (`.gitignore:11`), so the post-run clean-HEAD checks in `inputs()` stay valid.\n- I accepted the earlier pin, union and ontology results as given and did not rerun them.",
+  "author_postreview_dispositions": [
+    {
+      "disposition": "Continuation reviewer ran findmnt against a private /tmp fixture and $HOME and measured private fixture atime despite the intended repo/fixture-only audit and no-new-host-measurement scope. Preserve raw honestly; exclude all fixture/home mount and atime observations from operational evidence. No future ROOT, selected runtime/target or network access observed; root explicitly directed no extra audit solely for deviation. This did not consume experiment authorization.",
+      "topic": "scope deviation"
+    },
+    {
+      "disposition": "Frozen tiny entry loaders compare full stat_result including access time, unlike guard.bounded stable-field list. Reading can therefore cause conservative refusal on some filesystem behaviors. No claim about selected filesystem behavior or reliability is adopted. Candidate is immutable; reviewer classed this as nonblocking availability risk, not unsafe acceptance. No readback, 24-hour timing workaround, retry or reset is authorized. A change requires a compliant reviewed successor.",
+      "topic": "loader full-stat comparison"
+    },
+    {
+      "disposition": "Runtime TasksMax2/pids.max2 stays mandatory. Reviewer suggested a numeric tracked-entry/thread threshold, but installed Git internals and real cgroup behavior were not verified in this phase; the numeric threshold and availability inference are not adopted as operational evidence. Git may conservatively refuse under the fixed cap. No extra task allowance, fallback or new host probe.",
+      "topic": "Git threading and TasksMax2"
+    },
+    {
+      "disposition": "identity.source_commit requires a regular .git file with gitdir pointer, not a .git directory from an ordinary clone. After actual human approval, the future checkout must be a fresh isolated detached Git worktree at this branch final sealed commit. Parent ROOT must remain uncreated during prep. Source remains exact b2e53b5 178-file union even if later main has184 sources.",
+      "topic": "isolated worktree setup"
+    },
+    {
+      "disposition": "All33quality findings explicitly accepted by actual Claude grouped by row numbers. Splitting inputs into pin/freeze/review helpers is a successor-only suggestion; no source, driver, protocol or recipe edits after freeze. Initial32-row author quality file retains its historical pending state at freeze; actual final disposition is in this review and details.",
+      "topic": "admission complexity"
+    },
+    {
+      "disposition": "Entry loader json.loads is lenient, but pinned shared guard strictly reparses release before substantive decisions; actual reviewer accepted as nonblocking. Do not widen accepted parsed protocol or add driver to source manifest.",
+      "topic": "loader JSON"
+    },
+    {
+      "disposition": "INVOCATION may be absent after an entry-loader refusal. This does not create new human authorization or permit retry: root consumes sole-invocation authority by policy, preserves failure, and may only seek a compliant successor if needed. Reviewer statement that nothing is consumed is read only as observation about a missing filesystem latch, never a grant of retry authority.",
+      "topic": "authorization after early failure"
+    },
+    {
+      "disposition": "Pinned interpreter and trusted installed stdlib execute during root inline bootstrap; environment prior to inline clear is an explicit platform startup trust boundary. No assertion of actual unit/group/cgroup/endpoint/archive compatibility or Git-tree/binary provenance. No live unit or source acquisition has run; human record and root release were not created.",
+      "topic": "platform trust and absent live validation"
+    }
+  ],
+  "author_validation_before_freeze": {
+    "full_suite": {
+      "seconds": 61.611,
+      "status": "PASS",
+      "tests": 786
+    },
+    "ontology": {
+      "edges": 478,
+      "nodes": 349,
+      "seconds": 0.295,
+      "status": "PASS",
+      "tests": 10
+    },
+    "synthetic": {
+      "seconds": 0.077,
+      "status": "PASS",
+      "tests": 5
+    }
+  },
+  "evidence_classes": "Review findings and local synthetic/static verification only, no Run/Result/provider provenance or live operational measurement. Author postreview notes are not separately mechanically rereviewed.",
+  "final_audit": {
+    "actual_raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted.jsonl",
+    "coverage": "Explicit root-prelude credential/capability/environment/clock boundary and same-PID gate; all33quality rows accounted; five synthetic tests PASS0.058s with futureROOT/network audit hook zero attempts. Composes first audit independent178source/46protocol/pins and ontology10 checks.",
+    "exit_code": 0,
+    "raw_sha256": "ed230bf13714ce35fe19f8b7e9d19a635f135badaf149af2cdcc858a3aedf571",
+    "raw_size_bytes": 277822,
+    "verdict": "GO",
+    "wrapper_wall_seconds": 178.92440197599353
+  },
+  "partial_audit": {
+    "exit_code": 124,
+    "original_raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted.jsonl",
+    "preserved_raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted-partial-v1.jsonl",
+    "raw_sha256": "10231d43d0666501b9be0a689eec343ab648b7ed8e62e5763c1c450d86cdb005",
+    "raw_size_bytes": 480694,
+    "verdict": null,
+    "wrapper_wall_seconds": 300.02479818300344
+  },
+  "partial_audit_preservation": {
+    "files": [
+      {
+        "original_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted.jsonl",
+        "preserved_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted-partial-v1.jsonl",
+        "sha256": "10231d43d0666501b9be0a689eec343ab648b7ed8e62e5763c1c450d86cdb005",
+        "size_bytes": 480694
+      },
+      {
+        "original_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted.stderr",
+        "preserved_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted-partial-v1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      {
+        "original_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted-summary.json",
+        "preserved_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted-partial-v1-summary.json",
+        "sha256": "495f18f49df3b055270f7fa2ae17a3ce12970ce9ca64076de34699e5a10177f5",
+        "size_bytes": 323
+      }
+    ],
+    "scope": "Timed-out actual Claude audit preserved unchanged before exclusive continuation at predeclared accepted path; NO GO or runtime authority."
+  },
+  "reviewed_commit": "8bc1d5213ab7f5695a0d1b388a0fbefe44319977",
+  "schema_version": 1,
+  "scope": "Actual independent Claude AUTO PROTOCOL and driver review; no experiment execution authority",
+  "status": "GO"
+}
