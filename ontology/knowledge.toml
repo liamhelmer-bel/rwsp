@@ -3691,7 +3691,7 @@ type = "Decision"
 label = "Propose bounded provider-independent transport before remote training enablement"
 evidence = "design_decision"
 recorded = "2026-11-12"
-detail = "Revised proposal after actual Claude NO GO at 5ed2d66; rereview pending. Pure manifest validators get public interfaces; receiver uses new dirfd no-follow opens, canonical manifest and whole control each <=64KiB, canonical spec precedes bodies, controller checks protocol semantics and per-path git blob claims for about70-file allowlisted subset (not full source identity). Fixed output stability checks do not prove process quiescence; server forced-command installation, exact minimal SSH options/environment and test-only temporary root seams are required. Reuse strict source/artifact validators for bounded SSH framing and fixed independently installed nonroot receiver stage/collect operations, tested only through local fake executables and synthetic fixtures. No execution opcode, actual endpoint, training, provider API or paid enablement. Public execute_remote stays denied. Consumed CPU reference and frozen protocols remain unchanged; a later unique reviewed CPU successor and separate GPU/provider termination contracts are still required. Transport integrity is distinct from source provenance, remote cleanup and billing enforcement."
+detail = "Actual Claude revised-design GO at df4d024 after NO GO at 5ed2d66; implementation and independent code review remain pending. Pure manifest validators get public interfaces; receiver uses new dirfd no-follow opens, canonical manifest and whole control each <=64KiB, canonical spec precedes bodies, controller checks protocol semantics and per-path git blob claims for about70-file allowlisted subset (not full source identity). Fixed output stability checks do not prove process quiescence; server forced-command installation, exact minimal SSH options/environment and test-only temporary root seams are required. Reuse strict source/artifact validators for bounded SSH framing and fixed independently installed nonroot receiver stage/collect operations, tested only through local fake executables and synthetic fixtures. No execution opcode, actual endpoint, training, provider API or paid enablement. Public execute_remote stays denied. Consumed CPU reference and frozen protocols remain unchanged; a later unique reviewed CPU successor and separate GPU/provider termination contracts are still required. Transport integrity is distinct from source provenance, remote cleanup and billing enforcement."
 sources = ["docs/phase4/remote-transport-design.md"]
 
 [[edges]]
@@ -3715,5 +3715,19 @@ sources = ["docs/phase4/remote-transport-design.md", "runs/reviews/phase4-remote
 
 [[edges]]
 subject = "finding-bounded-remote-design-review-v1-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
+
+[[nodes]]
+id = "finding-bounded-remote-design-review-v2-20261112"
+type = "Finding"
+label = "Actual Claude approves revised stage and collect transport design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO at df4d024f5378abc6223f7ca62b474a136c1e6116, no essential blockers. Seven initial blockers resolved; four nonblocking builder requirements sealed: full installed import chain including __init__/replay_patch, separate git-claims object counted within64KiB, ctime_ns stability, receiver-written manifest/reserved output paths. Raw159116B SHA25640d3cd24362f56a9df1e573fa7f888e4125d616e1faa1e498f22b11de9d03091 wrapper69.389949843s. Reviewer ran17remote/ontology tests and ontology228/307, clean diff/tree; no network/GPU/services or fullsuite. GO permits implementation and synthetic local tests only, not real connections, training or paid execution. Public execute_remote remains denied; fresh builder and actual independent code review required."
+sources = ["docs/phase4/remote-transport-design-review.json", "docs/phase4/remote-transport-design.md"]
+
+[[edges]]
+subject = "finding-bounded-remote-design-review-v2-20261112"
 predicate = "evaluates"
 object = "decision-bounded-remote-transport-design-20261112"

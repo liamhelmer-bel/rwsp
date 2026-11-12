@@ -1,7 +1,8 @@
 # Bounded remote transport core
 
-Status: revised implementation design after actual Claude NO GO on `5ed2d66`;
-awaiting review of these corrections. The original proposal remains in git history. Beads
+Status: actual Claude GO for stage/collect-only implementation at `df4d024`,
+after NO GO on the original `5ed2d66` proposal. Both reviews and proposals remain
+in git history. The acceptance seal below includes four nonblocking builder requirements. Beads
 `rwsp-8mu.5.4.1` records design work; implementation and acceptance are separate
 children of `rwsp-8mu.5.4`. This document changes no frozen experiment or run spec.
 
@@ -75,7 +76,9 @@ The existing allowlist is 63 `rwsp/*.py` files plus seven fixed input paths, abo
 70 files; this is an explicit subset of 342 tracked files at the proposal commit
 and of the accepted experiment's 314+ source files. The contract records selected
 tracked paths' git blob object IDs, commit and tree ID as claims checked by the
-controller, plus byte sizes and SHA256. Generated reward/spec inputs have pinned
+controller, plus byte sizes and SHA256. Git claims live in a separate control-frame
+object, counted toward the 64 KiB whole-frame limit; the existing bundle
+manifest schema remains `{size, sha256}` for each file. Generated reward/spec inputs have pinned
 content hashes and no fabricated git blob ID. Validate claimed git object IDs
 and source path sets against the trusted controller repository before transfer.
 Never label this subset “the source at commit X” or reuse the full source_identity
@@ -110,7 +113,11 @@ files. Implement a new directory-descriptor walker with `os.open`/`os.mkdir` and
 traversal and `O_CREAT|O_EXCL|O_NOFOLLOW` for new regular files. Verify owner,
 type, link count and modes from opened descriptors; never close a directory
 descriptor and then trust the corresponding path string for a later open. Write payloads
-0600 and mark verified source files read-only after verification. Publish an
+0600 and mark verified source files read-only after verification. The receiver
+writes canonical `bundle-manifest.json` itself from the validated control manifest;
+that name is never an incoming payload path. Reserve `output/`, receipt names
+and manifest names against payload collisions; retain the strict allowlist,
+which already excludes `output/`. Publish an
 immutable receipt only after exact tree/hash/spec checks. A failed or interrupted
 stage remains consumed and visibly incomplete; it cannot be resumed or replaced.
 No recursive cleanup against caller-selected paths is exposed.
@@ -123,7 +130,7 @@ current tests construct synthetic output fixtures directly beneath a temporary
 receiver root. The controller supplies the expected artifact manifest digest
 from its trusted test fixture/catalog; an untrusted server-provided digest cannot
 authorize collection. “Stable output” means only receiver-checked preconditions:
-all files read-only, regular, single-linked, and `fstat` inode/size/mtime stable
+all files read-only, regular, single-linked, and `fstat` inode/size/mtime_ns/ctime_ns stable
 before and after hashing/streaming, with the exact allowlisted tree. These
 checks are not proof that remote processes stopped or cannot mutate files.
 Receiver verifies and hashes from no-follow descriptors;
@@ -143,8 +150,11 @@ receiver does not create training outputs or claim remote process quiescence.
 
 Only a fixed absolute SSH binary and the fixed command
 `/opt/rwsp-control/bin/python -I -m rwsp.remote_receiver --serve-v1` may execute.
-The module and its own `run_spec`, `remote`, `targets` and any new framing
-dependencies must be independently installed and sealed outside transferred source;
+The module and its full transitive import chain, including `rwsp/__init__.py`,
+`run_spec.py`, `remote.py`, `targets.py`, `replay_patch.py` and new framing
+dependencies, must be independently installed and sealed outside transferred source;
+the installation distribution hash covers this entire chain. Module-level imports
+remain stdlib-only; never load Torch/NumPy merely to stage or collect files.
 never run receiver/verifier code from a bundle. Deployment evidence must bind the
 receiver distribution hash, Python/runtime identity and install ownership before
 any future real connection. A receiver's self-report alone is not that evidence.
@@ -263,4 +273,22 @@ pure-validator versus descriptor-walker boundaries, honest subset source claims,
 fixed output stability semantics, server forced command/exact SSH controls and
 production-versus-test root isolation. Smaller cleanup, watchdog, publication,
 fixture-data and installed-dependency requirements are included above. These
-are author dispositions awaiting actual Claude rereview, not a GO assertion.
+were author dispositions awaiting actual Claude rereview when committed at `df4d024`.
+
+## Revised design acceptance
+
+Actual Claude auto returned GO for exact
+`df4d024f5378abc6223f7ca62b474a136c1e6116`, with no essential blockers. Raw
+159,116 bytes, SHA256
+`40d3cd24362f56a9df1e573fa7f888e4125d616e1faa1e498f22b11de9d03091`,
+wrapper wall 69.38994984299643 seconds. The reviewer validated ontology 228/307,
+ran 17 remote/ontology tests, confirmed clean diff and worktree, and used no
+network, GPU or services. It did not run the full suite. The precise final result
+and identities are sealed in [the review record](remote-transport-design-review.json).
+
+This seal incorporates all four nonblocking builder notes: full installed import
+chain; separate git-claims control object; ctime_ns stability; receiver-written
+canonical bundle manifest with reserved output/metadata paths. It changes no
+accepted boundary. Approval permits implementation and synthetic local tests
+only, with public execution still denied and real network/training/provider gates
+unchanged. A fresh builder and independent code review remain mandatory.
