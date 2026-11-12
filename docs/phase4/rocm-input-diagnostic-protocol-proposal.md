@@ -163,3 +163,17 @@ closed. A resource/signal failure may prevent a final receipt; missing evidence
 is failure, never success. Review the resulting evidence independently before
 considering any exact allow/exclusion proposal. Names alone establish neither
 secret content nor harmlessness, and never authorize copying a secret.
+
+## Proposal validation
+
+Ontology validation passed at269 nodes/371 edges and `git diff --check` passed.
+A fresh-checkout CPU synthetic suite failed: 571 tests in38.242s,21 errors, all
+new diagnostic fixtures attempting `runs/tmp...` before the ignored parent exists.
+The failure log remains `/tmp/rwsp-input-diagnostic-protocol-proposal-tests.log`.
+It was recorded in Beads and sent to the builder before further action. Creating
+only the ignored test-output parent allowed the same unchanged-source suite to
+pass571 tests in40.726s; its log remains
+`/tmp/rwsp-input-diagnostic-protocol-proposal-tests-v2.log`. This is a fixture
+setup correction, not a runtime diagnostic or proof that a frozen protocol can
+pass. The code successor must make its tests work in a fresh checkout. No further
+suite runs are needed against this superseded candidate.
