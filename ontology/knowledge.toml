@@ -3061,3 +3061,47 @@ object = "decision-phase4-engineering-waiver-20261111"
 subject = "exp-container-mapped-gid-v1"
 predicate = "supersedes"
 object = "exp-surgeon-training-smoke-v1"
+
+[[nodes]]
+id = "decision-surgeon-accounting-followup-20261112"
+type = "Decision"
+label = "Preserve original accounting gap and freeze separate corrected host/container study"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Original host numerical checks passed but final source validation and worker-result read followed the resource snapshots, contradicting the serialization-only exclusion; full accounting therefore unverified. Original container failed before Python. Supersede the unexecuted launcher-only planned design without inventing results. Under standing local authorization, freeze a separate same-fixture host/container engineering study with corrected snapshot ordering, explicit fixed selector and mapped-GID launch correction. Preserve all old protocols/results. Actual Claude design/code GO required; no numerical retuning, old-attempt retry, scientific pass, GPU/network/paid work."
+sources = ["docs/phase4/surgeon-accounting-design.md", "rwsp/training_smoke.py"]
+
+[[nodes]]
+id = "exp-surgeon-accounting-smoke-v1"
+type = "Experiment"
+label = "Separate tiny offline surgeon training with corrected full-runtime accounting"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "Freeze same synthetic split/model manifest hashes, exact523parameter initialization, one SFT and one seed11 GRPO update,16 existing trusted verifier calls,losses/restores and600wall/1200chargedCPU limits. Explicit fixed --followup-accounting selector chooses new immutable protocol/latches; final result/source-integrity checks precede CPU/wall snapshots, including Git children. Missing/malformed results/source failures produce error/incomplete ledgers. New host must pass corrected accounting and preserve retained-host numerical hashes; only then one isolated CPU container attempt with same newly accepted source and immutable existing image plus mapped-GID sysctl. New container must match new host hashes. Distinct physical outputs/latches,first failure stops,no adaptive retry. Supersedes accounting-unverified original host and failed container branch,also unexecuted launcher-only design; preserves old evidence. Engine-service CPU unknown,all scientific/GPU/remote/provider claims remain unverified."
+sources = ["experiments/20261112-surgeon-accounting-smoke-v1/protocol.toml", "docs/phase4/surgeon-accounting-design.md"]
+
+[[edges]]
+subject = "exp-surgeon-accounting-smoke-v1"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-surgeon-accounting-smoke-v1"
+predicate = "constrained_by"
+object = "decision-surgeon-accounting-followup-20261112"
+
+[[edges]]
+subject = "exp-surgeon-accounting-smoke-v1"
+predicate = "constrained_by"
+object = "decision-phase4-engineering-waiver-20261111"
+
+[[edges]]
+subject = "exp-surgeon-accounting-smoke-v1"
+predicate = "supersedes"
+object = "exp-surgeon-training-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-accounting-smoke-v1"
+predicate = "supersedes"
+object = "exp-container-mapped-gid-v1"

@@ -1,5 +1,7 @@
 # Separate mapped-GID container engineering attempt
 
+Superseded before review or execution by [the accounting-corrected host and container design](surgeon-accounting-design.md). This document and frozen protocol record an unexecuted design only. No Run or Result exists.
+
 The original host smoke passed at `ac57a7d9bb56e467c1b3af38df3a39c06bd79924`. The original container branch stopped on its first attempt: OCI crun rejected writing `/proc/sys/net/ipv4/ping_group_range` because the requested group range was not mapped in its user namespace. Exit 126 occurred before Python, so container training, inner latch and ledger are missing. The original protocol and this failure remain unchanged. Standing authorization for local experiments permits this separately frozen engineering follow-up; it does not reopen any scientific gate.
 
 The proposed correction is one OCI launch argument, `--sysctl=net.ipv4.ping_group_range=65534 65534` as a single argv element. Container GID 65534 is the group explicitly mapped by `--userns=keep-id:uid=65534,gid=65534`. Constraining the ping range to that mapped group is a hypothesis about the launch failure, not yet a verified fix. Keep network disabled, read-only root/source/host ledger, non-root user, dropped capabilities, no-new-privileges and all original resource limits. No probe container, model or new build runs before actual Claude design and code GO.
