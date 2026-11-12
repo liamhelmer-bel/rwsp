@@ -4360,3 +4360,23 @@ sources = ["docs/phase4/rocm-image-planner-code-review.json", "docs/phase4/rocm-
 subject = "finding-rocm-image-pure-planner-code-v3-20261112"
 predicate = "evaluates"
 object = "decision-rocm-image-pure-planner-candidate-20261112"
+
+
+[[nodes]]
+id = "finding-phase4-preparation-planner-integration-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts supervisor, negative preparation evidence and pure planner integration"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO for integration and landing only at clean 153b8282a34d9949e364e5e67c7dc993c3e58280, main 13cb242 plus preparation seal 6f6d3a6 and planner seal 5b63c06. Raw 131379 bytes SHA256 9cde45619524f012660b420cd4afc89be9196739ac1bb9beb67441e26f00f09b, wrapper 78.558775004989 seconds. Reviewer passed 69 focused CPU tests in 3.593 seconds and ontology 263/363; verified all 41 frozen protocols, 13 added production files against accepted parents, existing production against base, complete parent ontology union and six retained validation log identities. Builder corrected two test-only fixture assumptions after three failed validation runs; full 534 tests passed in 39.000 seconds, not repeated by reviewer. Strict production startup admission unchanged; only known fixture orphan PIDs reaped. Nonzero inherited quality rows and frozen protocol EOF whitespace retained. The sole preparation remains failed with confirmed cleanup and unknown rejected input; planner remains inert with B1-B10 open. No merged-source experiment, diagnostic, preparation retry, image operation, scientific or rental acceptance."
+sources = ["docs/phase4/preparation-planner-integration-review.json", "docs/phase4/preparation-planner-integration.json", "docs/phase4/integration.md"]
+
+[[edges]]
+subject = "finding-phase4-preparation-planner-integration-go-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "finding-phase4-preparation-planner-integration-go-20261112"
+predicate = "evaluates"
+object = "comp-rocm-offline-context"

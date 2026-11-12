@@ -271,7 +271,16 @@ explicit review tradeoffs, not a clean-quality claim; nothing is suppressed.
 The full whitespace check also retains the frozen preparation protocol's blank
 line at EOF as an inherited exception. All other whitespace checks pass.
 
-Actual Claude integration audit is pending for this precise combined candidate,
-including the two test-only corrections. Previous component reviews do not
-substitute for that audit. Phase 4, real image/ABI, CUDA/provider billing and
+Actual Claude integration audit returned **GO** at exact candidate
+`153b8282a34d9949e364e5e67c7dc993c3e58280`, including both test-only
+corrections. The [review seal](preparation-planner-integration-review.json)
+preserves the exact verdict, raw 131379 bytes, SHA256
+`9cde45619524f012660b420cd4afc89be9196739ac1bb9beb67441e26f00f09b`,
+and wrapper wall 78.558775004989 seconds. The reviewer passed 69 focused tests
+in 3.593 seconds and ontology 263/363, independently checked all 41 protocols,
+production source identities, parent node/edge preservation and six validation
+logs. It did not repeat the full 534-test suite. Acceptance permits landing this
+source milestone only; it does not authorize a diagnostic, preparation retry
+or image operation. The seal adds one review Finding, yielding 264 nodes and
+365 edges, without changing source, tests or protocols. Phase 4, real image/ABI, CUDA/provider billing and
 scientific gates remain open; this milestone does not establish rental readiness.

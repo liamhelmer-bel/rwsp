@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "pending_actual_claude_integration_review",
+  "status": "accepted_integration_and_landing_only",
   "merge_source_commit": "8a00f0b99c2eb9917c8da99b7cbddf4acccca0be",
   "parents": {
     "base": "13cb242e1e5aadd780fa2588c9040706185f70b5",
@@ -257,5 +257,11 @@
     "No merged-source experiment or GPU container run.",
     "Provider, rate, hard cap, billing termination and specific paid approval absent.",
     "Phase3 scientific gate unpassed; no WSP efficacy or rental readiness."
-  ]
+  ],
+  "integration_review": {
+    "reviewed_commit": "153b8282a34d9949e364e5e67c7dc993c3e58280",
+    "seal": "docs/phase4/preparation-planner-integration-review.json",
+    "raw_sha256": "9cde45619524f012660b420cd4afc89be9196739ac1bb9beb67441e26f00f09b",
+    "scope": "No diagnostic, preparation retry, image operation, scientific or rental acceptance."
+  }
 }

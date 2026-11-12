@@ -208,6 +208,9 @@ production bytes and all accepted added production bytes are unchanged, and all
 41 frozen protocols are preserved. Failed validation runs, the two test deltas
 and nonzero quality findings are explicitly recorded in the
 [integration manifest](preparation-planner-integration.json) and
-[integration note](integration.md). Actual Claude integration review remains
-pending. B1–B10 image operational gates, exact-input diagnosis, scientific gates
-and the provider-specific paid-run gate remain open.
+[integration note](integration.md). Actual Claude integration GO at `153b828` accepts landing this source milestone
+only; the [review seal](preparation-planner-integration-review.json) records its
+69 focused tests, independent source/protocol/evidence checks and coverage limits.
+The seal adds one Finding (264 nodes / 365 edges) without source changes.
+B1–B10 image operational gates, exact-input diagnosis, scientific gates and the
+provider-specific paid-run gate remain open.
