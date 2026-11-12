@@ -3298,3 +3298,52 @@ object = "run-20261112-surgeon-accounting-v1-container"
 subject = "result-surgeon-accounting-v1-host"
 predicate = "derived_from"
 object = "exp-surgeon-accounting-smoke-v1"
+
+
+[[nodes]]
+id = "artifact-private-devpts-static-observation-20261112"
+type = "Artifact"
+label = "Saved one-ID mapping and local private-devpts option documentation"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "Read-only static inspection of saved prior container metadata reports UID/GID maps65534:0:1 and devpts mount failure before Python. Saved inspect18902B SHA256b02594611d9184653ca25a76bb70b9e942f8a37c9e4912ef7daf7648a22c0722. Installed podman-run manual35713B SHA2564e909edb66981770629b86452b2a46ad472b676ccd7b328a0e5817e817e6ab59 documents private devpts mount ownership/mode/max options. Neither observation proves root cause or a working fix. No new engine/container/model/verifier/service/GPU/network experiment."
+sources = ["docs/phase4/private-devpts-design.md", "experiments/20261112-surgeon-accounting-smoke-v1/manifest.json"]
+
+[[nodes]]
+id = "decision-private-devpts-followup-20261112"
+type = "Decision"
+label = "Preserve failed launches and freeze a distinct private-devpts hypothesis"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Standing local engineering authorization permits a separately frozen same-fixture host/container study after the prior devpts failure is recorded. Choose one private devpts mount owned by mapped65534:65534,mode0600,max16 plus successor-only http-proxy=false; retain mapped ping sysctl and all isolation/resource/accounting limits. No host device passthrough, privileged mode, host namespace/configuration change or runtime fallback. Actual Claude design/code GO and exact operational-supervisor review precede root sole new host then eligible sole container. Prior protocols/results and accepted corrected host pass remain unchanged."
+sources = ["docs/phase4/private-devpts-design.md", "experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml"]
+
+[[nodes]]
+id = "exp-surgeon-devpts-smoke-v1"
+type = "Experiment"
+label = "Separate tiny CPU host/container study with private mapped-owner devpts"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "Freeze original data/model/target/training/runtime/decision sections byte-equivalent in parsed values to accounting protocolc2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65. Fixed --followup-devpts selects new protocol/latches/source pins, one new host then matching-source/protocol container only after host complete accounting and retained corrected-host parameter/greedy consistency. Reuse immutable offline CPU image f7311c49; explicit private devpts uid/gid65534 mode0600 max16 and http-proxy=false are launch hypotheses. 523FP32 parameters,oneSFT/oneGRPO,16freshverifiers,seeds0/11,600wall1200CPU,noheldout/final/network/tools/GPU/paid work. First failure stops,no adaptive retry. Design only,unexecuted,no fabricated Run/Result and no Phase4/scientific readiness claim."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml", "docs/phase4/private-devpts-design.md"]
+
+[[edges]]
+subject = "decision-private-devpts-followup-20261112"
+predicate = "derived_from"
+object = "result-surgeon-accounting-v1-container-stop"
+
+[[edges]]
+subject = "decision-private-devpts-followup-20261112"
+predicate = "uses"
+object = "artifact-private-devpts-static-observation-20261112"
+
+[[edges]]
+subject = "exp-surgeon-devpts-smoke-v1"
+predicate = "supersedes"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-devpts-smoke-v1"
+predicate = "constrained_by"
+object = "decision-private-devpts-followup-20261112"

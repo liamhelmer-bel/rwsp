@@ -1,0 +1,132 @@
+schema_version = 1
+experiment_id = "exp-surgeon-devpts-smoke-v1"
+recorded_utc = "2026-11-12"
+status = "design-pending-review"
+kind = "engineering_only_private_devpts_offline_synthetic_training"
+hypothesis = "A private devpts mount owned by the only mapped UID/GID65534 may allow the unchanged corrected-accounting tiny training fixture to replay in the pinned offline container. The mapping diagnosis is a hypothesis, not a verified root cause or fix. No efficacy or WSP advantage claim."
+user_authorization = "2026-11-11 choice A: Phase4 engineering construction despite unmet Phase3 gate. No paid run or Phase5 authorization."
+execution_code = "Exact committed clean HEAD independently accepted by actual Claude auto code review; record full commit and all tracked rwsp/tests/runtime/source pins in provenance and exclusive latch before training, refuse drift."
+run_entrypoint = "python -m rwsp.training_smoke run --followup-devpts --output runs/phase4-surgeon-devpts-v1"
+retry_policy = "Exactly one new host attempt, then exactly one distinct container attempt only after new host success. First preflight, identity, resource, verifier, gradient, variance, restore or consistency failure stops without retry, fallback flags, retuning, resampling or replacement data. Do not rerun either original attempt."
+
+[data]
+manifest = "docs/phase4/synthetic-data-manifest.json"
+manifest_sha256 = "66960606cbbef5fe8a049c874c7f8d5d811db6caf7923a2f141b1b776a39289a"
+reward_sha256 = "c5bc81c3d4f1ac2d80d25ed7e72874b6096beea77b943ce5ac2ede53da4b86b6"
+held_out_sha256 = "e3e61a413be6b4e10f2f4da97c856174988e27b6fcd74fcee25e6b5e42c4439d"
+final_sha256 = "c8d37138db4770794f75a7b76c7933cbf730c6642cc6cec049fb7952bf50f0a8"
+preparation = "For split reward indices0..3, held_out4..5, final6..7: canonical sorted compact JSON plus newline; schema_version1,id/group_id=split+'-'+index as three decimal digits, context_tokens=[i%8,(i+1)%8,(i+2)%8],sft_action=0,anchor_scale=(i+1)/2. Hash all new split bytes before training; no legacy split access. Runtime opens reward only."
+no_final_access = true
+
+[model]
+manifest = "docs/phase4/model-init-manifest.json"
+revision_sha256 = "53313d60270cb953e21888844f8be8a4d843888aeb1fd6be8914db88d040c2a6"
+architecture = "Embedding(8,8); GRU(8,8,batch_first=True); Linear(8,3) on last hidden; one categorical typed action token; no dropout"
+parameters = 523
+dtype = "float32"
+initialization = "Sorted parameter names, global flattened index j: ((j%17)-8)/64 exactly FP32; assert each little-endian bit hash from manifest before optimizer. No pretrained model/download."
+seed = 0
+sampling_seed = 11
+scoring = "Greedy argmax, lowest action index on ties. Sampling is used for training groups only."
+
+[target]
+base = "BF16 identity(3) named W; derive checkpoint SHA256 from canonical name-to-tensor-bit-hash map, record target/spec/base hashes before optimization"
+actions = "0/1/2 replace W[0,0] by1.125/1.25/1.5, all other entries identical; TargetSpec max_patch_bytes4096,max_relative_frobenius1.0"
+anchors = "For row scale s, inputs=(s*eye(3)).reshape(1,3,3); mask=[[true,true,false]]"
+reward = "Negative mean_token_kl_base_candidate from existing rwsp.verifier.verify_synthetic fresh trusted subprocess; validate payload,target,anchor,base identities,finite nonnegative KL and changed-entry metrics. No surgeon-provided scores."
+verifier_calls = 16
+
+[training]
+sft_steps = 1
+sft_rows = "All four reward contexts; authored target action0; mean next-action cross entropy"
+grpo_steps = 1
+grpo_rows = "First two reward contexts in file order"
+group_size = 8
+sampling = "torch.multinomial frozen post-SFT old-policy categorical probabilities, replacement=True, dedicated CPU Generator manual_seed11, groups in reward file order; no resampling"
+advantage = "Per-group (reward-mean)/(population_std+1e-6); std<=1e-9 aborts whole smoke"
+clip_epsilon = 0.2
+reference_beta = 0.01
+reference = "Frozen post-SFT snapshot; exact categorical KL(new||reference) summed over three actions, then averaged over valid output tokens"
+objective = "Mean negative min(ratio*advantage,clamp(ratio,0.8,1.2)*advantage) plus beta*KL; old/ref detached; valid-token masks; one action token per fixture trajectory"
+optimizer = "Adam lr0.001,betas(0.9,0.999),eps1e-8,weight_decay0; fresh optimizer for each stage"
+required = "Finite nonzero gradients and changed model bits at both updates; old/ref unchanged; finite post-update KL; safetensors restore exact bits and identical greedy action IDs; registry patch/base rollback exact bits"
+
+[runtime]
+python = "3.11.15"
+lock = "environments/phase3-cpu/uv.lock"
+lock_sha256 = "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad"
+torch = "2.10.0+cpu"
+backend = "cpu"
+threads = 1
+interop_threads = 1
+network = false
+policy_tools = false
+service_changes = false
+paid_resources = false
+minimum_available_ram_bytes = 8589934592
+worker_address_space_bytes = 8589934592
+worker_total_cpu_seconds = 600
+per_verifier_wall_seconds = 15
+per_verifier_cpu_seconds = 10
+host_total_wall_seconds = 600
+host_total_charged_cpu_seconds = 1200
+cleanup_wall_reserve_seconds = 5
+cleanup_cpu_reserve_seconds = 20
+max_trajectory_bytes = 65536
+max_ipc_bytes = 1048576
+max_artifact_bytes = 16777216
+accounting = "External controller wall includes preflight/preparation/worker/verifier/cleanup; charge parent+worker CPU plus all reaped descendant CPU, conservative failed/inflight descendant upper bound if not measured; unknown cleanup => incomplete, never zero. Incremental stage/artifact ledger survives failure. Report engineering/review/build costs separately; final metadata write exclusion if unavoidable explicit."
+
+[container]
+branch = "Separate single backend consistency replay only after the NEW corrected-accounting host passes, matching accepted source/protocol and locally verified digest-pinned image plus newly frozen source bundle. Distinct execution identity/latch/output, no old-host substitution or failed-host retry."
+probe_wall_seconds = 15
+run_wall_seconds = 600
+run_cpu_seconds = 1200
+network = false
+security = "Nonroot,read-only root and source/input mounts,drop capabilities,no-new-privileges,pids/memory/CPU limits,dedicated writable output,no socket/credentials/unrelated mounts"
+missing = "Engine/image/runtime bundle unavailable => container smoke unmeasured, criterion unmet. Never substitute host measurements. GPU backend measurements and locked images remain missing until separately validated."
+
+[decision]
+pass = "Only tiny engineering plumbing passes when every required update/reward/restore/identity/accounting check succeeds; no accuracy/generalization/LoRA/WSP/scientific gate claim. Container and backend readiness separately qualified."
+stop = "Any failed required check records reason and missing outputs, stops this protocol without retry. Paid launch remains blocked pending concrete provider/rate/cap/verified termination and human approval bound to reviewed immutable run spec."
+
+[followup]
+selector = "--followup-devpts"
+prior_protocol = "experiments/20261112-surgeon-accounting-smoke-v1/protocol.toml"
+prior_protocol_sha256 = "c2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65"
+supersedes = "Supersedes only the failed container branch of exp-surgeon-accounting-smoke-v1. Its corrected host pass and all original failures/protocols remain immutable; a new host is required only to establish exact successor source/protocol identity, not select a different numerical outcome."
+corrections = "Retain accepted corrected snapshot ordering and conservative incomplete-result behavior. Add exactly one private devpts mount with fixed mapped ownership; retain mapped ping_group_range correction. Numerical fixture, seeds, losses, verifier/scoring semantics, accounting and resource/security limits are unchanged."
+host_output = "runs/phase4-surgeon-devpts-v1"
+host_latch = "runs/phase4-surgeon-devpts-v1.attempt.json"
+container_output_root = "runs/phase4-container-devpts-v1"
+container_inner_output = "/workspace/runs/phase4-container-devpts-v1"
+container_inner_latch = "phase4-surgeon-devpts-v1.container.attempt.json"
+container_outer_latch = "runs/phase4-container-devpts-v1.outer.attempt.json"
+image_id = "sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d"
+base_image_digest = "sha256:8d75b6c8177bf4ac840f5a9fefa6010f2527ae981922722c2b45517462405dc1"
+runtime_manifest_sha256 = "795aefc1d61f5915770113f3f1e80f0255bc7d0f40b143678fd1c06be6f25b84"
+original_host_ledger = "runs/phase4-surgeon-accounting-v1/ledger.json"
+original_host_ledger_sha256 = "7b21b60e8b2392c14264f5418b9ec8b2c5a9f75fd179def2e1f858b79306a815"
+original_host_use = "Accepted prior corrected CPU host at456755c is used for numerical checkpoint-hash/greedy comparison only. The new container requires the NEW successor host ledger and provenance with selected successor protocol and exact accepted source pins; neither prior host can substitute."
+source_bundle = "New bundle prepared from exact clean committed HEAD accepted by actual Claude code GO; record source commit, all tracked hashes and sourcebundle.json hash before engine invocation. Source bundle contains reward only; no actual held_out/final rows."
+container_argv = "Existing accounting run_argv security/resource/CPU/offline flags plus exactly --mount followed by type=devpts,destination=/dev/pts,uid=65534,gid=65534,mode=0600,max=16 as one value argument. Retain single --sysctl=net.ipv4.ping_group_range=65534 65534 argument. Add fixed --http-proxy=false so host proxy environment is not inherited. Select --followup-devpts and new fixed output/latch identities, CID-file tracking. Record exact argv and new host-ledger hash in exclusive outer latch before launch. No runtime-image rebuild or probe. No host devpts/device mounts, new capabilities, host namespaces, privileged mode or host configuration change."
+outer_wall_seconds = 650
+outer_cleanup_wall_seconds = 15
+engine_inspect_wall_seconds = 15
+outer_stream_bytes = 1048576
+outer_accounting = "Outer wall includes inspect/launch/collection/cleanup except explicit final evidence serialization. Inner corrected ledger is authoritative for training and reaped verifier CPU. Record client RUSAGE separately; engine-service CPU unknown, no aggregate CPU-completeness claim."
+consistency = "Both SFT and GRPO parameter hashes plus greedy action IDs must match accepted prior corrected host numerics for new host, then match new host for container. All 16 verifier calls, one SFT/one GRPO and exact model/patch/base restores pass; complete corrected inner accounting and no surviving descendants required. First mismatch stops, no adaptive rerun."
+
+[devpts]
+mount_argument = "type=devpts,destination=/dev/pts,uid=65534,gid=65534,mode=0600,max=16"
+uid = 65534
+gid = 65534
+mode = "0600"
+max_ptys = 16
+private_instance = true
+host_device_passthrough = false
+prior_container_inspect_sha256 = "b02594611d9184653ca25a76bb70b9e942f8a37c9e4912ef7daf7648a22c0722"
+local_manual_path = "/usr/share/man/man1/podman-run.1.gz"
+local_manual_sha256 = "4e909edb66981770629b86452b2a46ad472b676ccd7b328a0e5817e817e6ab59"
+launch_hypothesis = "Prior inspected UID/GID maps contain only65534:0:1; explicit private devpts ownership may avoid an unmapped default owner. Local documentation confirms option syntax only, not successful mounting or causal proof."
+outer_supervisor = "Use a separately hashed private0700 supervisor with pinned CPU Python -P and exact repository PYTHONPATH/cwd. Verify imported repo literal accepted commit/tracked hash equals bundle and new host, equal protocol bytes, pinned image and host hash before engine. Retain inspected savedCID during --rm, always attempt ownedCID cleanup even if later CID-file reads fail, and record all errors. Strict duplicate-key/nonfinite-rejecting ledger parsing; validate source/protocol/experiment/backend/latches and all16 verifier/model/patch/base restore requirements. Read-only saved-image/owned-CID inspection only; no probe containers. Exact script receives actual Claude GO before root invokes it once."
