@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "reviewed_commit": "6a590b0bfc38317909ceb55082b7f897dd12a829",
+      "status": "GO_WITH_CONDITIONS",
+      "scope": "design only",
+      "reviewer": "claude-opus-5-5",
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-design/runs/reviews/rocm-successor-preparation-design-v1.jsonl",
+      "raw_size_bytes": 447253,
+      "raw_sha256": "b02fd46cae8e3f9ef8352cf6b030cada42728a740a82b0e3d63304a46b6372f5",
+      "wrapper_wall_seconds": 284.372381150024,
+      "conditions": "C1-C11"
+    },
+    {
+      "reviewed_commit": "510fde229027201081dc4fc818b15bae6b32fdbd",
+      "status": "GO_WITH_CONDITIONS",
+      "scope": "design only",
+      "reviewer": "claude-opus-5-5",
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-design/runs/reviews/rocm-successor-preparation-design-v2.jsonl",
+      "raw_size_bytes": 167112,
+      "raw_sha256": "c1cb44c902cd340bf693e1d87a203380ac02aec2d81be94076f6d0d805cc9c15",
+      "wrapper_wall_seconds": 79.96795327501604,
+      "conditions": "C1-C11 resolved; R1 binding pre-review fixed raw-path clarification; no further design review required"
+    }
+  ],
+  "final_wording_reviewed": false,
+  "binding_requirements": [
+    "C1-C11 in design document",
+    "R1 fixed all code-checked raw-review paths before code review, including own predeclared output filename; after review protocol adds hashes/sizes only; protocol-review raw stays external"
+  ],
+  "authorization_scope": "Fresh implementation under existing local approval after accepted narrow packager code and root dispatch; no protocol or runtime approval",
+  "implementation_bead": "rwsp-8mu.5.4.4.5.2.1"
+}

@@ -4750,3 +4750,99 @@ object = "artifact-rocm-narrow-packaging-implementation-candidate-20261112"
 subject = "finding-rocm-narrow-packaging-code-final-go-20261112"
 predicate = "derived_from"
 object = "finding-rocm-narrow-packaging-code-scoped-go-20261112"
+object = "finding-rocm-input-diagnostic-evidence-go-20261112"
+
+[[nodes]]
+id = "decision-rocm-successor-preparation-design-20261112"
+type = "Decision"
+label = "Propose fixed successor preparation through shared immutable internal bindings"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only Bead rwsp-8mu.5.4.4.5.2, based narrow design37b11cbb5f0a4d6a789d85afcee9cafe895ae0a7 plus accepted incomplete diagnostic88c4c5e607ffc34dfcb5818c5cc8c896a74f3749. Proposes new literal successor worktree/unit/attempt, two fixed zero-argument entries and private immutable binding threaded only through existing supervision helpers; no duplicated controller, global contract swap, policy framework or external override. Fresh exact full source admission includes omission module and shared refactor; old exact source map/protocol never broadened and must reject changed source. Preserve consumed v1, all protocols,600+10seconds/2GiBAS/100GiBfloor/32GiBpayload, exclusive partial consumption, separate manager/client cleanup and nullable overlapping accounting. Redact arbitrary exception paths before FIFO/log/receipt output. Exact future code/review/protocol hashes remain missing. Requires actual Claude design review, fresh builder/code integration review, final-worktree counts-only pin preflight, separate immutable protocol/review before one new offline attempt. No implementation/runtime inventory/stat/readlink/payload, report parsing, service/engine/GPU/network/model/data or experiment performed; unknown subtree/causalpath and diagnostic privacy deviation retained."
+sources = ["docs/phase4/rocm-successor-preparation-design.md", "docs/phase4/rocm-narrow-packaging-design.md", "rwsp/rocm_prepare_contract.py", "rwsp/rocm_prepare_provenance.py"]
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-design-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-design-20261112"
+predicate = "depends_on"
+object = "decision-rocm-narrow-packaging-builder-handoff-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-design-20261112"
+predicate = "depends_on"
+object = "finding-rocm-input-diagnostic-evidence-final-go-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-design-20261112"
+predicate = "derived_from"
+object = "decision-rocm-context-preparation-supervisor-20261112"
+
+[[nodes]]
+id = "finding-rocm-successor-preparation-design-conditional-20261112"
+type = "Finding"
+label = "Actual Claude conditionally accepts successor preparation design at exact first candidate"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 GO_WITH_CONDITIONS design-only at exact6a590b0bfc38317909ceb55082b7f897dd12a829; raw447253bytes SHAb02fd46cae8e3f9ef8352cf6b030cada42728a740a82b0e3d63304a46b6372f5 wrapper284.372381150024s. Independently576pinnedCPUtestsPASS40.98s, ontology285nodes396edges and42unchangedprotocols. Eleven binding criteria require acyclicmanifest/protocol/sealhashes withpaths-onlycode, unconditionallegacyentryrefusalinsuccessortree, stdlib-safeappendROOT, shared-modulecontract-importAST/identitycopyrejection, nomockproductionhooks, exactliteralargv, allcatchsite/privacyredactionincludingpackagerincomplete, fixedrawreviewpaths, acceptedmainmerge, strictschema2omissioncompletion and fullcrossbinding/partialmkdir/bytecode/nofork/65536cap/prefreezepin tests. No runtime/reportrows/names/service/GPU/network work. Exact original review recorded; amended candidate requires targeted actual rereview, not an invented final GO."
+sources = ["docs/phase4/rocm-successor-preparation-design.md"]
+
+[[nodes]]
+id = "decision-rocm-successor-preparation-amendments-20261112"
+type = "Decision"
+label = "Incorporate all eleven successor preparation conditions before final design review"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only amendment incorporates allC1-C11; merge acceptede93d843 including745fdeb beforeimplementation without alteringpriorontology/source/protocols. Source literals pinpaths/tables only; protocol laterpins fullmanifestSHA/size and GOseal/rawidentities; externaladmission binds protocol/fullsource/cleanHEAD to completionmanifesthash, no futureprotocolhash/getter/APIarg cycle. Successortree oldrun/main refusebeforeeffects regardlessoldlatches; oldconsumedtree unchanged. Twofixedstubs/privateidentitybinding/sharedreuse, stdlibappendROOT, noframework/testmode/globalcontracts, exactargv andfixedrawpaths. Strictschema2complete contract allomissionfields/sourceHEAD, fatalredactederrorreceiptsincludingpackagerincomplete, originalbudgets/cleanup/accounting retained. Full65536byteadmissioncap unchanged, overflowsstopforreviseddesignreview. Futurecodehashes remainmissing. No implementationchilduntilfinalactualreview; no runtime/reportread/newprotocol/execution. Bead rwsp-8mu.5.4.4.5.2 remainsopen."
+sources = ["docs/phase4/rocm-successor-preparation-design.md"]
+
+[[edges]]
+subject = "finding-rocm-successor-preparation-design-conditional-20261112"
+predicate = "evaluates"
+object = "decision-rocm-successor-preparation-design-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-amendments-20261112"
+predicate = "depends_on"
+object = "finding-rocm-successor-preparation-design-conditional-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-amendments-20261112"
+predicate = "supersedes"
+object = "decision-rocm-successor-preparation-design-20261112"
+
+[[nodes]]
+id = "finding-rocm-successor-preparation-design-final-20261112"
+type = "Finding"
+label = "Targeted actual Claude resolves all eleven successor design conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 GO_WITH_CONDITIONS design-only at exact510fde229027201081dc4fc818b15bae6b32fdbd. Raw167112bytes SHAc1cb44c902cd340bf693e1d87a203380ac02aec2d81be94076f6d0d805cc9c15 wrapper79.96795327501604s. Resolves allC1-C11,10ontologytestsPASS287nodes399edges; nofullsuite/runtime/report/service/GPU/network work. R1bindingclarification needs noanotherdesignreview: fix ALLcodecheckedrawreviewpaths beforecodereview, including ownpredeclaredrawfilename; wrapperwritesthereorexactrawcopy, laterprotocolonlyaddsSHA/size notpaths; protocolreviewownrawexternal. Migratelegacytests tosuccessorstubs/mockedinternals plus unconditionallegacyrefusaltest. Original source-boundreviewretained, finalsealwording notclaimedrereviewed. No code/protocol/execution GO."
+sources = ["docs/phase4/rocm-successor-preparation-design-review.json", "docs/phase4/rocm-successor-preparation-design.md"]
+
+[[nodes]]
+id = "decision-rocm-successor-preparation-builder-handoff-20261112"
+type = "Decision"
+label = "Seal reviewed successor design and defer fresh implementation until narrow code acceptance"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "AllC1-C11 andR1 incorporated with acyclicadmission/fixedprereviewrawpaths, exactschema2omissionmanifest/sourceHEADlinkage andunchangedcaps/supervision/privacy. CreateimplementationBead rwsp-8mu.5.4.4.5.2.1 with explicitblockingdependencies ondesign rwsp-8mu.5.4.4.5.2 andnarrowimplementation rwsp-8mu.5.4.4.5.1; nativeBeads refuses duplicateparent-child+blocksedge so logicaldottedchilduses explicitblocks. Closeonlyrevieweddesign; narrowblockandrootfreshbuilderdispatchremain. Existing userlocalapproval applies, no furtherdesignreviewneededforR1. Freshcode/source/manifest/seal/integrationreviews then distinctfrozenprotocol/protocolreview beforeonesoleofflineattempt; oldconsumedv1 andall42protocols unchanged. Noimplementation/runtime/reportread/newprotocol orreviewof finalsealwording claimed."
+sources = ["docs/phase4/rocm-successor-preparation-design.md", "docs/phase4/rocm-successor-preparation-design-review.json"]
+
+[[edges]]
+subject = "finding-rocm-successor-preparation-design-final-20261112"
+predicate = "evaluates"
+object = "decision-rocm-successor-preparation-amendments-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-builder-handoff-20261112"
+predicate = "depends_on"
+object = "finding-rocm-successor-preparation-design-final-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-builder-handoff-20261112"
+predicate = "supersedes"
+object = "decision-rocm-successor-preparation-amendments-20261112"
