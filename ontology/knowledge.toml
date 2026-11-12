@@ -4483,3 +4483,29 @@ sources = ["docs/phase4/rocm-input-diagnostic-protocol-proposal.md", "rwsp/rocm_
 subject = "decision-rocm-input-diagnostic-protocol-proposal-20261112"
 predicate = "depends_on"
 object = "decision-rocm-input-diagnostic-implementation-20261112"
+
+
+[[nodes]]
+id = "exp-rocm-input-diagnostic-v1"
+type = "Experiment"
+label = "Sole bounded offline installed-runtime names and stat diagnostic"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "Distinct metadata-only diagnostic protocol frozen with planned Experiment after actual Claude code GO at5785e42b978da472794278650285e266595e575c and final source seal f2d68f603abbc0ca38c9c929c9ce3d4df7b20ae0. Protocol30820bytes raw SHA4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8 binds full141-file source map, fixed literal isolated bootstrap argv, five roots,60second main plus10second shared cleanup, bounded resources and zero dollars. Models, data splits, decoding, LoRA and scientific efficacy are explicitly inapplicable. Source-only construction checks do not execute admission or bootstrap. No runtime inspection, external receipt, latch, Run or measured Result exists for this attempt. Interpreter payload pin is historical and standard-library identity unverified; explicit protocol review acceptance remains required. Actual Claude protocol GO and clean-HEAD external binding must precede the sole attempt. No preparation retry or policy relaxation."
+sources = ["experiments/20261112-rocm-input-diagnostic-v1/protocol.toml", "docs/phase4/rocm-input-diagnostic-code-review.json", "docs/phase4/rocm-input-diagnostic-protocol-proposal.md"]
+
+[[edges]]
+subject = "exp-rocm-input-diagnostic-v1"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-rocm-input-diagnostic-v1"
+predicate = "depends_on"
+object = "decision-rocm-input-diagnostic-protocol-proposal-20261112"
+
+[[edges]]
+subject = "exp-rocm-input-diagnostic-v1"
+predicate = "depends_on"
+object = "finding-rocm-input-diagnostic-code-final-20261112"

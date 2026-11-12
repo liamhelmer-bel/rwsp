@@ -1,10 +1,33 @@
 # Metadata-only input diagnostic protocol proposal
 
-Draft only at source candidate `9688ebd2b43ea17db11e1fb39a4508c2da01076e`.
-Bead `rwsp-8mu.5.4.4.4.2`. No protocol is frozen, no attempt is consumed and no
-installed runtime root was inspected while preparing this document. Code GO and
-a separately committed protocol plus protocol GO remain required. This proposal
-does not retry the consumed preparation attempt or change its input policy.
+Historical draft at source candidate `9688ebd2b43ea17db11e1fb39a4508c2da01076e`.
+Bead `rwsp-8mu.5.4.4.4.2`. At that draft stage no protocol was frozen, no
+attempt was consumed and no installed runtime root was inspected. Code GO and
+a separately committed protocol plus protocol GO were required. The accepted
+successor and freeze status are recorded next. This proposal does not retry
+the consumed preparation attempt or change its input policy.
+
+## Accepted successor and protocol freeze
+
+The original draft below records the inspection at the earlier candidate.
+Actual Claude accepted corrected source `5785e42b978da472794278650285e266595e575c`;
+seal commit `f2d68f603abbc0ca38c9c929c9ce3d4df7b20ae0` retains its complete
+141-file source map. The corrected TOML contract omits `image_id`; JSON receipts
+retain null. The distinct planned protocol is now frozen at
+`experiments/20261112-rocm-input-diagnostic-v1/protocol.toml`, with raw SHA256
+`4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8`
+and 30,820 bytes. Its source map and literal parent/worker argv were checked
+against the accepted seal and source builders without executing those argv.
+
+The planned Experiment and protocol are committed together. Actual Claude
+protocol GO and an external receipt bound to the eventual clean execution HEAD
+remain necessary before the sole attempt. No admission, runtime inspection,
+bootstrap, external receipt or consumed latch was produced by this freeze.
+The protocol explicitly discloses that interpreter size/hash are historical
+pins, not fresh measurements; neither interpreter bytes nor its standard
+library were verified during preparation. Protocol review must accept this
+limitation explicitly. The failed preparation attempt remains consumed and its
+unknown original offending path remains unknown.
 
 ## Freeze blocker found by reading source
 
