@@ -4731,3 +4731,36 @@ object = "finding-rocm-input-diagnostic-evidence-final-go-20261112"
 subject = "decision-rocm-successor-preparation-design-20261112"
 predicate = "derived_from"
 object = "decision-rocm-context-preparation-supervisor-20261112"
+
+[[nodes]]
+id = "finding-rocm-successor-preparation-design-conditional-20261112"
+type = "Finding"
+label = "Actual Claude conditionally accepts successor preparation design at exact first candidate"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 GO_WITH_CONDITIONS design-only at exact6a590b0bfc38317909ceb55082b7f897dd12a829; raw447253bytes SHAb02fd46cae8e3f9ef8352cf6b030cada42728a740a82b0e3d63304a46b6372f5 wrapper284.372381150024s. Independently576pinnedCPUtestsPASS40.98s, ontology285nodes396edges and42unchangedprotocols. Eleven binding criteria require acyclicmanifest/protocol/sealhashes withpaths-onlycode, unconditionallegacyentryrefusalinsuccessortree, stdlib-safeappendROOT, shared-modulecontract-importAST/identitycopyrejection, nomockproductionhooks, exactliteralargv, allcatchsite/privacyredactionincludingpackagerincomplete, fixedrawreviewpaths, acceptedmainmerge, strictschema2omissioncompletion and fullcrossbinding/partialmkdir/bytecode/nofork/65536cap/prefreezepin tests. No runtime/reportrows/names/service/GPU/network work. Exact original review recorded; amended candidate requires targeted actual rereview, not an invented final GO."
+sources = ["docs/phase4/rocm-successor-preparation-design.md"]
+
+[[nodes]]
+id = "decision-rocm-successor-preparation-amendments-20261112"
+type = "Decision"
+label = "Incorporate all eleven successor preparation conditions before final design review"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only amendment incorporates allC1-C11; merge acceptede93d843 including745fdeb beforeimplementation without alteringpriorontology/source/protocols. Source literals pinpaths/tables only; protocol laterpins fullmanifestSHA/size and GOseal/rawidentities; externaladmission binds protocol/fullsource/cleanHEAD to completionmanifesthash, no futureprotocolhash/getter/APIarg cycle. Successortree oldrun/main refusebeforeeffects regardlessoldlatches; oldconsumedtree unchanged. Twofixedstubs/privateidentitybinding/sharedreuse, stdlibappendROOT, noframework/testmode/globalcontracts, exactargv andfixedrawpaths. Strictschema2complete contract allomissionfields/sourceHEAD, fatalredactederrorreceiptsincludingpackagerincomplete, originalbudgets/cleanup/accounting retained. Full65536byteadmissioncap unchanged, overflowsstopforreviseddesignreview. Futurecodehashes remainmissing. No implementationchilduntilfinalactualreview; no runtime/reportread/newprotocol/execution. Bead rwsp-8mu.5.4.4.5.2 remainsopen."
+sources = ["docs/phase4/rocm-successor-preparation-design.md"]
+
+[[edges]]
+subject = "finding-rocm-successor-preparation-design-conditional-20261112"
+predicate = "evaluates"
+object = "decision-rocm-successor-preparation-design-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-amendments-20261112"
+predicate = "depends_on"
+object = "finding-rocm-successor-preparation-design-conditional-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-amendments-20261112"
+predicate = "supersedes"
+object = "decision-rocm-successor-preparation-design-20261112"

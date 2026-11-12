@@ -1,6 +1,8 @@
 # Successor offline ROCm preparation design
 
-Candidate design only, Bead `rwsp-8mu.5.4.4.5.2`; actual Claude review is pending.
+Amended design candidate, Bead `rwsp-8mu.5.4.4.5.2`; first actual Claude review
+is GO_WITH_CONDITIONS at exact `6a590b0bfc38317909ceb55082b7f897dd12a829`.
+All C1–C11 below are mandatory; targeted review of this amendment is pending.
 This author has made no implementation, protocol, runtime or service change.
 The base is narrow-packaging design `37b11cbb5f0a4d6a789d85afcee9cafe895ae0a7`
 with accepted diagnostic evidence `88c4c5e607ffc34dfcb5818c5cc8c896a74f3749`
@@ -30,10 +32,14 @@ streaming, budgets and cleanup algorithms shared. No second controller, client,
 IPC or service implementation; no extensible profile registry or policy framework.
 
 The binding is a frozen value with deeply immutable collections and derived
-argv, selected from the two code-defined literal objects only. Internal shared
-entry functions reject anything other than these exact objects before side
-effects. Existing zero-argument entry points select the legacy object; new
-zero-argument stubs select only the successor object. An entry cannot select by
+argv. The legacy literal object remains reference data; the executable internal
+allowlist contains only the code-defined successor object. Internal shared
+entry functions reject anything other than the exact permitted object by `is`
+before side effects; an equal-valued copy is rejected. In the successor source
+tree, the old zero-argument controller `run()` and child `main()` refuse
+unconditionally before any side effect, even if old latches are absent. New
+zero-argument stubs select only the successor object. Legacy literals remain
+reference data; their original consumed worktree is untouched. An entry cannot select by
 attempt string, environment, CLI, protocol content, worktree location or a public
 keyword argument. Never replace module-global `c`, monkeypatch imported modules,
 or infer a profile from a path. Existing legacy literal constants and
@@ -47,6 +53,14 @@ An immutable module-constant object supplies configuration, not executable hooks
 caller callbacks, arbitrary paths or alternate launch mechanisms. Tests may use
 synthetic private fixtures; production selection remains the literal allowlist.
 The code reviewer must reject redundant wrappers or broad injection surfaces.
+An AST test proves shared controller/child/provenance/IPC/service/client modules
+import neither contract module: only literal binding construction and fixed
+entry stubs may do so. Per-instance effective-property/allowlist tables derive
+from that binding; no stale import-time `_EFFECTIVE` or global unit/evidence
+reference survives. Contract-independent `ENV` may live in neutral constants.
+Tests patch private bindings or their identity allowlist only through
+`unittest.mock`; there is no production test mode, setter, parameter, environment
+variable or path-inferred bypass.
 
 The packager public contracts remain exactly
 `prepare_runtime_context(attempt_id)` and `verify_context(attempt_id)`, with no
@@ -79,7 +93,14 @@ frozen protocol. All old identities remain separate.
 | Child entry | `rwsp.rocm_context_prepare_narrow_child.main()` |
 
 The new contract derives exact env/interpreter/isolated bootstrap and ordered argv
-from these literals with the same trusted fixed launch pattern. Pin all bytes in
+from these literals with the same trusted fixed launch pattern. Spell out
+controller and child payloads independently; do not construct one with `.replace()`
+on the other. The successor uses `sys.path.append(ROOT)` after the standard
+library, never `insert(0, ROOT)`, so ignored root-level `.pyc` files cannot shadow
+stdlib modules. Tests compare every argv byte, imported module under `ROOT`,
+controller/child/show/mutations and exact properties; payloads must not name the
+other binding’s entry modules. Only Description and WorkingDirectory properties
+change; unit/cgroup identity is independently fixed. Pin all bytes in
 the future protocol; do not parse this document at runtime. Preserve the exact
 CPython path, size and SHA256 in `rocm_prepare_contract`, `-I -B -S`, a new absent
 bytecode prefix beneath new evidence, and the three-value sanitized environment.
@@ -108,12 +129,13 @@ stop and revise this design rather than raise it implicitly. Do not layer the
 new code atop the stale 113-file map or assume eight additions still suffice.
 Only accepted final code determines the exact new source count and hashes.
 
-Keep a separate legacy source-map reader with unchanged semantics. The original
-protocol is rejected by the successor entry before any latch; a new protocol is
-rejected by the old entry. Running the old entry against modified shared code
-must fail its unchanged exact source pins/file-set checks. This is expected
-compatibility behavior: consumed legacy code is not promised runnable on a new
-checkout. Its original worktree and committed source remain untouched.
+No separate legacy source-map reader is needed in the successor tree: its old
+entry points refuse before any side effect. Old literal constants and
+`fixed_protocol()` remain unchanged for reference. The successor rejects old
+protocol bytes even if copied to the new protocol path. Never rely on old source
+pins to deny legacy execution: the old ROOT still names the original unchanged
+worktree, whose pins could pass. Compatibility means preserved historical data
+and explicit rejection, not a runnable legacy launch on a changed checkout.
 
 The successor controller and child independently require the exact new
 preparation table, source inventory and code GO seal/source map. Include the
@@ -122,8 +144,19 @@ review hashes, accepted diagnostic evidence seal and amended design review.
 New changed bytes cannot inherit prior GO just because a helper was reused.
 Require a source-bound actual integration review when composing independently
 reviewed changes. Record the clean actual execution HEAD after protocol freeze;
-no circular protocol self-commit pin. Protocol/manifest/seal paths and digests are
-literal fixed admission inputs, never selected from arbitrary protocol paths.
+no circular protocol self-commit pin. Use an acyclic artifact chain: code
+literals contain fixed paths and tables,
+never the digest of a manifest or review seal that itself includes those source
+files. First accepted code determines the full manifest. The source-bound code
+GO seal names its reviewed commit and per-file source map exactly equal to that
+manifest. The later frozen protocol pins manifest SHA256 and size, code-seal
+SHA256 and bounded raw review identities. The protocol review binds those exact
+protocol bytes externally; the code does not contain their future hash. Require
+all tables and fixed paths exactly before following them. Raw review names and
+absolute locations are code literals too; a different path in the protocol
+refuses before any latch, rather than being opened. The later code/protocol
+review must settle their exact literal locations from actual retained evidence.
+No arbitrary protocol-supplied raw path is accepted.
 All final code commits, manifest hashes, review hashes and protocol bytes remain
 missing until the relevant accepted artifacts exist; no placeholders authorize
 launch. Missing or mismatched admission refuses before consumption.
@@ -159,18 +192,30 @@ socket/nonce/FIFOs, peer credentials, controller/child PID starts, MainPID,
 InvocationID/cgroup, effective properties/groups/limits, exact imported module
 and independently equal source/protocol hashes. Importing the bundle must do no
 runtime I/O. Source checks repeat after API completion without another runtime
-walk. Completion must bind new attempt/source/manifest and the omission-limited
-schema, report/selector/metadata contract, null image ID and false build execution.
+walk. Completion checks require strict schema version 2, scope `omission-limited`,
+selector version, exact root labels/digests/actions and nine-field stat records,
+report SHA256 and 2135-byte size, omitted count 2, charged payload bytes 0,
+unknown descendant counts/bytes as null, new attempt, preparation source commit
+equal to execution HEAD, null image ID and false build execution. Each changed
+field fails; the complete receipt must pin the exact manifest hash and size.
+External trusted admission ties protocol bytes to reviewed full source/clean
+HEAD, and controller completion ties that HEAD to the completed manifest hash.
+The packager needs no future protocol hash, getter or protocol argument; a
+manifest-to-future-protocol hash requirement would create an impossible cycle.
 The packager supplies the independent unfiltered destination verification.
 
 Any exception path that can carry a selected path is redacted before formatting:
 fixed category/status strings only, no `str(exc)`, traceback, parser fragments or
 raw API stderr retained. This applies to controller outer catch, API failures,
-child top-level exit, IPC failures and unexpected exceptions, not just
+child top-level exit, `Service.cleanup`, captured client streams, IPC failures,
+packager `incomplete.json` and unexpected exceptions, not just
 `OmittedInputError`. Do not let inherited controller `str(error)` or Python's
 unhandled traceback disclose a private name through bounded FIFO logs. Preserve
 failure type/category, terminal signal/status and receipt-presence booleans;
-privacy does not turn failures into success. A hard kill may leave no API/final
+privacy does not turn failures into success. Child failure exits nonzero with a
+fixed category and no chained traceback (`from None` where applicable). Inject
+an invented private sentinel at every catch/output site and assert absence from
+receipts, logs, FIFO bytes and `incomplete.json`. A hard kill may leave no API/final
 receipt; record that absence without synthesizing content.
 
 Reuse owned-unit revalidation before each mutation, exact unloaded-unit handling,
@@ -189,18 +234,31 @@ No complete physical-memory or total-compute claim is justified.
 
 ## Ordered increments and acceptance
 
-First finish and independently review the narrow packager with synthetic inputs.
+Accepted main `e93d843` (including integration acceptance `745fdeb`) is merged
+into this design branch before implementation, preserving all existing ontology
+nodes, source and frozen protocols. First finish and independently review the narrow packager with synthetic inputs.
 Obtain actual Claude review of this successor design and incorporate findings.
 Then a fresh builder implements only the immutable binding seam, literal entries,
 fresh admission and redacted receipts; compose accepted packager bytes and review
 the exact union, not a presumed compatible merge. Synthetic tests must prove old
-and new contracts cannot cross-admit, old maps reject new code, missing seals
-refuse before latches, extra/missing source files fail, all new literal paths and
+and new protocols cannot cross-admit, old entries always refuse even without
+legacy latches, equal-valued binding copies are rejected, missing seals
+refuse before latches, extra/missing source files and stray `rwsp/*.pyc` fail, final admission manifest
+fits the unchanged 65536-byte read cap, all new literal paths and
 argv/properties match, and no externally supplied profile or override is accepted.
 Reuse existing lifecycle tests plus new cross-binding/partial-latch/privacy traps;
 cover fixed child module/nonce/deadline matching, no-fork API invocation, arbitrary
-exception redaction, omission receipt mismatch and unchanged caps. No test uses
-observed report names/rows or an installed runtime.
+exception redaction, omission receipt mismatch and unchanged caps. Also simulate a crash after evidence mkdir and before the consumed marker:
+the next invocation must refuse. Check missing manifest and missing seal before
+any latch, manifest digest mismatch against protocol, changed raw review path,
+old protocol bytes copied to the new path, all completion-field mutations,
+stdlib-shadow-safe exact payload, and contract-import AST rules. The child uses
+the fixed module/nonce/minimum deadline and invokes the API exactly once with no
+fork. Explicitly assert unchanged 600+10/610-second, 2 GiB, 100 GiB, 32 GiB and
+100000-entry limits. The final-worktree pin preflight precedes protocol freeze.
+Manifest overflow beyond 65536 bytes stops for a revised design/review; never
+raise the cap or omit source entries. No test uses observed report names/rows or
+an installed runtime.
 
 After code and integration acceptance, prepare the final new worktree, record the
 counts-only pin preflight and freeze a distinct protocol with planned ontology
@@ -227,11 +285,49 @@ Dependency import errors and consequent assertions prevent treating that run as
 validation. No dependencies were installed or environment changed. The applicable
 suite uses the existing pinned Phase 3 CPU interpreter, as earlier accepted
 validation does; its result is recorded below. These are synthetic engineering
-checks, not preparation, GPU or experiment evidence. Actual Claude review remains
-pending; no review seal or verdict is fabricated.
+checks, not preparation, GPU or experiment evidence. The first source-bound Claude review and amendment status are recorded below;
+no final review seal or verdict is fabricated.
 
 Pinned CPU validation command
 `/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -m unittest discover -s tests`
 passes all 576 tests in 39.272s. The separate 10 ontology tests pass in 0.240s.
 The untracked validation log is `/tmp/rwsp-successor-preparation-design-tests.log`;
 no runtime inputs or report names were read to prepare this design.
+
+
+## First actual review and mandatory amendment criteria
+
+Actual Claude Opus 5.5 returned **GO_WITH_CONDITIONS, design only** for exact
+`6a590b0bfc38317909ceb55082b7f897dd12a829`. Raw review 447253 bytes, SHA256
+`b02fd46cae8e3f9ef8352cf6b030cada42728a740a82b0e3d63304a46b6372f5`;
+wrapper wall 284.372381150024s. Reviewer independently passed 576 pinned CPU
+tests in 40.98s and ontology 285/396, checked 42 protocols unchanged, and made
+no runtime/report/service/GPU/network observations. All eleven conditions are
+incorporated above and remain implementation/code-review acceptance criteria:
+
+| Condition | Binding requirement |
+|---|---|
+| C1 | Acyclic paths-only source constants → full manifest → source-bound GO seal → frozen protocol pins → external protocol review; reject manifest digest mismatch. |
+| C2 | Successor-tree legacy run/main always refuse before side effects, even without old latches; historical worktree/constants remain unchanged. |
+| C3 | Append ROOT after stdlib, exact bootstrap/module-path tests; root-level ignored bytecode cannot shadow stdlib. |
+| C4 | AST proves no shared-module contract imports; immutable binding identity checks reject equal copies; all contract-sensitive helpers use the same binding. |
+| C5 | Test-only mock patches, no production hook or configurable bypass. |
+| C6 | Independently literal exact argv/payloads, no replacement surgery or cross-profile module names; unchanged hard properties except identity-specific Description/WorkingDirectory. |
+| C7 | Redact every textual catch/output site including packager incomplete receipt, client streams and child tracebacks; sentinel tests at every sink. |
+| C8 | Fixed raw-review names/locations, reject changed protocol path before latch. |
+| C9 | Merge accepted main before implementation/integration; e93d843 including745fdeb is now merged, retaining prior ontology and protocol bytes. |
+| C10 | Strict schema2 completion validates every omission field plus manifest hash/size, attempt and source HEAD; mutate each to prove refusal. |
+| C11 | Cross-protocol rejection, missing seal/manifest, source-set/bytecode, partial mkdir latch, one no-fork fixed child/API call, minimum deadline, caps, 65536-byte admission cap and final-root prefreeze pin-count tests. |
+
+This records the exact first verdict, not independent acceptance of these
+amendments. Root will obtain targeted actual Claude rereview before sealing the
+design or creating the implementation child. No implementation or new frozen
+protocol is produced by this task; the Bead stays open through that review.
+
+Amendment validation: ontology 287 nodes / 399 edges, all 10 ontology tests
+pass in 0.246s, `git diff --check` passes, and all 42 frozen protocols and
+production/test source files remain unchanged. Prior author and actual-reviewer
+576-test passes cover this unchanged code; no new suite run is claimed here.
+Precommit ripwire quality-delta has zero gating/preexisting-worse findings; its
+one new-symbol verbosity row is the ignored reviewer-created summary JSON under
+`runs/reviews/`, not production/test code. No baseline or suppression changed.
