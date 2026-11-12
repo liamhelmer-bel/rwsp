@@ -38,7 +38,7 @@
     "correction": "Tracked/report summaries now use an explicit known-key allowlist, asserted in the packaging script. No further access was authorized by this deviation.",
     "event": "During packaging, a tool-output filter mistakenly excluded path_b64 rather than the actual path_base64 key, emitting the two existing encoded names in internal tool output. No decoded names or file payloads were emitted and neither value was tracked."
   },
-  "evidence_review_status": "Pending actual Claude evidence audit; code/protocol GO does not approve this report.",
+  "evidence_review_status": "Actual Claude GO on98b6073 for incomplete operational evidence only; subsequent documentation clarifications pending targeted rereview.",
   "experiment_id": "exp-rocm-input-diagnostic-v1",
   "external_admission": {
     "execution_head": "7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386",
@@ -123,6 +123,7 @@
     "stop": null
   },
   "parent_observed_tool_exit_status": 1,
+  "privacy_scope": "This evidence packaging commits no new discovered names or either encoded value. One observed name already exists in a prior reviewed public-CA source fixture; this does not prove the installed file harmless.",
   "protocol": {
     "gid": 1004,
     "mode": "0o644",
@@ -214,6 +215,22 @@
       "sha256": "e9049f54620055c3089a6115bc084daf49ef297e3e3a5fda27bc52935e8cf644",
       "size_bytes": 111156,
       "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o644",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/docs/phase4/rocm-preparation-evidence-review-final.json",
+      "sha256": "2b1d29c89f3215bddd03f41529fa36db8e3bd6259deb70e77b229323f6e4348d",
+      "size_bytes": 4305,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o644",
+      "path": "docs/phase4/rocm-input-diagnostic-evidence-review-v1.json",
+      "sha256": "7e942bb1c7954d1d55f4d8194ba347dbd52d097234a501d2fc91601f0a8f23f0",
+      "size_bytes": 2137,
+      "uid": 1001
     }
   ],
   "schema_version": 1,
@@ -224,6 +241,14 @@
     "path": "experiments/20261112-rocm-input-diagnostic-v1/source-manifest.json",
     "sha256": "bb12aafaa78b5fc0c1002d30d9c9e9805f01281619de087ec38ccd428db92307",
     "size_bytes": 30386,
+    "uid": 1001
+  },
+  "validation_receipt": {
+    "gid": 1004,
+    "mode": "0o644",
+    "path": "docs/phase4/rocm-input-diagnostic-evidence-validation.json",
+    "sha256": "6895aeec56884f49cb3dcbbc236b1bced421615ad5bb0a30a35735b1c6a134d0",
+    "size_bytes": 1111,
     "uid": 1001
   },
   "worker_lifecycle": [

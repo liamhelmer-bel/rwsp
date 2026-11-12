@@ -1,0 +1,38 @@
+{
+  "nonblocking_findings": [
+    "An observed name preexists in a reviewed public-CA test fixture; this packaging committed no new discovered names or either encoded value. The fixture label does not establish installed-file harmlessness.",
+    "Negative review seal absent from manifest review_pins despite being pinned by protocol and verified.",
+    "Experiment status complete means terminated attempt, while diagnostic coverage remains incomplete."
+  ],
+  "raw_path": "runs/reviews/rocm-input-diagnostic-evidence-v1.jsonl",
+  "raw_sha256": "9f757360d2b76e8c664131d188268af02721d2bf3a0ece29c7d6bfbd132ffe9f",
+  "raw_size_bytes": 274017,
+  "review_limits": [
+    "Actual launcher identity not independently established by retrospective hash",
+    "Historical interpreter pin only",
+    "No host-wide process absence probe",
+    "Packaging internal-output deviation rests on recorded account"
+  ],
+  "review_permission_event": "One path-printing command was denied by reviewer permission classifier; reviewer switched to allowlisted aggregate checks. No names printed by reviewer and no new runtime access or retry.",
+  "reviewed_commit": "98b60732cc18490399e924788f0ccdde4c0597e2",
+  "reviewer": "Actual Claude Opus 5.5, auto mode",
+  "scope": "Accepts original candidate only as completed incomplete operational evidence; not full coverage, content harmlessness, ABI, science or readiness. Clarifications made afterward require targeted rereview.",
+  "status": "GO",
+  "validation": {
+    "full_suite_rerun": false,
+    "status": "PASS",
+    "tests": [
+      "tests.test_ontology",
+      "tests.test_registry"
+    ],
+    "tests_run": 15,
+    "tests_skipped": 5
+  },
+  "verified": [
+    "Unchanged frozen protocol, 141 source Git blobs/SHA256/sizes and canonical source-map hash",
+    "Raw attempt artifacts and external admission hashes, modes and identities",
+    "Incomplete status/counts/category metadata, lifecycle and separately scoped accounting",
+    "Historical interpreter and retrospective launcher limitations; no causal attribution to original preparation exception"
+  ],
+  "wrapper_wall_seconds": 249.86109135800507
+}
