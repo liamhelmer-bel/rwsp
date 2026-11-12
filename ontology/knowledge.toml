@@ -4878,3 +4878,22 @@ sources = ["docs/phase4/rocm-successor-preparation-code-reviews-scoped.json", "d
 subject = "finding-rocm-successor-preparation-code-scoped-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-successor-preparation-code-candidate-20261112"
+
+[[nodes]]
+id = "finding-rocm-successor-preparation-code-whole-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts exact successor whole CODE composition"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 wholeCODE GO exact4bfb2ba7191e60739caf668cf54472fbeefd863d after distinct scoped A/B reviews0182e145 and reviewed minorfixdelta. Raw142260bytes SHA780a1484109bf12742437c29053a5718b63fcd6f7af198df6d297ca5512b5e96 wrapper92.93170519999694s exit0. Independent654CPUtestsPASS44.5s and150sourceSHA/size/gitblobpins verified. Closes B clientrecordstreamretention and acceptedunchangedbundle incomplete.json auditgaps; staticprivacycategories and partialfailure/cleanuptruth composed with strictsource/schemaadmission. Exactacceptedrawcopy placedonce at predeclaredfixedpath; originalfinal/scopedraws preserved. CodeGOseal exactsource_files map39263bytes below65536cap, manifest30224bytes SHA33bd1160c12344dd5763cdc93113b7305f09a6e5f3b5d5b3de8b8e45721264f3. Root and reviewer explicitlyaccept fixedliteral/fixedentry/lifecyclefixture/APIreviewchurn plusfinaldocstring/testclassdelta asboundedstructuraltradeoffs; root67/source4/tests2 andfinaldelta2 gates remainFAIL, noripwirepass/baseline/ackwaiver. Reviewer composed scoped audits and exactdelta, didnotreaudit allunchangedimplementation orrerunontology/diff. Source read/lstatnonatomic and Pythonfreeze nothostileinprocessboundary documented. Metadataonlyseal notindependentlyrereviewed; allrwsp/tests/protocol bytes stayexactreviewedcandidate. No protocol/runtime/scienceGO, reportread/preflight/service/engine/GPU/model/data/experiment. FinalROOT154pin/fourlockrecords-onlyzero normalization/omissionconflictpreflight remainspending beforefutureprotocol/externalreview/soleattempt; consumedv1unchanged."
+sources = ["docs/phase4/rocm-successor-preparation-code-review.json", "docs/phase4/rocm-successor-preparation-code-validation.json", "docs/phase4/rocm-successor-preparation-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-successor-preparation-code-whole-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-successor-preparation-code-candidate-20261112"
+
+[[edges]]
+subject = "finding-rocm-successor-preparation-code-whole-go-20261112"
+predicate = "derived_from"
+object = "finding-rocm-successor-preparation-code-scoped-go-20261112"

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "code and synthetic tests only; independent code review pending",
+  "scope": "accepted exact whole CODE composition; no protocol/runtime/scientific GO",
   "base_commit": "ff6f3760ad190c31518a0387b3a9c3290448528e",
   "design_seal_commit": "94b85e89df3eb9fe56bb1ef8ff05204670ede5c5",
   "source_manifest": {
@@ -48,7 +48,7 @@
   "protocol_created": false,
   "final_root_154_pin_four_lock_preflight": "pending before future protocol; not performed in this code phase",
   "limitations": [
-    "No code GO until exact candidate actual independent review",
+    "Whole CODE GO binds exact4bfb2ba only; metadata seal itself not independently rereviewed",
     "Design acceptance is separate from code acceptance and future protocol acceptance",
     "No runtime/report inventory or execution performed",
     "No scientific, portability, GPU, build or training acceptance"
@@ -149,7 +149,7 @@
       "log": "/tmp/rwsp-successor-quality-tests.log"
     },
     "acknowledgements_changed": false,
-    "acceptance": "Root conditionally accepts deliberate fixed literals, fixed-role wrappers, lifecycle fixture duplication and required shared API/review churn subject to final wholeCODE no blockers; gates remain failed, no global quality pass."
+    "acceptance": "Root accepts exact listed fixed literals, two role wrappers, lifecycle fixtures and mandatory API/review churn subject to actual whole CODE GO; final actual review accepts same plus docstring churn and admission-test length. No baseline/ack changes."
   },
   "initial_candidate": "0182e14530a4f5b7c51a9cf12ea573371d3eea42",
   "initial_candidate_tests": {
@@ -175,7 +175,7 @@
       "<r kind=\"verbosity\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::AdmissionTests\" was=\"80\" now=\"90\" p=\"tests/test_rocm_prepare_successor.py:214\" gating=\"1\"/>"
     ],
     "log": "/tmp/rwsp-successor-quality-final-delta.log",
-    "assessment": "new docstring-move churn and required admission regression classLOC80to90; root acceptance pending final review"
+    "assessment": "Root and final actual whole CODE reviewer accept docstring-move churn and required admission-test length as bounded structural tradeoffs; gates remain FAIL"
   },
   "snapshot_limitations": [
     "Source file read and subsequent lstat are separate; same-user source may change between checks. Re-admission and clean-source checks reduce drift but are not an atomic snapshot.",
@@ -185,5 +185,32 @@
     "A1/B cosmetic: _run docstring before _require",
     "A2: exact reviews keyset; existing exact omissions schema now extra-key-before-latch test",
     "A4: explicit ValueError on non-object manifest/complete, synthetic non-object test"
-  ]
+  ],
+  "whole_code_review": {
+    "status": "GO",
+    "reviewed_commit": "4bfb2ba7191e60739caf668cf54472fbeefd863d",
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-builder/runs/reviews/rocm-successor-preparation-code-accepted.jsonl",
+    "raw_size_bytes": 142260,
+    "raw_sha256": "780a1484109bf12742437c29053a5718b63fcd6f7af198df6d297ca5512b5e96",
+    "original_raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-builder/runs/reviews/rocm-successor-preparation-code-final-v2.jsonl",
+    "wrapper_wall_seconds": 92.93170519999694,
+    "independent_full_tests": {
+      "count": 654,
+      "status": "PASS",
+      "wall_seconds_reported": 44.5
+    }
+  },
+  "metadata_seal_validation": {
+    "reviewed_source_commit": "4bfb2ba7191e60739caf668cf54472fbeefd863d",
+    "all_150_rwsp_tests_bytes_unchanged": true,
+    "exact_source_seal_map_match": true,
+    "all_42_protocol_bytes_unchanged": true,
+    "prior_ontology_records_preserved": true,
+    "accepted_raw_exact_copy_verified": true,
+    "ontology_nodes": 295,
+    "ontology_edges": 411,
+    "diffcheck": "PASS",
+    "repeat_full_suite": "not rerun for metadata-only seal; independent full654PASS at reviewed source",
+    "metadata_seal_independently_rereviewed": false
+  }
 }

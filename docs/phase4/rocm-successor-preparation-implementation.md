@@ -2,7 +2,7 @@
 
 Bead `rwsp-8mu.5.4.4.5.2.1`. Implements sealed design
 `94b85e89df3eb9fe56bb1ef8ff05204670ede5c5`, whose actual design reviews bind
-`6a590b0` and `510fde2` with C1–C11 and R1. Initial actual scoped A/B code GOs bind 0182e145; final whole-code review is pending.
+`6a590b0` and `510fde2` with C1–C11 and R1. Actual whole-code composition GO binds `4bfb2ba7191e60739caf668cf54472fbeefd863d`; exact seal and map are in `rocm-successor-preparation-code-review.json`.
 This phase creates no protocol and performs no actual preparation or runtime
 inventory, report read, service, engine, GPU, model, dataset or paid job work.
 
@@ -22,7 +22,7 @@ effects. The old contract source and consumed v1 checkout remain untouched.
 | C7: redaction | Static exception categories/reasons, static FIFO output, sanitized manager property receipts, child top boundary and unchanged accepted packager fatal handling prevent arbitrary error/stream text reaching retained output. Synthetic sentinel tests cover controller, cleanup, clients, FIFO and fixed entries; accepted narrow tests cover incomplete.json and private omission failures. |
 | C8, C11: refusal and lifecycle | Synthetic wrong-path/raw/seal/manifest/source tests deny before consumption. Old bytes copied to the new protocol path refuse. Missing/extra source and stray bytecode refuse. Partial mkdir before the consumed marker still consumes. Child tests bind peer, nonce, source, minimum deadlines and EOF; exactly one child-only in-process API call occurs without fork. Existing client-root, subreaper, cgroup/InvocationID/PID-start, task absence and cleanup failure tests retain coverage. |
 | C10: schema 2 completion | All omission metadata fields, selector digest/root/action/stat9, report SHA/2,135-byte identity, count two, charged bytes zero, null unknown counts, source HEAD, new attempt, image null/build false and manifest hash/size are validated. Mutation tests cover each field, missing keys and boolean/integer confusion. |
-| C9: composition | Started from accepted main ff6f376 plus sealed design, preserving accepted narrow packager bytes. Actual code and later root union review remain required. |
+| C9: composition | Started from accepted main ff6f376 plus sealed design, preserving accepted narrow packager bytes. Whole CODE acceptance is recorded below; root must verify the final landing source union before a future protocol. |
 
 Budgets remain 600 seconds main plus 10 cleanup clipped at 610 total, 2 GiB AS,
 32 GiB payload, 3 GiB per file, 100,000 entries, 512-byte paths, 32 MiB payload
@@ -55,7 +55,7 @@ tradeoffs require independent review; root conditionally accepts these specific 
 was changed. The bounded helper split removed the avoidable source inventory
 and admission complexity regressions without weakening check order.
 
-No code GO, final protocol GO or scientific/runtime result is inferred. A fresh
+The exact whole CODE GO below does not imply final protocol GO or a scientific/runtime result. A fresh
 agent must still perform the final ROOT records-only 154-pin/four-lock zero
 normalization/omission-conflict preflight before any protocol freeze. That
 preflight is pending and was not attempted here. Unknown omitted descendants,
@@ -69,11 +69,31 @@ schema refusal, regression tests for extra review/omission keys and non-object
 metadata, and move the controller docstring. Final delta against 0182e145 adds
 two gates: docstring-move churn and admission test class length80→90. These are
 reported separately from original root67/source4/test2, without suppression.
-The final whole-code review must close B's client-record stream retention and
-accepted packager incomplete.json audit gaps and assess complete composition.
+The final whole-code review subsequently closed B's client-record stream retention
+and accepted packager incomplete.json audit gaps and assessed complete composition.
 
 File-byte reading and subsequent lstat do not form an atomic source snapshot;
 clean HEAD and repeated admission narrow this local same-user drift window.
 Python freezing also does not defend against trusted in-process code deliberately
 using object.__setattr__. Neither limitation is presented as a new security
 boundary, and no broad framework was added to address them.
+
+Actual Claude Opus5.5 final whole-CODE GO binds exact4bfb2ba. Independent full
+654 tests passed in44.5s; all150SHA/size/blob pins checked. Final raw142260bytes,
+SHA780a1484109bf12742437c29053a5718b63fcd6f7af198df6d297ca5512b5e96,
+wrapper92.93170519999694s. The original final-v2 raw and both scoped raws remain
+immutable. Its exact bytes were copied once to the prereview fixed accepted raw
+path. The code GO seal's source_files is exactly the admission map, with no
+self-hash or future protocol getter. Final source stayed unchanged while metadata
+was sealed. The final reviewer inspected client record stream retention and
+accepted unchanged packager incomplete.json handling, closing B's explicit gaps.
+It accepted the named quality tradeoffs including the final two delta gates;
+all gates remain FAIL and every original row remains visible. Root accepts those
+same bounded tradeoffs, without a global quality pass or baseline/ack edits.
+
+Author ontology/diff/preservation checks are distinct from independent review:
+the final reviewer reran the full suite and source pins, but not ontology/diff.
+The final review composes A/B source audits and the exact reviewed delta; it did
+not claim a new complete audit of every unchanged source module. No protocol or
+runtime GO follows. The final ROOT154pin/fourlock preflight, separate protocol
+freeze/external review and authorized one-attempt evidence remain pending.
