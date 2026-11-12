@@ -196,3 +196,34 @@ with47findings (1minor,46new). New production findings include anchor decoder
 complexity16 and selection LOC63; retained test debt includes47-token synthetic
 metadata-mutation duplication and test-class LOC340. Scoped structural passes
 do not erase the separately reported root-scope churn failure.
+
+## Final code review evidence seal
+
+Actual Claude returned a **whole-code incremental GO** for exact
+`1e46d8442487fa1bb73ceef9e5b2852e6eb9e901` against66b063. This carries the two
+scoped reviews forward and accepts the A/B fixes in the source delta. The final
+receipt preserves metadata and result text: raw299474B, SHA256
+`979bad475236f17bf82253afd2ef598c2a9528962b242412b0304f0556e40fcb`,
+wrapper272.09359131997917s. The reviewer independently passed63focused tests
+in3.880s,611full tests in39.9s and ontology286nodes/394edges, checked all18
+validation-file pins, found a clean tree and made no edits. Earlier timeout and
+scoped GOs remain preserved. This later metadata seal is not itself independently
+rereviewed; all source, tests and protocols stay byte-identical to reviewed1e46.
+
+Root explicitly accepts the eight ROOT-scope review-driven churn findings as a
+hardening tradeoff, while retaining the failed gate and exact pinned findings.
+This is not a global quality pass. Root also accepts that unsupported cross-root
+resolution may now stop preparation; that is a bounded negative possibility,
+not permission to widen policy or conduct an unfrozen runtime walk.
+
+All six final-review conditions remain explicit: final-worktree existing-records
+preflight must find154hostpins/four lock-path variants with zero normalization
+changes and zero omission conflicts or stop; fatal cross-root behavior is
+accepted as above; successor child needs a fixed nonzero/no-traceback boundary;
+trusted external admission must bind source HEAD/full source/protocol/manifest;
+the eight quality findings are explicitly accepted as above; review receipt and
+ontology now record this GO. Preflight and successor/protocol work remain
+separate prerequisites. The GO is not protocol, runtime, preparation or
+scientific approval. Unknown physical aliases/descendants, threads/new-context
+propagation, atomicity, ELF/ABI/GPU behavior and scientific readiness remain
+unverified. No runtime input or actual report was accessed for this seal.

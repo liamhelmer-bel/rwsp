@@ -4731,3 +4731,22 @@ sources = ["docs/phase4/rocm-narrow-packaging-code-review-v2.json", "docs/phase4
 subject = "finding-rocm-narrow-packaging-code-scoped-go-20261112"
 predicate = "evaluates"
 object = "artifact-rocm-narrow-packaging-implementation-candidate-20261112"
+
+[[nodes]]
+id = "finding-rocm-narrow-packaging-code-final-go-20261112"
+type = "Finding"
+label = "Actual Claude whole-code incremental GO with separate protocol and runtime prerequisites"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude whole-code incrementalGO bound exactly to1e46d8442487fa1bb73ceef9e5b2852e6eb9e901 against66b063; raw299474B SHA979bad475236f17bf82253afd2ef598c2a9528962b242412b0304f0556e40fcb wrapper272.09359131997917s. Prior scopedGOs carried forward; all A/B source fixes accepted. Reviewer independently63focusedPASS3.880s,611fullPASS39.9s, ontology286nodes394edges, all18validation pins match, treeclean/noedits. Root explicitly accepts8ROOT-scope review-hardening churn findings as tradeoff with failed gate retained, not globalqualitypass; accepts fatal unsupportedcrossroot resolution as bounded possible preparation blocker, not permission widening. Beforefreeze: finalROOT existing-records-only154pin/fourlock variants must have0normalization changes/0omission conflicts orstop; successor child static nonzero/no-traceback boundary and trusted external sourceHEAD/fullsource/protocol/manifest admission remain separate work. Receipt/ontology condition fulfilled by metadata-only seal; source/tests/all42protocols remain exact1e46. Seal wording not independently rereviewed. No new runtime/report read, actual preparation/protocol/GPU/ABI/full-context/scientific approval; unknown aliases/descendants, threads/newcontexts and nonatomic snapshot limits remain."
+sources = ["docs/phase4/rocm-narrow-packaging-code-review-final.json", "docs/phase4/rocm-narrow-packaging-implementation.md", "docs/phase4/rocm-narrow-packaging-validation.json"]
+
+[[edges]]
+subject = "finding-rocm-narrow-packaging-code-final-go-20261112"
+predicate = "evaluates"
+object = "artifact-rocm-narrow-packaging-implementation-candidate-20261112"
+
+[[edges]]
+subject = "finding-rocm-narrow-packaging-code-final-go-20261112"
+predicate = "derived_from"
+object = "finding-rocm-narrow-packaging-code-scoped-go-20261112"

@@ -10,8 +10,8 @@
     "scope": "final production bytes; before later test-only callback deduplication/grouping"
   },
   "ontology": {
-    "nodes": 286,
-    "edges": 394,
+    "nodes": 287,
+    "edges": 396,
     "result": "PASS"
   },
   "quality_delta": {
@@ -98,7 +98,13 @@
       "sha256": "f9f64c531a3d2f98381fd5963415604195245e7a5d1ad4f95e0d119e1bceaa0e"
     }
   },
-  "independent_code_review": "prior two scoped GOs exact66b063; final targeted rereview pending",
+  "independent_code_review": {
+    "verdict": "whole-code incremental GO",
+    "source_commit": "1e46d8442487fa1bb73ceef9e5b2852e6eb9e901",
+    "receipt": "docs/phase4/rocm-narrow-packaging-code-review-final.json",
+    "source_tests_protocols_unchanged_by_metadata_seal": true,
+    "metadata_seal_independently_rereviewed": false
+  },
   "runtime_preparation": "not performed",
   "focused_package": {
     "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -m unittest tests.test_rocm_omission tests.test_rocm_context",
@@ -212,5 +218,16 @@
       "log": "runs/narrow-builder-quality-v3-task-tests.xml"
     },
     "disposition": "Root delta remains failed on8review-driven short-horizon-churn gates; ignored review-summary JSON out-of-code artifact retained. Scoped source/tests pass structurally at both66b063 andfaa4763d6. No baseline or acknowledgments written."
+  },
+  "metadata_seal_preservation": {
+    "reviewed_source_commit": "1e46d8442487fa1bb73ceef9e5b2852e6eb9e901",
+    "source_test_files_byte_identical": 143,
+    "protocol_files_byte_identical": 42,
+    "prior_ontology_nodes_exactly_preserved": 286,
+    "prior_ontology_edges_exactly_preserved": 394,
+    "ontology_nodes": 287,
+    "ontology_edges": 396,
+    "diff_check": "PASS",
+    "scope": "metadata-only; no test/code rerun, runtime/report reads or preparation"
   }
 }

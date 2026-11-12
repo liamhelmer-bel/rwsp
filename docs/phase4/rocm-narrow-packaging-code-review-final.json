@@ -1,0 +1,140 @@
+{
+  "reviewed_commit": "1e46d8442487fa1bb73ceef9e5b2852e6eb9e901",
+  "comparison_commit": "66b063fe2111ece9819a2d4975bdcf7ee78d7744",
+  "verdict": "GO",
+  "scope": "whole-code incremental review only; no protocol/runtime/preparation/scientific approval",
+  "wrapper": "/tmp/rwsp-narrow-code-v3-wrapper.json",
+  "metadata": {
+    "exit_code": 0,
+    "wrapper_wall_seconds": 272.09359131997917,
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-narrow-packaging-builder/runs/reviews/rocm-narrow-packaging-code-v3.jsonl",
+    "bytes": 299474,
+    "sha256": "979bad475236f17bf82253afd2ef598c2a9528962b242412b0304f0556e40fcb"
+  },
+  "result": [
+    "**Verdict: GO.** This is a whole-code incremental GO for exact `1e46d8442487fa1bb73ceef9e5b2852e6eb9e901` against `66b063fe2111ece9819a2d4975bdcf7ee78d7744`. It is not a protocol, runtime, preparation or scientific approval. The root-scope quality gate is still failing (8 gating findings); see the quality section.\n\n## Prior summaries (I read only final results and metadata)\n- **Part A:** exit 0, Opus 5.5, 14 turns, `success`. Scoped GO at 66b. It had three minor findings: pass-root normalisation and guard-before-open, no directory dev/ino check, and single-hop alias normalisation.\n- **Part B:** exit 0, Opus 5.5, 13 turns, `success`. Scoped GO at 66b. Its findings were the normalised pin spelling, the `__context__` leak, the wider cross-root fatal scope, external admission binding, and `_paths` computed twice.\n- Together the two parts cover the whole feature at 66b: A covered the reader, selector and filesystem, and B covered the resolver, copy, completion, public failures and integration. The size and SHA recorded in `code-review-v2.json` match both summaries.\n\n## How each fix holds up in the delta\n- **A1 \u2013 holds.** `inventory` keys `source_pass` on `descriptor_path(fd)`, which is the guarded path that `open_absolute` opened, and `source_pass` normalises again.\n  - Order in `_source_names` and `_walk` (`rocm_context_fs.py:163-201`): exact-anchor `prune` runs first and only lstats. For each surviving name, `descriptor_path(fd, name)` guards it. Then come `relative`, lstat, the identity check, `_directory`, the open, the identity check on the open descriptor, and recursion/scandir.\n  - This order applies to both parent walks and alias walks.\n- **A2 \u2013 holds.** `identity_guard` now matches dev/ino for both file and directory anchors. It is checked before payload reads and traversal:\n  - in `open_absolute` and `parent_fd`, on the lstat before each component open and on the resulting descriptor;\n  - in `regular_fd`, before the open and on the descriptor;\n  - in `_walk`, on the lstat and on the child descriptor.\n  - I found no case where this produces a false positive, because anchors sit strictly below their roots.\n- **A3 \u2013 holds.** Rewriting is capped at 128 steps, each result is renormalised, and a repeated path or an exhausted bound raises `OmissionContractError`.\n  - I checked the fixed alias set statically. No alias target starts with another alias source, so the real aliases resolve in one hop and stay idempotent; the new loop does not trip on them.\n  - None of the five `_ROOTS` is an alias source, so anchor roots stay canonical.\n- **B1 \u2013 holds.** The seal, all four lock pins and each of the 154 pins must satisfy `guard(path) == path`, otherwise the run is fatal before `_selected` or any read. Nothing is dropped or reinterpreted. The pin's parent normalisation is consistent with this. `lock_paths` is hoisted out of the loop.\n- **B2 \u2013 holds.** The safe exception is created inside `except` and raised after leaving it. In `prepare_runtime_context` that is also after the `finally` restores the rlimit, so `__context__` and `__cause__` are both None. `error` is deleted when the handler ends, so the original object can't be reached through the traceback frame. The receipt strings and class mapping are unchanged, and the rendered traceback is checked in both APIs.\n- **B3 \u2013 documented accurately.** Ordinary missing inventory targets still give None/unresolved rows, and unsupported search entries still give an `unresolved` row. Only an active-scope cross-root link that lands outside every root is fatal, and the doc states that scope correctly.\n- **B4 \u2013 documented as external.** The local verifier does not admit the source commit or scope by itself; the doc correctly leaves that to future trusted admission.\n- **B5 \u2013 holds.** `_paths` is now computed once, at `rocm_context_resolve.py:108`.\n- **Old stat order:** the report's 9 fields come from `rocm_input_inventory._tuple` as (dev, ino, mode, uid, gid, size, nlink, mtime_ns, ctime_ns). That matches the unpacking in `_Anchor.matches` exactly. I checked this from source only, without reading the real report.\n\n## Synthetic traps\nAll of the new traps are valid and use temp directories only:\n- Inventory through a noncanonical alias still prunes.\n- A parent walk traps any open or scandir of the omitted directory.\n- A substituted stat for a directory alias is refused before any open in `open_absolute`, `inventory` and `parent_fd`.\n- Two-hop aliases, cycles and expanding chains are all refused.\n- Seal-pin and lock aliases fail before selection or reads.\n- `__context__` and `__cause__` are None in both APIs.\n\n`/opt/rocm` in these tests is the fixture alias, which maps into the temp root, so nothing on the host is read.\n\n## Tests I ran (pinned venv, `-B`)\n- `tests.test_rocm_omission` + `tests.test_rocm_context`: **63 tests OK in 3.880s** (4.501s on the first run).\n- Ontology: **valid, 286 nodes / 394 edges**.\n- Full discovery: **611 tests OK in 39.9s** (42.0s wall on the first run).\n- The tree was clean before and after, and I made no edits.\n- The validation JSON's SHA pins match all 18 recorded files on disk.\n\n## Scope and integrity\n- 66b..1e46 touches 9 files: four in `rwsp/`, one test file, three docs and the ontology. No protocol file changed.\n- The public signatures `prepare_runtime_context(attempt_id)` and `verify_context(attempt_id)` and the caps and constants are unchanged in the delta.\n- From the stat, faa..HEAD also touches no protocol file, so the original 42 protocols are unchanged.\n- Main `e93d843` is an ancestor of HEAD.\n\n## Quality (I did not rerun ripwire; these are the author's numbers)\n- Root revision scope **FAILED**: exit 2, 8 gating findings from review-driven churn (6 source, 2 test). They are not suppressed or acknowledged.\n- Source and test scopes at both the revision and the faa task base are exit 0 with 0 gating. The retained debt is anchor-decoder complexity 16, selection LOC 63, test class LOC 340, and the duplicated mutation fixture.\n- I judge this an acceptable tradeoff for hardening driven by review. It is not a global quality pass.\n\n## Minor residual (not blocking)\n`_walk` still calls `readlink`, which reads link metadata and not file contents, before `guard_entry` checks the link target. This was already there and was accepted by Part A.\n\n## Conditions to clear before the protocol freeze\n1. Root's counts-only preflight on the final worktree, using existing records only: 154 pins plus the four lock-path variants, **zero normalisation changes** and zero omission conflicts. Any non-zero count stops the freeze. Seal pins at venv `bin/python*` or `/lib*` paths are the likely way this could fail.\n2. Count or accept that a cross-root link resolving outside every root is now fatal and could block preparation.\n3. The successor child process needs its own fixed boundary: nonzero exit, no traceback.\n4. External admission must bind the source HEAD, full source, protocol and manifest (B4).\n5. An explicit decision on the 8 root-scope gating quality findings.\n6. Record this GO in the review receipt and ontology. Both still say targeted rereview is pending.\n\nStill not established: unknown physical aliases and bind mounts to unknown descendants, ContextVar carry-over into threads or new contexts, the absence of an atomic snapshot, runtime ABI/ELF/GPU behaviour, and scientific readiness."
+  ],
+  "root_dispositions": {
+    "quality": "Root explicitly accepts eight ROOT-scope review-hardening churn gates as a bounded tradeoff; gate remains FAILED, not a global quality pass; exact original findings retained in pinned quality logs.",
+    "cross_root": "Root accepts unsupported cross-root resolution becoming fatal as a bounded negative possibility; no permission or policy widening.",
+    "source_freeze": "All rwsp/tests/protocol bytes remain exactly1e46; this evidence-only seal is not independently rereviewed."
+  },
+  "before_protocol_freeze": {
+    "records_only_preflight": "PENDING on final worktree:154hostpins/fourlock-path variants;zero normalization changes and zero omission conflicts or stop",
+    "cross_root_fatal_scope": "Root accepted bounded possibility of blocked preparation; no runtime walk",
+    "child_process_static_failure": "PENDING successor fixed nonzero/no-traceback boundary",
+    "external_admission": "PENDING binding of source HEAD/full source/protocol/manifest by trusted controller",
+    "eight_root_quality_gates": "Root accepted tradeoff explicitly; still failed quality gate",
+    "review_receipt_and_ontology": "Recorded by this metadata-only seal"
+  },
+  "preserved_limits": [
+    "unknown physical aliases and bind mounts into unknown descendants",
+    "ContextVar propagation into threads/new contexts unverified",
+    "stat identities are not an atomic snapshot",
+    "runtime ABI/ELF/GPU behavior untested",
+    "no useful context, full coverage or scientific readiness claim",
+    "no actual report/runtime input access by builder",
+    "actual frozen protocol and runtime approval remain separate"
+  ],
+  "metadata_seal_preservation": {
+    "reviewed_source_commit": "1e46d8442487fa1bb73ceef9e5b2852e6eb9e901",
+    "source_test_files_byte_identical": 143,
+    "protocol_files_byte_identical": 42,
+    "prior_ontology_nodes_exactly_preserved": 286,
+    "prior_ontology_edges_exactly_preserved": 394,
+    "ontology_nodes": 287,
+    "ontology_edges": 396,
+    "diff_check": "PASS",
+    "scope": "metadata-only; no test/code rerun, runtime/report reads or preparation"
+  },
+  "retained_root_quality_gate": {
+    "command": "ripwire . --quality-delta",
+    "base": "66b063fe2111ece9819a2d4975bdcf7ee78d7744",
+    "exit": 2,
+    "counts": {
+      "baseline": "git-HEAD",
+      "regressions": "26",
+      "minor": "8",
+      "acked": "0",
+      "preexisting-worse": "16",
+      "new-symbol": "10",
+      "gating": "8",
+      "at": "66b063fe2+dirty"
+    },
+    "exact_gating_findings": [
+      {
+        "kind": "short-horizon-churn",
+        "sym": "tests/test_rocm_omission.py::OmissionTests::OmissionTests",
+        "was": "0",
+        "now": "2",
+        "churn": "self",
+        "p": "tests/test_rocm_omission.py:47",
+        "gating": "1"
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "tests/test_rocm_omission.py::OmissionTests::test_prune_before_name_directory_admission_or_open",
+        "was": "0",
+        "now": "2",
+        "churn": "self",
+        "p": "tests/test_rocm_omission.py:114",
+        "gating": "1"
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "_dependency",
+        "was": "0",
+        "now": "2",
+        "churn": "self",
+        "p": "rwsp/rocm_context_resolve.py:104",
+        "gating": "1"
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "_lock_pins",
+        "was": "0",
+        "now": "2",
+        "churn": "self",
+        "p": "rwsp/rocm_container_bundle.py:87",
+        "gating": "1"
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "_pins",
+        "was": "0",
+        "now": "2",
+        "churn": "self",
+        "p": "rwsp/rocm_container_bundle.py:99",
+        "gating": "1"
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "inventory",
+        "was": "0",
+        "now": "2",
+        "churn": "self",
+        "p": "rwsp/rocm_context_fs.py:205",
+        "gating": "1"
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "prepare_runtime_context",
+        "was": "0",
+        "now": "2",
+        "churn": "self",
+        "p": "rwsp/rocm_container_bundle.py:324",
+        "gating": "1"
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "verify_context",
+        "was": "0",
+        "now": "2",
+        "churn": "self",
+        "p": "rwsp/rocm_container_bundle.py:394",
+        "gating": "1"
+      }
+    ],
+    "disposition": "Root explicitly accepts review-driven churn tradeoff; FAILED quality gate remains; no acknowledgment/baseline changes or global pass"
+  }
+}
