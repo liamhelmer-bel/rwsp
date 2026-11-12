@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "phase": "EVIDENCE",
+  "verdict": "GO for faithful negative evidence; no blockers",
+  "reviewer": "Actual Claude Opus5.5 AUTO",
+  "reviewed_commit": "996a8e998dbf6169e07c95866cd2ab60fc1b9c64",
+  "execution_head": "04edfebc62da1d53f90be3dd1a2841e2dac1362e",
+  "command_wrapper": "/tmp/rwsp-diagnostic-review.py",
+  "hard_seconds": 300,
+  "exit_code": 0,
+  "wrapper_wall_seconds": 136.21449212101288,
+  "raw": {
+    "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-closure-v5/runs/reviews/rocm-closure-v5-evidence-v1.jsonl",
+    "size_bytes": 210157,
+    "sha256": "a980751e138779777f76aac4dae2dcd845dd7762c3ae636f7158ffe07681e29e"
+  },
+  "summary": {
+    "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-closure-v5/runs/reviews/rocm-closure-v5-evidence-v1-summary.json",
+    "size_bytes": 8908,
+    "sha256": "ccf33bf1277deb7be6d620761cfb21f0b2a57c05439e43d1806085c5bc1858f6"
+  },
+  "reviewed_files": {
+    "experiments/20261112-rocm-context-closure-preparation-v5/REPORT.md": {
+      "size_bytes": 4209,
+      "sha256": "4241c1180fc130cd961443a6da72cab85ee0179f0ac8385f59bf72c9a1fa899d"
+    },
+    "experiments/20261112-rocm-context-closure-preparation-v5/manifest.json": {
+      "size_bytes": 11758,
+      "sha256": "3e1784a0758225a4098f00fcc2d892546de812ae9cc3da5517a518e614b3376f"
+    },
+    "docs/phase4/rocm-closure-v5-evidence-quality.json": {
+      "size_bytes": 6837,
+      "sha256": "0176f5f12e8c182c23bbde886ce3d973d7fc23b9e28fd0accd4fd10b82080465"
+    },
+    "ontology/knowledge.toml": {
+      "size_bytes": 453863,
+      "sha256": "1f37a08cf70e314f1a54c4a82fca36b408a5cb545c2d2417106a74ece9d4436c"
+    }
+  },
+  "independent_checks": [
+    "All13 manifest size/SHA/mode pins exact",
+    "Preserved harness source/consumed/result identical to tmp originals; source-only sequencing audit, not kernel trace",
+    "All192 source/test files,49 protocols and drivers unchanged against executionHEAD; protocol freeze separate",
+    "Original363nodes495edges preserved except own authorized Experiment transition/detail append; directResultExperimentedge present",
+    "Bounded selected public receipt fields agree; early andAPIreasoncheck separated; causeunknown; independent cleanup scopes and null counters retained",
+    "Ontology365nodes498edgesvalid;10ontologytestsPASS;853fullsuite67.344s is author-only, logSHA/size checked",
+    "All10qualityrows including6gating individually accepted; gateexit2/nonclean retained, no suppressions or baseline reset"
+  ],
+  "quality_rows": [
+    {
+      "index": 1,
+      "kind": "dead-code",
+      "symbol": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Clients::Clients",
+      "gating": true,
+      "reviewer_disposition": "ACCEPT",
+      "rationale": "Frozen v5/v4 test fixtures unchanged byte-for-byte against execution HEAD; dynamic synthetic fixture use was previously reviewed. This pass still reports major dead-code gating; no suppression or code change."
+    },
+    {
+      "index": 2,
+      "kind": "dead-code",
+      "symbol": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Service::Service",
+      "gating": true,
+      "reviewer_disposition": "ACCEPT",
+      "rationale": "Frozen v5/v4 test fixtures unchanged byte-for-byte against execution HEAD; dynamic synthetic fixture use was previously reviewed. This pass still reports major dead-code gating; no suppression or code change."
+    },
+    {
+      "index": 3,
+      "kind": "dead-code",
+      "symbol": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::Clients",
+      "gating": true,
+      "reviewer_disposition": "ACCEPT",
+      "rationale": "Frozen v5/v4 test fixtures unchanged byte-for-byte against execution HEAD; dynamic synthetic fixture use was previously reviewed. This pass still reports major dead-code gating; no suppression or code change."
+    },
+    {
+      "index": 4,
+      "kind": "dead-code",
+      "symbol": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Service::Service",
+      "gating": true,
+      "reviewer_disposition": "ACCEPT",
+      "rationale": "Frozen v5/v4 test fixtures unchanged byte-for-byte against execution HEAD; dynamic synthetic fixture use was previously reviewed. This pass still reports major dead-code gating; no suppression or code change."
+    },
+    {
+      "index": 5,
+      "kind": "verbosity",
+      "symbol": "controller_final",
+      "gating": true,
+      "reviewer_disposition": "ACCEPT",
+      "rationale": "Generic JSON key canonical identity across existing and ignored receipt documents. Named historical file unchanged; metadata receipt expansion preserves audit evidence. Exact192 source/test bytes and49 protocols unchanged; do not suppress or call clean."
+    },
+    {
+      "index": 6,
+      "kind": "verbosity",
+      "symbol": "external_clients",
+      "gating": false,
+      "reviewer_disposition": "ACCEPT",
+      "rationale": "New ignored bulk receipt structure, not a tracked implementation symbol. Preserve raw ignored evidence; tracked manifest contains bounded summaries and hashes. Do not trim or rewrite receipt to change metric."
+    },
+    {
+      "index": 7,
+      "kind": "verbosity",
+      "symbol": "observations",
+      "gating": false,
+      "reviewer_disposition": "ACCEPT",
+      "rationale": "Generic JSON object canonical identity overlaps manifests; the historical docs/phase0 manifest is unchanged. New tracked v5 observations retain necessary negative-result metadata."
+    },
+    {
+      "index": 8,
+      "kind": "verbosity",
+      "symbol": "post_service",
+      "gating": false,
+      "reviewer_disposition": "ACCEPT",
+      "rationale": "New ignored bulk receipt structure, not a tracked implementation symbol. Preserve raw ignored evidence; tracked manifest contains bounded summaries and hashes. Do not trim or rewrite receipt to change metric."
+    },
+    {
+      "index": 9,
+      "kind": "verbosity",
+      "symbol": "prelaunch_admission",
+      "gating": false,
+      "reviewer_disposition": "ACCEPT",
+      "rationale": "New ignored bulk receipt structure, not a tracked implementation symbol. Preserve raw ignored evidence; tracked manifest contains bounded summaries and hashes. Do not trim or rewrite receipt to change metric."
+    },
+    {
+      "index": 10,
+      "kind": "verbosity",
+      "symbol": "source_files",
+      "gating": true,
+      "reviewer_disposition": "ACCEPT",
+      "rationale": "Generic JSON key canonical identity across existing and ignored receipt documents. Named historical file unchanged; metadata receipt expansion preserves audit evidence. Exact192 source/test bytes and49 protocols unchanged; do not suppress or call clean."
+    }
+  ],
+  "suggestions": [
+    {
+      "suggestion": "Clarify generic external failed_or_cleanup_incomplete label",
+      "incorporated": "Report/manifest explicitly say controller failed while cleanup confirmed."
+    },
+    {
+      "suggestion": "State quality run at04edfeb+dirty was precommit metadata",
+      "incorporated": "Report/manifest/seal identify precommit metadata-only dirty state."
+    },
+    {
+      "suggestion": "Update audit pending note",
+      "incorporated": "Report/manifest now record actual evidence GO and seal."
+    }
+  ],
+  "limits": [
+    "One launch/immediate postcheck are operator account supported by harness source/receipts, not kernel trace",
+    "elf_range identifies range guard only, not condition/input/cause; historicalv4specificcheck/cause andv3stage/causeunknown",
+    "Source postcheck does not establish cleanup; separate recorded cleanup/absence scopes",
+    "No target/controller/postcheck/service/proc/host/runtime/payload/network/model/GPU/paid probes by reviewer; only bounded existing receipts/source/hashchecks/tests",
+    "Reviewer wrote/deleted a temporary oldontology copy in /tmp, no tracked or consumed-state changes",
+    "This seal/Finding and three optional wording updates are author postreview metadata, not mechanically rereviewed",
+    "Preparationfailed; authorizationconsumed; no retry/reset/delete/reuse, ABI/science/B1-B10/readiness closure or nextdesign authorization"
+  ],
+  "final_review": "**Verdict: GO.** Candidate `996a8e9` is a faithful record of the negative evidence from the single consumed v5 attempt. I found nothing that needs correcting before acceptance.\n\n**What I checked myself**\n- **Commits and HEAD.** `996a8e9` differs from `04edfeb` only in 4 metadata files: REPORT.md, manifest.json, the quality disposition file and `ontology/knowledge.toml`. `04edfeb` differs from the protocol freeze `9abc3f5` only in the protocol review doc and the ontology. The manifest, harness record and postcheck all give `04edfebc62da1d53f90be3dd1a2841e2dac1362e` as the execution HEAD. The working tree was clean before and after my audit.\n- **Manifest pins.** All 13 match on size, SHA-256 and mode (0600, with `started.json` at 0400). The root release file hashes to `63f8643046ff\u20262788022`. The protocol hash `e2879511\u2026` matches `protocol.toml`.\n- **Source, protocols and drivers.** No source, test, driver or protocol file changed against the execution HEAD, so all 192 source pins and the 49 protocols are byte-identical. The postcheck receipt reads PASS: 192 files, failure null, 0.042537 s.\n- **Harness copies.** The copies of the harness source, consumed marker and result are identical to the `/tmp` originals. The harness source hash is pinned in the frozen recipe, EXECUTION.md and the protocol review. The harness result is identical to `timing.harness` in the manifest.\n- **Harness sequencing (source read only, not run).** It creates an exclusive marker, launches once with output discarded, and runs the postcheck in a `finally` block with no reads or writes in between. It writes its result once at the end, and retry is fixed to false. This supports the operator account of one launch with an immediate postcheck. It is not a kernel trace, and the report says so.\n- **Receipts against the manifest (selected public fields only).**\n  - The early diagnostic is `terminal_counters / ValueError`: framing valid, 0 bytes stdout, 79 bytes stderr, return code 1.\n  - The separate API diagnostic is `closure / ValueError / elf_range`.\n  - The API result is null. The output state records consumed, started and incomplete as true and complete as false, and `complete.json` is absent.\n  - Controller cleanup is confirmed with no errors, the unit is not retained, and its scan covered 915 records / 37202 bytes.\n  - All 8 external client records confirm absence with no errors. The external scan covered 914 records / 37103 bytes. These two scans are separate and are not added together.\n  - The final service state is `not-found / inactive / dead`.\n  - In the counters, TasksCurrent is null with its reason recorded, and manager and aggregate CPU are null.\n- **ELF range guard.** `rwsp/rocm_context_elf.py:15` checks for a negative offset, a negative size, a size above 8 MiB, or a read ending past the file length. The REPORT and manifest name this guard without picking which condition fired.\n- **Ontology.** The old 363 nodes and 495 edges are all kept, and the existing edges are unchanged and in order. The only change to an existing node is the v5 Experiment: status goes from planned to complete, evidence stays `planned`, and the new detail starts with the original preregistration text. Two nodes are added (Run and Result, both `measured_local`) and three edges: Run part_of Experiment, Result derived_from Run, and the direct Result derived_from Experiment.\n- **Validation and tests.** `ontology.validate` passed with 365 nodes / 498 edges. `tests.test_ontology` ran 10 tests, all OK. pytest isn't installed in that venv, so I ran them with unittest. I did not rerun the 853-test full suite; that figure is the author's alone. Its log hash and size do match the manifest.\n\n**The 10 quality rows (`ripwire` exit 2 is reported honestly, with 6 gating rows)**\n1. Dead code, v5 `guard-tests.py` `Clients`, gating. **Accept.** Frozen fixture, unchanged.\n2. Dead code, v5 `guard-tests.py` `Service`, gating. **Accept.** Same reason.\n3. Dead code, v4 `guard-tests.py` `Clients`, gating. **Accept.** Unchanged.\n4. Dead code, v4 `guard-tests.py` `Service`, gating. **Accept.** Unchanged.\n5. Verbosity, `controller_final`, v3 `manifest.json`, gating. **Accept.** The file is unchanged; the hit comes from a JSON key name shared with other files.\n6. Verbosity, `external_clients`, new symbol, non-gating. **Accept.** It sits in an ignored bulk receipt.\n7. Verbosity, `observations`, `docs/phase0/manifest.json`, minor. **Accept.** The file is unchanged; same shared-key effect.\n8. Verbosity, `post_service`, new symbol, non-gating. **Accept.** Ignored bulk receipt.\n9. Verbosity, `prelaunch_admission`, new symbol, non-gating. **Accept.** Ignored bulk receipt.\n10. Verbosity, `source_files`, `docs/phase4/rocm-closure-v5-code-review.json`, gating. **Accept.** The file is unchanged; same shared-key effect.\n\nThe quality log hash matches its pin. Nothing was suppressed and no baseline was reset.\n\n**Optional wording suggestions (not blocking)**\n- The external status label `failed_or_cleanup_incomplete` is a generic driver label. A short note could say that for this run, cleanup was confirmed and the controller had failed.\n- The quality run is stamped `04edfebc6+dirty`, meaning it ran on the uncommitted metadata before the commit. That could be stated outright.\n- \"Actual Claude evidence audit pending\" will need updating once this review is recorded.\n\n**Limitations**\n- I read only fixed receipt fields with stdlib JSON and compared hashes by reading bytes. I did not look at private rows, payloads, raw stderr or nested raw fields.\n- Invocation count and ordering rest on the harness source and its receipts, not on a kernel trace.\n- I did not rerun the target, launcher, postcheck or any service, proc or host probe.\n- I made no source or tracked-file changes. I wrote one temporary copy of the old ontology under `/tmp` and deleted it.\n- This verdict does not establish preparation, ABI, scientific results, B1\u2013B10 or readiness, and it does not choose the next experiment. The runtime authorization was used up by the one attempt, whatever the verdict."
+}
