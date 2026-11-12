@@ -2988,11 +2988,11 @@ sources = ["docs/phase4/design.md", "docs/superpowers/specs/2026-11-08-rwsp-phas
 id = "exp-surgeon-training-smoke-v1"
 type = "Experiment"
 label = "Offline tiny typed-action surgeon training engineering smoke"
-evidence = "planned"
-status = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-11"
-detail = "Freeze synthetic reward/held_out/final manifests and deterministic523parameter FP32 GRU initialization before optimization. One SFT update,one sampled GRPO update with two groups of8 action tokens,16 existing trusted fresh-process synthetic KL verifier calls,zero-variance abort/no resampling,exact safe model and registry restores. CPU locked runtime,600wall/1200chargedCPU,8GiB workerAS,no network/tools/generatedPython/pretrainedmodel. Optional distinct container consistency branch only after successful host and pinned offline image. Engineering plumbing only; no efficacy,language-surgeon,TRL compatibility,unseen-task,LoRA/WSP or scientific pass. ActualClaude design/code GO precede root execution; missing container/GPU/remote inputs stay missing."
-sources = ["experiments/20261111-surgeon-training-smoke-v1/protocol.toml", "docs/phase4/design.md", "docs/phase4/synthetic-data-manifest.json", "docs/phase4/model-init-manifest.json"]
+detail = "Freeze synthetic reward/held_out/final manifests and deterministic523parameter FP32 GRU initialization before optimization. One SFT update,one sampled GRPO update with two groups of8 action tokens,16 existing trusted fresh-process synthetic KL verifier calls,zero-variance abort/no resampling,exact safe model and registry restores. CPU locked runtime,600wall/1200chargedCPU,8GiB workerAS,no network/tools/generatedPython/pretrainedmodel. Optional distinct container consistency branch only after successful host and pinned offline image. Engineering plumbing only; no efficacy,language-surgeon,TRL compatibility,unseen-task,LoRA/WSP or scientific pass. ActualClaude design/code GO preceded root execution. Finished 2026-11-12: numerical/update/restore checks passed on host, independent full accounting unmet because final source check follows timing snapshots, and OCI container launch failed before Python without retry. Complete means finished attempt, not accepted phase/scientific success; missing GPU/remote inputs stay missing."
+sources = ["experiments/20261111-surgeon-training-smoke-v1/REPORT.md", "experiments/20261111-surgeon-training-smoke-v1/manifest.json", "experiments/20261111-surgeon-training-smoke-v1/protocol.toml", "docs/phase4/design.md", "docs/phase4/synthetic-data-manifest.json", "docs/phase4/model-init-manifest.json"]
 
 [[edges]]
 subject = "phase-4-rental-ready"
@@ -3022,6 +3022,96 @@ sources = ["docs/phase4/design-review.md", "runs/reviews/phase4-design-v1.jsonl"
 subject = "finding-phase4-design-review-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-training-smoke-v1"
+
+[[nodes]]
+id = "finding-phase4-code-review-20261112"
+type = "Finding"
+label = "Actual Claude approves one frozen Phase 4 host attempt"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto reviewed clean ac57a7d9bb56e467c1b3af38df3a39c06bd79924 and returned GO with no blockers, independently passing 303 tests and ontology 185 nodes/247 edges. Raw 234231 bytes SHA256 7e57e92f3d499d6fd019e023ae792dc9d26f26a1057a453d153fb1f95c5785ca; summary 7942 bytes SHA256 da221776ef58f349f11bbd51d08a894863cbcffc6d4b5cf6c2bdf29d8b3b3b3d; wrapper 103.47675429598894 seconds exit 0. Optional limitations: runtime binary hashes recorded rather than compared to predeclared pins; post-update reference KL uses verified bit-identical old logits; stdout/stderr bounded by total-artifact polling; safe snapshots write inside exclusive output directory. Review is separate from experiment measurement; no efficacy/readiness acceptance."
+sources = ["experiments/20261111-surgeon-training-smoke-v1/REPORT.md", "runs/reviews/phase4-code-v1.jsonl", "runs/reviews/phase4-code-v1-summary.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-training-smoke-v1-host"
+type = "Run"
+label = "Single frozen tiny-policy CPU host training attempt"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Clean reviewed ac57a7d9bb56e467c1b3af38df3a39c06bd79924; started 07:09:22.751779 UTC, finished 07:09:38.105943 UTC. Python 3.11.15 torch 2.10.0+cpu safetensors 0.8.0; deterministic 523-parameter FP32 GRU, seed 0/sampling seed 11; reward-only synthetic runtime. One SFT and one genuine sampled GRPO update, 16 existing fresh-process KL verifier calls; no internet, policy tools, generated Python, pretrained surgeon or paid run. Producer ledger reports 15.355997387960088 wall seconds, 22.766792 reaped-tree CPU seconds, 293048 KiB peak child RSS, no recorded surviving descendants and accounting_complete=true. Independent audit found final source-integrity check and git subprocesses after both timing snapshots, plus intervening work after CPU snapshot: missing overhead is unknown. Independent full-controller accounting criterion unmet; producer exclusion naming only final serialization is incomplete."
+sources = ["experiments/20261111-surgeon-training-smoke-v1/REPORT.md", "experiments/20261111-surgeon-training-smoke-v1/manifest.json", "runs/phase4-surgeon-smoke-v1/ledger.json"]
+
+[[nodes]]
+id = "result-surgeon-training-smoke-v1-host"
+type = "Result"
+label = "Tiny synthetic SFT/GRPO update and restores pass; full accounting unmet"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "SFT loss 1.1177759170532227 gradient norm 0.8402596727114082; GRPO loss 0.0 gradient norm 0.6258491733331223; all seven parameter tensors change at each update. Zero scalar GRPO objective is consistent with zero-mean advantages at ratio one; nonzero gradients and bit changes establish actual update. Initial reference KL 0; post-update KL 1.716631231829524e-6 against verified identical frozen old/reference policy. Two group population reward stds 0.0017115179176364621 and 0.006272309738307398, no resampling. 16 distinct verifier PIDs, reward exactly negative masked KL, all identities checked. Safe model restore, registry patch and base rollback exact. All 17 artifact files/83207 bytes checked; snapshot byte ranges reproduce ledger parameter hashes. Final source-check overhead is absent from ledger totals despite producer accounting_complete=true, so no fully accounted experiment pass. Final greedy actions remain [2,2,2,2]; no quality improvement, plain-LoRA comparison, unseen-task result, pretrained capability or WSP advantage demonstrated."
+sources = ["experiments/20261111-surgeon-training-smoke-v1/REPORT.md", "experiments/20261111-surgeon-training-smoke-v1/manifest.json", "runs/phase4-surgeon-smoke-v1/artifact-manifest.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-training-smoke-v1-container"
+type = "Run"
+label = "Single frozen offline CPU container consistency launch stops before Python"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Offline image build succeeded: image sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d, 13.200280650984496 wall seconds and 15.929977999999998 reaped engine-client CPU seconds; engine-service CPU unknown. Single separate container launch at 07:11:03.342684 UTC exited 126 after 0.8651542669977061 wall seconds and 0.6441220000000001 reaped client CPU seconds. Modern crun rejected ping_group_range under keep-id user mapping before Python. Empty output, no latch/inner ledger/training; no surviving container in root post-launch check. Original branch stopped without retry."
+sources = ["experiments/20261111-surgeon-training-smoke-v1/REPORT.md", "experiments/20261111-surgeon-training-smoke-v1/manifest.json", "runs/phase4-packaging/build.json", "runs/phase4-packaging/container.json", "runs/phase4-packaging/container.stderr"]
+
+[[nodes]]
+id = "result-surgeon-training-smoke-v1-container-stop"
+type = "Result"
+label = "Measured OCI launch failure leaves container training unmeasured"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Container process launch failed before Python: writing /proc/sys/net/ipv4/ping_group_range returned invalid argument with unmapped user-namespace IDs indication. No inner training accounting or container consistency result exists. Build success and host numerical/update/restore success do not substitute for container training; engine-service CPU remains unknown. Initial runtime preparation failed before copy due missing artifacts parent, then succeeded after creating parent, 27257 file/link entries; both preparation records retained outside training accounting. Phase4 readiness remains unmet, GPU locks/images/measurements and real remote/provider expiry adapters missing. Validated pinned CPU dry-run spec and CLI estimate/plan retain null provider/rate/cap; launch denied. No Phase3 scientific gate/WSP pass or paid approval."
+sources = ["experiments/20261111-surgeon-training-smoke-v1/REPORT.md", "experiments/20261111-surgeon-training-smoke-v1/run-spec.json", "runs/phase4-packaging/container.json", "runs/phase4-packaging/prepare-missing-parent.json", "runs/phase4-packaging/prepare.json"]
+
+[[edges]]
+subject = "finding-phase4-code-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-training-smoke-v1"
+
+[[edges]]
+subject = "run-20261112-surgeon-training-smoke-v1-host"
+predicate = "part_of"
+object = "exp-surgeon-training-smoke-v1"
+
+[[edges]]
+subject = "result-surgeon-training-smoke-v1-host"
+predicate = "derived_from"
+object = "run-20261112-surgeon-training-smoke-v1-host"
+
+[[edges]]
+subject = "result-surgeon-training-smoke-v1-host"
+predicate = "derived_from"
+object = "exp-surgeon-training-smoke-v1"
+
+[[edges]]
+subject = "run-20261112-surgeon-training-smoke-v1-container"
+predicate = "part_of"
+object = "exp-surgeon-training-smoke-v1"
+
+[[edges]]
+subject = "result-surgeon-training-smoke-v1-container-stop"
+predicate = "derived_from"
+object = "run-20261112-surgeon-training-smoke-v1-container"
+
+[[nodes]]
+id = "finding-phase4-evidence-review-20261112"
+type = "Finding"
+label = "Actual Claude accepts original Phase 4 evidence record with readiness unmet"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto reviewed evidence commit 9a4e51dfb9e4a6801b6a744b94518f482e81180c and returned GO for evidence/reporting only, no evidence blockers. Independently checked 38 file identities, saved reward and group arithmetic, tensor byte hashes, chronology and accounting/container limitations without reruns. Raw 176813 bytes SHA256 4fb5249748bc9c20a46c7c2409e9304db603f23f5839d224b3a8dbcd6c2ec9ca; finalized summary 7824 bytes SHA256 2e24a44abb9af0c60e0b6a66eea20353eca39996e8289389df75685e2dfe7724; wrapper 85.64388216799125 seconds exit 0 is_error false. Reviewer ontology invocation failed module lookup; correct-worktree pinned author validation is separate. Stale stage checkpoint says 15/pending; canonical completed worker result and verifier records contain 16, raw preserved. Independent full accounting and container training remain unmet; no readiness/scientific acceptance or paid approval."
+sources = ["experiments/20261111-surgeon-training-smoke-v1/REPORT.md", "experiments/20261111-surgeon-training-smoke-v1/manifest.json", "runs/reviews/phase4-evidence-v1.jsonl", "runs/reviews/phase4-evidence-v1-summary.json"]
+
+[[edges]]
+subject = "finding-phase4-evidence-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-training-smoke-v1"
+
 
 [[nodes]]
 id = "decision-container-mapped-gid-followup-20261112"
@@ -3209,3 +3299,17 @@ object = "artifact-phase4-rocm-runtime-inventory-20261112"
 subject = "exp-surgeon-rocm-smoke-v2"
 predicate = "constrained_by"
 object = "decision-surgeon-rocm-host-20261112"
+
+[[nodes]]
+id = "finding-surgeon-accounting-design-review-20261112"
+type = "Finding"
+label = "Actual Claude approves separate accounting-corrected host/container design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto reviewed0e67c4796a5ae07fcccb244f0170cfee1caa0988: GO implementation,no blockers. Raw179152bytes SHA256467c4de8d085463ec83ac2a664ee7cad45922b0dac8f02086b92ed5a54961c10;summary7055bytes SHA2568fd5910494946eacbaabc7caf16d6e684ac9e7fab52c415143006ded993cf0b4;wrapper80.554838915seconds. Requires exact host protocol/source ledger identity in both container gates,fixed selector reach,strict finite nonboolean worker CPU validation,exact old/new launcher argv and precise final metadata exclusion. Inspection verifies unchanged numerical sections and original accounting/exception gap; mapped-GID launch correction remains a hypothesis. No model/optimizer/verifier/container/network,latch or actual held_out/final row access. Actual code GO and separate frozen execution remain pending."
+sources = ["docs/phase4/accounting-review.md", "runs/reviews/phase4-accounting-design-v1.jsonl", "runs/reviews/phase4-accounting-design-v1-summary.json"]
+
+[[edges]]
+subject = "finding-surgeon-accounting-design-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-accounting-smoke-v1"

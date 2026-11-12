@@ -1,0 +1,239 @@
+{
+  "container": {
+    "exit_code": 126,
+    "image_id": "sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d",
+    "inner_ledger": null,
+    "launch_status": "failed_before_python",
+    "retry": false,
+    "training_status": "unmeasured"
+  },
+  "dataset_manifest_sha256": "66960606cbbef5fe8a049c874c7f8d5d811db6caf7923a2f141b1b776a39289a",
+  "dry_run": {
+    "conditional_compute_usd": null,
+    "launch_allowed": false,
+    "requested_device_hours": 0.16666666666666666,
+    "scope": "Audit/dry-run only; original single-attempt protocol consumed, container launch failed",
+    "spec": "experiments/20261111-surgeon-training-smoke-v1/run-spec.json"
+  },
+  "evidence_review": {
+    "phase4_acceptance": false,
+    "reviewed_commit": "9a4e51dfb9e4a6801b6a744b94518f482e81180c",
+    "reviewer_ontology_validation": "failed_module_lookup; not independently validated by reviewer",
+    "verdict": "GO for evidence/reporting only",
+    "wrapper_wall_seconds": 85.64388216799125
+  },
+  "executed_code_commit": "ac57a7d9bb56e467c1b3af38df3a39c06bd79924",
+  "experiment_id": "exp-surgeon-training-smoke-v1",
+  "files": {
+    "artifacts/phase4-runtime-v1/Containerfile": {
+      "sha256": "882281b1a943a3f307fd6b0a3edbce247b980a494105f3ccdacb93a6e251b107",
+      "size_bytes": 311
+    },
+    "artifacts/phase4-runtime-v1/runtime-manifest.json": {
+      "sha256": "795aefc1d61f5915770113f3f1e80f0255bc7d0f40b143678fd1c06be6f25b84",
+      "size_bytes": 4457248
+    },
+    "artifacts/phase4-runtime-v1/runtime.lock": {
+      "sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+      "size_bytes": 189368
+    },
+    "artifacts/phase4-source-v1/sourcebundle.json": {
+      "sha256": "8d99fdee5d986b3b794db8b8f96559dd52eb18bb2d6c6de545c4bcf42c8289b9",
+      "size_bytes": 31359
+    },
+    "experiments/20261111-surgeon-training-smoke-v1/run-spec.json": {
+      "sha256": "52512e39fdb1b435b51c3c617a42003b8a01d0bb0c0c31300a91da4681693553",
+      "size_bytes": 1271
+    },
+    "runs/phase4-packaging/build.json": {
+      "sha256": "2624a2742bf7be9021a85e14622d880794cc91f4624b44eb8435f99f044b5c09",
+      "size_bytes": 742
+    },
+    "runs/phase4-packaging/build.stderr": {
+      "sha256": "9281e4b9ef72e50ac50f80f440ec6a25718bc3326267e93436f619c6837d34fc",
+      "size_bytes": 497
+    },
+    "runs/phase4-packaging/build.stdout": {
+      "sha256": "ae17d39f0e6a7025169c607de2456e1974a4c4b6b1db2fd6b9e24f78d56da705",
+      "size_bytes": 555
+    },
+    "runs/phase4-packaging/container.json": {
+      "sha256": "740d5719b4184c0ff2c1d9e4614f556aba1a0749801e1abedffa04cb6fab6318",
+      "size_bytes": 1860
+    },
+    "runs/phase4-packaging/container.stderr": {
+      "sha256": "2ed2c654803dcd7208c0e0c6784f2c3a0db56345db093c527672341c7d578a25",
+      "size_bytes": 162
+    },
+    "runs/phase4-packaging/container.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-packaging/ingest-draft.json": {
+      "sha256": "21bdf61de1a7b5c1db0b920a670a56ccf868bb415600bb4fc818671e6b41e0e3",
+      "size_bytes": 3521
+    },
+    "runs/phase4-packaging/prepare-missing-parent.json": {
+      "sha256": "c9437b86a847053e84b5c463e3c669e266408a8f65d6da790199f2bc067f2a2c",
+      "size_bytes": 373
+    },
+    "runs/phase4-packaging/prepare.json": {
+      "sha256": "b4456e588a5866a0cbe6827da98c70d619b4ba474553e81ad3a0e060edb48c46",
+      "size_bytes": 307
+    },
+    "runs/phase4-packaging/run-spec-estimate.json": {
+      "sha256": "15c41e88ed86ab8f823ec2efd212b520ef2c9e9c0573fa79127610f99308c7b7",
+      "size_bytes": 308
+    },
+    "runs/phase4-packaging/run-spec-plan.json": {
+      "sha256": "af66d4c7c6708e1dc623ecc8457894431f6dbfa68e2a0b7a7c161b3c7d4d978c",
+      "size_bytes": 765
+    },
+    "runs/phase4-surgeon-smoke-v1/artifact-manifest.json": {
+      "sha256": "fe781d7588f6b1728634bba62927fd0ce5c840cf7aa86277e3c2200027c30449",
+      "size_bytes": 2413
+    },
+    "runs/phase4-surgeon-smoke-v1/candidates/505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a.safetensors": {
+      "sha256": "505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-smoke-v1/candidates/a9be91c164a19977cdcf68aa96b55555a2dd82bfb0738cc776bfc3167d459f46.safetensors": {
+      "sha256": "a9be91c164a19977cdcf68aa96b55555a2dd82bfb0738cc776bfc3167d459f46",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-smoke-v1/candidates/e30ee6a7d49e228f4c44bf6cb2f89e68c25f2ae65d5f86ce55d01015ad58ec89.safetensors": {
+      "sha256": "e30ee6a7d49e228f4c44bf6cb2f89e68c25f2ae65d5f86ce55d01015ad58ec89",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-smoke-v1/grpo.safetensors": {
+      "sha256": "06c6570b53cfc3b404fddb3fe9dd3a7f4b2ce46324e712c6022e2aaa457f9b61",
+      "size_bytes": 2612
+    },
+    "runs/phase4-surgeon-smoke-v1/ledger.json": {
+      "sha256": "e2763f303067b751a042c3ed77310ae8eff0858e7de8beb6a0817e3912c06581",
+      "size_bytes": 6794
+    },
+    "runs/phase4-surgeon-smoke-v1/provenance.json": {
+      "sha256": "718e0c40c9e6532860ae7968d916a14b6d766ca1ae2691cb05d53b35abf42dd6",
+      "size_bytes": 31821
+    },
+    "runs/phase4-surgeon-smoke-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/envelope.json": {
+      "sha256": "440d029e65462144bce1e3822a7ddd8f0f77516209bebdd322138d3c55bb8a2b",
+      "size_bytes": 196
+    },
+    "runs/phase4-surgeon-smoke-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/manifest.json": {
+      "sha256": "49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435",
+      "size_bytes": 288
+    },
+    "runs/phase4-surgeon-smoke-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/payload.safetensors": {
+      "sha256": "505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-smoke-v1/runtime.json": {
+      "sha256": "25e240bb54e5cf7a975a771a44d1ce0dc656994213badeb40b0499ec3201e4ee",
+      "size_bytes": 344
+    },
+    "runs/phase4-surgeon-smoke-v1/sft.safetensors": {
+      "sha256": "2ee1c5445b0966e8f9fce5c7f6bb53198d4c807b82df4598be91dc720002ef45",
+      "size_bytes": 2612
+    },
+    "runs/phase4-surgeon-smoke-v1/stage.json": {
+      "sha256": "fdd867d64f8a5a9850d5750bf57abff5c1c18dff02634f8d1df487861b56590a",
+      "size_bytes": 71
+    },
+    "runs/phase4-surgeon-smoke-v1/trajectories.jsonl": {
+      "sha256": "72db1d5e5c947d5051b4ae537a65dcd60ac7633ad6fd57c3a4b9aefca9006bee",
+      "size_bytes": 13695
+    },
+    "runs/phase4-surgeon-smoke-v1/verifier-evidence.json": {
+      "sha256": "a71461c6d793a71831b21e80edfc0a91910c70495cebb441c51d68172282facb",
+      "size_bytes": 18191
+    },
+    "runs/phase4-surgeon-smoke-v1/worker-result.json": {
+      "sha256": "3023dc463a34cccbe6aead95e3b9359c8a691c8edce0156b5542adca5251293f",
+      "size_bytes": 6223
+    },
+    "runs/phase4-surgeon-smoke-v1/worker.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-surgeon-smoke-v1/worker.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/reviews/phase4-code-v1-summary.json": {
+      "sha256": "da221776ef58f349f11bbd51d08a894863cbcffc6d4b5cf6c2bdf29d8b3b3b3d",
+      "size_bytes": 7942
+    },
+    "runs/reviews/phase4-code-v1.jsonl": {
+      "sha256": "7e57e92f3d499d6fd019e023ae792dc9d26f26a1057a453d153fb1f95c5785ca",
+      "size_bytes": 234231
+    },
+    "runs/reviews/phase4-design-v1-summary.json": {
+      "sha256": "acaef4951a3c45ed44ac75fb35206bcb0dd1454ba168891b5a4f69d74406878e",
+      "size_bytes": 7890
+    },
+    "runs/reviews/phase4-design-v1.jsonl": {
+      "sha256": "513b88b58b6cd223faf756e6932c7e396f2979b462cdb55dbabc87530039acbd",
+      "size_bytes": 133157
+    },
+    "runs/reviews/phase4-evidence-v1-summary.json": {
+      "sha256": "2e24a44abb9af0c60e0b6a66eea20353eca39996e8289389df75685e2dfe7724",
+      "size_bytes": 7824
+    },
+    "runs/reviews/phase4-evidence-v1.jsonl": {
+      "sha256": "4fb5249748bc9c20a46c7c2409e9304db603f23f5839d224b3a8dbcd6c2ec9ca",
+      "size_bytes": 176813
+    }
+  },
+  "hardware": {
+    "backend": "cpu",
+    "interop_threads": 1,
+    "peak_child_rss_kib": 293048,
+    "platform": "Linux-6.17.0-1033-oem-x86_64-with-glibc2.39",
+    "torch_threads": 1,
+    "worker_memory_limit_bytes": 8589934592
+  },
+  "host": {
+    "accounting_caveat": "Final source integrity check including git subprocesses occurs after CPU/wall snapshots; work between CPU and wall snapshots also misses CPU total. Producer flag true is not independently accepted.",
+    "artifact_bytes_excluding_manifest": 83207,
+    "artifact_count": 17,
+    "charged_cpu_seconds": 22.766792,
+    "independent_accounting_complete": false,
+    "independent_full_protocol_status": "unmet_accounting",
+    "numerical_update_restore_status": "passed",
+    "producer_accounting_complete": true,
+    "producer_status": "ok",
+    "unmeasured_final_source_check_cpu_seconds": null,
+    "unmeasured_final_source_check_wall_seconds": null,
+    "wall_seconds": 15.355997387960088
+  },
+  "missing": {
+    "cuda_runtime_and_measurements": null,
+    "hard_cap_usd": null,
+    "paid_run_approval": null,
+    "provider": null,
+    "provider_termination_verification": null,
+    "remote_execution_and_throughput": null,
+    "rocm_runtime_and_measurements": null,
+    "usd_per_hour": null
+  },
+  "model_revision_sha256": "53313d60270cb953e21888844f8be8a4d843888aeb1fd6be8914db88d040c2a6",
+  "protocol_sha256": "72aa562d47294a0c1ba5358172a603e1836444bf7531fcfb30bc39aaec0c7c74",
+  "recorded_utc": "2026-11-12",
+  "runtime_bundle": {
+    "base_image": "localhost/heterodyne-agent@sha256:8d75b6c8177bf4ac840f5a9fefa6010f2527ae981922722c2b45517462405dc1",
+    "files": 27257,
+    "omissions": [
+      {
+        "path": "lib/python3.11/site-packages/pip",
+        "reason": "unused package installer; excludes vendored public CA bundle",
+        "tree": "python"
+      }
+    ]
+  },
+  "runtime_lock_sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad",
+  "sampling_seed": 11,
+  "schema_version": 1,
+  "seed": 0
+}

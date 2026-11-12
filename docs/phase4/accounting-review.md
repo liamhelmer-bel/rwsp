@@ -1,0 +1,17 @@
+# Accounting-corrected engineering review
+
+Actual Claude Code (`--permission-mode auto`, Opus 5.5) reviewed design commit `0e67c4796a5ae07fcccb244f0170cfee1caa0988`: GO for implementation, no design blockers. This is inspection evidence, not an executed experiment or confirmed launch correction. Root owns code and evidence reviews and all real runs.
+
+The completed raw design review is `runs/reviews/phase4-accounting-design-v1.jsonl`, 179,152 bytes, SHA256 `467c4de8d085463ec83ac2a664ee7cad45922b0dac8f02086b92ed5a54961c10`. Final summary is `runs/reviews/phase4-accounting-design-v1-summary.json`, 7,055 bytes, SHA256 `8fd5910494946eacbaabc7caf16d6e684ac9e7fab52c415143006ded993cf0b4`. Wrapper wall time was 80.554838915 seconds. No model/optimizer/verifier/container/network calls, frozen latch writes or actual held-out/final row reads occurred in that review.
+
+All five required implementation conditions are addressed:
+
+- New ledgers record selected experiment/protocol hashes and source commit/tracked hash. Both follow-up container preflight and launch planning require a successful corrected host ledger matching those exact identities, and the launch planner also verifies all source-bundle files and the frozen image ID.
+- One fixed `--followup-accounting` selector reaches selected protocol requirements in source bundles, Git committed-byte checks, distinct latch/default-output names and provenance. The original default selector and original launch argv remain available unchanged in their role; old attempts are not rerun.
+- Final worker results must be objects with successful status and finite, nonnegative descendant CPU of exact int/float type. Missing/malformed/list/null/bool/NaN/infinity/negative/overflowing values leave error/incomplete ledgers and the conservative 600-second descendant charge.
+- The follow-up launch has one single-element mapped-GID sysctl, fixed new output, CID-file tracking and selector flag. Tests assert both complete old and new argv lists without executing containers.
+- Final worker-result reads, worker-artifact hashing, source verification including its Git children, and finished-UTC acquisition precede resource snapshots. The explicit remaining exclusion is final ledger/manifest construction and serialization, hashing the newly written ledger and CLI response formatting. No worker-artifact validation or source check is excluded.
+
+Eight focused fake-metadata/resource-clock tests cover measured usage injected during final worker reads, artifact hashing and source checks; resource caps after validation; malformed/missing results; source subprocess failures; both host-ledger gates; exact argv; selected bundle requirements; and selector reach through Git/latch/provenance/default outputs. They perform no frozen optimization or verifier/engine call. The full pinned CPU suite passed 311 tests before this review record was added. Root obtains actual Claude code GO at the final committed HEAD before any experiment.
+
+The inherited `container.probe_wall_seconds` is unused: no probe runs. Original comparison evidence lives under `/home/openclaw/repos/rwsp-phase4/runs/phase4-surgeon-smoke-v1`, independently pinned in the new frozen protocol; its numerical results can be compared but its accounting-complete claim is not accepted. Runtime/image preparation and unmeasured engine-service CPU stay separate. The original launch-only plan remains an unexecuted superseded planned Experiment; no Run or Result is invented for it.
