@@ -1,0 +1,923 @@
+{
+  "base_commit": "aa08c36731c4f188a9a02ce1265485b7df6ebc21",
+  "code_reviewed_commit": "5785e42b978da472794278650285e266595e575c",
+  "cpu_validation": {
+    "command": "python -m unittest discover -s tests",
+    "interpreter": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+    "ontology_edges": 383,
+    "ontology_nodes": 278,
+    "python_version": "3.11.15",
+    "status": "PASS",
+    "tests": 576,
+    "wall_seconds_reported_by_unittest": 38.035
+  },
+  "diff_check": {
+    "command": "git diff --cached --check",
+    "exit_code": 0
+  },
+  "evidence_seal_commit": "88c4c5e607ffc34dfcb5818c5cc8c896a74f3749",
+  "execution_commit": "7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386",
+  "final_evidence_review_raw_pin": {
+    "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-protocol/runs/reviews/rocm-input-diagnostic-evidence-v2.jsonl",
+    "sha256": "3643047f2549da6fa1c3929093f6e256ec68b594e11535f6174897df91d2ab26",
+    "size_bytes": 90637
+  },
+  "limitations": [
+    "Incomplete operational diagnostic: 78366 visited entries, one coverage gap, no file payload or link-target reads, no retry.",
+    "Prior privacy handling deviation and preexisting fixture-name caveat retained; no private report rows or newly discovered names are tracked.",
+    "Ripwire pr-context was scoped to production and does not index the separate tests root; graph absence is not absence of coverage. Full pinned CPU suite passed."
+  ],
+  "preservation": {
+    "accepted_source_files_preserved": 141,
+    "frozen_protocol_pins": {
+      "experiments/20261108-cpu-consistency-reference/protocol.toml": {
+        "sha256": "7643b61783e7054049536611a101fb7762f2ba68c431df0fc91b451e0f5d7748",
+        "size_bytes": 4945
+      },
+      "experiments/20261108-identification-diagnostic-r2/protocol.toml": {
+        "sha256": "36bbe03d44931c935942b129a231691fad14182255764bdefe6820a6958e9be5",
+        "size_bytes": 2893
+      },
+      "experiments/20261108-identification-diagnostic/protocol.toml": {
+        "sha256": "da4a9b084873bb873ddf8214f012555fac454a6cfea2af90d230c66102fdddaf",
+        "size_bytes": 1912
+      },
+      "experiments/20261108-p50c-greedy-pilot/protocol.toml": {
+        "sha256": "269a396524dfa40de5a62186c8ee403d3c9ea19889d64b9840eb4e515433eff7",
+        "size_bytes": 2370
+      },
+      "experiments/20261108-p50c-sampled-pilot/protocol.toml": {
+        "sha256": "14ecde8033ad2b0312ab17223521eee9c5ecb8e188f276152f01694f5e127a5e",
+        "size_bytes": 2372
+      },
+      "experiments/20261108-rocm-fla-operational/protocol.toml": {
+        "sha256": "e58e30ab580fe23ef4cda141eb6dc78de24c31e785372de848c23b32a5c7b550",
+        "size_bytes": 4888
+      },
+      "experiments/20261108-rocm-fla-throughput/protocol.toml": {
+        "sha256": "a6bb933f7872273c88d638062f43227bfe283429d23663c3a684afec4b335806",
+        "size_bytes": 5824
+      },
+      "experiments/20261108-rocm-operational-r2/protocol.toml": {
+        "sha256": "d2215df71dd30b8d64733bd5631153d04f34b91b3ff28b404599bcf140f1f422",
+        "size_bytes": 2051
+      },
+      "experiments/20261108-rocm-operational-r3/protocol.toml": {
+        "sha256": "4ade40617d07a5a112fe180e0f45ac812094e0bd4ef775b5667bc4fb23313dd3",
+        "size_bytes": 2617
+      },
+      "experiments/20261108-rocm-operational/protocol.toml": {
+        "sha256": "0b3cb07d147420f572bc7b4be92a5b7e2970984606220cdd384691383400ed52",
+        "size_bytes": 2048
+      },
+      "experiments/20261108-rocm-throughput-r2/protocol.toml": {
+        "sha256": "9e26accd0526ad929b5f2a772da5ce1d3c504d8065acb1c7f0eaf2257cc1fbfa",
+        "size_bytes": 2786
+      },
+      "experiments/20261108-rocm-throughput-r3/protocol.toml": {
+        "sha256": "595d1c2e937f42e87e72a4201ce35571bb4f0d0123a306df76345a74e6fcd396",
+        "size_bytes": 3352
+      },
+      "experiments/20261108-rocm-throughput/protocol.toml": {
+        "sha256": "6edca7f26d38e43362a7a0636473a825ef1043b0d52096873b12adb2f4343c5a",
+        "size_bytes": 2777
+      },
+      "experiments/20261108-target-operational/protocol.toml": {
+        "sha256": "4454234d82e23d0e673d75aaff346393df80d27f4f44d499c522ec7b60e9d250",
+        "size_bytes": 1124
+      },
+      "experiments/20261108-target-throughput/protocol.toml": {
+        "sha256": "6441596c560fd58debbea7beb22acafac77c244b74ddf7b7c6311febacef8689",
+        "size_bytes": 1739
+      },
+      "experiments/20261109-cpu-prefix-reference/protocol.toml": {
+        "sha256": "03df02d69f193c3c464323025b9321e7fcd4109edee8f77b50355d96a872e61d",
+        "size_bytes": 4397
+      },
+      "experiments/20261109-phase3-comparison-v1/protocol.toml": {
+        "sha256": "29bda5ba302e4d00b8a900130aac50c41ce158f1e113114c830a145bea35211a",
+        "size_bytes": 3293
+      },
+      "experiments/20261109-phase3-cpu-lora-smoke/protocol.toml": {
+        "sha256": "cefd33517e64b399950c5b53ff9f463ea16b3df747c99b531fc89af894e3cf52",
+        "size_bytes": 658
+      },
+      "experiments/20261109-phase3-rocm-lora-smoke/protocol.toml": {
+        "sha256": "523ca40bd7f9e120c9154532d709f286fea5c972fb581fd5b734f4b43ec808cd",
+        "size_bytes": 661
+      },
+      "experiments/20261109-registered-prefix-integration/protocol.toml": {
+        "sha256": "58d5e5c3f74dbfeeefa0829b2b0ee64ecf0c5f73c2ade0f20ad1bf6afda1686c",
+        "size_bytes": 6379
+      },
+      "experiments/20261109-retrieval-readiness-v1/protocol.toml": {
+        "sha256": "18f59d63788bda0ae4db1967281569a11d77a91fc2d507804175f9d56d985d86",
+        "size_bytes": 4341
+      },
+      "experiments/20261109-reward-label-diagnostic-v1/protocol.toml": {
+        "sha256": "c25e1dfd9cc126a36dcaaf48492b2dcf38ee7417dc468f1faa36e5515fa57440",
+        "size_bytes": 4061
+      },
+      "experiments/20261109-sandbox-adversarial-v2/protocol.toml": {
+        "sha256": "cc05d8c423e35bb395acd4e097e1f7f28a865a939d779dcf7b0113b37c20e6b2",
+        "size_bytes": 7559
+      },
+      "experiments/20261109-sandbox-adversarial/protocol.toml": {
+        "sha256": "a3c4ea1e9900aaa1a6d562afa34f6d1d82218fb9126f3b0c17f0bcb765d283ad",
+        "size_bytes": 2428
+      },
+      "experiments/20261109-sandbox-preflight-v2/protocol.toml": {
+        "sha256": "8a6df8ec75edba3ac02e9988bdb268c34821048320f6f940c7372884342adc70",
+        "size_bytes": 2129
+      },
+      "experiments/20261109-sandbox-preflight-v3/protocol.toml": {
+        "sha256": "b116f2b933197d598a6fe26f0d8d128cde0ae9f40b560779e82bb2b1c7ab9c11",
+        "size_bytes": 2939
+      },
+      "experiments/20261109-sandbox-preflight-v4/protocol.toml": {
+        "sha256": "074c424063e7746e2d46f9b7b59869be8a9b3013af2381c249476a59d10bc5aa",
+        "size_bytes": 3467
+      },
+      "experiments/20261109-sandbox-preflight-v5/protocol.toml": {
+        "sha256": "7530e8c69167751951c3754418007cda70cced43fe4cff035aa72720d314e561",
+        "size_bytes": 4287
+      },
+      "experiments/20261109-sandbox-preflight/protocol.toml": {
+        "sha256": "9f3d537d6d31adc2eac0071594b619d6539becb2a9465eea68bdc9303693d06e",
+        "size_bytes": 2121
+      },
+      "experiments/20261109-service-credential-diagnostic/protocol.toml": {
+        "sha256": "ac03436d65cbed3fe23ea382441ff135d70ae14cb0dfc235f40a4bf6432f22ad",
+        "size_bytes": 1277
+      },
+      "experiments/20261109-task-readiness-v1/protocol.toml": {
+        "sha256": "47b117a3d604b5fd639784265fad51ac4982944e2c1a13f9c673fe277af92a22",
+        "size_bytes": 5083
+      },
+      "experiments/20261110-compositional-readiness-v1/protocol.toml": {
+        "sha256": "69ffa87472a9e78498afc530d7f76405b41485605b78a2cf031dc801de2fda4e",
+        "size_bytes": 4564
+      },
+      "experiments/20261111-reasoning-readiness-v1/protocol.toml": {
+        "sha256": "8f3b195244179eeb06069ae65878d758700f714cef54b68b498c11e99e1a9f47",
+        "size_bytes": 5919
+      },
+      "experiments/20261111-surgeon-training-smoke-v1/protocol.toml": {
+        "sha256": "72aa562d47294a0c1ba5358172a603e1836444bf7531fcfb30bc39aaec0c7c74",
+        "size_bytes": 6613
+      },
+      "experiments/20261112-container-mapped-gid-v1/protocol.toml": {
+        "sha256": "a16ee1da1019aeb54211ee9a8ebc8e3593ca4762df8cf9a306a7a1ea4fea7bdc",
+        "size_bytes": 6611
+      },
+      "experiments/20261112-rocm-context-preparation-v1/protocol.toml": {
+        "sha256": "8d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d",
+        "size_bytes": 9058
+      },
+      "experiments/20261112-rocm-input-diagnostic-v1/protocol.toml": {
+        "sha256": "4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8",
+        "size_bytes": 30820
+      },
+      "experiments/20261112-surgeon-accounting-smoke-v1/protocol.toml": {
+        "sha256": "c2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65",
+        "size_bytes": 10339
+      },
+      "experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml": {
+        "sha256": "a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e",
+        "size_bytes": 12039
+      },
+      "experiments/20261112-surgeon-rocm-smoke-v1/protocol.toml": {
+        "sha256": "4c9e593f11123318cb2c0e8fdb8bd8ae07ee6b1821512ed6d24874e504f5d7a5",
+        "size_bytes": 9329
+      },
+      "experiments/20261112-surgeon-rocm-smoke-v2/protocol.toml": {
+        "sha256": "20d0cd9af3e52d886364030f91e6ccf9c30360fdab7969f76f31a7aaa85ce369",
+        "size_bytes": 13114
+      },
+      "experiments/20261112-surgeon-rocm-smoke-v3/protocol.toml": {
+        "sha256": "b0949649f1ea367dfecb99bd962f49478fa8fedd0285bf30ea98155f18aea7b6",
+        "size_bytes": 16379
+      }
+    },
+    "new_protocol_matches_freeze": true,
+    "ontology_edges": 383,
+    "ontology_nodes": 278,
+    "other_prior_tracked_files_preserved": 409,
+    "prior_ontology_edges_preserved": 365,
+    "prior_ontology_nodes_preserved": 264,
+    "prior_protocols_preserved": 41,
+    "problems": [],
+    "raw_evidence_preserved": [
+      {
+        "path": "runs/rocm-input-diagnostic-20261112-local-rocm-input-diagnostic-v1/consumed",
+        "sha256": "bbe22b5a5e3991d71729a83c25c91ca73658249faaa483063edce8ae48e58bf7",
+        "size_bytes": 22
+      },
+      {
+        "path": "runs/rocm-input-diagnostic-20261112-local-rocm-input-diagnostic-v1/source-admission.json",
+        "sha256": "bb566ac98389c9bb00aa0c0148441d93db5fc6270169b3142ff1c8450f1651f7",
+        "size_bytes": 366
+      },
+      {
+        "path": "runs/rocm-input-diagnostic-20261112-local-rocm-input-diagnostic-v1/report.json",
+        "sha256": "235b17bb01511e864ea19753c4dbbc018b3e94115067ece06db3a9ee0402f59e",
+        "size_bytes": 2135
+      },
+      {
+        "path": "runs/rocm-input-diagnostic-20261112-local-rocm-input-diagnostic-v1/controller-final.json",
+        "sha256": "9c6e2d450794d16544a2ea70aa00acdd239fdef25d4bb7b7d353524ec9c2fb0a",
+        "size_bytes": 2168
+      },
+      {
+        "path": "runs/rocm-input-diagnostic-root-v1-admission.json",
+        "sha256": "0ac613eee0c8b0d1ce74b4d508c2e797dd6589680cfc19b7c4f6e59c69eb8543",
+        "size_bytes": 661
+      }
+    ],
+    "total_protocols": 42
+  },
+  "protocol_freeze_commit": "86fcd89695674920d9e9a068e6b5f313d62adb41",
+  "quality": {
+    "production": {
+      "exit_code": 2,
+      "findings": [
+        {
+          "kind": "complexity",
+          "now": "18",
+          "origin": "new-symbol",
+          "p": "rocm_input_provenance.py:90",
+          "sym": "_admission",
+          "was": "0"
+        },
+        {
+          "kind": "complexity",
+          "now": "27",
+          "origin": "new-symbol",
+          "p": "rocm_input_provenance.py:54",
+          "sym": "_source_files",
+          "was": "0"
+        },
+        {
+          "kind": "complexity",
+          "now": "16",
+          "origin": "new-symbol",
+          "p": "rocm_input_inventory.py:90",
+          "sym": "rocm_input_inventory.py::_Inventory::_entry",
+          "was": "0"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "rocm_input_provenance.py:44",
+          "sym": "_observe"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "rocm_input_inventory.py:47",
+          "sym": "rocm_input_inventory.py::_Inventory::__init__"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "rocm_input_provenance.py:144",
+          "sym": "rocm_input_provenance.py::_Publisher::__init__"
+        },
+        {
+          "gating": "1",
+          "kind": "duplication",
+          "members": "_tuple | identity",
+          "p": "rocm_input_inventory.py:33",
+          "tokens": "39"
+        },
+        {
+          "gating": "1",
+          "kind": "new-clone-of-reused-helper",
+          "now": "10",
+          "p": "rocm_input_inventory.py:33",
+          "sym": "_tuple | identity",
+          "was": "0"
+        },
+        {
+          "kind": "params",
+          "now": "6",
+          "origin": "new-symbol",
+          "p": "rocm_input_diagnostic.py:15",
+          "sym": "_result",
+          "was": "0"
+        },
+        {
+          "kind": "params",
+          "now": "7",
+          "origin": "new-symbol",
+          "p": "rocm_input_inventory.py:124",
+          "sym": "rocm_input_inventory.py::_Inventory::_descend",
+          "was": "0"
+        },
+        {
+          "kind": "params",
+          "now": "6",
+          "origin": "new-symbol",
+          "p": "rocm_input_inventory.py:90",
+          "sym": "rocm_input_inventory.py::_Inventory::_entry",
+          "was": "0"
+        },
+        {
+          "kind": "params",
+          "now": "8",
+          "origin": "new-symbol",
+          "p": "rocm_input_inventory.py:59",
+          "sym": "rocm_input_inventory.py::_Inventory::_row",
+          "was": "0"
+        },
+        {
+          "kind": "params",
+          "now": "8",
+          "p": "rocm_prepare_clients.py:153",
+          "sev": "minor",
+          "sym": "rocm_prepare_clients.py::Clients::_drive",
+          "was": "7"
+        },
+        {
+          "kind": "params",
+          "now": "7",
+          "origin": "new-symbol",
+          "p": "rocm_prepare_clients.py:144",
+          "sym": "rocm_prepare_clients.py::Clients::_observe",
+          "was": "0"
+        },
+        {
+          "kind": "params",
+          "now": "6",
+          "p": "rocm_prepare_clients.py:124",
+          "sev": "minor",
+          "sym": "rocm_prepare_clients.py::Clients::_read",
+          "was": "5"
+        },
+        {
+          "gating": "1",
+          "kind": "params",
+          "now": "7",
+          "p": "rocm_prepare_clients.py:176",
+          "sym": "rocm_prepare_clients.py::Clients::run",
+          "was": "5"
+        },
+        {
+          "kind": "verbosity",
+          "now": "67",
+          "p": "__main__.py:11",
+          "sev": "minor",
+          "sym": "main",
+          "was": "58"
+        },
+        {
+          "kind": "verbosity",
+          "now": "128",
+          "origin": "new-symbol",
+          "p": "rocm_input_inventory.py:46",
+          "sym": "rocm_input_inventory.py::_Inventory::_Inventory",
+          "was": "0"
+        },
+        {
+          "gating": "1",
+          "kind": "verbosity",
+          "now": "163",
+          "p": "rocm_prepare_clients.py:56",
+          "sym": "rocm_prepare_clients.py::Clients::Clients",
+          "was": "140"
+        }
+      ],
+      "summary": {
+        "acked": "0",
+        "at": "aa08c3673+dirty",
+        "baseline": "sidecar",
+        "gating": "4",
+        "minor": "3",
+        "new-symbol": "12",
+        "preexisting-worse": "7",
+        "regressions": "19"
+      }
+    },
+    "tests": {
+      "exit_code": 2,
+      "findings": [
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:348",
+          "sym": "test_rocm_input_diagnostic.py::AdditionalInventoryTests::AdditionalInventoryTests"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:366",
+          "sym": "test_rocm_input_diagnostic.py::AdditionalInventoryTests::foreign"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:349",
+          "sym": "test_rocm_input_diagnostic.py::AdditionalInventoryTests::test_file_depth_limit_is_checked"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:362",
+          "sym": "test_rocm_input_diagnostic.py::AdditionalInventoryTests::test_foreign_file_owner_is_distinct_from_name_policy"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:356",
+          "sym": "test_rocm_input_diagnostic.py::AdditionalInventoryTests::test_permission_failure_is_coverage_gap"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:536",
+          "sym": "test_rocm_input_diagnostic.py::CleanupReviewTests::CleanupReviewTests"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:539",
+          "sym": "test_rocm_input_diagnostic.py::CleanupReviewTests::test_outer_cleanup_exception_publishes_incomplete_receipt"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:187",
+          "sym": "test_rocm_input_diagnostic.py::ClientObservationTests::ClientObservationTests"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:219",
+          "sym": "test_rocm_input_diagnostic.py::ClientObservationTests::observe"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:203",
+          "sym": "test_rocm_input_diagnostic.py::ClientObservationTests::observe"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:188",
+          "sym": "test_rocm_input_diagnostic.py::ClientObservationTests::setUp"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:234",
+          "sym": "test_rocm_input_diagnostic.py::ClientObservationTests::test_held_pipes_report_would_block_without_legacy_refusal"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:201",
+          "sym": "test_rocm_input_diagnostic.py::ClientObservationTests::test_immediate_exit_observed_before_reap_and_true_eof"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:192",
+          "sym": "test_rocm_input_diagnostic.py::ClientObservationTests::test_legacy_record_schema_stays_unchanged"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:216",
+          "sym": "test_rocm_input_diagnostic.py::ClientObservationTests::test_observer_failures_all_points_clean_up"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:228",
+          "sym": "test_rocm_input_diagnostic.py::ClientObservationTests::test_stream_cap_records_terminal_reason"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:330",
+          "sym": "test_rocm_input_diagnostic.py::ControllerBoundaryTests::test_admission_failure_creates_no_attempt"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:335",
+          "sym": "test_rocm_input_diagnostic.py::ControllerBoundaryTests::test_frozen_contract_no_public_overrides"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:307",
+          "sym": "test_rocm_input_diagnostic.py::ControllerBoundaryTests::test_held_pipe_descendant_and_missing_absence_refuse"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:296",
+          "sym": "test_rocm_input_diagnostic.py::ControllerBoundaryTests::test_malformed_or_wrong_pid_and_admission_refuse"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:321",
+          "sym": "test_rocm_input_diagnostic.py::ControllerBoundaryTests::test_per_stream_caps_enforced_before_parse"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:288",
+          "sym": "test_rocm_input_diagnostic.py::ControllerBoundaryTests::test_report_provenance_and_incomplete_exit"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:409",
+          "sym": "test_rocm_input_diagnostic.py::ControllerLifecycleTests::ControllerLifecycleTests"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:410",
+          "sym": "test_rocm_input_diagnostic.py::ControllerLifecycleTests::setUp"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:471",
+          "sym": "test_rocm_input_diagnostic.py::ControllerLifecycleTests::test_ambiguous_cleanup_never_complete"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:458",
+          "sym": "test_rocm_input_diagnostic.py::ControllerLifecycleTests::test_client_failure_uses_shared_outer_reserve"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:448",
+          "sym": "test_rocm_input_diagnostic.py::ControllerLifecycleTests::test_success_consumes_exclusively_and_preserves_private_report"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:154",
+          "sym": "test_rocm_input_diagnostic.py::CredentialTests::CredentialTests"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:168",
+          "sym": "test_rocm_input_diagnostic.py::CredentialTests::test_credentials_sandwich_and_uid_mismatch"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:180",
+          "sym": "test_rocm_input_diagnostic.py::CredentialTests::test_inherited_groups_refuse_without_mutation"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:160",
+          "sym": "test_rocm_input_diagnostic.py::CredentialTests::test_observer_checks_actual_start_and_history"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:423",
+          "sym": "test_rocm_input_diagnostic.py::FakeClients::FakeClients"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:424",
+          "sym": "test_rocm_input_diagnostic.py::FakeClients::__init__"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:32",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::InventoryTests"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:140",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::changing"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:55",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::directory_only"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:129",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::disappearing"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:95",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_depth_cap_marks_gap"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:138",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_directory_mutation_marks_incomplete"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:126",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_disappearing_entry_preserves_name_refusal"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:87",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_entry_cap_preserves_partial"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:122",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_expired_deadline"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:66",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_invalid_bytes_lossless"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:102",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_long_path_stores_components_bounded"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:33",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_policy_first_error_and_full_reasons"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:48",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_rejected_directory_continues_without_payload_or_readlink"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:110",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_row_cap_and_report_cap"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:83",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_special_file_does_not_open"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:148",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_unavailable_root_continues"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:73",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::test_unsafe_directory_is_pruned"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:243",
+          "sym": "test_rocm_input_diagnostic.py::PublicationTests::PublicationTests"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:244",
+          "sym": "test_rocm_input_diagnostic.py::PublicationTests::setUp"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:250",
+          "sym": "test_rocm_input_diagnostic.py::PublicationTests::test_exclusive_publication_and_caps"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:262",
+          "sym": "test_rocm_input_diagnostic.py::PublicationTests::test_source_map_exact_and_mismatch"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:478",
+          "sym": "test_rocm_input_diagnostic.py::ReviewConditionTests::ReviewConditionTests"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:494",
+          "sym": "test_rocm_input_diagnostic.py::ReviewConditionTests::test_envelope_overhead_retains_bounded_partial_summary"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:487",
+          "sym": "test_rocm_input_diagnostic.py::ReviewConditionTests::test_original_policy_messages_are_exact"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:507",
+          "sym": "test_rocm_input_diagnostic.py::ReviewConditionTests::test_real_toml_fixed_map_passes_admission"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:479",
+          "sym": "test_rocm_input_diagnostic.py::ReviewConditionTests::test_unknown_policy_error_preserves_incomplete_evidence"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:379",
+          "sym": "test_rocm_input_diagnostic.py::StreamEvidenceTests::StreamEvidenceTests"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:380",
+          "sym": "test_rocm_input_diagnostic.py::StreamEvidenceTests::test_error_terminal_and_prior_eof_preserved"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:394",
+          "sym": "test_rocm_input_diagnostic.py::StreamEvidenceTests::test_fixed_bootstrap_child_limits_before_import"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:21",
+          "sym": "test_rocm_input_diagnostic.py::_InventoryFixture::_InventoryFixture"
+        },
+        {
+          "kind": "dead-code",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:22",
+          "sym": "test_rocm_input_diagnostic.py::_InventoryFixture::setUp"
+        },
+        {
+          "kind": "duplication",
+          "members": "test_rocm_input_diagnostic.py::AdditionalInventoryTests::test_permission_failure_is_coverage_gap | test_rocm_input_diagnostic.py::InventoryTests::test_depth_cap_marks_gap",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:356",
+          "tokens": "73"
+        },
+        {
+          "gating": "1",
+          "kind": "duplication",
+          "members": "test_rocm_input_diagnostic.py::ClientObservationTests::setUp | test_rocm_prepare.py::ClientProcessTests::setUp",
+          "p": "test_rocm_input_diagnostic.py:188",
+          "tokens": "19"
+        },
+        {
+          "kind": "duplication",
+          "members": "test_rocm_input_diagnostic.py::InventoryTests::test_unsafe_directory_is_pruned | test_rocm_input_diagnostic.py::ReviewConditionTests::test_unknown_policy_error_preserves_incomplete_evidence",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:73",
+          "tokens": "91"
+        },
+        {
+          "kind": "duplication",
+          "members": "test_rocm_input_diagnostic.py::PublicationTests::setUp | test_rocm_input_diagnostic.py::_InventoryFixture::setUp",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:244",
+          "tokens": "53"
+        },
+        {
+          "kind": "params",
+          "now": "7",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:427",
+          "sym": "test_rocm_input_diagnostic.py::FakeClients::run",
+          "was": "0"
+        },
+        {
+          "kind": "verbosity",
+          "now": "72",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:274",
+          "sym": "test_rocm_input_diagnostic.py::ControllerBoundaryTests::ControllerBoundaryTests",
+          "was": "0"
+        },
+        {
+          "kind": "verbosity",
+          "now": "67",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:409",
+          "sym": "test_rocm_input_diagnostic.py::ControllerLifecycleTests::ControllerLifecycleTests",
+          "was": "0"
+        },
+        {
+          "kind": "verbosity",
+          "now": "120",
+          "origin": "new-symbol",
+          "p": "test_rocm_input_diagnostic.py:32",
+          "sym": "test_rocm_input_diagnostic.py::InventoryTests::InventoryTests",
+          "was": "0"
+        }
+      ],
+      "summary": {
+        "acked": "0",
+        "at": "aa08c3673+dirty",
+        "baseline": "sidecar",
+        "gating": "1",
+        "minor": "0",
+        "new-symbol": "71",
+        "preexisting-worse": "1",
+        "regressions": "72"
+      }
+    }
+  },
+  "quality_disposition": "Structural gates failed and were recorded before proceeding with evidence packaging. No frozen accepted source is rewritten or acknowledged away. Clone findings, optional observer growth and fixture setup duplication remain explicit for actual Claude integration audit. New-symbol rows also remain unmasked.",
+  "review_raw_and_seal_pins_preserved": [
+    {
+      "path": "docs/phase4/rocm-input-diagnostic-design-review-v2.json",
+      "sha256": "e0492daae3d5c585c180f4eb047541a6fc2219bdf605a9e2e62db17f34722c11",
+      "size_bytes": 6564
+    },
+    {
+      "path": "docs/phase4/rocm-input-diagnostic-code-review.json",
+      "sha256": "0c4eb20109976dd005373eedd7aec0cd8549f6ce95b4680333ed836ca181d8b9",
+      "size_bytes": 26317
+    },
+    {
+      "path": "docs/phase4/rocm-input-diagnostic-protocol-review.json",
+      "sha256": "5492a1fcc2a68e88950b43f6057f7463d1fd6af6410e34bad88fee350e9a74a7",
+      "size_bytes": 6512
+    },
+    {
+      "path": "runs/reviews/rocm-input-diagnostic-protocol-v1.jsonl",
+      "sha256": "b5d6712a22f4b889fa046209e3fc6b35737eede40d3d4fefdfa91d43eed98304",
+      "size_bytes": 178369
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/reviews/rocm-input-diagnostic-code-v2.jsonl",
+      "sha256": "e9049f54620055c3089a6115bc084daf49ef297e3e3a5fda27bc52935e8cf644",
+      "size_bytes": 111156
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/docs/phase4/rocm-preparation-evidence-review-final.json",
+      "sha256": "2b1d29c89f3215bddd03f41529fa36db8e3bd6259deb70e77b229323f6e4348d",
+      "size_bytes": 4305
+    },
+    {
+      "path": "docs/phase4/rocm-input-diagnostic-evidence-review-v1.json",
+      "sha256": "7e942bb1c7954d1d55f4d8194ba347dbd52d097234a501d2fc91601f0a8f23f0",
+      "size_bytes": 2137
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Integration validation only; no actual diagnostic/preparation attempt or runtime inventory retry. Candidate merges reviewed evidence without source/protocol edits. Integration actual-Claude audit is pending.",
+  "validation_artifacts": [
+    {
+      "path": "runs/integration/rocm-input-diagnostic/rwsp-input-integration-pr-context.xml",
+      "sha256": "2527893f88957219eed4e768cf455e643963c4b7d3794c4b17641b0d674f042c",
+      "size_bytes": 7881
+    },
+    {
+      "path": "runs/integration/rocm-input-diagnostic/rwsp-input-integration-production-quality.xml",
+      "sha256": "efa25f0a317ee319f119d16b7c425eaeae56ce275653927acdc6a7ef206156d9",
+      "size_bytes": 5448
+    },
+    {
+      "path": "runs/integration/rocm-input-diagnostic/rwsp-input-integration-tests-quality.xml",
+      "sha256": "c2cb1a545f14a89abb5b9696b7bcdb0348b0bffddc3c5b1f41c04262d814ef0c",
+      "size_bytes": 15647
+    },
+    {
+      "path": "runs/integration/rocm-input-diagnostic/rwsp-input-integration-tests.log",
+      "sha256": "f14258fc2050094a237deeeb0dfd9814e45d2196cc3bde3315c44a5e20162a36",
+      "size_bytes": 731
+    }
+  ]
+}
