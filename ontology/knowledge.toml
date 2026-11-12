@@ -6134,8 +6134,8 @@ type = "Experiment"
 label = "Proposed final bounded inert Podman candidate-source intake successor"
 evidence = "planned"
 recorded = "2026-11-12"
-status = "planned"
-detail = "Preparation only after consumed v1 early failure of unknown cause. Accepted193-file source and four drivers at9e67046 retain actual two CODE GOs and successor DESIGN GO. Stable nine-field bootstrap checks exclude atime and include nanosecond mtime/ctime, exact length and prior security checks; synthetic policy evidence is not v1 cause attribution. Same two fixed HTTPS candidate URLs, cost0,180main+10cleanup/190outer,45prelaunch/30postcheck,1GiB/CPU1/Tasks2; no extraction or downloaded execution, retry, fallback, native engine/model/GPU/paid action. Specific new human internet+tools approval, actual PROTOCOL GO and independent root release still required; no execution checkout or actual approval/release/invocation created in preparation. Another failure may remain equally uninformative and ends this proposed sequence. Native preparation parked; no provenance/B1-B10/readiness/scientific claim."
+status = "complete"
+detail = "Preparation only after consumed v1 early failure of unknown cause. Accepted193-file source and four drivers at9e67046 retain actual two CODE GOs and successor DESIGN GO. Stable nine-field bootstrap checks exclude atime and include nanosecond mtime/ctime, exact length and prior security checks; synthetic policy evidence is not v1 cause attribution. Same two fixed HTTPS candidate URLs, cost0,180main+10cleanup/190outer,45prelaunch/30postcheck,1GiB/CPU1/Tasks2; no extraction or downloaded execution, retry, fallback, native engine/model/GPU/paid action. Specific new human internet+tools approval, actual PROTOCOL GO and independent root release still required; no execution checkout or actual approval/release/invocation created in preparation. Another failure may remain equally uninformative and ends this proposed sequence. Native preparation parked; no provenance/B1-B10/readiness/scientific claim. Retrospective: actual current user approved this exact final packet; root independently authenticated/released dd680af. Sole invocation consumed, launcher1/service1, SERVICE_FAILURE with unknown cause/stage/prelude/network; invocation/outcome exist, externaladmission/attemptdir/controller absent. Independent postcheck0 PASS193; ownedcgroup/boundedproc absence recorded. No acquisition evidenced, missing data null. This proposal sequence ends with no retry or successor; complete means stopped and recorded, not success."
 sources = ["experiments/20261112-rocm-podman-source-intake-v2/protocol.toml", "experiments/20261112-rocm-podman-source-intake-v2/execution-recipe.json", "docs/phase4/rocm-source-intake-v2-protocol-preparation.md"]
 
 [[edges]]
@@ -6154,5 +6154,52 @@ sources = ["docs/phase4/rocm-source-intake-v2-protocol-review.json", "docs/phase
 
 [[edges]]
 subject = "finding-rocm-source-intake-v2-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-podman-source-intake-v2"
+
+[[nodes]]
+id = "run-20261112-rocm-podman-source-intake-v2"
+type = "Run"
+label = "Sole final approved source-intake service attempt failed with independent integrity postcheck"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Exact dd680afdc2031545e8303a08e3d02d77488e7942 freeze bd6ea91f95fd4c1d850b4ca724d004ed973b8655. Actual user approved authenticated by root; exclusive approval/rootrelease and operator pins retained. Sole launcher1,operatorwall0.5144666110281833s waitedCPU0.470353s, no timeout/exception. Normal invocation/outcome exist; externaladmission/attemptdir/controller absent. Service1 SERVICE_FAILURE earlydetailnull; cause/stage/prelude/network unknown. Independentpostcheck0 PASS193source0.046402563s; ownedcgroup and boundedproc absence920PIDs37181bytes recorded, not wholehost/noactivity proof. No retry/probe/duplicatepostcheck/successor."
+sources = ["experiments/20261112-rocm-podman-source-intake-v2/manifest.json", "experiments/20261112-rocm-podman-source-intake-v2/REPORT.md"]
+
+[[nodes]]
+id = "result-rocm-podman-source-intake-v2-20261112"
+type = "Result"
+label = "Final source intake fails service stage without acquisition evidence"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Launcher/service return1; independent integrity postcheckPASS. No acquired source or controller receipt; actual service rejection cause and prelude/network activity unknown. Request/HTTP/acquisition/parsedidentity/counters/aggregateCPU null, notzero. Outcome0.09424770995974541s service scope overlaps operatorwall; never summed. Scoped absenceproof is not wholehost inactivity or provenance. No v1 causeattribution, Git-tree/binary/crun/B1-B10/ABI/science/readiness claim. Final sequence ends, authority consumed; no reset/retry/reuse/alternateURL/newdiagnostic or native resumption."
+sources = ["experiments/20261112-rocm-podman-source-intake-v2/manifest.json", "experiments/20261112-rocm-podman-source-intake-v2/REPORT.md"]
+
+[[edges]]
+subject = "run-20261112-rocm-podman-source-intake-v2"
+predicate = "part_of"
+object = "exp-rocm-podman-source-intake-v2"
+
+[[edges]]
+subject = "result-rocm-podman-source-intake-v2-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-podman-source-intake-v2"
+
+[[edges]]
+subject = "result-rocm-podman-source-intake-v2-20261112"
+predicate = "derived_from"
+object = "exp-rocm-podman-source-intake-v2"
+
+[[nodes]]
+id = "finding-rocm-source-intake-v2-evidence-approve-20261112"
+type = "Finding"
+label = "Actual Claude approves faithful final source-intake negative evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude AUTO APPROVE at bf92d0a, exit0 wall65.18378075695364s raw150892B SHA79d52b3e22aec042137a57f1232512179368fd8e816f5b160ca6897fcd3c38b2. Independent10pins, fixedreceipts/absence, frozenbindings/protocolcount,373oldnodes507edges preservation,375nodes510edges validator and10ontologytestsPASS. Full862tests67.530s and qualitydelta6frozenfindings author-only. Root human-response authentication external; JSON alone notproof. Seal/markers/Finding/wordingclarifications authorpostreview notrereviewed. Terminal noerrortraceexists narrowed: operator discarded stdout/stderr; elsewhere unknown. Consumed finalattempt service1, unknowncause/stage/prelude/network; postcheckPASS193 and scopedmembershipabsence only, nozero/noactivity inference. Faithful reporting only; no acquisition/provenance/B1-B10/science/readiness or futureauthorization. Sequence ends, no retry/successor; native parked."
+sources = ["docs/phase4/rocm-source-intake-v2-evidence-review.json", "experiments/20261112-rocm-podman-source-intake-v2/REPORT.md", "experiments/20261112-rocm-podman-source-intake-v2/manifest.json"]
+
+[[edges]]
+subject = "finding-rocm-source-intake-v2-evidence-approve-20261112"
 predicate = "evaluates"
 object = "exp-rocm-podman-source-intake-v2"

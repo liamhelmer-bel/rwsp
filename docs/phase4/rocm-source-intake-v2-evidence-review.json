@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "review_kind": "EVIDENCE_NEGATIVE_RESULT_ONLY",
+  "reviewer": "actual Claude AUTO",
+  "reviewed_commit": "bf92d0a93f251edc24921d63ad73b5d3c9855dc9",
+  "verdict": "APPROVE",
+  "execution_head": "dd680afdc2031545e8303a08e3d02d77488e7942",
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/reviews/source-intake-v2-evidence-v1.jsonl",
+  "raw_size_bytes": 150892,
+  "raw_sha256": "79d52b3e22aec042137a57f1232512179368fd8e816f5b160ca6897fcd3c38b2",
+  "review_exit_code": 0,
+  "review_wrapper_wall_seconds": 65.18378075695364,
+  "independent_checks": [
+    "10 private artifact size/SHA256/mode/nonsymlink pins; raw prior reviews hash-only",
+    "fixed receipt contents and three absent paths",
+    "five root-release blobs and SHA256 match frozen files",
+    "373 prior nodes preserved except own Experiment status/detail suffix;507 edges unchanged",
+    "193 source/test and50 protocols unchanged; ontology375nodes510edges valid;10 ontology tests PASS"
+  ],
+  "limits": [
+    "Actual human-response authentication externally performed by root, not proved by JSON",
+    "Full862-test suite and quality-delta are author checks, not reviewer-reproduced",
+    "Owned cgroup/bounded proc membership absence is not whole-host inactivity or no-network proof",
+    "No cause/stage/prelude/network activity inferred; no readiness/provenance/science or future authority"
+  ],
+  "suggestions_and_author_dispositions": [
+    {
+      "finding": "Outcome incomplete and Experiment complete have different scopes",
+      "disposition": "Retain explicit distinction: outcome failed; sequence stopped and recorded, not success"
+    },
+    {
+      "finding": "Quality-delta log not independently reviewed",
+      "disposition": "Report and manifest identify quality delta as author-only; six frozen historical findings retained"
+    }
+  ],
+  "reviewer_wording_correction": "Terminal says no error trace exists. DEVNULL proves only that this operator did not retain launcher stdout/stderr; existence of traces elsewhere was not probed and is unknown. Exact terminal retained as review evidence, not an operational observation.",
+  "postreview_metadata_scope": "Seal, review markers, scoped wording clarifications and Finding are author postreview metadata, not mechanically rereviewed. Frozen source/protocol/recipe/drivers unchanged; authorization consumed, no retry or successor.",
+  "actual_terminal_result": "## Verdict: APPROVE (bf92d0a, faithful reporting only)\n\nI found no critical, high or medium issues. The commit records the evidence faithfully, and its claims stay inside what the receipts support.\n\n### What I checked\n- **Scope:** Between `dd680af` and `bf92d0a` only `REPORT.md`, `manifest.json` and `ontology/knowledge.toml` changed. No `.py`, `src` or `tests` files changed since the freeze commit `bd6ea91`. 50 `protocol.toml` files are present (49 historical plus the current one). The working tree is clean and HEAD is `bf92d0a`.\n- **Receipts:** For all 10 private receipt paths listed in the manifest, the SHA-256, size and `0600` mode match the manifest, and none is a symlink. I hashed the two raw review JSONL files but did not read them.\n- **Receipt contents match the report and manifest:**\n  - **Invocation receipt:** execution `dd680afdc2\u2026` and protocol SHA `a2c038e0\u2026`.\n  - **Operator receipts:** the launcher returned 1, operator wall time was 0.5144666110281833 s, waited-child CPU was 0.470353 s, with no timeout, no exception and no retry.\n  - **Outcome receipt:** `incomplete` and `SERVICE_FAILURE`, service rc 1, `early_failure` null, `service_counters` null, wall time 0.09424770995974541 s, and an absence scan of 920 PIDs and 37,181 bytes.\n  - **Postcheck receipt:** PASS for 193 files in 0.04640256304992363 s, with the same execution head and protocol SHA.\n  - **Root release:** it pins the approval record SHA `a45f397b\u2026`, and that matches the manifest. Its git blobs and SHA-256s for `launch.py`, `guard.py`, `unit-gate.py`, `external-postcheck.py` and `execution-recipe.json` match the files at HEAD.\n- **Consumed before Popen:** I read the operator wrapper without running it. It writes the consumed receipt with `O_EXCL|O_NOFOLLOW` (line 26) before `Popen` (line 38), and sends stdout and stderr to `DEVNULL`. That supports the report's statement that the authorization was consumed before launch and that no error trace exists.\n- **Absent paths:** the external-admission receipt, the attempt directory and `controller-final.json` are all absent, as the report says. This was a local file-existence check only.\n- **Rounded numbers:** the report's 0.514466611, 0.094247710 and 0.046402563 s match the raw values.\n- **Missing data stays null:** all request, HTTP status, download/retained byte, parsed commit/tree/archive, network, prelude, cause and stage fields are null, never zero. The report says explicitly that their absence is not a measurement of zero.\n- **Ontology:**\n  - All 373 prior nodes are preserved. Only `exp-rocm-podman-source-intake-v2` changed: its status went from `planned` to `complete`, and its new detail is the old detail plus an appended suffix.\n  - The schema is unchanged, and the first 507 edges are identical and in the same order.\n  - The commit adds a Run node and a Result node, both `measured_local`. It adds three edges: Run `part_of` Experiment, Result `derived_from` Run, and Result `derived_from` Experiment directly.\n  - Marking the experiment `complete` matches what v1 did, and the detail says \"complete means stopped and recorded, not success\".\n\n### Findings\n- **Low or informational only:**\n  - The manifest says `status: incomplete` while the ontology Experiment says `complete`. Both are explained (the outcome vs. the sequence having stopped and been recorded), so this is not an inconsistency.\n  - I did not verify the author's quality-delta claim (rc 2, six findings, log SHA `ab415d78\u2026`) because the log is not a listed receipt. Nothing in the commit touches the frozen source those findings are in.\n\n### Limits of this review\n- This review does not establish the service rejection cause or stage, whether the credential prelude ran, or what network activity happened. Those all remain unknown.\n- The absence scan covers the owned cgroup and a bounded process scan only. It is not proof that the whole host was inactive.\n- No source acquisition is evidenced. Nothing here supports a claim about the v1 cause, B1\u2013B10, provenance, GPU, scientific results or rental readiness.\n- I treated the root's authentication of the human approval as external. The approval JSON alone does not prove it.\n- This approval covers faithful reporting only. It gives no permission for any future action, retry or successor.\n\n### Tests I actually ran\n- `python3 -m ontology.validate`: valid, 375 nodes and 510 edges.\n- `python3 -m unittest tests.test_ontology`: 10 tests passed in 0.345 s.\n- The receipt hashing and ontology comparison above, using `python3 -I` with stdlib only.\n\nI did not rerun the full suite, as you said it had already passed. I did not run or import any entry point, guard, controller or wrapper, and did no live service, process, unit, network or environment probes. I made no code changes; one temp file was created and removed."
+}

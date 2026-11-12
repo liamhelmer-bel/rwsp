@@ -1,0 +1,199 @@
+{
+  "accepted_source_files": 193,
+  "artifacts": [
+    {
+      "mode": "0600",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/reviews/rocm-source-intake-v2-operator.py",
+      "sha256": "36a77660b196ede27b6871d4695684364fc4daaea70a5eb50fd5bacf5d2f07c8",
+      "size_bytes": 2913
+    },
+    {
+      "mode": "0600",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/rocm-source-intake-v2-operator-consumed.json",
+      "sha256": "c00879440b87a59d7e5540384e42811b320df6297f4edb4d91f72c3cfdc0f3e0",
+      "size_bytes": 475
+    },
+    {
+      "mode": "0600",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/rocm-source-intake-v2-operator-result.json",
+      "sha256": "d8bdba541668b431f6f3b60475a85d5b809541025b49e929f64468154f292336",
+      "size_bytes": 399
+    },
+    {
+      "mode": "0600",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/rocm-source-intake-v2-human-approval.json",
+      "sha256": "a45f397b17356e6d3b03dad8e7da6e23c0ef77ac06ec2e9cafddaffc4ef900cd",
+      "size_bytes": 771
+    },
+    {
+      "mode": "0600",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/reviews/rocm-source-intake-v2-root-release.json",
+      "sha256": "e71984b73224615f58d83180b97b719cc2656669e6a59c54113a31ec438a0ec4",
+      "size_bytes": 1524
+    },
+    {
+      "mode": "0600",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/reviews/rocm-source-intake-v2-code-accepted.jsonl",
+      "sha256": "e542a3bbaf0d131b7a3701bfccafccb10d599723d0896a8703e07a258b4b5f4f",
+      "size_bytes": 142813
+    },
+    {
+      "mode": "0600",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/reviews/rocm-source-intake-v2-protocol-accepted.jsonl",
+      "sha256": "0140afedcedbd81e7287e24981eab97326e9129cfea873e5bd2b1c2a458e4568",
+      "size_bytes": 444867
+    },
+    {
+      "mode": "0600",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/rocm-source-intake-v2-invocation.json",
+      "sha256": "d6cb3c24b6a148d21fc4091f37d1bfd9d26635187cb82790d3e2b5c378dc3e21",
+      "size_bytes": 254
+    },
+    {
+      "mode": "0600",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/rocm-source-intake-v2-external-postcheck.json",
+      "sha256": "5ce5cc1a0fcc8785ca9de1e22e52778679d58cf94ed58e8cddf1cfe623294c42",
+      "size_bytes": 464
+    },
+    {
+      "mode": "0600",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/rocm-source-intake-v2-external-outcome.json",
+      "sha256": "e3850bf487f0727da1c8c3b875dedbdbb68a5f258509e2945fdfd87643498b96",
+      "size_bytes": 482
+    }
+  ],
+  "attempt": "20261112-rocm-podman-source-intake-v2",
+  "current_protocols": 50,
+  "dataset_revisions": null,
+  "evidence_limits": [
+    "No external admission, attempt directory or controller final receipt; no acquisition evidenced. Actual service rejection cause/prelude execution/network remain unknown.",
+    "Outcome absence proof is owned cgroup and bounded proc membership scan only; not whole-host inactivity or no-network proof.",
+    "Independent postcheck PASS is static integrity/clean-HEAD evidence, not proof of successful acquisition, authenticated provenance or general cleanup.",
+    "CPU scopes overlap and are not summed; missing values remain null.",
+    "Operator intentionally discarded launcher stdout/stderr; no private raw stderr recovered or published.",
+    "Final attempt ends this proposed sequence; no retry/reset/reuse/alternate URL/new diagnostics/successor/native resumption."
+  ],
+  "execution_head": "dd680afdc2031545e8303a08e3d02d77488e7942",
+  "external_outcome": {
+    "absence": {
+      "bytes_scanned": 37181,
+      "pids_scanned": 920,
+      "proof": "absent cgroup and bounded proc membership scan"
+    },
+    "cleanup_seconds": 10,
+    "counter_reason": "manager counters unavailable after collect; overlapping CPU scopes are not summed",
+    "early_failure": null,
+    "main_seconds": 180,
+    "outer_seconds": 190,
+    "postcheck_returncode": 0,
+    "reason": "SERVICE_FAILURE",
+    "retry": false,
+    "schema_version": 1,
+    "service_counters": null,
+    "service_returncode": 1,
+    "status": "incomplete",
+    "wall_seconds": 0.09424770995974541
+  },
+  "hardware": {
+    "reason": "No new hardware measurement; local bounded stdlib source-only service attempt, no model/GPU action.",
+    "reference": "ontology/knowledge.toml hardware-local",
+    "runtime_hardware_measurement": null
+  },
+  "historical_protocols": 49,
+  "independent_postcheck": {
+    "cap_seconds": 30,
+    "execution_head": "dd680afdc2031545e8303a08e3d02d77488e7942",
+    "failure": null,
+    "protocol_sha256": "a2c038e085f0dc4d7be17e64c7bbec472f41225783a926855c772dbf2f2e64f8",
+    "schema_version": 1,
+    "scope": "independent stdlib-only source, drivers, protocol, reviews and clean HEAD; serialization/write excluded",
+    "source_files": 193,
+    "source_sha256": "22f31a3d69608fb5701e8183f858bf980f4c099ce4ae86ce74cdbda410423241",
+    "status": "PASS",
+    "wall_seconds": 0.04640256304992363
+  },
+  "models": null,
+  "not_applicable_reason": "Source-intake engineering attempt; no model/dataset/training/scoring.",
+  "observed_absent_fixed_paths": [
+    "runs/rocm-source-intake-v2-external-admission.json",
+    "runs/20261112-rocm-podman-source-intake-v2",
+    "runs/20261112-rocm-podman-source-intake-v2/controller-final.json"
+  ],
+  "one_attempt": true,
+  "operator": {
+    "cpu_scope": "waited operator child including its waited descendants; overlaps launcher/unit scopes and is not aggregate host CPU",
+    "exception_category": null,
+    "launcher_returncode": 1,
+    "one_attempt": true,
+    "operator_timeout": false,
+    "operator_wall_seconds": 0.5144666110281833,
+    "postcheck": "owned by frozen launcher; no external retry or duplicate postcheck",
+    "retry": false,
+    "waited_child_cpu_seconds": 0.470353
+  },
+  "protocol": {
+    "path": "experiments/20261112-rocm-podman-source-intake-v2/protocol.toml",
+    "sha256": "a2c038e085f0dc4d7be17e64c7bbec472f41225783a926855c772dbf2f2e64f8",
+    "size_bytes": 2293
+  },
+  "protocol_freeze_commit": "bd6ea91f95fd4c1d850b4ca724d004ed973b8655",
+  "reason": "SERVICE_FAILURE",
+  "retry": false,
+  "review_status": "Actual Claude AUTO APPROVE: faithful negative reporting only; no future authorization",
+  "schema_version": 1,
+  "seeds": null,
+  "status": "incomplete",
+  "unknown": {
+    "actual_network_activity": null,
+    "aggregate_cpu_seconds": null,
+    "archive_compressed_bytes": null,
+    "archive_entries": null,
+    "commit_bytes": null,
+    "credential_prelude_execution": null,
+    "http_status": null,
+    "parsed_commit": null,
+    "parsed_tree": null,
+    "requests_started": null,
+    "retained_bytes": null,
+    "service_counters": null,
+    "service_failure_cause": null,
+    "service_failure_stage": null
+  },
+  "author_validation": {
+    "ontology_validate": "PASS: 375 nodes, 510 edges",
+    "full_suite": {
+      "tests": 862,
+      "seconds": 67.53,
+      "status": "PASS"
+    },
+    "quality_delta": {
+      "exit_code": 2,
+      "findings": 6,
+      "scope": "four frozen historical guard-test dead-code findings and two frozen historical launch duplication findings; all source bytes unchanged",
+      "log_sha256": "ab415d780ba7a665d1c471bae412dc49aadec60a66334a2412f27b7c5afb71cf"
+    }
+  },
+  "evidence_review": {
+    "seal": "docs/phase4/rocm-source-intake-v2-evidence-review.json",
+    "reviewed_commit": "bf92d0a93f251edc24921d63ad73b5d3c9855dc9",
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/reviews/source-intake-v2-evidence-v1.jsonl",
+    "raw_size_bytes": 150892,
+    "raw_sha256": "79d52b3e22aec042137a57f1232512179368fd8e816f5b160ca6897fcd3c38b2",
+    "exit_code": 0,
+    "wrapper_wall_seconds": 65.18378075695364,
+    "author_full_suite_and_quality_delta_not_independently_reproduced": true,
+    "postreview_metadata_not_rereviewed": true
+  },
+  "author_final_validation": {
+    "ontology_validate": "PASS: 376 typed nodes, 511 edges",
+    "full_suite": {
+      "tests": 862,
+      "seconds": 65.495,
+      "status": "PASS",
+      "log_path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/reviews/source-intake-v2-evidence-final-fullsuite.log",
+      "log_size_bytes": 1017,
+      "log_sha256": "8632e0a59807f94f8e6b11e050e0193036364e1a87b96c999e2951569aedf7cd"
+    },
+    "scope": "After review Finding and final metadata; reviewer did not rerun author full suite"
+  }
+}
