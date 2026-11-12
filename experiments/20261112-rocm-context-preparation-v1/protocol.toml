@@ -1,0 +1,85 @@
+# Frozen before the sole offline context-preparation attempt. Never edit after commit.
+
+[experiment]
+"id" = "20261112-rocm-context-preparation-v1"
+"phase" = 4
+"evidence" = "planned"
+"hypothesis" = "One reviewed nonroot offline installed-runtime context preparation can complete within the fixed bounds and leave independently verified service/client cleanup."
+"acceptance" = "Successful API completion with exact manifest hash, size, attempt, source commit and dry-build flags; service exit0; no exceeded bound; independent task and client absence; complete controller cleanup receipt. Partial API success does not override outer failure."
+"models_revisions" = "Not applicable: no model load, inference, training or weights."
+"datasets_splits_hashes" = "Not applicable: no reward, held-out, final or internet data reads."
+"seeds_decoding" = "Not applicable: deterministic filesystem engineering, no scoring."
+"baseline" = "Not applicable: no efficacy or WSP comparison."
+"cost_cap_usd" = 0
+"authorization" = "Standing user approval for local experiments; this experiment has no internet data ingestion, policy tool use or paid resources."
+"claim_scope" = "Context preparation only. No image build, engine invocation, GPU use, scientific Phase3 pass, rental readiness or WSP benefit."
+"stopping_rule" = "First admission, validation, deadline, resource, identity, log or cleanup failure stops. Attempt remains consumed after latch. No resume, deletion, automatic retry, partial-context reuse or protocol edits."
+"execution_source_policy" = "Actual clean committed execution HEAD and exact frozen protocol bytes recorded externally before launch; documentation-only descendants allowed only with identical reviewed source blobs."
+
+[preparation]
+"schema_version" = 1
+"attempt_id" = "20261112-local-rocm-context-v1"
+"worktree" = "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol"
+"evidence" = "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/rocm-context-preparation-20261112-local-rocm-context-v1"
+"output" = "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/artifacts/rocm-context-20261112-local-rocm-context-v1"
+"unit" = "rwsp-phase4-rocm-context-preparation-v1.service"
+"uid" = 1001
+"gid" = 1004
+"groups" = [4, 27, 44, 993, 1004]
+"main_seconds" = 600
+"cleanup_seconds" = 10
+"log_cap" = 1048576
+"metadata_cap" = 16777216
+"accepted_manifest_sha256" = "88a60a8c535bfdc31df6d82703c81e7a2ec62f2e2166594a1c8780d3b50a0d42"
+"launch" = ["/usr/bin/sudo", "-n", "/usr/bin/systemd-run", "--system", "--no-ask-password", "--quiet", "--service-type=exec", "--unit=rwsp-phase4-rocm-context-preparation-v1.service", "--property=Description=rwsp local ROCm context preparation 20261112-local-rocm-context-v1", "--property=User=openclaw", "--property=Group=claws", "--property=SupplementaryGroups=", "--property=WorkingDirectory=/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol", "--property=LimitAS=2147483648:2147483648", "--property=LimitCPU=600:600", "--property=LimitFSIZE=3221225472:3221225472", "--property=LimitCORE=0", "--property=MemoryMax=2147483648", "--property=MemorySwapMax=0", "--property=TasksMax=1", "--property=CPUAccounting=yes", "--property=MemoryAccounting=yes", "--property=IOAccounting=yes", "--property=UMask=0077", "--property=NoNewPrivileges=yes", "--property=KillMode=control-group", "--property=SendSIGKILL=yes", "--property=RuntimeMaxSec=600", "--property=TimeoutStopSec=10", "--property=RemainAfterExit=yes", "--property=PrivateDevices=yes", "--property=DevicePolicy=closed", "--property=PrivateNetwork=yes", "--property=RestrictAddressFamilies=AF_UNIX", "--property=StandardOutput=null", "--property=StandardError=null", "--", "/usr/bin/env", "-i", "HOME=/home/openclaw", "LANG=C.UTF-8", "PATH=/usr/bin:/bin", "/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11", "-I", "-B", "-S", "-c", "import sys; sys.pycache_prefix='/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/rocm-context-preparation-20261112-local-rocm-context-v1/bytecode-disabled'; sys.path.insert(0, '/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol'); from rwsp.rocm_context_prepare_child import main; main()"]
+"controller" = ["/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11", "-I", "-B", "-S", "-c", "import sys; sys.pycache_prefix='/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/rocm-context-preparation-20261112-local-rocm-context-v1/bytecode-disabled'; sys.path.insert(0, '/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol'); from rwsp.rocm_context_prepare import run; run()"]
+"show" = ["/usr/bin/systemctl", "--system", "--no-ask-password", "show", "--all", "--no-pager", "rwsp-phase4-rocm-context-preparation-v1.service"]
+"stop" = ["/usr/bin/sudo", "-n", "/usr/bin/systemctl", "--system", "--no-ask-password", "stop", "rwsp-phase4-rocm-context-preparation-v1.service"]
+"kill" = ["/usr/bin/sudo", "-n", "/usr/bin/systemctl", "--system", "--no-ask-password", "kill", "--kill-whom=all", "--signal=SIGKILL", "rwsp-phase4-rocm-context-preparation-v1.service"]
+"reset_failed" = ["/usr/bin/sudo", "-n", "/usr/bin/systemctl", "--system", "--no-ask-password", "reset-failed", "rwsp-phase4-rocm-context-preparation-v1.service"]
+"execution_source_policy" = "clean committed protocol and accepted reviewed source"
+"network" = false
+"build" = false
+"training" = false
+"model_data" = "not applicable"
+
+[supervisor_sources]
+"rwsp/rocm_prepare_contract.py" = "8c26c55e19652acd41ea3303ac4e2e01bc553e784fb067cdeffd748e9ae916e3"
+"rwsp/rocm_prepare_provenance.py" = "54d960f5825ff0624694f3f97e83d4d57ce930ccf422da4f7d0069969d7cfd3c"
+"rwsp/rocm_prepare_ipc.py" = "ba0163057c4931388e501909de2c905d51ccb5bff9170ed08815e652e44e6e52"
+"rwsp/rocm_prepare_clients.py" = "c2137b8c25eb34aa4ec5eeba6961419843e788e4109a97577aa3ab272c59c4dd"
+"rwsp/rocm_prepare_service.py" = "683900479809938a4b649709a8e7cea3cef0b054b85071e45666d9aef939189d"
+"rwsp/rocm_context_prepare_child.py" = "e55e5921eebcc76e8260c9ae2c69d96bec7d885e87c1e82cff159d64145bff8d"
+"rwsp/rocm_context_prepare.py" = "dd100411058a32063a1ce40bed0964fa65d8393349d65ad615ca9650d60c8002"
+"tests/test_rocm_prepare.py" = "c6d3baf0715cb447e7c85f36d1561805583776f855bca73786117a7f36ed2027"
+
+[reviews]
+"supervisor_seal_sha256" = "261069234df53b4bfd325872122fd297a06d278267a13d605219bfa70b3390a3"
+"supervisor_reviewed_commit" = "b768fbc35ac781e40211e94c7cc27364d626d99f"
+"packager_raw_path" = "/home/openclaw/repos/rwsp-phase4-rocm-context/runs/reviews/phase4-rocm-context-code-review.jsonl"
+"packager_raw_sha256" = "3489e49fa60d19645c359bf523925ab512ea23cc92ed1e8b08e047b33bbb5605"
+"supervisor_raw_path" = "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/reviews/phase4-rocm-supervisor-code-review-v2.jsonl"
+"supervisor_raw_sha256" = "35a46405e54ba49c2cc9810f4b1948f99c7170dbc64c817506e1ec6f39e74175"
+"design_raw_path" = "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/reviews/phase4-rocm-supervisor-design-review.jsonl"
+"design_raw_sha256" = "31f926a5ab648ca57a84975873238e3f07041a9927e8e18cee0c9920adad1e4b"
+
+[execution]
+"controller_argv" = ["/usr/bin/env", "-i", "HOME=/home/openclaw", "LANG=C.UTF-8", "PATH=/usr/bin:/bin", "/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11", "-I", "-B", "-S", "-c", "import sys; sys.pycache_prefix='/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/rocm-context-preparation-20261112-local-rocm-context-v1/bytecode-disabled'; sys.path.insert(0, '/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol'); from rwsp.rocm_context_prepare import run; run()"]
+"controller_address_space_bytes" = 268435456
+"controller_cpu_seconds" = 30
+"wall_main_seconds" = 600
+"wall_total_seconds" = 610
+"api_payload_regular_bytes_cap" = 34359738368
+"api_file_bytes_cap" = 3221225472
+"api_entries_cap" = 100000
+"api_relative_path_utf8_bytes_cap" = 512
+"api_manifest_bytes_cap" = 33554432
+"minimum_destination_free_bytes" = 107374182400
+"host_runtime_seal_path" = "/home/openclaw/repos/rwsp-phase4-rocm/runs/phase4-surgeon-rocm-v3/runtime-seal.json"
+"host_runtime_seal_sha256" = "07eaf908ce81e159342eefb956c03f6b1d045fd4e80eb73d6f28575c0b07ba0e"
+"interpreter_bytes" = 21609352
+"interpreter_sha256" = "6759dcc6aa5a3fe3377349092f92f6700f1f79017294c1d0085009eb8802cb1e"
+"hardware_observations" = "Record bounded kernel/systemd/filesystem metadata during the attempt. Service CPU/memory/IO counters and controller/waited-client CPU have separate scopes; missing counters stay null. No GPU device opens."
+"measurement_limits" = "About115GB aggregate IO may exceed600s; 32MiB serialization or expanded JSON may refuse; MemoryMax includes page cache. Uninterruptible kernel calls or privileged descendants can leave cleanup incomplete; no physical termination guarantee or complete aggregate compute claim."
+"output_policy" = "Bulk context and bounded raw evidence stay untracked. Track only protocol, source/review pins, manifests and report. Preserve incomplete output on failure."
+

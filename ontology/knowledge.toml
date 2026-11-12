@@ -3835,3 +3835,24 @@ object = "comp-rocm-context-preparation-supervisor"
 subject = "finding-rocm-supervisor-code-go-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+
+[[nodes]]
+id = "exp-rocm-context-preparation-v1"
+type = "Experiment"
+label = "Sole supervised offline installed ROCm runtime context preparation"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "One fixed nonroot offline context preparation after actual packager and corrected supervisor code GO. Frozen protocol binds exact source/review hashes, literal controller/service commands,600s main plus10s cleanup,2GiB service AS/memory,32GiB payload/3GiB file/32MiB manifest and100GiB free-disk admission. No runtime/model/data reads have occurred for this attempt. First failure stops and consumed attempts cannot retry. Completion requires exact API manifest and source binding, exit0 and independent service/client cleanup; missing measurements remain null. Preparation does not build an image or establish ABI/GPU/scientific/rental readiness. Protocol review remains pending before execution."
+sources = ["experiments/20261112-rocm-context-preparation-v1/protocol.toml", "docs/phase4/rocm-supervisor-code-review.json", "docs/phase4/rocm-context-code-review.json"]
+
+[[edges]]
+subject = "exp-rocm-context-preparation-v1"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-rocm-context-preparation-v1"
+predicate = "depends_on"
+object = "exp-surgeon-rocm-smoke-v3"
