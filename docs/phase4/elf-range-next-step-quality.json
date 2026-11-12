@@ -11,25 +11,37 @@
       "path": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py",
       "symbol": "Clients",
       "kind": "dead-code",
-      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning. Actual reviewer disposition pending."
+      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning.",
+      "index": 1,
+      "reviewer_disposition": "ACCEPT",
+      "reviewer_rationale": "Unchanged frozen fixture dynamically injected into fake module and reached through runpy launcher; do not edit frozen protocol-bound bytes or suppress nonclean gate."
     },
     {
       "path": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py",
       "symbol": "Service",
       "kind": "dead-code",
-      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning. Actual reviewer disposition pending."
+      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning.",
+      "index": 2,
+      "reviewer_disposition": "ACCEPT",
+      "reviewer_rationale": "Unchanged frozen fixture dynamically injected into fake module and reached through runpy launcher; do not edit frozen protocol-bound bytes or suppress nonclean gate."
     },
     {
       "path": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py",
       "symbol": "Clients",
       "kind": "dead-code",
-      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning. Actual reviewer disposition pending."
+      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning.",
+      "index": 3,
+      "reviewer_disposition": "ACCEPT",
+      "reviewer_rationale": "Unchanged frozen fixture dynamically injected into fake module and reached through runpy launcher; do not edit frozen protocol-bound bytes or suppress nonclean gate."
     },
     {
       "path": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py",
       "symbol": "Service",
       "kind": "dead-code",
-      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning. Actual reviewer disposition pending."
+      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning.",
+      "index": 4,
+      "reviewer_disposition": "ACCEPT",
+      "reviewer_rationale": "Unchanged frozen fixture dynamically injected into fake module and reached through runpy launcher; do not edit frozen protocol-bound bytes or suppress nonclean gate."
     }
   ],
   "source_files_unchanged": 192,
@@ -45,5 +57,6 @@
     "path": "/tmp/rwsp-elf-next-fullsuite.log",
     "size_bytes": 1008,
     "sha256": "4d2583bc30933f247c65358acb7f40829f1f937406da47ede6f7714e4b6b39d9"
-  }
+  },
+  "actual_review": "Actual Claude AUTO DESIGN GO, all four rows accepted; see elf-range-next-step-review.json"
 }

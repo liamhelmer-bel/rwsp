@@ -1,0 +1,54 @@
+{
+  "phase": "DESIGN",
+  "verdict": "GO, no blockers",
+  "reviewer": "Actual Claude Opus5.5 AUTO",
+  "reviewed_commit": "d154556ec1e3b743d239b884d25b6b03df05978d",
+  "exit_code": 0,
+  "wrapper_wall_seconds": 179.2347508650273,
+  "hard_seconds": 300,
+  "raw": {
+    "path": "/home/openclaw/repos/rwsp-phase4-elf-range-next-design/runs/reviews/elf-range-next-design-v1.jsonl",
+    "size_bytes": 292749,
+    "sha256": "4667b0826e122bb26c67184e19b432ece81cb5dd141242e5b4e2c349687f88c2"
+  },
+  "summary": {
+    "path": "/home/openclaw/repos/rwsp-phase4-elf-range-next-design/runs/reviews/elf-range-next-design-v1-summary.json",
+    "size_bytes": 9210,
+    "sha256": "efe6f0808a4d85f99ea0e800e0f1fbb7f19bf330e657d33456e4606df79d268b"
+  },
+  "reviewed_files": {
+    "docs/phase4/elf-range-next-step-design.md": {
+      "size_bytes": 8177,
+      "sha256": "50080cd9123581fb9300f3150b85f8bab832b3cf1ac3f400c8a26935690ee1d0"
+    },
+    "docs/phase4/elf-range-next-step-quality.json": {
+      "size_bytes": 1865,
+      "sha256": "e9fe35fbb63b9554071211fd498f244633b300350f530e442029f70abc7d927e"
+    },
+    "ontology/knowledge.toml": {
+      "size_bytes": 456971,
+      "sha256": "ef1b00b2341dff2b4b5df6e06e1093ba6bcaf5996cd17511a49f03742a8ffcbb"
+    }
+  },
+  "suggestions": [
+    "Clarify source-only reachability: negative checks defensive, sizecap only interpreter/strings, EOF check at any call. No causal attribution.",
+    "Conditional future source-only cap-policy review; large valid-library concern is reviewer general knowledge, unverified here.",
+    "Explicitly consider authorized local structural-debt assessment rwsp-8mu.5.6.1 and conditional future hardening rwsp-8mu.12; not all projectwork blocked.",
+    "Source intake bestcase conditional B1/B3/B4, forgeable metadata revision, crun/transitive/vendor limitations.",
+    "Name sealed source-intake branch."
+  ],
+  "independent_checks": [
+    "28 closure/ontology tests PASS0.315s; ontology367/500 valid",
+    "Exact oldgraph prefix366nodes499edges;192 source/test files49 protocols unchanged",
+    "Fullsuite and quality raw pins exact; full853PASS66.809s author-only",
+    "All4qualityrows explicitly ACCEPT, gateexit2 retained, no suppression/baselinechange"
+  ],
+  "limits": [
+    "Source-only assessment, no native target/probe/runtime/network/model/GPU/paid action",
+    "No demonstrated parserbug is not proof of correctness; failedpredicate/input/cause unknown",
+    "No new CODE/PROTOCOL/RUNTIME successor or scientific scope waiver",
+    "Reviewer read-only source/metadata plus tests; author postreview wording/seal/Finding not independently rereviewed",
+    "Reviewer no-pread shorthand corrected: refusal stopsbeforepread; positive/shortread mockpread, no native file read"
+  ],
+  "final_review": "**DESIGN GO, no blockers.** I reviewed `d154556ec1e3b743d239b884d25b6b03df05978d`. It's a documentation and ontology change that adds the design doc, the quality JSON and one appended Decision node plus one edge. No code or experiment files changed.\n\n## Is the recommendation well grounded?\n\n- **Read guard.** The doc describes `rwsp/rocm_context_elf.py:13-20` correctly: `check()`, then four range checks, all before `os.pread`, then a separate short-read check. `tests/test_rocm_closure_checks.py:221-227` exercises all four range conditions, the short read and a positive read. They are synthetic tests that never reach `pread`, and the doc says so.\n- **Attribution.** The doc, the Decision node and the v5 report all say only that the combined `elf_range` guard fired, and that the predicate, input and cause are unknown. Nothing attributes the failure to the 8 MiB cap or to any native input. The doc does not claim the parser is correct; it says no defect has been demonstrated.\n- **No v6 diagnostic.** The argument holds. Even a perfect predicate diagnosis would leave source provenance, engine semantics, private state, base-image identity and B1\u2013B10 unresolved. It would cost another implementation review, protocol freeze, release and consumed attempt. Parking avoids diagnosis work that doesn't change the next decision.\n- **Human dependency.** This is real. The waiver Decision explicitly says no internet-data-plus-tools experiment is approved. The reasoning-stop Decision blocks any new comparison study without human direction. Bead `rwsp-8mu.5.4.4.3.2.7.3` is open and records that no approval has been received.\n- **Phase 3 stop.** It is preserved. The doc correctly limits the waiver to engineering, does not treat CPU plumbing results as evidence of efficacy, and does not invent a CPU study.\n- **Source intake.** Its limits are stated honestly. TLS and hashes don't authenticate a Git tree or tie source to the installed binary, and intake does not close B1\u2013B10. The doc also says source intake is not the only possible path.\n\n## Already-authorized work that was overlooked\n\nI found no authorized CPU or scientific milestone that was missed. The CPU container consistency work is already done, and remote execution and rental need human or provider inputs (`rwsp-8mu.7`). There is one gap in completeness, covered in suggestion 3.\n\n## Quality rows: ACCEPT all four\nThe four rows are `Clients` (line 27) and `Service` (line 46) in both the v4 and v5 `guard-tests.py`.\n\n- **Why accept.** These are false positives. Both classes are injected as attributes of fake modules at line 62\u201363 (`module('rwsp.rocm_prepare_clients', Clients=Clients)` and the same for `Service`). `launch.py`, run via `runpy`, then reaches them dynamically.\n- **Why not edit them.** The files are frozen protocol-bound fixtures, unchanged since `277090d` (v5) and `1d62098` (v4) and unchanged from `d8edd74` to `d154556`. Editing them would break the freeze.\n- **History.** The same four rows were already dispositioned in `rocm-closure-v5-evidence-quality.json`.\n- **Gate status.** The gate stays nonclean (exit 2). No suppression or baseline change is needed or made.\n\n## Optional suggestions (none blocking)\n1. **Sharpen the source-only reachability statement**, without attributing anything:\n   - The two negative-value checks can't be triggered by parsed input, because every offset and size comes from an unsigned field or a non-negative mapping. They are defensive only.\n   - The size-over-8 MiB check can only be hit by the interpreter read or the dynamic-string-table size field. The program table is capped below about 3.7 MiB and the dynamic table at 1 MiB.\n   - The end-beyond-file check can be hit at any call site: truncated or inconsistent headers, a nonzero program-header offset with zero entries, or extended program-header numbering.\n   - The current phrase \"interpreter and dynamic-string reads can still meet the generic range refusal\" wrongly suggests the other reads can't.\n2. **Record a note for any future restart of native preparation.** The 8 MiB string-table cap is a deliberate contract choice. It may conflict with large valid C++ libraries; that is my general knowledge, not verified here. If preparation resumes, a source-only design decision on that cap may settle more than a v6 diagnostic would. Label it explicitly as not a cause attribution.\n3. **Mention open local beads.** `docs/phase4/design.md:61` says to stop for human input only after all authorized local work is complete. The open bead `rwsp-8mu.5.6.1` (structural debt assessment) is authorized local work. It's low value and touches source tied to frozen protocols, so it isn't a milestone, but naming it (and `rwsp-8mu.12`, which is future-only) as considered would prevent an \"only path\" reading.\n4. **Tell the human the best-case yield of source intake** when presenting the approval request:\n   - At most conditional inputs to B1/B3/B4.\n   - crun is not covered.\n   - Transitive or vendor gaps may need another intake.\n   - The Podman revision comes from embedded build metadata, which can be forged.\n5. **Name the branch that keeps the sealed commit reachable.** Sealed commit `9d74e595` is not an ancestor of main. It survives only through `phase4-rocm-source-intake-protocol-work` (local and origin), so that branch should be named in the doc.\n\n## What I tested myself vs. what is author-only\n**I ran or checked:**\n- `tests.test_rocm_closure_checks` and `tests.test_ontology`: 28 tests, OK in 0.315 s.\n- `ontology.validate`: 367 nodes / 500 edges, valid.\n- The `d8edd74` ontology is an exact byte prefix of the new one (366 nodes / 499 edges before), and the new Decision's edge target exists.\n- No changes under `experiments/`, `rwsp/` or `tests/` (192 tracked files), and the 49 protocol TOMLs are unchanged.\n- The only changed files are the three listed.\n- Both `/tmp` pins match their sizes and SHA256 hashes (the 4392-byte quality XML and the 1008-byte suite log).\n- The XML has exactly those four gating rows.\n- `9d74e595` exists, and the bead and Podman revision references are consistent.\n\n**Author-only:** the full 853-test pass in 66.809 s. I only confirmed the hashed log says so; I did not rerun it.\n\nI ran no target, runtime, network, native, driver or source-intake code, made no tracked writes, and this review grants no implementation authority."
+}
