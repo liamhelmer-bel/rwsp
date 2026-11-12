@@ -1,0 +1,145 @@
+{
+  "builder_focused": {
+    "scope": "before minimal runs-parent fixture fix; fresh full covers final source",
+    "seconds": 3.088,
+    "status": "PASS",
+    "tests": 89
+  },
+  "final_seal_ontology": {
+    "edges": 372,
+    "nodes": 270,
+    "status": "PASS"
+  },
+  "fresh_checkout": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-fresh-validation",
+  "full_suite": {
+    "log_sha256": "697854c63eada15396ce3ef7c9045e8159c7aa7780cfcfb4128cadb1a3342204",
+    "seconds": 39.379,
+    "status": "PASS",
+    "tests": 576
+  },
+  "logs": [
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-focused-corrected.log",
+      "sha256": "cb5e53b32fd0db15f30e143b343ed61dd8e00c7e6566aa08616b422dfcbfb2ab",
+      "size_bytes": 183
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-focused-final.log",
+      "sha256": "6f01c9c44c086b6c4056e3c8f873fd11b9f0055f0ec0e1275062f6bc7c0f3935",
+      "size_bytes": 780
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-focused-initial.log",
+      "sha256": "9a9dfb37bc8b8345de58eca44f002f6a5f2031d0f8b146dc737011ca432851b7",
+      "size_bytes": 122
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-focused-v2.log",
+      "sha256": "22f601a08f0912ff6208d5bff3b92ca08e00908ce521657f4371d226330a4ba1",
+      "size_bytes": 175
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-focused-v3.log",
+      "sha256": "6afc1ef473c8a122e0f7fe20d7102eb093c618f22bd14ee6a9c8a6eec48cf363",
+      "size_bytes": 180
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-focused-v4.log",
+      "sha256": "7206de645b565776a843fe4323b8126e59cae6a0a9f63d2443d364bd4d4a8338",
+      "size_bytes": 821
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-full-final.log",
+      "sha256": "6c92775e19eb6fece729e3907e8263f0111f8413fa504aa1f32e83d33cd12044",
+      "size_bytes": 726
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-full-initial.log",
+      "sha256": "fa48114f78f6d7b38d51609861fa4d2fed699d00255c5e4408e0bb45a01c9fd5",
+      "size_bytes": 718
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-ontology-final.log",
+      "sha256": "426b182739702f02a1c72be769fcbeeadace4905f770c77b61ae326327461d90",
+      "size_bytes": 43
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-review-focused-final.log",
+      "sha256": "2f2335efd4493bb767b5b5b671d13e93a050c9002b5d6821339d7a6fcb273fe8",
+      "size_bytes": 188
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-review-focused.log",
+      "sha256": "1ee7d2f8082e0e83accc5356d752a4a78876d93d392b46f0793a016086c17177",
+      "size_bytes": 191
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-review-fresh-full.log",
+      "sha256": "697854c63eada15396ce3ef7c9045e8159c7aa7780cfcfb4128cadb1a3342204",
+      "size_bytes": 731
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-review-fresh-ontology.log",
+      "sha256": "b3fe5c547ee73a421ec1d2586b9f28bc130dc8144a1de6c1b2850f65298126d6",
+      "size_bytes": 43
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-review-full.log",
+      "sha256": "9a5801324b6913ea4704d5e052dd15b9c632571f49846722b08d8085538aa1d2",
+      "size_bytes": 731
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-review-ontology.log",
+      "sha256": "b3fe5c547ee73a421ec1d2586b9f28bc130dc8144a1de6c1b2850f65298126d6",
+      "size_bytes": 43
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-production-quality-final.json",
+      "sha256": "8df7e57762365d95ebfe2b6c22df7959eef11a2a5f96e98ebcef0c28ae562d94",
+      "size_bytes": 2314
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-production-quality-initial.json",
+      "sha256": "da3e14b9bfdb20f5a2348c833d1c8eb285f7abfecc21e615eb4e0db6325fbbe4",
+      "size_bytes": 2803
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-review-quality.json",
+      "sha256": "1603a734005569b1bcf5bc9f24341a1a439e38c72872783080b2b38278a08ab6",
+      "size_bytes": 506
+    },
+    {
+      "path": "/tmp/rwsp-input-diagnostic-protocol-proposal-tests.log",
+      "sha256": "1812e2b3918ff62d42984e98a19cff6ca1f251a84e368bfa7f4f71381a786b2b",
+      "size_bytes": 21747
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/input-diagnostic-seal-ontology.log",
+      "sha256": "aa4fc79cac9bc9bc025936258c39bad5911a0da976af1ef1a83fb9ef5195d2fa",
+      "size_bytes": 43
+    }
+  ],
+  "ontology": {
+    "edges": 371,
+    "nodes": 269,
+    "scope": "before final review Finding, validator repeated for metadata seal",
+    "status": "PASS"
+  },
+  "quality": {
+    "comparison_base": "9688ebd2b43ea17db11e1fb39a4508c2da01076e",
+    "exit_code": 0,
+    "major": 0,
+    "minor": 3,
+    "prior_base_major_tradeoffs": 4,
+    "suppressed": false
+  },
+  "reviewed_code_commit": "5785e42b978da472794278650285e266595e575c",
+  "reviewer_focused": {
+    "legacy_and_ontology_tests": 179,
+    "new_tests": 42,
+    "status": "PASS"
+  },
+  "runs_absent_before_full_suite": true,
+  "runtime_diagnostic_executed": false,
+  "scope": "synthetic CPU verification, metadata receipt only"
+}

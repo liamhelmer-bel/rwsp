@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
+  ],
+  "diff_check": "PASS",
+  "ontology": {
+    "edges": 380,
+    "status": "PASS",
+    "typed_nodes": 276
+  },
+  "process_exit_code": 0,
+  "quality_check": {
+    "command": "ripwire . --quality-delta",
+    "exit_code": 0,
+    "gating": 0,
+    "limitation": "Postcommit git-HEAD baseline; cannot establish quality of committed diff; one ignored review-summary JSON new-symbol verbosity finding."
+  },
+  "raw_log": {
+    "gid": 1004,
+    "mode": "0o644",
+    "path": "/tmp/rwsp-input-evidence-tests.log",
+    "sha256": "bb55aac9ec00e27745dac5b65373e7157146e6c7fae6032d3e2b3860ceb84c71",
+    "size_bytes": 731,
+    "uid": 1001
+  },
+  "result": "PASS",
+  "scope": "Full CPU suite once on evidence candidate98b6073; tests are validation, not diagnostic retry. Later documentation clarifications are outside this suite run.",
+  "test_reported_wall_seconds": 38.856,
+  "tests_run": 576,
+  "validated_commit": "98b60732cc18490399e924788f0ccdde4c0597e2"
+}

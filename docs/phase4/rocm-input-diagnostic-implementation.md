@@ -1,0 +1,37 @@
+# Fixed metadata-only diagnostic candidate
+
+This source implements the six binding conditions in the accepted design review v2. It has not run the runtime diagnostic. Actual Claude code GO, a distinct committed protocol and protocol GO, and a clean external execution admission remain required. The preparation failure remains consumed and its rejected input remains unknown.
+
+The entry is `rocm_input_contract.bootstrap()` in the distinct future protocol worktree named by that module. The literal isolated interpreter bootstrap sets AS/CPU/FSIZE/CORE limits and umask before project imports. Its clock includes project imports; initial interpreter/stdlib startup is excluded from wall accounting and is stated in the final receipt. CPU/blocks cover process start through receipt preparation; final receipt serialization/write is excluded. Worker report CPU and wait4 usage have distinct scopes and are never summed.
+
+The worker never forks. It enumerates only the five literal roots with bounded nofollow directory descriptors and stat metadata. It never opens regular runtime files, reads link targets, changes credentials, or invokes a device, model, network, service or engine. Rejected safe directories continue. Unsafe, unavailable, changed, oversized or capped subtrees produce explicit incomplete coverage. Exact surrogateescape names are base64 encoded in private untracked reports only. Existing runtime admission policy is unchanged.
+
+The existing Clients supervisor gains a keyword-only optional observer and opt-in per-stream terminal evidence. The default record schema is unchanged. Identity capture and the first observer run inside cleanup protection. Observer snapshots are copies; the fixed callback sandwiches bounded credential reads between process identities and rejects descendants. Diagnostic acceptance additionally requires both EOFs, exact worker identity/history, canonical bounded report and confirmed cleanup. Legacy held-pipe handling is preserved. The source change deliberately invalidates old frozen preparation source admission; the frozen protocol and its negative evidence are unchanged.
+
+The controller verifies inherited UID/GID/groups before consuming the exclusive attempt latch. Publication uses fixed filenames and exclusive 0600 files under the checked 0700 evidence directory, sharing one 10-second outer reserve and a 32 MiB total reservation. Failed attempts are never retried. Missing worker accounting stays null with a reason.
+
+## Future freeze contract
+
+No protocol is supplied by this implementation. A future protocol must contain `diagnostic` exactly equal to `fixed_protocol()`, `sources` covering every file under rwsp/ and tests/ (excluding __pycache__) as `{sha256, size_bytes}`, and `reviews` with exact raw SHA256 identities for code/design/negative seals. The code seal must have status GO and `source_sha256` equal to that complete source map; design verdict must be GO_WITH_CONDITIONS and negative status GO. The fixed protocol-review seal must have status GO and the raw protocol SHA256. The external admission receipt must assert tracked_clean true, exact Git execution_head, raw protocol SHA256, canonical source-map SHA256, and canonical parsed protocol-review SHA256. Canonical means the project's `canonical_json` bytes, without an added newline. These files have fixed paths in the contract; there are no command/path/budget overrides. Runtime interpreter payload is not reread by this metadata-only code; the fixed interpreter path retains the historical provenance limitation for subsequent protocol review.
+
+## Validation and retained failures
+
+Tests use temporary directories and synthetic subprocesses only, including actual bootstrap resource limits, immediate exit credential observation, observer failures at spawn/poll/pre-reap, EOF/would-block/cap/error evidence, cleanup ambiguity, exclusive attempt publication, and policy/cap/mutation/permission/name cases. No installed-runtime walk occurred.
+
+The initial full suite passed 563 tests before later coverage additions. A later lifecycle fixture lacked two admission fields and failed; it was corrected. A subsequent focused command mistakenly requested nonexistent tests.test_rocm_prepare_clients and failed import while all 37 new tests passed. Both failed logs are retained under ignored runs/ and identified in the validation manifest. Final full-suite validation is reported there.
+
+Production quality initially failed seven major rows. Factoring stream state recording and reusing the existing deadline check removed three. Four major rows remain disclosed: the stat tuple deliberately carries full mode and GID beyond the old identity helper, triggering two clone rows; the approved Clients.run observer changes its signature; the additive supervisor class grows 23 lines. No baseline or acknowledgement suppresses these findings. New-symbol complexity remains in closed admission/source coverage and bounded inventory; the callback and constructors are dynamically invoked despite reachability warnings. Actual Claude review must assess these tradeoffs.
+
+## First independent review and follow-up
+
+Actual Claude GO applies exactly to 9688ebd (full source map in code-review-v1.json). A separate fresh protocol preparer then found that `image_id = null` cannot be expressed in TOML. The required TOML diagnostic table now omits image_id; the JSON final receipt still records image_id null. A real literal TOML parsing/admission test covers the complete fixed map and seal checks. This independent blocker remains distinct from the earlier source-bound GO; this revision needs targeted review.
+
+Outer cleanup and close exceptions now fail closed with bounded cleanup_incomplete receipts when publication remains possible; a publication failure retains the consumed attempt. Unknown original-policy ValueError messages produce explicit incomplete unknown_policy_error coverage rather than KeyError. Report/envelope overhead falls back to a partial summary with retained counts/categories and explicit omitted row counts; an impossible summary cap remains a failed consumed attempt. The scoped wait4 list is named worker_wait_usage.
+
+The final code seal must include every rwsp/tests file as `{sha256, size_bytes}`. Protocol `reviews` hashes are RAW seal file SHA256 values, including the final code seal; they are not canonicalized. The external protocol_review_sha256 remains the canonical parsed protocol-review identity described above. The v1 code seal cannot admit this changed source map.
+
+## Final code seal
+
+Actual Claude's targeted GO binds exactly to 5785e42b978da472794278650285e266595e575c. The fixed code-review.json seal carries all 141 rwsp/tests source SHA256/size pairs, the exact verdict and raw review identity. Reviewer passed 42 new and 179 legacy/ontology tests. Builder fresh checkout, with runs absent initially, passed 576 tests in 39.379 seconds; validation-final.json retains the log identities and earlier failures. This metadata-only seal changes no production/test source. The independent TOML blocker and first source-bound GO remain recorded separately.
+
+Remaining nonblocking caveats: an overhead fallback replaces an earlier stop reason with the explicit incomplete cap reason, losing that original detail; the inventory fallback does not itself re-check summary size and relies on the worker's final envelope cap. Neither can establish complete coverage after overflow. The code GO does not approve the future protocol, external binding or diagnostic execution.

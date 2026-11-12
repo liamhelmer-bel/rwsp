@@ -4380,3 +4380,227 @@ object = "phase-4-rental-ready"
 subject = "finding-phase4-preparation-planner-integration-go-20261112"
 predicate = "evaluates"
 object = "comp-rocm-offline-context"
+
+[[nodes]]
+id = "decision-rocm-input-diagnostic-design-20261112"
+type = "Decision"
+label = "Propose distinct fixed names/stat-only runtime policy diagnostic"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design candidate only at95206c69ed7fee200b934809974770e315890042: bounded nofollow metadata traversal of same five literal runtime roots to report all encountered name-policy rejections without regular-file content reads/copy, symlink resolution, torch/model/data/GPU/network/engine activity. Existing policy unchanged. Safe rejected-name directories continue; unsafe, oversized, changed or unreadable subtrees mean incomplete coverage. Fixed60s main/10s cleanup,512MiB parent/worker AS,100000 entries/depth64/path512bytes/8192 rows/8MiB report and32MiB total evidence; fixed trusted nonforking worker reuses Clients with a narrowly additive backward-compatible PID/credential observer and EOF evidence API; no systemd or duplicate supervisor. Exact inherited groups1002/1004/1005 checked preconsumption with GID1004; no group mutation. ParentCPU80s/worker60s, explicit remaining deadline/9MiB capture and outer10s cleanup;4096PID cap and per-stream8/1MiB publication checks. Prior consumed preparation path/input class remains unknown; negative-evidence audit GO, actual Claude design/code/protocol GO and unique committed protocol are execution prerequisites. Actual Claude conditional design review atcf7f2e9 requires targeted amendment review before implementation. Accepted negative-evidence seal6f6d3a6b63b44eb7949d714aa9dff22a302ccfca meets that execution prerequisite. No implementation, protocol, runtime inspection, unconditional design GO, measured diagnostic result or successor authorization is claimed. Zero cost; scientific metrics and LoRA baseline not applicable."
+sources = ["docs/phase4/rocm-input-diagnostic-design.md", "rwsp/rocm_context_fs.py", "rwsp/rocm_container_bundle.py"]
+
+[[edges]]
+subject = "decision-rocm-input-diagnostic-design-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-input-diagnostic-design-20261112"
+predicate = "depends_on"
+object = "decision-rocm-context-preparation-supervisor-20261112"
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-design-conditional-20261112"
+type = "Finding"
+label = "Actual Claude conditionally accepts diagnostic traversal design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO_WITH_CONDITIONS source-bound to cf7f2e980f398450eb95f2c601c84d43c795f042. Required amendments: exact inherited groups without mutation, explicit remaining-time/capture/outer cleanup composition, controller checks for exact actual worker PID/credentials/held pipes/per-stream caps, forbid old-bound p.write, parentCPU at least80s and4096PID fail-closed cap, exact surrogateescape classification, first-error and multireason policy tests. Raw170509bytes SHA25697b5180d1be439e1f190a9a496a8d836e640f65f58c7418c11b31ac70e0460fe wrapper114.81779302697396s; source-only review and ontology236/326, no runtime activity. All seven incorporated in amended design; additive backward-compatible observer/EOF evidence API now explicit and requires targeted review. This is not unconditional GO or measured diagnostic evidence."
+sources = ["docs/phase4/rocm-input-diagnostic-design-review-v1.json", "docs/phase4/rocm-input-diagnostic-design.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-design-conditional-20261112"
+predicate = "evaluates"
+object = "decision-rocm-input-diagnostic-design-20261112"
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-design-code-conditions-20261112"
+type = "Finding"
+label = "Actual Claude authorizes fresh diagnostic implementation with six code conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO_WITH_CONDITIONS source-bound e79e8023f5d86306df214e033dfb8010f2869064, confirms all seven earlier amendments. Fresh implementation authorized only. Six binding code conditions: spawn identity/first observer inside cleanup try; observeNone preserves legacy flow/tuple/exceptions/timing/record schema; fixed copy-only bounded observer with identity sandwich; opted-in stream terminal states eof/would_block/cap/error; new Clients source intentionally fails frozen legacy admission while old evidence stays bound; unchanged legacy tests plus observer failure at three points/immediate-exit/record regressions. Raw160685bytes SHA256e42295168c4a8a2af61bb5238730b452d05f45560ce67e0238435f4768cbae17 wrapper62.024043096986134s. Source/docs/Git-only reviewer, no runtime or ontology validation. All six recorded as binding design acceptance criteria. Code GO and new frozen-protocol GO remain necessary before diagnostic execution; no measured diagnostic result or unconditional code approval."
+sources = ["docs/phase4/rocm-input-diagnostic-design-review-v2.json", "docs/phase4/rocm-input-diagnostic-design.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-design-code-conditions-20261112"
+predicate = "evaluates"
+object = "decision-rocm-input-diagnostic-design-20261112"
+
+[[nodes]]
+id = "decision-rocm-input-diagnostic-implementation-20261112"
+type = "Decision"
+label = "Build fixed metadata-only diagnostic candidate for independent code review"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Implements accepted design v2 six binding code conditions in a separate branch: fixed trusted nonforking metadata worker, closed bootstrap and limits, bounded nofollow names/stat traversal, credential sandwich and exclusive bounded evidence publication. Existing Clients gains optional observer and opt-in EOF evidence; default schema retained, original frozen preparation source admission deliberately no longer matches this new blob. Tests use synthetic directories/processes only. Retained fixture/import-command failures and nonzero structural quality tradeoffs are documented. This is a source candidate, not code GO, frozen protocol, runtime observation or measured result. No installed-runtime traversal, payload/readlink, service, engine, GPU, model/data or network experiment. Actual Claude code GO, committed distinct protocol and protocol GO remain prerequisites. Historical preparation failure stays consumed with unknown rejected input."
+sources = ["docs/phase4/rocm-input-diagnostic-implementation.md", "rwsp/rocm_input_contract.py", "rwsp/rocm_input_inventory.py", "rwsp/rocm_input_provenance.py", "rwsp/rocm_input_worker.py", "rwsp/rocm_input_diagnostic.py", "rwsp/rocm_prepare_clients.py", "tests/test_rocm_input_diagnostic.py"]
+
+[[edges]]
+subject = "decision-rocm-input-diagnostic-implementation-20261112"
+predicate = "depends_on"
+object = "decision-rocm-input-diagnostic-design-20261112"
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-code-v1-20261112"
+type = "Finding"
+label = "Actual Claude accepts first diagnostic source candidate; independent freeze blocker remains"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO bound exactly to9688ebd2b43ea17db11e1fb39a4508c2da01076e: raw138989bytes SHAb80a9ec5356028b59efff50665a43a75c45efdf6ed3bca3825fb5969c8718c37 wrapper69.74586648697732s, reviewer84focusedtests3.011s and10ontologytests. Full rwsp/tests source map retained in v1seal. Reviewer conditions motivate bounded final receipt on outer-cleanup exception, incomplete unknown policy errors and preserved report-overhead partial evidence; scoped wait4 row field renamed. Independent fresh protocol preparer found a concrete blocker after GO: required diagnostic image_id=None cannot be represented in TOML, making exact protocol admission impossible. This blocker prevents final seal/execution and must be fixed and independently rereviewed. Code GO is source-bound and does not prove protocol representability, runtime coverage or scientific results. No diagnostic was executed."
+sources = ["docs/phase4/rocm-input-diagnostic-code-review-v1.json", "docs/phase4/rocm-input-diagnostic-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-code-v1-20261112"
+predicate = "evaluates"
+object = "decision-rocm-input-diagnostic-implementation-20261112"
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-code-final-20261112"
+type = "Finding"
+label = "Actual Claude accepts corrected fixed metadata diagnostic code"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO code-only at exact5785e42b978da472794278650285e266595e575c versus9688ebd: raw111156bytes SHAe9049f54620055c3089a6115bc084daf49ef297e3e3a5fda27bc52935e8cf644 wrapper65.63706945395097s. Final fixed seal retains full141rwsp/tests SHA256/size map and prior GO/blocker. Real TOML admission regression verifies representable exact map without weakening admission; JSON image_id remains null. Cleanup failures preserve incomplete receipts when publication possible; unknown policy errors and report overhead retain explicit incomplete evidence. Reviewer42new plus179legacy/ontology tests pass; builder fresh checkout576tests39.379s, ontology269/371 before final metadata Finding; logs/failures hashed. Quality delta versus prior candidate exits0 with3minor rows; original four structural tradeoffs remain disclosed. Nonblocking overhead fallback loses original stop detail and relies on worker final cap. Metadata-only seal does not change reviewed source, freeze a protocol, authorize execution or establish runtime/scientific results. No actual diagnostic executed; protocol GO and external binding remain required."
+sources = ["docs/phase4/rocm-input-diagnostic-code-review.json", "docs/phase4/rocm-input-diagnostic-validation-final.json", "docs/phase4/rocm-input-diagnostic-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-code-final-20261112"
+predicate = "evaluates"
+object = "decision-rocm-input-diagnostic-implementation-20261112"
+
+[[nodes]]
+id = "decision-rocm-input-diagnostic-protocol-proposal-20261112"
+type = "Decision"
+label = "Draft separate metadata diagnostic freeze and admission contract"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Draft-only protocol proposal at source candidate9688ebd2b43ea17db11e1fb39a4508c2da01076e. Exact source/review/raw-versus-canonical hash schemas and non-self-referential freeze/review/execution ordering documented. Inspection found fixed_protocol image_idNone cannot be represented by TOML while exact canonical equality is required; reviewed source correction needed before freeze. No protocol, latch, runtime root inspection, interpreter hash/stat, diagnostic execution, policy bypass or preparation retry. Historical interpreter payload provenance remains a disclosed limitation requiring explicit review. Code GO and committed protocol plus protocol GO remain required."
+sources = ["docs/phase4/rocm-input-diagnostic-protocol-proposal.md", "rwsp/rocm_input_contract.py", "rwsp/rocm_input_provenance.py"]
+
+[[edges]]
+subject = "decision-rocm-input-diagnostic-protocol-proposal-20261112"
+predicate = "depends_on"
+object = "decision-rocm-input-diagnostic-implementation-20261112"
+
+
+[[nodes]]
+id = "exp-rocm-input-diagnostic-v1"
+type = "Experiment"
+label = "Terminated metadata diagnostic attempt with incomplete coverage"
+evidence = "measured_local"
+status = "complete"
+recorded = "2026-11-12"
+detail = "Sole preregistered metadata-only diagnostic completed at execution HEAD7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386 after actual Claude code/protocol GO. Controller and worker exited incomplete with tool exit1 and no internal exception:78366 entries, one name-policy rejection, one unsafe directory and one pruned-subtree coverage gap. Completion denotes a finished negative operational attempt, not full coverage or success. Frozen protocol30820bytes SHA4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8 unchanged; consumed latch preserved, no retry. No model/data/GPU/scoring or scientific claim. Actual Claude accepted98b6073 and targeted rereview accepted corrected73e1713 as incomplete operational evidence only; no remaining evidence blockers and no coverage/preparation success."
+sources = ["experiments/20261112-rocm-input-diagnostic-v1/REPORT.md", "experiments/20261112-rocm-input-diagnostic-v1/manifest.json", "experiments/20261112-rocm-input-diagnostic-v1/protocol.toml", "docs/phase4/rocm-input-diagnostic-code-review.json", "docs/phase4/rocm-input-diagnostic-protocol-proposal.md"]
+
+[[edges]]
+subject = "exp-rocm-input-diagnostic-v1"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-rocm-input-diagnostic-v1"
+predicate = "depends_on"
+object = "decision-rocm-input-diagnostic-protocol-proposal-20261112"
+
+[[edges]]
+subject = "exp-rocm-input-diagnostic-v1"
+predicate = "depends_on"
+object = "finding-rocm-input-diagnostic-code-final-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts frozen names and stat diagnostic protocol with execution conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO with conditions at exact freeze86fcd89695674920d9e9a068e6b5f313d62adb41. Raw178369bytes SHAb5d6712a22f4b889fa046209e3fc6b35737eede40d3d4fefdfa91d43eed98304 wrapper79.66517559398199s. Reviewer verifies fixed protocol30820bytes SHA4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8, unchanged full141source map and literal fixed launch argv. Explicitly accepts historical interpreter pin and unverified stdlib limitation without fresh hash. Conditions: strict committed GO seal outside source/tests, unchanged protocol/source, external trusted clean-HEAD admission receipt exclusively0600 with canonical parsed seal hash, absent attempt directory, fixed inherited credentials and exact launch once, preserve partial evidence/no retry, names/stat scope only. Reviewer did not rerun tests and relies on existing fresh576PASS. Experiment remains planned; no admission/bootstrap/diagnostic or external receipt created during seal preparation."
+sources = ["docs/phase4/rocm-input-diagnostic-protocol-review.json", "experiments/20261112-rocm-input-diagnostic-v1/protocol.toml"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-input-diagnostic-v1"
+
+
+[[nodes]]
+id = "run-20261112-rocm-input-diagnostic-v1"
+type = "Run"
+label = "Sole consumed metadata diagnostic attempt"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Frozen protocol attempt at7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386; external admission binds clean HEAD, launch argv digest and reviewed141-file source map. Worker943744 under controller943553 exited1, both streams EOF, cleanup confirmed with no errors; no new host-wide probe. Controller wall0.8718158349511214s CPU0.557851s; worker self wall0.5206435269792564s CPU0.525891s; separate wait4 CPU0.534322s. Scopes may overlap and exclude final controller serialization; no aggregate. Interpreter provenance historical, launcher hash retrospective only. Raw artifacts hashed and preserved; audit pending."
+sources = ["experiments/20261112-rocm-input-diagnostic-v1/REPORT.md", "experiments/20261112-rocm-input-diagnostic-v1/manifest.json"]
+
+
+[[nodes]]
+id = "result-rocm-input-diagnostic-v1-20261112"
+type = "Result"
+label = "Negative diagnostic result with pruned subtree"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Incomplete coverage:78366 encountered entries, one cpython regular-file suffix .pem name rejection (0644 UID1001 GID1004 272441bytes), one rocm directory rejected for group-write mode0775 (UID0 GID0 4096bytes), one pruned-subtree coverage gap, no cap stop or internal exception. No file contents or link targets read per report; atomic_snapshot false. Five stable root tuple observations do not exclude races. This evidence packaging commits no new discovered names or either encoded value; one observed name preexists in a reviewed public-CA source fixture. That fixture does not establish installed-file harmlessness. The internal-output handling deviation is separately recorded. Neither category identifies the original preparation-v1 offending path or proves harmlessness. No image/context, GPU, model, training, scoring or efficacy result."
+sources = ["experiments/20261112-rocm-input-diagnostic-v1/REPORT.md", "experiments/20261112-rocm-input-diagnostic-v1/manifest.json"]
+
+
+[[nodes]]
+id = "obs-rocm-input-diagnostic-packaging-filter-20261112"
+type = "Artifact"
+label = "Encoded-name output-filter deviation during packaging"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "Evidence packaging filter excluded path_b64 instead of actual path_base64; two existing encoded names appeared in internal tool output. No decoded names or file payloads emitted and neither encoded value tracked. Subsequent summaries use asserted explicit known-key allowlist. Raw report preserved, no further runtime access authorized by deviation. This handling event is distinct from the frozen diagnostic measurements."
+sources = ["experiments/20261112-rocm-input-diagnostic-v1/REPORT.md", "experiments/20261112-rocm-input-diagnostic-v1/manifest.json"]
+
+[[edges]]
+subject = "run-20261112-rocm-input-diagnostic-v1"
+predicate = "part_of"
+object = "exp-rocm-input-diagnostic-v1"
+
+[[edges]]
+subject = "result-rocm-input-diagnostic-v1-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-input-diagnostic-v1"
+
+[[edges]]
+subject = "result-rocm-input-diagnostic-v1-20261112"
+predicate = "derived_from"
+object = "exp-rocm-input-diagnostic-v1"
+
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts source-bound incomplete diagnostic evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO on98b6073 for incomplete operational evidence only. Raw274017bytes SHA9f757360d2b76e8c664131d188268af02721d2bf3a0ece29c7d6bfbd132ffe9f, wrapper249.86109135800507seconds. Independently verified protocol,141source pins, raw artifacts, admission, category metadata and lifecycle/accounting;15 ontology/registry tests passed with5skips, no full-suite rerun. Nonblocking clarifications: one observed name predates execution in reviewed public-CA source fixture; no new discovered names or either encoded value committed by packaging, no inference of installed-file harmlessness. Add missing negative seal and distinguish terminated Experiment from incomplete coverage. Separate local576-test suite passed38.856seconds on98b6073. Later documentation changes require targeted rereview; no new runtime access or retry."
+sources = ["docs/phase4/rocm-input-diagnostic-evidence-review-v1.json", "docs/phase4/rocm-input-diagnostic-evidence-validation.json"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-input-diagnostic-v1-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-evidence-final-go-20261112"
+type = "Finding"
+label = "Targeted Claude review accepts corrected incomplete evidence only"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO at exact73e1713a8ac320014389197c67f27155cdd5f592 after prior98b6073 GO. Raw90637bytes SHA3643047f2549da6fa1c3929093f6e256ec68b594e11535f6174897df91d2ab26 wrapper58.07345453300513seconds. Verified document-only changes, prior raw audit pins, added negative seal, full576-test validation receipt and existing log, privacy-scope correction and terminated-attempt/incomplete-coverage distinction. No remaining evidence blockers. No suite rerun, new runtime access, interpreter/GPU/network work or retry. Acceptance covers incomplete operational evidence only, not full coverage, installed-file harmlessness, ABI, science, preparation success or rental readiness. Prior GO preserved; exact verdict source-bound in final seal."
+sources = ["docs/phase4/rocm-input-diagnostic-evidence-review-final.json", "experiments/20261112-rocm-input-diagnostic-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-evidence-final-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-input-diagnostic-v1-20261112"
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-evidence-final-go-20261112"
+predicate = "derived_from"
+object = "finding-rocm-input-diagnostic-evidence-go-20261112"
