@@ -2,7 +2,8 @@
 
 Amended design candidate, Bead `rwsp-8mu.5.4.4.5.2`; first actual Claude review
 is GO_WITH_CONDITIONS at exact `6a590b0bfc38317909ceb55082b7f897dd12a829`.
-All C1–C11 below are mandatory; targeted review of this amendment is pending.
+All C1–C11 below are mandatory; targeted review resolves C1–C11; R1 below is incorporated without a further
+design-review requirement.
 This author has made no implementation, protocol, runtime or service change.
 The base is narrow-packaging design `37b11cbb5f0a4d6a789d85afcee9cafe895ae0a7`
 with accepted diagnostic evidence `88c4c5e607ffc34dfcb5818c5cc8c896a74f3749`
@@ -154,8 +155,12 @@ SHA256 and bounded raw review identities. The protocol review binds those exact
 protocol bytes externally; the code does not contain their future hash. Require
 all tables and fixed paths exactly before following them. Raw review names and
 absolute locations are code literals too; a different path in the protocol
-refuses before any latch, rather than being opened. The later code/protocol
-review must settle their exact literal locations from actual retained evidence.
+refuses before any latch, rather than being opened. Fix every code-checked raw-review absolute location before submitting code for
+review, including the successor code review’s own predeclared raw filename.
+The wrapper writes there, or exact accepted raw bytes are copied there. After
+code review only the protocol adds raw SHA256 and size; no path literal or
+reviewed source changes. The protocol review’s own raw output stays external
+and is not checked by code.
 No arbitrary protocol-supplied raw path is accepted.
 All final code commits, manifest hashes, review hashes and protocol bytes remain
 missing until the relevant accepted artifacts exist; no placeholders authorize
@@ -320,9 +325,9 @@ incorporated above and remain implementation/code-review acceptance criteria:
 | C11 | Cross-protocol rejection, missing seal/manifest, source-set/bytecode, partial mkdir latch, one no-fork fixed child/API call, minimum deadline, caps, 65536-byte admission cap and final-root prefreeze pin-count tests. |
 
 This records the exact first verdict, not independent acceptance of these
-amendments. Root will obtain targeted actual Claude rereview before sealing the
-design or creating the implementation child. No implementation or new frozen
-protocol is produced by this task; the Bead stays open through that review.
+amendments. The targeted actual Claude rereview is recorded in the final handoff below;
+this paragraph preserves the first-review amendment stage. No implementation or new frozen
+protocol is produced by this task; the design Bead closes only after the source-bound reviews and conditions are recorded.
 
 Amendment validation: ontology 287 nodes / 399 edges, all 10 ontology tests
 pass in 0.246s, `git diff --check` passes, and all 42 frozen protocols and
@@ -331,3 +336,36 @@ production/test source files remain unchanged. Prior author and actual-reviewer
 Precommit ripwire quality-delta has zero gating/preexisting-worse findings; its
 one new-symbol verbosity row is the ignored reviewer-created summary JSON under
 `runs/reviews/`, not production/test code. No baseline or suppression changed.
+
+
+## Final design handoff seal
+
+Targeted actual Claude Opus 5.5 **GO_WITH_CONDITIONS, design only** binds exactly
+to `510fde229027201081dc4fc818b15bae6b32fdbd`. Raw review 167112 bytes, SHA256
+`c1cb44c902cd340bf693e1d87a203380ac02aec2d81be94076f6d0d805cc9c15`; wrapper
+wall 79.96795327501604s. It resolves all C1–C11 and independently passes 10
+ontology tests at 287 nodes / 399 edges. No full suite rerun or runtime/report
+access occurred. The [review record](rocm-successor-preparation-design-review.json)
+retains both exact source-bound verdicts; this final text is not claimed rereviewed.
+
+R1 is binding: code must fix every checked raw-review path before code review,
+including its own review’s predeclared raw filename. The wrapper writes there or
+exact accepted raw bytes are copied there. Later protocol records add hashes and
+sizes only; no post-review source/path edits. Protocol-review raw remains external.
+The reviewer explicitly requires no further design review for this clarification.
+Existing lifecycle tests of legacy run/main migrate to successor stubs or shared
+internals with mocked bindings; a separate test proves legacy unconditional
+refusal, preserving all prior lifecycle coverage.
+
+Implementation Bead `rwsp-8mu.5.4.4.5.2.1` records C1–C11 and R1, blocking on this
+design and narrow-packager implementation `rwsp-8mu.5.4.4.5.1`. Its dotted ID
+records the logical child; native Beads disallows simultaneous parent-child and
+blocking edges to the same design, so explicit blocking dependencies take
+precedence. Root will dispatch a fresh builder only after accepted narrow code.
+This design closes only design work. Code/manifest/seal, integration union and
+immutable protocol still require source-bound review before any sole new attempt.
+
+Final seal validation: ontology 289 nodes / 402 edges, all 10 ontology tests pass
+in 0.230s, diff checks pass and production/tests/all 42 frozen protocols remain
+unchanged from the source reviewed at510fde2. No additional full-suite run is
+claimed for this documentation seal.

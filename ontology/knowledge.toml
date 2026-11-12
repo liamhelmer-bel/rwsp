@@ -4764,3 +4764,36 @@ object = "finding-rocm-successor-preparation-design-conditional-20261112"
 subject = "decision-rocm-successor-preparation-amendments-20261112"
 predicate = "supersedes"
 object = "decision-rocm-successor-preparation-design-20261112"
+
+[[nodes]]
+id = "finding-rocm-successor-preparation-design-final-20261112"
+type = "Finding"
+label = "Targeted actual Claude resolves all eleven successor design conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 GO_WITH_CONDITIONS design-only at exact510fde229027201081dc4fc818b15bae6b32fdbd. Raw167112bytes SHAc1cb44c902cd340bf693e1d87a203380ac02aec2d81be94076f6d0d805cc9c15 wrapper79.96795327501604s. Resolves allC1-C11,10ontologytestsPASS287nodes399edges; nofullsuite/runtime/report/service/GPU/network work. R1bindingclarification needs noanotherdesignreview: fix ALLcodecheckedrawreviewpaths beforecodereview, including ownpredeclaredrawfilename; wrapperwritesthereorexactrawcopy, laterprotocolonlyaddsSHA/size notpaths; protocolreviewownrawexternal. Migratelegacytests tosuccessorstubs/mockedinternals plus unconditionallegacyrefusaltest. Original source-boundreviewretained, finalsealwording notclaimedrereviewed. No code/protocol/execution GO."
+sources = ["docs/phase4/rocm-successor-preparation-design-review.json", "docs/phase4/rocm-successor-preparation-design.md"]
+
+[[nodes]]
+id = "decision-rocm-successor-preparation-builder-handoff-20261112"
+type = "Decision"
+label = "Seal reviewed successor design and defer fresh implementation until narrow code acceptance"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "AllC1-C11 andR1 incorporated with acyclicadmission/fixedprereviewrawpaths, exactschema2omissionmanifest/sourceHEADlinkage andunchangedcaps/supervision/privacy. CreateimplementationBead rwsp-8mu.5.4.4.5.2.1 with explicitblockingdependencies ondesign rwsp-8mu.5.4.4.5.2 andnarrowimplementation rwsp-8mu.5.4.4.5.1; nativeBeads refuses duplicateparent-child+blocksedge so logicaldottedchilduses explicitblocks. Closeonlyrevieweddesign; narrowblockandrootfreshbuilderdispatchremain. Existing userlocalapproval applies, no furtherdesignreviewneededforR1. Freshcode/source/manifest/seal/integrationreviews then distinctfrozenprotocol/protocolreview beforeonesoleofflineattempt; oldconsumedv1 andall42protocols unchanged. Noimplementation/runtime/reportread/newprotocol orreviewof finalsealwording claimed."
+sources = ["docs/phase4/rocm-successor-preparation-design.md", "docs/phase4/rocm-successor-preparation-design-review.json"]
+
+[[edges]]
+subject = "finding-rocm-successor-preparation-design-final-20261112"
+predicate = "evaluates"
+object = "decision-rocm-successor-preparation-amendments-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-builder-handoff-20261112"
+predicate = "depends_on"
+object = "finding-rocm-successor-preparation-design-final-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-builder-handoff-20261112"
+predicate = "supersedes"
+object = "decision-rocm-successor-preparation-amendments-20261112"
