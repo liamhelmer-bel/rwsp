@@ -471,7 +471,8 @@ class OmissionBundleTests(fixtures.ContextCase):
         with self.assertRaisesRegex(SystemExit, '^fatal redacted omission failure$'):
             b.prepare_runtime_context('fatal-synthetic')
         failure = json.loads((b._attempt_path('fatal-synthetic') / 'incomplete.json').read_bytes())
-        self.assertEqual(failure, {'status': 'incomplete', 'error_type': 'OmittedInputError', 'reason': 'fatal omitted runtime input'})
+        self.assertEqual(failure, {'status': 'incomplete', 'error_type': 'OmittedInputError', 'reason': 'fatal omitted runtime input',
+                                   'diagnostic': {'version': 1, 'stage': 'source-before', 'category': 'OmittedInputError'}})
         self.assertIsNone(o.current())
 
 

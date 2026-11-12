@@ -1,0 +1,715 @@
+{
+  "kind": "synthetic-code-verification-pre-review",
+  "base": "e0311652d2e7e097683c44c82b365b2110d5a306",
+  "scope": "Only static preparation diagnostics; no experiment, runtime, installed inputs, new protocol or retry. v2 cause remains unknown.",
+  "design_dispositions": [
+    {
+      "item": "0400 incomplete writer vs required0600 private reader",
+      "resolution": "Reuse provenance.exclusive with immutable _SUCCESSOR UID1001 and failure deadline. It calls existing nofollow exclusive0400 writer, verifies owner/type/link/mode, then fchmod0600 and fsync; no chown or world/group permissions, no identity writer/public API change."
+    },
+    {
+      "item": "Unchanged legacy tests requirement vs mandatory extended incomplete schema",
+      "resolution": "Root explicitly accepted minimal expected-object extension in fatal omission test. Every old status/category/reason/fatal raise assertion remains; exact new nested diagnostic is asserted too."
+    }
+  ],
+  "preservation": {
+    "source_count_before": 156,
+    "protocol_count_before": 43,
+    "source_changes": [
+      {
+        "path": "rwsp/rocm_container_bundle.py",
+        "base_sha256": "f7d51f56db160301177b1fcfc9ce7b4cbbdd462e9ee33611b3a12df376f1ef64",
+        "sha256": "2bb83b10374af4874792a5922821863f807165224c1e2a48c0710f20da42ee12",
+        "unchanged": false
+      },
+      {
+        "path": "rwsp/rocm_context_prepare.py",
+        "base_sha256": "a97bd808c1d559f6db575cc5415d93891cbdb2b23d537e348a285068d30fa3d0",
+        "sha256": "06e6698a0350984c00d707f2bd7258bb9323c4cda57e47d34ec4b32080a03f00",
+        "unchanged": false
+      },
+      {
+        "path": "tests/test_rocm_omission.py",
+        "base_sha256": "c74960a40440d0901c41fea5cdfa75aac06dcbb2db0b2c6c4045fd571cbcca1c",
+        "sha256": "389984581b38c9cf92ef838c5a82013f0ba89754884041b3cb15172dd9a31ae7",
+        "unchanged": false
+      }
+    ],
+    "protocols": [
+      {
+        "path": "experiments/20261108-cpu-consistency-reference/protocol.toml",
+        "base_sha256": "7643b61783e7054049536611a101fb7762f2ba68c431df0fc91b451e0f5d7748",
+        "sha256": "7643b61783e7054049536611a101fb7762f2ba68c431df0fc91b451e0f5d7748",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-identification-diagnostic-r2/protocol.toml",
+        "base_sha256": "36bbe03d44931c935942b129a231691fad14182255764bdefe6820a6958e9be5",
+        "sha256": "36bbe03d44931c935942b129a231691fad14182255764bdefe6820a6958e9be5",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-identification-diagnostic/protocol.toml",
+        "base_sha256": "da4a9b084873bb873ddf8214f012555fac454a6cfea2af90d230c66102fdddaf",
+        "sha256": "da4a9b084873bb873ddf8214f012555fac454a6cfea2af90d230c66102fdddaf",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-p50c-greedy-pilot/protocol.toml",
+        "base_sha256": "269a396524dfa40de5a62186c8ee403d3c9ea19889d64b9840eb4e515433eff7",
+        "sha256": "269a396524dfa40de5a62186c8ee403d3c9ea19889d64b9840eb4e515433eff7",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-p50c-sampled-pilot/protocol.toml",
+        "base_sha256": "14ecde8033ad2b0312ab17223521eee9c5ecb8e188f276152f01694f5e127a5e",
+        "sha256": "14ecde8033ad2b0312ab17223521eee9c5ecb8e188f276152f01694f5e127a5e",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-rocm-fla-operational/protocol.toml",
+        "base_sha256": "e58e30ab580fe23ef4cda141eb6dc78de24c31e785372de848c23b32a5c7b550",
+        "sha256": "e58e30ab580fe23ef4cda141eb6dc78de24c31e785372de848c23b32a5c7b550",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-rocm-fla-throughput/protocol.toml",
+        "base_sha256": "a6bb933f7872273c88d638062f43227bfe283429d23663c3a684afec4b335806",
+        "sha256": "a6bb933f7872273c88d638062f43227bfe283429d23663c3a684afec4b335806",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-rocm-operational-r2/protocol.toml",
+        "base_sha256": "d2215df71dd30b8d64733bd5631153d04f34b91b3ff28b404599bcf140f1f422",
+        "sha256": "d2215df71dd30b8d64733bd5631153d04f34b91b3ff28b404599bcf140f1f422",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-rocm-operational-r3/protocol.toml",
+        "base_sha256": "4ade40617d07a5a112fe180e0f45ac812094e0bd4ef775b5667bc4fb23313dd3",
+        "sha256": "4ade40617d07a5a112fe180e0f45ac812094e0bd4ef775b5667bc4fb23313dd3",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-rocm-operational/protocol.toml",
+        "base_sha256": "0b3cb07d147420f572bc7b4be92a5b7e2970984606220cdd384691383400ed52",
+        "sha256": "0b3cb07d147420f572bc7b4be92a5b7e2970984606220cdd384691383400ed52",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-rocm-throughput-r2/protocol.toml",
+        "base_sha256": "9e26accd0526ad929b5f2a772da5ce1d3c504d8065acb1c7f0eaf2257cc1fbfa",
+        "sha256": "9e26accd0526ad929b5f2a772da5ce1d3c504d8065acb1c7f0eaf2257cc1fbfa",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-rocm-throughput-r3/protocol.toml",
+        "base_sha256": "595d1c2e937f42e87e72a4201ce35571bb4f0d0123a306df76345a74e6fcd396",
+        "sha256": "595d1c2e937f42e87e72a4201ce35571bb4f0d0123a306df76345a74e6fcd396",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-rocm-throughput/protocol.toml",
+        "base_sha256": "6edca7f26d38e43362a7a0636473a825ef1043b0d52096873b12adb2f4343c5a",
+        "sha256": "6edca7f26d38e43362a7a0636473a825ef1043b0d52096873b12adb2f4343c5a",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-target-operational/protocol.toml",
+        "base_sha256": "4454234d82e23d0e673d75aaff346393df80d27f4f44d499c522ec7b60e9d250",
+        "sha256": "4454234d82e23d0e673d75aaff346393df80d27f4f44d499c522ec7b60e9d250",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261108-target-throughput/protocol.toml",
+        "base_sha256": "6441596c560fd58debbea7beb22acafac77c244b74ddf7b7c6311febacef8689",
+        "sha256": "6441596c560fd58debbea7beb22acafac77c244b74ddf7b7c6311febacef8689",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-cpu-prefix-reference/protocol.toml",
+        "base_sha256": "03df02d69f193c3c464323025b9321e7fcd4109edee8f77b50355d96a872e61d",
+        "sha256": "03df02d69f193c3c464323025b9321e7fcd4109edee8f77b50355d96a872e61d",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-phase3-comparison-v1/protocol.toml",
+        "base_sha256": "29bda5ba302e4d00b8a900130aac50c41ce158f1e113114c830a145bea35211a",
+        "sha256": "29bda5ba302e4d00b8a900130aac50c41ce158f1e113114c830a145bea35211a",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-phase3-cpu-lora-smoke/protocol.toml",
+        "base_sha256": "cefd33517e64b399950c5b53ff9f463ea16b3df747c99b531fc89af894e3cf52",
+        "sha256": "cefd33517e64b399950c5b53ff9f463ea16b3df747c99b531fc89af894e3cf52",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-phase3-rocm-lora-smoke/protocol.toml",
+        "base_sha256": "523ca40bd7f9e120c9154532d709f286fea5c972fb581fd5b734f4b43ec808cd",
+        "sha256": "523ca40bd7f9e120c9154532d709f286fea5c972fb581fd5b734f4b43ec808cd",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-registered-prefix-integration/protocol.toml",
+        "base_sha256": "58d5e5c3f74dbfeeefa0829b2b0ee64ecf0c5f73c2ade0f20ad1bf6afda1686c",
+        "sha256": "58d5e5c3f74dbfeeefa0829b2b0ee64ecf0c5f73c2ade0f20ad1bf6afda1686c",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-retrieval-readiness-v1/protocol.toml",
+        "base_sha256": "18f59d63788bda0ae4db1967281569a11d77a91fc2d507804175f9d56d985d86",
+        "sha256": "18f59d63788bda0ae4db1967281569a11d77a91fc2d507804175f9d56d985d86",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-reward-label-diagnostic-v1/protocol.toml",
+        "base_sha256": "c25e1dfd9cc126a36dcaaf48492b2dcf38ee7417dc468f1faa36e5515fa57440",
+        "sha256": "c25e1dfd9cc126a36dcaaf48492b2dcf38ee7417dc468f1faa36e5515fa57440",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-sandbox-adversarial-v2/protocol.toml",
+        "base_sha256": "cc05d8c423e35bb395acd4e097e1f7f28a865a939d779dcf7b0113b37c20e6b2",
+        "sha256": "cc05d8c423e35bb395acd4e097e1f7f28a865a939d779dcf7b0113b37c20e6b2",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-sandbox-adversarial/protocol.toml",
+        "base_sha256": "a3c4ea1e9900aaa1a6d562afa34f6d1d82218fb9126f3b0c17f0bcb765d283ad",
+        "sha256": "a3c4ea1e9900aaa1a6d562afa34f6d1d82218fb9126f3b0c17f0bcb765d283ad",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-sandbox-preflight-v2/protocol.toml",
+        "base_sha256": "8a6df8ec75edba3ac02e9988bdb268c34821048320f6f940c7372884342adc70",
+        "sha256": "8a6df8ec75edba3ac02e9988bdb268c34821048320f6f940c7372884342adc70",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-sandbox-preflight-v3/protocol.toml",
+        "base_sha256": "b116f2b933197d598a6fe26f0d8d128cde0ae9f40b560779e82bb2b1c7ab9c11",
+        "sha256": "b116f2b933197d598a6fe26f0d8d128cde0ae9f40b560779e82bb2b1c7ab9c11",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-sandbox-preflight-v4/protocol.toml",
+        "base_sha256": "074c424063e7746e2d46f9b7b59869be8a9b3013af2381c249476a59d10bc5aa",
+        "sha256": "074c424063e7746e2d46f9b7b59869be8a9b3013af2381c249476a59d10bc5aa",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-sandbox-preflight-v5/protocol.toml",
+        "base_sha256": "7530e8c69167751951c3754418007cda70cced43fe4cff035aa72720d314e561",
+        "sha256": "7530e8c69167751951c3754418007cda70cced43fe4cff035aa72720d314e561",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-sandbox-preflight/protocol.toml",
+        "base_sha256": "9f3d537d6d31adc2eac0071594b619d6539becb2a9465eea68bdc9303693d06e",
+        "sha256": "9f3d537d6d31adc2eac0071594b619d6539becb2a9465eea68bdc9303693d06e",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-service-credential-diagnostic/protocol.toml",
+        "base_sha256": "ac03436d65cbed3fe23ea382441ff135d70ae14cb0dfc235f40a4bf6432f22ad",
+        "sha256": "ac03436d65cbed3fe23ea382441ff135d70ae14cb0dfc235f40a4bf6432f22ad",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261109-task-readiness-v1/protocol.toml",
+        "base_sha256": "47b117a3d604b5fd639784265fad51ac4982944e2c1a13f9c673fe277af92a22",
+        "sha256": "47b117a3d604b5fd639784265fad51ac4982944e2c1a13f9c673fe277af92a22",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261110-compositional-readiness-v1/protocol.toml",
+        "base_sha256": "69ffa87472a9e78498afc530d7f76405b41485605b78a2cf031dc801de2fda4e",
+        "sha256": "69ffa87472a9e78498afc530d7f76405b41485605b78a2cf031dc801de2fda4e",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261111-reasoning-readiness-v1/protocol.toml",
+        "base_sha256": "8f3b195244179eeb06069ae65878d758700f714cef54b68b498c11e99e1a9f47",
+        "sha256": "8f3b195244179eeb06069ae65878d758700f714cef54b68b498c11e99e1a9f47",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261111-surgeon-training-smoke-v1/protocol.toml",
+        "base_sha256": "72aa562d47294a0c1ba5358172a603e1836444bf7531fcfb30bc39aaec0c7c74",
+        "sha256": "72aa562d47294a0c1ba5358172a603e1836444bf7531fcfb30bc39aaec0c7c74",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261112-container-mapped-gid-v1/protocol.toml",
+        "base_sha256": "a16ee1da1019aeb54211ee9a8ebc8e3593ca4762df8cf9a306a7a1ea4fea7bdc",
+        "sha256": "a16ee1da1019aeb54211ee9a8ebc8e3593ca4762df8cf9a306a7a1ea4fea7bdc",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261112-rocm-context-preparation-v1/protocol.toml",
+        "base_sha256": "8d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d",
+        "sha256": "8d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261112-rocm-image-path-identity-v1/protocol.toml",
+        "base_sha256": "e9028db890d48b9258c1fb7922ea1a6dde13413b6583661a506318b3fd89c11c",
+        "sha256": "e9028db890d48b9258c1fb7922ea1a6dde13413b6583661a506318b3fd89c11c",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261112-rocm-input-diagnostic-v1/protocol.toml",
+        "base_sha256": "4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8",
+        "sha256": "4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261112-surgeon-accounting-smoke-v1/protocol.toml",
+        "base_sha256": "c2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65",
+        "sha256": "c2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml",
+        "base_sha256": "a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e",
+        "sha256": "a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261112-surgeon-rocm-smoke-v1/protocol.toml",
+        "base_sha256": "4c9e593f11123318cb2c0e8fdb8bd8ae07ee6b1821512ed6d24874e504f5d7a5",
+        "sha256": "4c9e593f11123318cb2c0e8fdb8bd8ae07ee6b1821512ed6d24874e504f5d7a5",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261112-surgeon-rocm-smoke-v2/protocol.toml",
+        "base_sha256": "20d0cd9af3e52d886364030f91e6ccf9c30360fdab7969f76f31a7aaa85ce369",
+        "sha256": "20d0cd9af3e52d886364030f91e6ccf9c30360fdab7969f76f31a7aaa85ce369",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/20261112-surgeon-rocm-smoke-v3/protocol.toml",
+        "base_sha256": "b0949649f1ea367dfecb99bd962f49478fa8fedd0285bf30ea98155f18aea7b6",
+        "sha256": "b0949649f1ea367dfecb99bd962f49478fa8fedd0285bf30ea98155f18aea7b6",
+        "unchanged": true
+      }
+    ],
+    "ontology_nodes_before_seal": 319,
+    "ontology_edges_before_seal": 440,
+    "ontology_unchanged_before_seal": true
+  },
+  "quality": {
+    "command": "ripwire . --quality-delta",
+    "exit_code": 2,
+    "attributes": {
+      "baseline": "git-HEAD",
+      "regressions": "44",
+      "minor": "2",
+      "acked": "0",
+      "preexisting-worse": "12",
+      "new-symbol": "32",
+      "gating": "10",
+      "at": "e0311652d+dirty"
+    },
+    "blanket_pass": false,
+    "findings": [
+      {
+        "kind": "complexity",
+        "sym": "_run",
+        "was": "21",
+        "now": "22",
+        "sev": "minor",
+        "p": "rwsp/rocm_context_prepare.py:178",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "One additional conjunction prevents diagnostic availability when client cleanup is ambiguous. Existing service outcome stays independent; integration tests cover cleanup false and reader failures."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::ControllerDiagnosticTests::release",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:242",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::ControllerDiagnosticTests::test_cleanup_incomplete_and_reader_baseexceptions_stay_unknown",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:280",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::ControllerDiagnosticTests::test_invalid_receipts_through_real_controller_run",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:328",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::ControllerDiagnosticTests::test_real_controller_reader_signal_keeps_finalization_and_own_error",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:287",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::ControllerDiagnosticTests::test_real_controller_reads_after_cleanup_despite_nonzero_service_no_manifest",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:264",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::ControllerDiagnosticTests::test_strict_whole_receipt_and_private_file_validation",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:296",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::DiagnosticTests",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:25",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::broken_exit",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:115",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::budget",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:188",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::denied",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:206",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::expire",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:219",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::injected",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:33",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::publish",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:142",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::report",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:222",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::report",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:192",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_activation_failure_is_redacted_and_prior_small_limit_refuses_set",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:204",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_actual_inventory_and_closure_fail_before_context_no_extra_traversal_or_retry",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:63",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_every_operation_group_and_repeated_source_verification",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:80",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_failure_budget_has_api_absolute_cap_and_restoration_precedes_reporting",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:184",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_hostile_exception_categories_never_format_or_copy_custom_names",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:155",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_limits_initial_failures_do_not_restore_and_set_failure_does_not_restore",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:128",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_main_timeout_gets_only_remaining_absolute_failure_window",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:215",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_omission_exit_is_omission_and_restoration_never_retries",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:112",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_publication_failures_keep_first_detached_error_and_never_complete",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:137",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_second_verify_tree_and_complete_encoding_boundaries",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:229",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::test_success_restores_before_sample_and_complete_and_has_no_diagnostic",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:94",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::usage",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:98",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::Hostile::__getattribute__",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:161",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::Hostile::__repr__",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:159",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::Hostile::__str__",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:157",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare.py::ControllerOrchestrationTests::release",
+        "p": "tests/test_rocm_prepare.py:551",
+        "gating": "1",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Unittest discovery, patch side_effect, contextmanager or mock callbacks invoke this exact symbol dynamically; no production dead code introduced. Existing release callback is replaced only inside the new controller fixture; legacy tests still invoke their original release."
+      },
+      {
+        "kind": "duplication",
+        "members": "tests/test_rocm_input_diagnostic.py::ReviewConditionTests::test_unknown_policy_error_preserves_incomplete_evidence | tests/test_rocm_preparation_diagnostic.py::ControllerDiagnosticTests::test_cleanup_incomplete_and_reader_baseexceptions_stay_unknown",
+        "tokens": "91",
+        "p": "tests/test_rocm_input_diagnostic.py:479",
+        "gating": "1",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Small independent negative integration assertions share syntax with an existing negative test. They exercise distinct controllers and exclusive receipts; extracting a shared cross-subsystem assertion would couple otherwise independent regressions."
+      },
+      {
+        "kind": "error-masking",
+        "sym": "prepare_runtime_context",
+        "was": "1",
+        "now": "2",
+        "p": "rwsp/rocm_container_bundle.py:358",
+        "gating": "1",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Required first-failure preservation: restoration and reporting are best effort after freezing trusted stage/category/redacted replacement. Each BaseException is intentionally contained without success marker; tests verify original redacted failure and no context leakage."
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "tests/test_rocm_omission.py::OmissionBundleTests::OmissionBundleTests",
+        "was": "0",
+        "now": "3",
+        "churn": "self",
+        "p": "tests/test_rocm_omission.py:437",
+        "gating": "1",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Bounded accepted design edits this existing symbol after recent reviewed preparation changes. No unrelated refactor or historical protocol rewrite; real API and controller integration plus unchanged legacy behavior tests cover the edit."
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "tests/test_rocm_omission.py::OmissionBundleTests::test_fatal_receipt_contains_fixed_category_no_exception_text",
+        "was": "0",
+        "now": "3",
+        "churn": "self",
+        "p": "tests/test_rocm_omission.py:468",
+        "gating": "1",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Bounded accepted design edits this existing symbol after recent reviewed preparation changes. No unrelated refactor or historical protocol rewrite; real API and controller integration plus unchanged legacy behavior tests cover the edit."
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "_copy_context",
+        "was": "0",
+        "now": "3",
+        "churn": "self",
+        "p": "rwsp/rocm_container_bundle.py:234",
+        "gating": "1",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Bounded accepted design edits this existing symbol after recent reviewed preparation changes. No unrelated refactor or historical protocol rewrite; real API and controller integration plus unchanged legacy behavior tests cover the edit."
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "_prepare",
+        "was": "0",
+        "now": "3",
+        "churn": "self",
+        "p": "rwsp/rocm_container_bundle.py:307",
+        "gating": "1",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Bounded accepted design edits this existing symbol after recent reviewed preparation changes. No unrelated refactor or historical protocol rewrite; real API and controller integration plus unchanged legacy behavior tests cover the edit."
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "_run",
+        "was": "0",
+        "now": "3",
+        "churn": "self",
+        "p": "rwsp/rocm_context_prepare.py:178",
+        "gating": "1",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Bounded accepted design edits this existing symbol after recent reviewed preparation changes. No unrelated refactor or historical protocol rewrite; real API and controller integration plus unchanged legacy behavior tests cover the edit."
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "prepare_runtime_context",
+        "was": "0",
+        "now": "3",
+        "churn": "self",
+        "p": "rwsp/rocm_container_bundle.py:358",
+        "gating": "1",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Bounded accepted design edits this existing symbol after recent reviewed preparation changes. No unrelated refactor or historical protocol rewrite; real API and controller integration plus unchanged legacy behavior tests cover the edit."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::ControllerDiagnosticTests::ControllerDiagnosticTests",
+        "was": "0",
+        "now": "137",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:237",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "New synthetic unittest fixture class groups related lifecycle or controller cases. Test methods remain independent, operate on temporary synthetic data, and use established fixture helpers."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::DiagnosticTests",
+        "was": "0",
+        "now": "209",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_preparation_diagnostic.py:25",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "New synthetic unittest fixture class groups related lifecycle or controller cases. Test methods remain independent, operate on temporary synthetic data, and use established fixture helpers."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "_run",
+        "was": "89",
+        "now": "92",
+        "sev": "minor",
+        "p": "rwsp/rocm_context_prepare.py:178",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Three lines add a fixed default field and post-owned-cleanup diagnostic read; no service decision or accounting branch is replaced."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "prepare_runtime_context",
+        "was": "37",
+        "now": "65",
+        "p": "rwsp/rocm_container_bundle.py:358",
+        "gating": "1",
+        "author_disposition": "retain with explicit independent review required",
+        "rationale": "Explicit guarded limits, once-only restoration, first-failure freeze and bounded reporting lifecycle require sequential operations. Moving state into another abstraction would obscure order/ownership; existing operation groups remain flat and tested."
+      }
+    ]
+  },
+  "validation": {
+    "interpreter": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -B",
+    "initial_full": "706 tests in57.249s OK before final added cases/lifecycle guard",
+    "new_cases": "16 tests in17.707s OK; final710test fullsuite includes final lifecycle guard",
+    "ontology": "319nodes440edges valid",
+    "AF_UNIX": "No path-length fixture failure observed; no fixture path workaround or production change.",
+    "final_full": {
+      "result": "710 tests in60.168s OK",
+      "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -B -m unittest discover -s tests",
+      "log_path": "/tmp/prep-diagnostic-full-final.log",
+      "sha256": "3a348aacfc084e6d538463fc4cb7f2690b4f9f7ddf3a9d0da4484e8fbb4c2e7f"
+    }
+  }
+}
