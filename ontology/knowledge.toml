@@ -3871,3 +3871,22 @@ sources = ["docs/phase4/rocm-preparation-protocol-review.json", "experiments/202
 subject = "finding-rocm-preparation-protocol-go-20261112"
 predicate = "gates"
 object = "exp-rocm-context-preparation-v1"
+
+[[nodes]]
+id = "decision-rocm-input-diagnostic-design-20261112"
+type = "Decision"
+label = "Propose distinct fixed names/stat-only runtime policy diagnostic"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design candidate only at95206c69ed7fee200b934809974770e315890042: bounded nofollow metadata traversal of same five literal runtime roots to report all encountered name-policy rejections without regular-file content reads/copy, symlink resolution, torch/model/data/GPU/network/engine activity. Existing policy unchanged. Safe rejected-name directories continue; unsafe, oversized, changed or unreadable subtrees mean incomplete coverage. Fixed60s main/10s cleanup,512MiB parent/worker AS,100000 entries/depth64/path512bytes/8192 rows/8MiB report and32MiB total evidence; fixed trusted nonforking worker with unchanged accepted Clients lifecycle reuse, not systemd or a duplicate generic supervisor. Prior consumed preparation path/input class remains unknown; negative-evidence audit GO, actual Claude design/code/protocol GO and unique committed protocol are execution prerequisites. No implementation, protocol, runtime inspection, accepted design review, measured result or successor authorization is claimed. Zero cost; scientific metrics and LoRA baseline not applicable."
+sources = ["docs/phase4/rocm-input-diagnostic-design.md", "rwsp/rocm_context_fs.py", "rwsp/rocm_container_bundle.py"]
+
+[[edges]]
+subject = "decision-rocm-input-diagnostic-design-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-input-diagnostic-design-20261112"
+predicate = "depends_on"
+object = "decision-rocm-context-preparation-supervisor-20261112"
