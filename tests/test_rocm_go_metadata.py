@@ -143,14 +143,20 @@ class GoTargetTests(unittest.TestCase):
 
 class ControllerTests(unittest.TestCase):
     def test_contract_bootstrap_and_no_runtime_grant(self):
-        argv = c.bootstrap(True)
+        with patch.object(c.Path, 'exists', side_effect=AssertionError('contract filesystem access')), \
+             patch.object(c.Path, 'stat', side_effect=AssertionError('contract filesystem access')), \
+             patch.object(c.Path, 'read_bytes', side_effect=AssertionError('contract filesystem access')):
+            argv = c.bootstrap(True)
+            table = c.fixed_protocol()
         self.assertEqual(argv[1:5], ['-I', '-B', '-S', '-c'])
         self.assertIn('RLIMIT_NOFILE,(32,32)', argv[-1])
         self.assertEqual(c.GROUPS, [1002, 1004, 1005])
         self.assertEqual(c.EVIDENCE_BYTES, 256 * 1024)
         self.assertEqual(c.TOTAL_BYTES, 50252592)
         self.assertIn('rocm_go_metadata_worker', argv[-1])
-        self.assertFalse(c.PROTOCOL.exists())
+        self.assertEqual(str(c.ROOT), '/home/openclaw/repos/rwsp-phase4-rocm-image-go-buildinfo-v1')
+        for field in ('execute_target', 'network', 'retry'):
+            self.assertIs(table[field], False)
 
     def test_exact_inherited_credentials_refuse_without_migration(self):
         with patch.object(admission.os, 'getresuid', return_value=(1001,) * 3), \

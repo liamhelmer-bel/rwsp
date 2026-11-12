@@ -1,0 +1,248 @@
+{
+  "command": "ripwire . --quality-delta --json",
+  "exit_code": 2,
+  "scope": "working tree versus aa6eb83; no blanket quality PASS",
+  "measurement": {
+    "baseline": "git-HEAD",
+    "regressions": 27,
+    "minor": 1,
+    "acked": 0,
+    "preexisting-worse": 5,
+    "new-symbol": 22,
+    "gating": 4,
+    "at": "aa6eb83de+dirty",
+    "r": [
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py::FakeClients::close",
+        "p": "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py:43",
+        "gating": true,
+        "finding_id": "Q01",
+        "author_disposition": "Retained: unchanged old frozen protocol driver; its FakeClients.close is invoked dynamically by client cleanup. New source does not modify or orphan this driver. No consumed protocol edits authorized."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::BindingTests",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:37",
+        "origin": "new-symbol",
+        "finding_id": "Q02",
+        "author_disposition": "Retained: bounded test case groups explicit fixed authority assertions or complete on-disk admission setup/mutations. Splitting to satisfy class LOC would scatter the acceptance boundary; production algorithms stay shared."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::test_ast_contract_import_boundary",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:119",
+        "origin": "new-symbol",
+        "finding_id": "Q03",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::test_entries_check_own_location_before_shared_work_and_redact",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:103",
+        "origin": "new-symbol",
+        "finding_id": "Q04",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::test_exact_identity_allowlist_and_deep_immutability",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:38",
+        "origin": "new-symbol",
+        "finding_id": "Q05",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::test_exact_independently_spelled_identity_payloads_and_argv",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:61",
+        "origin": "new-symbol",
+        "finding_id": "Q06",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::test_frozen_tables_match_literals_and_all_other_caps_stay_equal",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:92",
+        "origin": "new-symbol",
+        "finding_id": "Q07",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::DiskAdmissionTests::DiskAdmissionTests",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:136",
+        "origin": "new-symbol",
+        "finding_id": "Q08",
+        "author_disposition": "Retained: bounded test case groups explicit fixed authority assertions or complete on-disk admission setup/mutations. Splitting to satisfy class LOC would scatter the acceptance boundary; production algorithms stay shared."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::DiskAdmissionTests::setUp",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:137",
+        "origin": "new-symbol",
+        "finding_id": "Q09",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::DiskAdmissionTests::test_complete_toml_real_sources_reviews_and_git_identity",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:211",
+        "origin": "new-symbol",
+        "finding_id": "Q10",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::DiskAdmissionTests::test_stale_source_map_non_go_and_changed_source_raw_or_seal",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:248",
+        "origin": "new-symbol",
+        "finding_id": "Q11",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::DiskAdmissionTests::test_wrong_old_tables_omitted_and_wrong_sentinel_types",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:227",
+        "origin": "new-symbol",
+        "finding_id": "Q12",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::IntegrationTests::IntegrationTests",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:303",
+        "origin": "new-symbol",
+        "finding_id": "Q13",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::IntegrationTests::test_child_calls_api_once_only_after_verified_release",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:314",
+        "origin": "new-symbol",
+        "finding_id": "Q14",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::IntegrationTests::test_controller_available_and_unknown_diagnostic_after_cleanup",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:332",
+        "origin": "new-symbol",
+        "finding_id": "Q15",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::IntegrationTests::test_controller_receipts_use_v3_output_and_fixed_unit",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:304",
+        "origin": "new-symbol",
+        "finding_id": "Q16",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::V3Fixture::V3Fixture",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:290",
+        "origin": "new-symbol",
+        "finding_id": "Q17",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::V3Fixture::setUp",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:291",
+        "origin": "new-symbol",
+        "finding_id": "Q18",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::WriterTests::WriterTests",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:347",
+        "origin": "new-symbol",
+        "finding_id": "Q19",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::WriterTests::test_real_packager_failure_writer_uses_only_fixed_uid_and_v3_output",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:348",
+        "origin": "new-symbol",
+        "finding_id": "Q20",
+        "author_disposition": "Retained: unittest discovers this TestCase/test/setUp dynamically; focused/full suite executes it. Static graph does not model that discovery."
+      },
+      {
+        "kind": "duplication",
+        "members": "tests/test_remote_transfer.py::TransferFixture::git | tests/test_rocm_prepare_diagnostic_v3.py::DiskAdmissionTests::git",
+        "tokens": 53,
+        "p": "tests/test_remote_transfer.py:81",
+        "gating": true,
+        "finding_id": "Q21",
+        "author_disposition": "Retained: private synthetic Git fixture command helper intentionally mirrors a short existing subprocess wrapper. Importing an unrelated transfer test class would couple fixture lifecycles; no production helper or API is added."
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "tests/test_rocm_go_metadata.py::ControllerTests::ControllerTests",
+        "was": 0,
+        "now": 2,
+        "p": "tests/test_rocm_go_metadata.py:144",
+        "gating": true,
+        "churn": "self",
+        "finding_id": "Q22",
+        "author_disposition": "Retained: root-authorized minimal environmental test repair replaces external fixed-path absence assumption with pure bootstrap/contract no-filesystem assertions and execute_target/network/retry false. Existing protocol can legitimately appear in another checkout; no production code changed. This small test addition is intentional, not repeated design churn."
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "tests/test_rocm_go_metadata.py::ControllerTests::test_contract_bootstrap_and_no_runtime_grant",
+        "was": 0,
+        "now": 2,
+        "p": "tests/test_rocm_go_metadata.py:145",
+        "gating": true,
+        "churn": "self",
+        "finding_id": "Q23",
+        "author_disposition": "Retained: root-authorized minimal environmental test repair replaces external fixed-path absence assumption with pure bootstrap/contract no-filesystem assertions and execute_target/network/retry false. Existing protocol can legitimately appear in another checkout; no production code changed. This small test addition is intentional, not repeated design churn."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_go_metadata.py::ControllerTests::ControllerTests",
+        "was": 77,
+        "now": 83,
+        "p": "tests/test_rocm_go_metadata.py:144",
+        "sev": "minor",
+        "finding_id": "Q24",
+        "author_disposition": "Retained: root-authorized minimal environmental test repair replaces external fixed-path absence assumption with pure bootstrap/contract no-filesystem assertions and execute_target/network/retry false. Existing protocol can legitimately appear in another checkout; no production code changed. This small test addition is intentional, not repeated design churn."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::BindingTests",
+        "was": 0,
+        "now": 97,
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:37",
+        "origin": "new-symbol",
+        "finding_id": "Q25",
+        "author_disposition": "Retained: bounded test case groups explicit fixed authority assertions or complete on-disk admission setup/mutations. Splitting to satisfy class LOC would scatter the acceptance boundary; production algorithms stay shared."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::DiskAdmissionTests::DiskAdmissionTests",
+        "was": 0,
+        "now": 152,
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:136",
+        "origin": "new-symbol",
+        "finding_id": "Q26",
+        "author_disposition": "Retained: bounded test case groups explicit fixed authority assertions or complete on-disk admission setup/mutations. Splitting to satisfy class LOC would scatter the acceptance boundary; production algorithms stay shared."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "measurement",
+        "was": 0,
+        "now": 211,
+        "p": "docs/phase4/rocm-diagnostic-v3-quality.json:5",
+        "origin": "new-symbol",
+        "finding_id": "Q27",
+        "author_disposition": "Retained: metadata-only measurement report length reflects explicit per-finding evidence. This snapshot precedes its own final formatting; no production algorithm growth or blanket quality PASS."
+      }
+    ]
+  }
+}
