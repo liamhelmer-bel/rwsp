@@ -3008,3 +3008,17 @@ object = "phase-4-rental-ready"
 subject = "exp-surgeon-training-smoke-v1"
 predicate = "constrained_by"
 object = "decision-phase4-engineering-waiver-20261111"
+
+[[nodes]]
+id = "finding-phase4-design-review-20261112"
+type = "Finding"
+label = "Actual Claude approves bounded Phase 4 engineering design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto reviewed cbab9904170a489db0e64b4aa196600cecfcfe6d and returned GO without blockers. Raw review 133157 bytes SHA256 513b88b58b6cd223faf756e6932c7e396f2979b462cdb55dbabc87530039acbd; final summary 7890 bytes SHA256 acaef4951a3c45ed44ac75fb35206bcb0dd1454ba168891b5a4f69d74406878e; wrapper 68.169776878 seconds exit 0 is_error false. Required explicit verifier base/status/kind/metrics identities, reward-only runtime, split overwrite refusal, descendant CPU accounting, alternate test fixtures, exact 523-parameter initialization, greedy ties and one-attempt failure stop. Review is not a training result; actual code GO and sole frozen run remain pending."
+sources = ["docs/phase4/design-review.md", "runs/reviews/phase4-design-v1.jsonl", "runs/reviews/phase4-design-v1-summary.json"]
+
+[[edges]]
+subject = "finding-phase4-design-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-training-smoke-v1"

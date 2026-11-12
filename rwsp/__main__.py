@@ -17,6 +17,8 @@ def main() -> int:
         split.add_argument("--held-out", type=Path, required=True)
         split.add_argument("--final", type=Path, required=True)
         split.add_argument("--manifest", type=Path, required=True)
+    phase4 = commands.add_parser('phase4', help='Phase 4 offline preparation, plans and draft evidence')
+    phase4.add_argument('arguments', nargs=argparse.REMAINDER)
     preflight = commands.add_parser("doctor", help="read-only local resources and endpoint check")
     preflight.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
     preflight.add_argument("--timeout", type=float, default=10.0)
@@ -24,6 +26,9 @@ def main() -> int:
     preflight.add_argument("--model")
     preflight.add_argument("--disk-path", type=Path, default=Path.cwd())
     args = parser.parse_args()
+    if args.command == 'phase4':
+        from .phase4 import main as phase4_main
+        return phase4_main(args.arguments)
     if args.command == "doctor":
         try:
             report = doctor(args.base_url, args.timeout, args.smoke, args.model, args.disk_path)
