@@ -5041,3 +5041,17 @@ sources = ["docs/phase4/rocm-successor-preparation-protocol-review-v2.json"]
 subject = "finding-rocm-successor-protocol-review-incomplete-20261112"
 predicate = "evaluates"
 object = "exp-rocm-context-narrow-preparation-v2"
+
+[[nodes]]
+id = "finding-rocm-successor-protocol-final-go-20261112"
+type = "Finding"
+label = "Actual focused audit accepts immutable protocol, corrected external guard and recipe"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 FINALGO exact9ea7d63762fa0c1abe67326fa96a2fc590829a6c; raw106550bytes SHAa9a055c062f61c5c2028339d01909f2cbe376ab49034df3913863ad5408385b5 wrapper95.80201881000539s exit0. Fullactualprotocol7table audit and independentrealadmission150SHA/size/blob/mode/source/reviewpinsPASS, bothwireunknown decodedNone/allotheromissions exact,42oldprotocolSHA/no-symlinkPASS,codeGO39893/manifest30224 under65536caps,ontology304/423PASS. Composesv2explicitdriverdeadline/nonsymlinkroot/guardedcleanupclose/3syntheticPASS; v2overallconditionalNO_GO remainsnegativeincompleteaudit, notinferredacceptance. Required8qualitygates explicitlyacceptedscopedbootstrapduplication/complexity/mainLOC/unittestdiscoverytradeoffs, no baseline/ack/globalpass. Reviewerreadfullprotocol/requiredterms butnotline-by-linehistoricaldesigns. Limitedfirst_failure scope and separateposterrors, allowlistedshow/exactboundcontrollercleanup+expectedcgroupabsence, nohostileroot/concurrentreplacement/atomicsource/physicalterminationguarantee explicit. Frozenprotocol unchangedc5e0bf47da50f0150d5feec6d09df09c85fa6dac15b95409ec66d35701556a69; driver37a58dd7e625e57c2c7ecaeb8bc746e17bef1fd166bb3fedbeb484e5fde1d473. Metadataonlyseal notindependentlyrereviewed. No runtime/service/latchconsumption; exactrootcoordinationrelease stillrequired."
+sources = ["docs/phase4/rocm-successor-preparation-protocol-review.json", "experiments/20261112-rocm-context-narrow-preparation-v2/protocol.toml", "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py", "experiments/20261112-rocm-context-narrow-preparation-v2/execution-recipe.json"]
+
+[[edges]]
+subject = "finding-rocm-successor-protocol-final-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-narrow-preparation-v2"

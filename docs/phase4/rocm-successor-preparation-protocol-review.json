@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "scope": "Protocol, corrected externaldriver and executionrecipe only; runtime requires separate rootcoordinationrelease.",
+  "reviewer": "Actual Claude Opus5.5 auto",
+  "reviewed_commit": "9ea7d63762fa0c1abe67326fa96a2fc590829a6c",
+  "protocol_sha256": "c5e0bf47da50f0150d5feec6d09df09c85fa6dac15b95409ec66d35701556a69",
+  "protocol_size_bytes": 9799,
+  "driver_sha256": "37a58dd7e625e57c2c7ecaeb8bc746e17bef1fd166bb3fedbeb484e5fde1d473",
+  "driver_size_bytes": 13653,
+  "recipe_sha256": "e500b2da49d555155644983487c123aefb45aa3a33bb3161cc0bd6ea38530f9f",
+  "recipe_size_bytes": 6224,
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-protocol/runs/reviews/rocm-successor-narrow-protocol-v3.jsonl",
+  "raw_sha256": "a9a055c062f61c5c2028339d01909f2cbe376ab49034df3913863ad5408385b5",
+  "raw_size_bytes": 106550,
+  "wrapper_wall_seconds": 95.80201881000539,
+  "wrapper_exit_code": 0,
+  "composed_reviews": {
+    "initial": "docs/phase4/rocm-successor-preparation-protocol-review-v1.json",
+    "driver_delta_and_incomplete_audit": "docs/phase4/rocm-successor-preparation-protocol-review-v2.json",
+    "v2_overall_status_retained": "NO_GO_INCOMPLETE_REVIEW; only explicit passed driver checks composed, never overall acceptance"
+  },
+  "independent_checks": [
+    "Fullprotocolseven-table audit: experiment,preparation,source_manifest,reviews,evidence_seals,omissions,execution; scope/caps/stops/accounting verified.",
+    "Actual unmockedp.admission150source/review metadataPASS; fullmanifestSHA/size/blob/mode vs reviewed70677fca PASS.",
+    "Bothwireunknown decodeNone; allremainingomissionfields exact includingselectors/statidentity arrays.",
+    "All42historicalprotocols SHA unchanged and no symlinks.",
+    "CodeGO39893B/manifest30224B under65536B caps; allfixedraw/evidencesealpins exact.",
+    "Ontology304nodes423edgesPASS.",
+    "Composedv2 guardeddeadline/source/cleanup checks and3syntheticPASS; initial659CPUtestsPASS42.2s sourceunchanged."
+  ],
+  "quality": {
+    "status": "FAIL; explicit scoped tradeoffs accepted, no blanketpass",
+    "gates": 8,
+    "disposition": "Bootstrap check duplicates preimport-unavailable projectBudget; sourcecomplexity21to24/main82to108 requiredclock/catchcode; unittestfixture/method discoveryflags. No baseline/ack changes."
+  },
+  "limitations": [
+    "Review fullactualprotocol against required design terms; didnotline-by-line rereadthreehistoricaldesigns/Phase4waiver/GUIDE.",
+    "first_failure coversprelaunch/controller andselectedsupervisorfailures; laterfinalreceipt/serviceerrors separatelycategorized, no globalearliesterrorclaim.",
+    "Externalshow allowlistedcountersonly; expectedcgroup taskabsence plus trustedcontroller exactboundcleanupconfirmed. No hostile-root/concurrentunitreplacement guarantee; neveradopt/mutateunit.",
+    "Sourcehashread/lstat nonatomicagainstconcurrenthostchange.",
+    "Missingfinal/identity/stickyambiguouscleanupneverpass; blockingkernelcall physicalterminationnotguaranteed.",
+    "v3reviewer firstdraftcomparedcontrollerargv tobarec.CONTROLLER failed; correctedenv-iprefix comparisonPASS; this is reviewcheckerror, notexperimentnegative.",
+    "Sealmetadata wording notindependentlyrereviewed; allprotocol/driver/recipe/source bytes unchanged afterGO."
+  ],
+  "runtime_authorized": false,
+  "retry_authorized": false
+}
