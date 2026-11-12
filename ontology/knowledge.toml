@@ -4037,8 +4037,8 @@ type = "Decision"
 label = "Propose separate offline metadata fixture, derived recipe and image compatibility gates"
 evidence = "design_decision"
 recorded = "2026-11-12"
-detail = "Design-only proposal from accepted main13cb242; pending actual Claude review. First propose a tiny no-RUN offline pinned-base metadata fixture independent of full runtime preparation. Candidate sparse two-symlink ADD archive and all directory COPY ancestor effects require actual engine evidence; sparse headers alone prove nothing. Original accepted context/recipe stay immutable; corrected derived context gets independent inode/content manifest and separate bounded stage. Full build depends on accepted successful preparation and fixture, pinned local base, exact offline engine profile, owned private graphroot/runroot, bounded logs/disk/clients, unit/object identities and engine-side cleanup proof. Rootless mappings/helpers/NNP compatibility, base ABI/versioned-symbol resolution, dynamic loading and GPU device/group access remain unresolved engineering gates, not human blockers or observed success. Proposed budgets and interfaces are not executable contracts; no frozen protocol, source implementation, runtime/engine/service/device/model/data/network action, image or scientific/rental claim."
-sources = ["docs/phase4/rocm-image-build-gate-design.md", "docs/phase4/rocm-context-code-review.json", "docs/phase4/transport-packager-integration-review.json"]
+detail = "Design-only proposal from accepted main13cb242. Actual Claude at052b146 conditionally permits design direction and pure planner/archive/schema/fake-state increment under four recorded conditions; service/engine implementation NO GO pending exact reviewed B1-B5, fixture freeze NO GO pending B1-B10 committed reviewed protocol. Amendments specify always-false pure API, canonical root-owned two-link10240B ustar, separate bounded export parser and conservative fake ownership reducer. Ordinary rootless mapping helpers require no NNP on engine ancestry; diagnostic-container NNP stays required. Existing reviewed sudo authorization is historical evidence, not a new policy check. Source-store read locks are permitted; shared mutation, namespace reuse and rootful fallback are not. OCI config digest and ordered uncompressed diffIDs define save/load identity; historical8d75 digest classification remains unknown. VFS projections, sampled disk floor, exact parent metadata and recipe/commit-order closure are proposed requirements, not engine evidence. Original accepted context/recipe stay immutable; full derivation/build need accepted successful preparation plus fixture result. Exact operational commands/helper/config/base identities remain blockers. No protocol frozen, no implementation or runtime/engine/service/device/model/data/network action, image or scientific/rental claim."
+sources = ["docs/phase4/rocm-image-build-gate-design.md", "docs/phase4/rocm-image-planner-contract.md", "docs/phase4/rocm-image-operational-gates.md", "docs/phase4/rocm-image-gate-design-review.json", "docs/phase4/rocm-context-code-review.json", "docs/phase4/transport-packager-integration-review.json"]
 
 [[edges]]
 subject = "decision-rocm-image-build-gates-20261112"
@@ -4054,3 +4054,23 @@ object = "phase-4-rental-ready"
 subject = "decision-rocm-image-build-gates-20261112"
 predicate = "constrained_by"
 object = "constraint-rental-needs-human-approval"
+
+
+[[nodes]]
+id = "finding-rocm-image-gate-design-review-20261112"
+type = "Finding"
+label = "Actual Claude conditionally permits pure image planner only"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto at clean052b146a20dd286e0e67d5827a33050046e8019a: design direction and first pure planner/archive/schema/fake-state increment GO WITH CONDITIONS1-4; service/supervisor/engine NO GO pending B1-B5; fixture freeze NO GO pending B1-B10; derivation/full build NO GO pending accepted successful preparation and fixture result. Raw101796 bytes SHA25627fc42d2588d30c3c4062141b1be34856bbc369d5f7cbba81e849502336f4c00 wrapper94.09051822498441 seconds. Reviewer read full design and ontology delta but did not open the two prior review JSONs, relying on their description. No engine/service/runtime/network/tests, edits or commits. Exact result is sealed; subsequent amendments incorporate conditions without asserting a new unconditional verdict. Engineering design review is not an experiment result."
+sources = ["docs/phase4/rocm-image-gate-design-review.json", "docs/phase4/rocm-image-build-gate-design.md", "docs/phase4/rocm-image-planner-contract.md", "docs/phase4/rocm-image-operational-gates.md"]
+
+[[edges]]
+subject = "finding-rocm-image-gate-design-review-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-build-gates-20261112"
+
+[[edges]]
+subject = "finding-rocm-image-gate-design-review-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"

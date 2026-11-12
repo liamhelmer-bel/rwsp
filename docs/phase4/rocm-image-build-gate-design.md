@@ -1,11 +1,18 @@
 # Offline ROCm image compatibility and build gates
 
-Status: **proposal only, pending actual Claude design review**. Bead
-`rwsp-8mu.5.4.4.3`. Based on accepted main
+Status: actual Claude **GO WITH CONDITIONS** for design direction and the first
+pure-planner/validator/fake-state increment at
+`052b146a20dd286e0e67d5827a33050046e8019a`. Service/supervisor or real-engine
+implementation is **NO GO** pending B1–B5; freezing the fixture is **NO GO** pending
+B1–B10. These scopes and the exact verdict are preserved in the
+[review seal](rocm-image-gate-design-review.json). The amendments below do not
+assert a new unconditional review. Bead `rwsp-8mu.5.4.4.3`. Based on accepted main
 `13cb242e1e5aadd780fa2588c9040706185f70b5`. No engine, service, installed-runtime
 walk/copy, device, model, data or network operation was used to write this proposal.
 It freezes no experiment and authorizes no build. Preparation, image construction,
 non-GPU compatibility and GPU execution remain different gates.
+
+The normative first-increment contract is [pure planner and validators](rocm-image-planner-contract.md). The separate [B1–B10 operational contract](rocm-image-operational-gates.md) records decisions, remaining unknowns and refusal rules; none is silently discharged by a pure test.
 
 ## Inputs and evidence boundary
 
@@ -94,8 +101,8 @@ The six original venv interpreter links remain in their respective copied trees;
 they are not additional archive members. Reject absolute member names, `..`,
 duplicate names, hardlinks, files, devices, FIFOs, directory records, PAX/GNU
 extensions, arbitrary link targets and trailing nonzero data. Encode fixed
-uid/gid/mode/mtime and deterministic padding; archive budget is 16 KiB. Parse it
-independently before build. Sparse headers prevent an explicit request to
+uid/gid/mode/mtime and deterministic padding exactly as the pure contract states:
+10,240 bytes, root-owned two-link ustar, independently validated before build. Sparse headers prevent an explicit request to
 replace ancestor metadata; **they do not prove engine extraction preserves it**.
 Only the base-only fixture can establish that behavior for the pinned engine.
 
@@ -123,13 +130,19 @@ supervisor for engine ownership. Candidate interfaces are:
 
 | Trusted entry point | Contract |
 |---|---|
-| `metadata_fixture_plan()` | Pure fixed argv/fixture manifest; executable false until matching frozen protocol and code review |
+| `metadata_fixture_plan()` | Pure fixed fixture/recipe-shape manifest; always hardcoded executable false, with unresolved operational fields explicitly null |
 | `derive_image_context()` | One fixed accepted input/unique output; no caller-supplied roots, recipe, image, command or budgets |
 | `build_local_image()` | Sole admitted offline build, exact owned state and reviewed derived manifest only |
 | `validate_local_image()` | Separately frozen non-GPU diagnostics for one inspected image ID, never training |
 
-Start with pure planners, canonical archive/schema validators and fake-process
-lifecycle tests. Then obtain actual Claude code review and freeze the tiny fixture.
+Start only with pure planners, canonical archive/schema validators and fake-state
+lifecycle tests under the four conditions in the linked pure contract. The module imports no
+subprocess or engine code, has no live runner and accepts no public CLI,
+environment or parameter overrides. A pure event/state reducer suffices for
+fake-engine tests; do not add an injectable arbitrary callable. Its false flag
+is not flipped after review. A future separate executor needs its own acceptance.
+Then obtain actual Claude code review. Service implementation and fixture freeze
+remain blocked as specified by B1–B10; planner acceptance cannot bypass them.
 Implement derivation and full build only after the fixture and successful context
 preparation provide actual immutable inputs. Dynamic compatibility and GPU
 execution each need their own reviewed successor. Test-only private constant
@@ -152,17 +165,26 @@ Each attempt owns exclusive graphroot/runroot, image name/label, iidfile, export
 paths, evidence directory and system-manager unit. A fixed VFS storage profile
 avoids assuming host FUSE exposure, but its disk expansion is an unverified
 feasibility gate. Export the already-local pinned base from the existing store,
-then load it into the private store; bound and hash that archive, and independently
-verify the loaded base identity. Never copy a live engine database or lock shared
-storage. Existing engine objects, images and Qwen remain untouched. No shared
+then load it into the private store; bound and hash that OCI archive, and independently
+verify the loaded base identity. Normal bounded read locks used by image save
+are permitted; copying a live engine database, exclusive maintenance locks or
+changing shared storage is forbidden. Existing engine objects, images and Qwen
+remain untouched. No shared
 prune/reset/remove-all or cleanup selected by a name substring is allowed.
 
-The engine must run as openclaw (1001), group claws (1004), in a fixed delegated
-system unit. Rootless namespace creation, subordinate mappings, cgroup manager,
-helper requirements and `NoNewPrivileges` compatibility are **not established**.
-Do not assume the preparation supervisor's TasksMax=1/NNP profile works for Podman.
-A reviewed exact engine profile must resolve those requirements and keep any
-container diagnostic nonroot, cap-drop ALL and no-new-privileges. No privileged
+The chosen engine profile is ordinary rootless Podman as openclaw (1001), group
+claws (1004), launched by root into a fixed delegated system unit. It may use only
+the already-installed, separately hash-pinned `newuidmap`/`newgidmap` helpers and
+existing subordinate-ID assignments. The engine ancestor must not set
+NoNewPrivileges: it blocks those setuid helpers and cannot preserve a multi-owner
+base. Do not invent a single-UID ownership-flattening fallback. This explicit
+choice applies to the trusted engine only; a later diagnostic container remains
+nonroot, cap-drop ALL and no-new-privileges. No host policy, sudoers, account,
+subuid/subgid, helper mode/capability or persistent config is changed. Missing or
+incompatible existing helper support refuses. Do not reuse the preparation
+supervisor's TasksMax=1/NNP profile. Rootless namespace/cgroup compatibility is
+still untested and exact selected-engine commands/config remain B1–B5 gates.
+No privileged
 container, rootful engine, host namespace/device/runtime bind, security-profile
 disablement or unreviewed helper fallback follows a failure. A need to change
 host policy is a new design gate, not an implementation convenience.
@@ -171,8 +193,8 @@ Proposed separate ceilings, to be fixed before their respective freezes:
 
 | Resource | Tiny fixture | Derived context/full image build |
 |---|---|---|
-| Main outer wall, including admission/export/import/build/audit | 600 s | 900 s derivation; separate 900 s build |
-| Cleanup reserve inside outer total | 60 s | 120 s per stage |
+| Main wall, including admission/export/import/build/audit | 600 s | 900 s derivation; separate 900 s build |
+| Additional cleanup reserve | 60 s (660 s total) | 120 s per stage (1,020 s total each) |
 | Unit memory / swap / tasks | 8 GiB / 0 / 512 | 8 GiB / 0 / 512 |
 | CPU rate | 400% quota | 400% quota |
 | Initial free disk | 200 GiB | 200 GiB |
@@ -183,8 +205,9 @@ Proposed separate ceilings, to be fixed before their respective freezes:
 These are proposals, not observed requirements or widened packager limits.
 Image-storage and archive bytes are distinct from the 32 GiB runtime payload.
 Record per-stage bytes and free-space low-water marks; stop on the fixed floor,
-not only ENOSPC. Bounded disk limits and final exact storage accounting require
-implementation proof before freeze. A CPU quota limits rate, not total CPU;
+not only ENOSPC. Disk admission and sampling are refusal/watchdog rules, not a
+kernel disk quota or an absolute prevention of overshoot. Final exact storage
+accounting requires implementation proof before freeze. A CPU quota limits rate, not total CPU;
 sample unit CPU with separate controller/reaped-client measures and retain null
 for unavailable engine/manager cost. Do not sum overlapping samples or claim
 complete build compute from client RUSAGE_CHILDREN.
@@ -247,4 +270,4 @@ fixture and build; do not open evaluation rows for provenance. Record image IDs,
 source/protocol/context/recipe/archive hashes and hardware/engine identities.
 Bulk stores, archives and contexts stay untracked. This proposal makes no claim
 that the sparse ADD, rootless profile, static ABI check or build cleanup is already
-implemented, reviewed or proven.
+implemented or proven. The conditional review above does not establish operational acceptance.
