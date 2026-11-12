@@ -4945,3 +4945,17 @@ object = "finding-rocm-successor-toml-null-admission-blocker-20261112"
 subject = "decision-rocm-omission-toml-repair-design-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "finding-rocm-omission-toml-design-conditional-20261112"
+type = "Finding"
+label = "Actual Claude conditionally accepts fixed sentinel design with evidence preservation"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 GO_WITH_CONDITIONS DESIGN ONLY at aa19a4d26d9cb0108382b93bff572db0ff37cf21; raw72453bytes SHA3c03c133d1214399575894b531e43a9c190a54318d9792f1abcfd8ab1ef011ab wrapper88.41733318998013seconds exit0. Reviewer independently654pinnedCPUtestsPASSabout45seconds and synthetic realTOMLnull/sentinel/nestedtableproof; existing coverage remains insufficient, proposed regression unimplemented. Conditions require fresh fixed prereview newraw paths preserving oldraw bytes, prior receipt/inventory recoverable bynamedcommit, acyclicfullsource/exactcandidatecodeGO, unchangeddecoderinput/selectors and strictmockinglimits. Author amendment reserves one fresh supervisorraw beforecodeGO, carries unchanged prior evidencepaths, retains operationalpaths and all42protocols/source/tests. Targeted actual rereview pending; no code/protocol/runtimeGO and v2unconsumed."
+sources = ["docs/phase4/rocm-omission-toml-repair-design.md"]
+
+[[edges]]
+subject = "finding-rocm-omission-toml-design-conditional-20261112"
+predicate = "evaluates"
+object = "decision-rocm-omission-toml-repair-design-20261112"

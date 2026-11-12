@@ -119,3 +119,45 @@ protocol review/freeze before first v2 consumption. v2 can use reviewed updated
 source and protocol because its first freeze never occurred. All 42 frozen
 protocols and old consumed v1 remain byte-for-byte unchanged. No protocol or
 runtime GO follows from this design review.
+
+## Binding independent-review amendments
+
+Actual Claude review of aa19a4d26d9cb0108382b93bff572db0ff37cf21 returned
+GO_WITH_CONDITIONS, design only. Its conditions bind the builder as follows:
+
+1. The NEW supervisor code review must use a fresh non-existing raw filename
+   fixed in source before its candidate commit. Concretely reserve
+   `/home/openclaw/repos/rwsp-phase4-rocm-omission-toml-repair-builder/runs/reviews/rocm-omission-toml-repair-code-accepted.jsonl`
+   as the successor supervisor raw-review location. Fix this sole changed
+   `RAW_REVIEWS['supervisor']` constant before code review, preferably have the
+   wrapper write directly there; never overwrite any earlier raw. This is the
+   sole required raw-evidence path refresh; all operational paths/argv remain
+   unchanged. Existing unchanged packager, diagnostic and original design
+   reviews retain their prior paths/hashes as carried evidence. New repair
+   design review evidence is additional tracked receipt metadata, not a
+   replacement for the original design seal required by existing admission.
+   If another NEW checked raw review becomes necessary, its own fresh path must
+   likewise be fixed before the reviewed source candidate. No path change may
+   occur after code GO. Hash every prior checked raw and verify unchanged before
+   freeze; never print its contents or private names. Preserve original final
+   and accepted raws, including old supervisor accepted raw, independently.
+2. Existing inventory and code receipt old bytes are recoverable from named
+   commit 41585e079f8336d5b7365f40729cb4cbe39c81a6 (and original acceptance
+   history) before updating those tracked working-tree files. Old frozen
+   protocols and their original source worktrees must never resolve against
+   replacements: only the unfrozen v2 successor checkout is updated. If any
+   consumed/frozen admission depends on a mutable replacement, stop rather
+   than weakening it. Record old/new inventory and receipt identities in the
+   repair seal; retain the previous code-GO record via named git history.
+3. Exact candidate/fullsource review and path-only acyclic sealing are mandatory;
+   after source GO only evidence/ontology/documentation metadata changes may
+   follow, with identical reviewed source bytes.
+4. Add explicit decoder non-mutation and unchanged selectors assertions; shallow
+   copy is permitted. The runtime validator stays unchanged.
+5. Only fixed I/O, identity/account boundaries and the latch spy are stubbed in
+   the new integration regression; no critical validator/parser mocks. Preserve
+   the source-union cap and full inventory requirements. Existing unrelated
+   controller bootstrap prerequisites may be stubbed solely to reach admission;
+   no service/runtime effects are permitted.
+
+These are binding review conditions, not permission to implement in this phase.
