@@ -3323,9 +3323,9 @@ id = "exp-surgeon-devpts-smoke-v1"
 type = "Experiment"
 label = "Separate tiny CPU host/container study with private mapped-owner devpts"
 evidence = "planned"
-status = "planned"
+status = "complete"
 recorded = "2026-11-12"
-detail = "Freeze original data/model/target/training/runtime/decision sections byte-equivalent in parsed values to accounting protocolc2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65. Fixed --followup-devpts selects new protocol/latches/source pins, one new host then matching-source/protocol container only after host complete accounting and retained corrected-host parameter/greedy consistency. Reuse immutable offline CPU image f7311c49; explicit private devpts uid/gid65534 mode0600 max16 and http-proxy=false are launch hypotheses. 523FP32 parameters,oneSFT/oneGRPO,16freshverifiers,seeds0/11,600wall1200CPU,noheldout/final/network/tools/GPU/paid work. First failure stops,no adaptive retry. Design only,unexecuted,no fabricated Run/Result and no Phase4/scientific readiness claim."
+detail = "Freeze original data/model/target/training/runtime/decision sections byte-equivalent in parsed values to accounting protocolc2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65. Fixed --followup-devpts selects new protocol/latches/source pins, one new host then matching-source/protocol container only after host complete accounting and retained corrected-host parameter/greedy consistency. Reuse immutable offline CPU image f7311c49; explicit private devpts uid/gid65534 mode0600 max16 and http-proxy=false are launch hypotheses. 523FP32 parameters,oneSFT/oneGRPO,16freshverifiers,seeds0/11,600wall1200CPU,noheldout/final/network/tools/GPU/paid work. First failure stops,no adaptive retry. Sole host and sole CPU container completed at acceptedbe6f2ed; results below. No Phase4/scientific readiness claim."
 sources = ["experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml", "docs/phase4/private-devpts-design.md"]
 
 [[edges]]
@@ -3373,4 +3373,93 @@ sources = ["docs/phase4/devpts-review.md", "docs/phase4/private-devpts-design.md
 [[edges]]
 subject = "finding-private-devpts-design-review-20261112"
 predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[nodes]]
+id = "finding-private-devpts-code-review-20261112"
+type = "Finding"
+label = "Actual Claude host GO and rejected initial supervisor"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude at be6f2ed passed316tests,ontology207/277; hostGO, original privateglue762d3e6f NOGO before container. Startup empty/partialCID race, absentpackagingpreflight and privatefile/cachemodes required correction. Raw202746B SHA9b340514d4f459bb419d64724d7372d40e682c9b9ddfa4dbca3dcc2672e14e11 wrapper112.136866918s. Rejected bytes preserved; no rejected supervisor execution."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "finding-private-devpts-glue-review-20261112"
+type = "Finding"
+label = "Actual Claude corrected private supervisor GO"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Exact corrected supervisora6f5e44994530a475483e5604755669978419a1ddd6161bff6291ae005f2627f and tests210ca959267da38a2c3d2b1737a1b2cd7adad1195ddff58f95084fe91e18ed71 approved;8fake tests pass. StartupCIDpending, ownedCIDcleanup, private0700/0600 and -P -B checks; storemustbeemptybeforelaunch. Raw218245B SHAd50334bf5ff3720114ce385d47d0d1a6f16c0788b1294f3c15725ba8beeaa66f wrapper129.313087374s. Review is separatefrom training evidence."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-devpts-v1-host"
+type = "Run"
+label = "Sole new matching-source CPU host passes"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Executedbe6f2ed13da4cd529162de2cc95fe1017084a941 protocol a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e. Ledger506f32acc20f1e830960e11563c77cb93fb929c69cf11442db0fc6649f56aece. Wall14.709984337969217 CPU21.918509999999998,completecorrectedaccounting,no descendants,16freshverifiers. Final validation included before snapshots; explicit finalserialization/newledgerhash/CLI exclusion. No rerun."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "result-surgeon-devpts-v1-host"
+type = "Result"
+label = "New host matches prior corrected-host numerical fixture"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "17savedartifacts85438bytes checked;16rewardrows16distinctverifierPIDs,rewards=-savedKL,safetensorsparameterbytes matchledger. SFT/GRPO sevenparameter maps and greedy[2,2,2,2] matchpriorcorrectedhost. Model/patch/base restores true. Stalestage15/pending retained;completed16callfilescanonical. Unpretrained523parameter engineering only,no policyqualityclaim."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-devpts-v1-container"
+type = "Run"
+label = "Sole private-devpts CPU container completes and cleans up"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Acceptedbe6f2ed and reviewedsupervisora6f5e449; cachedimmutableimagef7311c49; one launch08:00:48.878854Z,exit0. Outerwall38.06231937103439,selfCPU0.14256799999999997,allreapedengineclientsCPU0.20771699999999998,engineServiceCPUunknown. Innerwall37.14034703996731 chargedCPU36.873268 completewithsameexclusion,no descendants. SavedCID3f1305ec029a07fd8dd15e1dd168771eee8d01a83c969b88a0a316642fc3fc21 inspected/removed,cleanupconfirmedtrue. No retry."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "result-surgeon-devpts-v1-container"
+type = "Result"
+label = "Tiny offline CPU container consistency passes without broader readiness claim"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Innerledger0c9d074fc8d46cf173dbb7f087d66c95ac83e0583b91c59dbd7220fd5aea57c0.17artifacts85336bytes checked;16freshverifiers16distinctPIDs,rewards=-savedKL,exact model/patch/base restores,SFT/GRPO hashes and greedy[2,2,2,2] equalnewhost. Savedinspect /dev/pts Source=devpts options65534owners,mode0600,max16;Type=bind is producerlabel,not hostdevicepassthrough. Allrewardonly, noheldout/finalrows/network/tools/paid/GPU/remote. Earliernegativeevidencepreserved;no scientific,WSPadvantage,LoRA,pretrainedsurgeon,ROCm/CUDA/rental-readinessclaim."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[edges]]
+subject = "finding-private-devpts-code-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "finding-private-devpts-glue-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "run-20261112-surgeon-devpts-v1-host"
+predicate = "part_of"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "result-surgeon-devpts-v1-host"
+predicate = "derived_from"
+object = "run-20261112-surgeon-devpts-v1-host"
+
+[[edges]]
+subject = "run-20261112-surgeon-devpts-v1-container"
+predicate = "part_of"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "result-surgeon-devpts-v1-container"
+predicate = "derived_from"
+object = "run-20261112-surgeon-devpts-v1-container"
+
+[[edges]]
+subject = "result-surgeon-devpts-v1-container"
+predicate = "derived_from"
 object = "exp-surgeon-devpts-smoke-v1"
