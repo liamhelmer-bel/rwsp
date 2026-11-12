@@ -6127,3 +6127,32 @@ sources = ["docs/phase4/rocm-source-intake-v1-evidence-review.json", "experiment
 subject = "finding-rocm-source-intake-v1-evidence-go-20261112"
 predicate = "evaluates"
 object = "exp-rocm-podman-source-intake-v1"
+
+[[nodes]]
+id = "exp-rocm-podman-source-intake-v2"
+type = "Experiment"
+label = "Proposed final bounded inert Podman candidate-source intake successor"
+evidence = "planned"
+recorded = "2026-11-12"
+status = "planned"
+detail = "Preparation only after consumed v1 early failure of unknown cause. Accepted193-file source and four drivers at9e67046 retain actual two CODE GOs and successor DESIGN GO. Stable nine-field bootstrap checks exclude atime and include nanosecond mtime/ctime, exact length and prior security checks; synthetic policy evidence is not v1 cause attribution. Same two fixed HTTPS candidate URLs, cost0,180main+10cleanup/190outer,45prelaunch/30postcheck,1GiB/CPU1/Tasks2; no extraction or downloaded execution, retry, fallback, native engine/model/GPU/paid action. Specific new human internet+tools approval, actual PROTOCOL GO and independent root release still required; no execution checkout or actual approval/release/invocation created in preparation. Another failure may remain equally uninformative and ends this proposed sequence. Native preparation parked; no provenance/B1-B10/readiness/scientific claim."
+sources = ["experiments/20261112-rocm-podman-source-intake-v2/protocol.toml", "experiments/20261112-rocm-podman-source-intake-v2/execution-recipe.json", "docs/phase4/rocm-source-intake-v2-protocol-preparation.md"]
+
+[[edges]]
+subject = "exp-rocm-podman-source-intake-v2"
+predicate = "depends_on"
+object = "decision-rocm-source-provenance-intake-20261112"
+
+[[nodes]]
+id = "finding-rocm-source-intake-v2-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts frozen v2 source-intake packet without runtime authority"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude AUTO PROTOCOL GO for bd6ea91 after262.540775seconds exit0. Independently6synthetic/50focused tests and193source/fourdrivers/49historicalprotocol exact bindings, closed typed43-field intake and mock reviews positive/sixnegative; strict future/consumedROOT/network hooks not triggered. No actual runtime or human approval, no v1 cause attribution or readiness/native/scientific claim. Useful metadata/runtime terms incorporated: conditional inert source utilityB1/B3/B4, v2-only operator source/receipts pinned in future evidence, complete bounded thin review, named focused modules. Final author metadata/Finding not rereviewed; protocol/recipe/source/drivers stay frozen. Specific new actual human internet+tools approval and exactHEAD root release remain required."
+sources = ["docs/phase4/rocm-source-intake-v2-protocol-review.json", "docs/phase4/rocm-source-intake-v2-protocol-review-details.json", "docs/phase4/rocm-source-intake-v2-protocol-preparation.md"]
+
+[[edges]]
+subject = "finding-rocm-source-intake-v2-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-podman-source-intake-v2"
