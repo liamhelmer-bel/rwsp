@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "scope": "CODE synthetic checks only; no frozen protocol or execution authority",
+  "base_commit": "aa6eb83defb443ad2560f8342bf604c90a879ea6",
+  "design": "docs/phase4/rocm-preparation-diagnostic-v3-binding-design.md",
+  "accepted_design_commit": "0cefccc6826b623709488ca7457eff50443dc4eb",
+  "accepted_design_seal": "85da05c",
+  "author": "Codex",
+  "python": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -B",
+  "validation": {
+    "new_focused": "12 tests PASS 1.714s before extra UID-only AST assertion; final changed writer test PASS 0.121s",
+    "final_focused": "13 tests PASS 1.635s (12 v3 tests + affected Go pure contract test)",
+    "prior_focused": "75 tests PASS 21.010s (before final test additions)",
+    "initial_full": "755 tests 59.405s; FAIL one existing Go test external protocol absence assumption; preserved runs/diagnostic-v3-full-tests.log",
+    "full": "755 tests PASS 61.757s; runs/diagnostic-v3-full-tests-v2.log",
+    "ontology": "331 typed nodes,455edges valid; unchanged before later acceptance Finding",
+    "quality": "27 findings/4 gating/1 minor, exit2; Q01-Q27 dispositions in rocm-diagnostic-v3-quality.json; not blanket PASS"
+  },
+  "implementation": [
+    "One new literal v3 contract; fixed raw supervisor path predeclared before candidate",
+    "Only binding construction adds contract import, deep-frozen _DIAGNOSTIC_V3 and exact two-object identity allowlist; old _SUCCESSOR construction unchanged",
+    "Two zero-argument fixed stubs check own module location before shared work; old narrow stubs unchanged",
+    "No shared algorithm, packager, provenance, IPC, service, limits or policy change"
+  ],
+  "admission_test": {
+    "sources": "Private complete actual rwsp/tests source union copied to fixture; separate real Git repo, detached real commit and git hash-object pins; no mocked source_commit",
+    "actual_checks": [
+      "tomllib.loads entire serialized TOML",
+      "p.admission",
+      "p.read",
+      "p._code_review",
+      "p.source_files",
+      "p._evidence_reviews",
+      "decode_protocol_omissions"
+    ],
+    "mocked": "only fixture paths/UID/GID through existing literal seams; Git subprocess local synthetic setup only",
+    "omissions": "both string unknown sentinels become None, entire remaining decoded metadata/selectors exactly equal synthetic constants",
+    "rejects": [
+      "old preparation tables",
+      "omitted/wrong-type unknown sentinel",
+      "stale complete source map",
+      "changed source/raw/seal/manifest bytes",
+      "unexpected .py/.pyc/.so importables",
+      "non-GO supervisor and each evidence seal"
+    ]
+  },
+  "integration_test": [
+    "Shared controller produces v3 exact OUTPUT receipts and uses fixed v3 LAUNCH; Clients/Service external process seams mocked",
+    "Shared child calls API once after exact verified release; wrong release refuses; module-derived packager OUTPUT equals v3 fixture OUTPUT",
+    "Shared controller available diagnostic follows cleanup; unconfirmed cleanup reader remains unknown/no read; redaction retained",
+    "Actual packager p.exclusive uses original immutable _SUCCESSOR UID1001 and no other binding attribute (AST checked), writes v3 synthetic incomplete.json exclusively 0600, refuses overwrite"
+  ],
+  "environmental_test_fix": {
+    "path": "tests/test_rocm_go_metadata.py",
+    "reason": "Existing external fixed ROOT acquired valid protocol concurrently; protocol absence is not a stable property of pure CODE",
+    "authorization": "parent root explicitly authorized minimal test fix",
+    "change": "Retain literal argv/ROOT/value assertions; prove c.bootstrap and fixed_protocol use no Path.exists/stat/read_bytes; assert execute_target/network/retry are False. No production Go source change."
+  },
+  "preservation": {
+    "old_frozen_protocols": 44,
+    "old_nodes": 331,
+    "old_edges": 455,
+    "source_changes": "Only existing binding and justified Go test changed; three new production files and one new test module; all other prior rwsp/tests retained byte-for-byte"
+  },
+  "limits": [
+    "No actual systemctl/service/controller/runtime/API run",
+    "No selected target/ancestor/payload/private report-row read",
+    "No inventory/model/GPU/build/network/training/paid-job actions",
+    "No new frozen protocol, retry, cleanup/reset of consumed worktrees or source worktree mutation",
+    "No failure-cause inference, measured scientific result, package or readiness success; later protocol/driver/root gates remain mandatory"
+  ]
+}

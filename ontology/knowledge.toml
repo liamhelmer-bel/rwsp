@@ -5505,3 +5505,126 @@ sources = ["docs/phase4/rocm-preparation-diagnostic-v3-binding-design-review.jso
 subject = "finding-rocm-diagnostic-v3-binding-design-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
+
+[[nodes]]
+id = "finding-rocm-diagnostic-v3-binding-code-go-20261112"
+type = "Finding"
+label = "Actual composed Claude CODE GO for fixed v3 diagnostic binding"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO CODE GO candidate14f37f03cd17909bd41d562d7cc04640f405eccc on acceptedbaseaa6eb83. Full171source SHA/size/blob/mode union independently verified;167prior files retained, only oldbinding plus authorized pureGo environmental test changed. Newliteral/v3fixedentries, immutable twoobject allowlist, staticargv/importboundary and actual completeTOML/privateGit admission plus UID-only exclusive writer synthetic gates accepted. Independent27focusedtestsPASS1.477s; author755PASS61.757s after honest initial755FAIL1 externalprotocolabsence assumption repaired without runtimechange. Reviewer fullsuite invocation failed before discovery, did not rerun ontology or reread all priorreviews/sharedlines; explicitly composed byte-identical prioraccepted modules. Root accepted candid bounded scope. Raw144125bytes SHA25384d4a46103327de6b50670c384b088902c107a63ca4529f5afe0b7846a3c9 wrapper114.96568472200306s exit0, actualraw exclusively copied to predeclared fixedsupervisor path. Nonzero quality27findings4gating1minor explicitly disposed Q01-Q27, no blanketPASS. Thin complete source seal and manifest remain within65536bytecaps; raw below2MiB. Old44protocols331nodes455edges preserved before appended Finding. Finalmetadata authored after review, not independently rereviewed. No new frozenprotocol, target/ancestor/privatepayload/report reads, real controller/service/API/runtime/inventory/model/GPU/build/network action, retry or readiness/scientific/failurecause claim. Later protocol/admission/preflight gates required."
+sources = ["docs/phase4/rocm-diagnostic-v3-code-review.json", "docs/phase4/rocm-diagnostic-v3-code-review-details.json", "docs/phase4/rocm-diagnostic-v3-code-checks.json", "docs/phase4/rocm-diagnostic-v3-quality.json"]
+
+[[edges]]
+subject = "finding-rocm-diagnostic-v3-binding-code-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
+
+[[nodes]]
+id = "exp-rocm-image-go-buildinfo-v1"
+type = "Experiment"
+label = "One passive bounded embedded Go metadata extraction"
+evidence = "planned"
+recorded = "2026-11-12"
+status = "complete"
+detail = "Frozen full TOML under exact166source acceptedc9491ce and actual composedCODEGO895b726; sole known-two-path/historical-hash same-buffer passive attempt only after actual PROTOCOL/externaldriverGO, clean executionseal and separate rootrelease. Missing/unsupported metadata remain scopednegatives/null, no engine/version/provenance/ABI/B1-B10/scientific/readiness claim. Exact inheritedcredentials or refusal,10main+5cleanup plus separate external45/20/post30scopes, exclusive no-retry latch and immediate sourcepostcheck. No target/ancestor I/O performed for freeze; planned only."
+sources = ["experiments/20261112-rocm-image-go-buildinfo-v1/protocol.toml", "experiments/20261112-rocm-image-go-buildinfo-v1/recipe.md"]
+
+[[edges]]
+subject = "exp-rocm-image-go-buildinfo-v1"
+predicate = "derived_from"
+object = "finding-rocm-go-metadata-code-go-20261112"
+
+[[nodes]]
+id = "finding-rocm-go-metadata-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts frozen passive Go metadata protocol and external drivers"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO PROTOCOL/externaldriver GO2680d51b01727f6b101f08115941ca198945a203 no blockers; wrapper97.23140092898393seconds exit0 raw177017bytes SHA18fdcc0599c6473776bb708b94ca4f7c3ab7bbd631bd1ad318216125657db1f5. Independently exactactualTOMLcontract/types, real166sourceadmission/mapSHA9079e1a7c1960858fef2ce20b0006dcef75a6cb52324efb4d345ffa80a73b12f,43olderprotocols unchanged,319nodes440edgesvalid+10ontologytestsPASS; sourceunchanged accepted727tests reused. Each11qualityfinding including5gating dispositioned explicitly; not blanketPASS. Exacttrackeddriver/postcheck/recipe hashpins in seal; stdlib source-beforeimports, exactinheritedcredentials, source/review/raw/interpreter/HEAD/Git checks, exclusiveexternalreceipt, separate45prelaunch20launchcleanup30postcheck with startup/tail/kernel caveats. Rootrelease remains mandatory and absent; no target/ancestor I/O or any controller/worker/script execution occurred. Fullproductionadmission still awaitsrootrelease/externalreceipt. Nonblocking ancestry/rootconfirmation,genericfailures,weakerouterobserver,uncappedpostimportsamepinnedprotocolread,directorymodeexecutionproofpending,missingexclusive receiptfailclosed disclosed. Reviewer wronginitialontologymodule invocation corrected with10realtests; allreviewPython pinned."
+sources = ["docs/phase4/rocm-go-metadata-protocol-review.json", "experiments/20261112-rocm-image-go-buildinfo-v1/recipe.md"]
+
+[[edges]]
+subject = "finding-rocm-go-metadata-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-image-go-buildinfo-v1"
+
+[[nodes]]
+id = "run-20261112-rocm-image-go-buildinfo-v1"
+type = "Run"
+label = "Sole root-released passive two-snapshot Go metadata attempt"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Executed exactly once from clean a2e963ead4736419ec857980a6c4a63cdb9060f5 after actualPROTOCOLGO2680d51 and separateROOTexclusive release. Both snapshots matched exact historicalsize/hash;6opens24stats50252592payloadbytes+2EOFrequests; no targetclose/worker/controller/externalcleanup failures, bothEOF/ownedabsence confirmed. ImmediateexternalpostcheckPASS all166source/protocol/review/raw/drivers/HEAD beforetrackedwrites. Externalprelaunch0.171978033s,launchcleanup0.761727823s,postcheck0.087974597s areseparate45/20/30scopes; controller0.619472664s/worker0.180079768s separatelyscoped. CPUoverlapsnot summed,aggregate null; startup/stdimport/tail/kernelIO caveats. No retry/engine/Go/compiler/config/store/service/model/GPU/net/paid action. Independent evidenceaudit pending."
+sources = ["experiments/20261112-rocm-image-go-buildinfo-v1/manifest.json", "experiments/20261112-rocm-image-go-buildinfo-v1/REPORT.md"]
+
+[[edges]]
+subject = "run-20261112-rocm-image-go-buildinfo-v1"
+predicate = "part_of"
+object = "exp-rocm-image-go-buildinfo-v1"
+
+[[nodes]]
+id = "result-rocm-image-go-buildinfo-v1-20261112"
+type = "Result"
+label = "Podman embedded claims present and crun supported section absent"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Accepted matchingbyteidentity podman row metadata_present with embeddedmainv5.8.8,toolchaingo1.26.4,VCSrevisionee099ca84b6c99376cefa765c84bf2082628e336,modifiedfalse,linux/amd64,buildahv1.43.4,runtime-specv1.2.1. Storage/common selectedroles absent andallchecksumsnullmissing; no fabricatedversions. Crunsection_absent iscompletedscopednegative only, notversion/stripped/nonGo proof. Forgeableembeddedclaims notauthenticatedsource/release/version. Early target-observations.source_post_verifiedfalse preserved; later reportpost_admissiontrue/controllercomplete/immediateexternalpostcheckPASS establishfinalacceptance. No atomic snapshot/writerimmunity;atimemaychange. NoB1-B10/runtime/ABI/helper/config/store/scientific/phase/sandbox/rentalreadiness closure. Independent evidenceaudit pending; matchingoffline source/provenance intake remainslaterdesign."
+sources = ["experiments/20261112-rocm-image-go-buildinfo-v1/REPORT.md", "docs/phase4/rocm-go-metadata-run-manifest.json"]
+
+[[edges]]
+subject = "result-rocm-image-go-buildinfo-v1-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-image-go-buildinfo-v1"
+
+[[edges]]
+subject = "result-rocm-image-go-buildinfo-v1-20261112"
+predicate = "derived_from"
+object = "exp-rocm-image-go-buildinfo-v1"
+
+[[nodes]]
+id = "finding-rocm-go-metadata-evidence-go-20261112"
+type = "Finding"
+label = "Actual independent Claude accepts sole passive Go metadata evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO EVIDENCEGO exactd138d61185967d8190bd29b9d3f2c3ed15988c80 no blockers; wrapper49.20036657899618seconds exit0 raw65844bytes SHAa8f8a69a859bf17014f737d8fa031ce8ef63fabd9287a882e73f8b8ba8a174a5. Independently all24artifactpins/realreadonlyreceipt-source-reviewvalidation/10ontologytests0.235s/cleanbeforeafter/unchangedsourceprotocolsdriver/EOF-PIDstart-ownedabsence/targetcountsstability/metadataredaction-nullnegativeaccounting checked. Early source_post_verifiedfalse and preauditpending fields preserved with finalpostadmission/postcheck/thisGOdisposition. Reviewer didnotfindouterwaitCPU0.537619; author verified exact external-attempt.client_records[0].waited[0].cpu_seconds and manifestreceiptSHA; scopesoverlapunsummed, no rawreviewrewrite. Reviewer didnotrecountgraph; author verified322nodes444edges and preservation320nodes441edges exceptExperimentstatusplanned-to-complete. Initial missingdirectResultExperimentedge gatefailure corrected beforeactualreview. Root acceptedmetadata-onlyseal without repeatedreview/fullsuite;166sourceunchanged and727acceptedtests reused. No targetrerun/engine/B1-B10/provenance-authenticity/runtime/ABI/scientific/phase/sandbox/rentalreadiness authority. ConsumedROOT/latches/raws preserved; source-unionintegration separate."
+sources = ["docs/phase4/rocm-go-metadata-evidence-review.json", "docs/phase4/rocm-go-metadata-run-manifest.json", "experiments/20261112-rocm-image-go-buildinfo-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-rocm-go-metadata-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-image-go-buildinfo-v1-20261112"
+
+[[nodes]]
+id = "decision-rocm-source-provenance-intake-20261112"
+type = "Decision"
+label = "Prepare finite candidate-source intake for human source choice"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only after controller-reported passive metadata observation; root reports actual Claude evidence GO d138d61, final seal/root integration pending. Propose operator exact offline path/origin or two literal HTTPS responses for candidate Podman revision ee099ca84b6c99376cefa765c84bf2082628e336. No host source absence inferred; optional known-directory listing not mandatory. Network+tool experiment needs explicit user approval, then code/protocol/release/evidence gates. Finite128MiB archive/1MiB commit/160MiB retention/180+10s/$0 limits, no extraction or downloaded execution. Provider/TLS association and local SHA256 are not cryptographic Git-tree verification or selected binary provenance. Conditional source review may narrow B1/B3/B4; all operational/scientific/readiness gates remain open. No network/path/runtime/code/protocol experiment actions performed. Actual independent design review and root acceptance pending."
+sources = ["docs/phase4/rocm-source-provenance-intake-design.md"]
+
+[[edges]]
+subject = "decision-rocm-source-provenance-intake-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-source-provenance-intake-20261112"
+predicate = "depends_on"
+object = "decision-rocm-next-identity-go-buildinfo-20261112"
+
+[[nodes]]
+id = "finding-rocm-source-intake-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves bounded candidate-source intake design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto DESIGN GO no blockers immutable6fbdccf, raw76546bytes SHA2567e0439599daf95c456a905d779feccd147fa658b45868c70dc03cc591e1e73cc wrapper44.24546351504978s exit0. Independent332nodes457edges valid and10ontologytests PASS, old331nodes455edges exactinorder and167source/44protocols unchanged. Nonblocking suggestions carried as binding future code/protocol dispositions: boundedleadingPAXglobalgrammar, exactHTTPheaders, chunked/missinglength tests and403429non200. Author final wording clarifies approvalbeforeactualnetworkrun, not syntheticimplementation; finaldispositions/seal/Finding not independentlyrereviewed. No network/selectedhostpaths/privatepayload/engine/model/GPU probes, no fullsuite design-only. URLs/revision/archivesize unverified; no Git-tree/binaryauth/B1-B10/scientific/readiness closure. Human sourcechoice/explicitInternet+tools approval and laterreview/release gates remain. Root acceptance pending."
+sources = ["docs/phase4/rocm-source-provenance-intake-design-review.json", "docs/phase4/rocm-source-provenance-intake-design.md"]
+
+[[edges]]
+subject = "finding-rocm-source-intake-design-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-source-provenance-intake-20261112"

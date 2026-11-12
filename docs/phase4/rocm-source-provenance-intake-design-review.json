@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "actual_claude_design_review",
+  "status": "GO",
+  "reviewed_commit": "6fbdccf20e072bdeea2bcf51e76c49a5881e683f",
+  "base_commit": "aa6eb83defb443ad2560f8342bf604c90a879ea6",
+  "reviewer": "Claude Opus5.5 auto",
+  "raw": {
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-provenance-intake-design/runs/reviews/rocm-source-intake-design-v1.jsonl",
+    "bytes": 76546,
+    "sha256": "7e0439599daf95c456a905d779feccd147fa658b45868c70dc03cc591e1e73cc",
+    "wrapper_wall_seconds": 44.24546351504978,
+    "exit_code": 0
+  },
+  "review_result": "**DESIGN GO.** No blockers found. A few small fixes should be carried into the later code and protocol phase.\n\nThis GO only covers the design. It doesn't authorize any network run, code release or experiment attempt, and it closes none of B1\u2013B10.\n\n**Scope:** I reviewed the immutable candidate `6fbdccf` in read-only mode. I read all of `rocm-source-provenance-intake-design.md`, the ontology changes since `aa6eb83`, and the B1\u2013B10 sections of `rocm-image-operational-gates.md`. I made no network requests, host-path or directory probes, or runtime/engine/GPU calls, and I edited no files.\n\n**Checks (all passed):**\n- `git diff aa6eb83 6fbdccf` changes only two files: the design doc (+178 lines) and `ontology/knowledge.toml` (+20 lines). `rwsp/`, `tests/`, `scripts/` and `experiments/` are byte-for-byte unchanged, including all 44 old protocol files.\n- **Ontology:** the old 331 nodes and 455 edges come through as an exact, in-order match. The change adds 1 node and 2 edges, and both edge targets exist.\n- **Validator** (pinned CPU Python, `-B`): `Ontology valid: 332 typed nodes, 457 edges`.\n- **Ontology tests:** `tests.test_ontology` ran 10 tests, all OK. I didn't run the full suite because this is a design-only review.\n- `git diff --check aa6eb83 6fbdccf` reported nothing.\n\n**What I checked in the design:**\n- **Human choice:** the two options are concrete and small: approve the two-URL, USD 0 source-only intake, or provide an exact offline source path and its origin. It asks for explicit human approval only because the action combines Internet data and tool use. It adds no new permission requirement for ordinary local work or for synthetic code and tests.\n- **No invented local absence:** it says outright that there's no evidence the sources are missing locally. Listing `/opt/podman5` stays optional, and it's clearly not permission to inspect directories now.\n- **No authenticity overclaim:** it separates the provider/TLS association and local SHA256 hashes from cryptographic Git tree verification and from proof that this source built the binary. It treats embedded metadata as forgeable, notes that local patches are possible despite modified=false, and leaves crun and the storage/common versions unknown.\n- **Retrieval stays bounded and inert:** exactly two literal URLs, with no redirects, retries, extraction, checkout, git, hooks, builds or downloaded-code execution. It sets hard limits on body size, decoded bytes, entries and wall time, rejects path traversal, and doesn't follow archive links. A missing commit fails honestly, uses up the identity, and gets no retry.\n- **Gates:** B1, B3 and B4 can only be narrowed conditionally. B2, B5 and B6\u2013B10 stay as their own gates, and the human-approval \u2192 CODE \u2192 protocol \u2192 release \u2192 EVIDENCE sequence is preserved.\n\n**Small fixes to make in the code/protocol phase (none block this design):**\n1. **Archive header could cause a false failure:** a GitHub codeload tarball usually starts with a pax global header (type `g`) that carries the commit ID. Under \"reject unsupported extensions\" as written, a normal archive would fail every time. Either allow and parse exactly that one leading header, ideally checking that its commit equals the requested SHA, or say explicitly that the attempt will fail.\n2. **Freeze the request headers:** GitHub's API needs a `User-Agent`. Pin the exact `User-Agent`, `Accept` and `Accept-Encoding: identity` values, and add no others.\n3. **Response checks:** codeload may send a chunked response with no Content-Length. That's already covered by the bounded reader, but a test fixture should exercise it. Record whether an HTTP 403/429 rate-limit response is a distinct failure status or just non-200.\n4. **Wording:** on lines 5\u20137, the d138d61 evidence GO is reported by the root, not checked by this review. It's already phrased that way, so just keep it like that in the root integration.\n\n**Remaining limitations:**\n- I didn't check whether the URLs are reachable, whether the revision exists, or how big the archive is. The 128 MiB, 100k-entry and 16 MiB-per-member limits are reasonable for a Podman tree with vendored dependencies, but they're untested.\n- I didn't do the static source review, and I didn't check the d138d61 evidence seal.\n- I didn't run the full test suite.",
+  "author_post_review_dispositions": [
+    "Clarify user approval gates network run, not authorized local code/synthetic tests.",
+    "Bind future supported leading PAX global metadata grammar; no broad extension enablement.",
+    "Pin User-Agent/Accept/identity headers; no ambient auth customization.",
+    "Test missing Content-Length/chunked/lying lengths;403429 static non200, no retry."
+  ],
+  "final_design": {
+    "path": "docs/phase4/rocm-source-provenance-intake-design.md",
+    "bytes": 13038,
+    "sha256": "d9a3dcd5bb38d760308043fb7ed16fb2325375da8d6668d88e53629a18dfb346",
+    "post_review_author_changes": true,
+    "independently_rereviewed": false
+  },
+  "checks": {
+    "source_files_unchanged": 167,
+    "old_protocols_unchanged": 44,
+    "old_nodes_preserved": 331,
+    "old_edges_preserved": 455,
+    "ontology_tests": 10,
+    "full_suite": "not_run_design_only"
+  },
+  "limits": [
+    "No network or host-target probes.",
+    "Candidate URLs/revision/size unverified.",
+    "No authentication of binary provenance or cryptographic Git tree.",
+    "Actual source intake requires explicit human Internet+tools approval, future CODE/protocol/root release."
+  ]
+}

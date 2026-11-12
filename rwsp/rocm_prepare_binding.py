@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from . import rocm_prepare_narrow_contract as _literal
+from . import rocm_prepare_diagnostic_v3_contract as _diagnostic_v3_literal
 
 
 def _freeze(value):
@@ -36,7 +37,9 @@ class _Binding:
 
 _SUCCESSOR = _Binding(tuple((key, _freeze(value)) for key, value in vars(_literal).items()
                            if key.isupper()) + (('TABLE', _freeze(_literal.fixed_protocol())),))
-_ALLOWED = (_SUCCESSOR,)
+_DIAGNOSTIC_V3 = _Binding(tuple((key, _freeze(value)) for key, value in vars(_diagnostic_v3_literal).items()
+                               if key.isupper()) + (('TABLE', _freeze(_diagnostic_v3_literal.fixed_protocol())),))
+_ALLOWED = (_SUCCESSOR, _DIAGNOSTIC_V3)
 
 
 def _require(binding):
