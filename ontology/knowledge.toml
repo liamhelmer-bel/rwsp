@@ -3105,3 +3105,57 @@ object = "exp-surgeon-training-smoke-v1"
 subject = "exp-surgeon-accounting-smoke-v1"
 predicate = "supersedes"
 object = "exp-container-mapped-gid-v1"
+
+
+[[nodes]]
+id = "artifact-phase4-rocm-runtime-inventory-20261112"
+type = "Artifact"
+label = "Static local ROCm runtime and cached wheel inventory"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "Existing phase3 ROCm Python3.11.15 environment, lock and independently rehashed torch/triton wheels available without downloads. Distribution torch2.10.0+rocm7.2.4.lw.git3d3aa833 differs from static runtime version without .lw. libtorch_hip dependencies resolve through venv,/opt/rocm-7.2.4,/opt/amdgpu and system libraries; no torch import/GPU initialization or new kernel measurement. Device access and unchanged running Qwen service observed. Full ROCm venv and libmagma exceed CPU bundle ingress bounds; no ROCm image or portability claim."
+sources = ["docs/phase4/rocm-runtime-observation.json"]
+
+[[nodes]]
+id = "decision-surgeon-rocm-host-20261112"
+type = "Decision"
+label = "Prepare separate bounded host ROCm surgeon attempt using existing runtime"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Use standing local authorization for host-only engineering after accepted CPU accounting correction and actual Claude design/code GO. Genuine GPU native ATen GRU forward/backward/Adam with cudnn disabled before execution; CPU probability sampling and fixed pinned CPU-interpreter relay calling unchanged verifier/caps. Exact snapshot bits and same-backend greedy restore; no cross-backend numeric equality. Existing systemd mechanism with fixed unit, bounded private scratch, cgroup/allocator limits, complete non-overlapping outer and unit CPU accounting and confirmed cleanup. Preserve running model service and all old protocols. No new dependencies, GPU container, paid work or scientific claim."
+sources = ["docs/phase4/surgeon-rocm-design.md"]
+
+[[nodes]]
+id = "exp-surgeon-rocm-smoke-v1"
+type = "Experiment"
+label = "Separate offline host ROCm surgeon engineering smoke"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "Freeze original523FP32parameter initialization, reward-only split hashes,seeds0/11,one SFT/one GRPO,16 CPU-verifier calls and exact restore checks with HIP device placement and fixed CPU relay. Existing ROCm lock/wheel/version identities pinned; accepted clean implementation and CPU predecessor ledger sealed before import. One attempt,650outerwall/1200chargedCPU,600servicewall,16GiBcgroup/noSwap,8GiBallocator,1GiBprivate scratch,32GiBavailableRAM floor. Native ATen GRU path fixed, no adaptive fallback. Final source/result/cleanup before accounting snapshots. Failure consumes attempt. Host ROCm engineering only; shared-memory driver isolation, portable container,CUDA,rental and scientific claims remain unmet."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v1/protocol.toml", "docs/phase4/surgeon-rocm-design.md", "docs/phase4/rocm-runtime-observation.json"]
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "depends_on"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "uses"
+object = "artifact-phase4-rocm-runtime-inventory-20261112"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "constrained_by"
+object = "decision-surgeon-rocm-host-20261112"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "constrained_by"
+object = "decision-phase4-engineering-waiver-20261111"
