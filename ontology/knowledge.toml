@@ -4030,3 +4030,213 @@ object = "decision-rocm-container-preparation-20261112"
 subject = "finding-phase4-transport-packager-integration-go-20261112"
 predicate = "evaluates"
 object = "decision-bounded-remote-transport-design-20261112"
+
+[[nodes]]
+id = "decision-rocm-context-preparation-supervisor-20261112"
+type = "Decision"
+label = "Require separately reviewed hard OS supervision before sole ROCm context preparation"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only proposal from packager42a9a426ea9578f910b3bf3803dcf4a7b1dc498c. API has no CLI; fixed nonroot child wrapper and independently bounded owned-unit supervisor are required before real runtime walk/copy. Hard2GiB AS before Python,600s main plus10s cleanup, fixed file/CPU/resource budgets, admission handshake, exact InvocationID/cgroup ownership before mutations, bounded FIFO logs and counters/empty-task proof. Actual packager code GO seal integrated from7c693cd with unchanged accepted source; actual Claude supervisor design GO WITH CONDITIONS at8974f32 incorporated as design requirements, not a new unconditional verdict. Supervisor code/protocol GO remain prerequisites. Freeze protocol only after implementation/review; actual clean execution HEAD recorded after freeze commit without fabricated self-pin. No protocol frozen, services changed, runtime copied, engine/GPU/network used or result claimed."
+sources = ["docs/phase4/rocm-preparation-protocol-proposal.md"]
+
+
+[[edges]]
+subject = "decision-rocm-context-preparation-supervisor-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[edges]]
+subject = "decision-rocm-context-preparation-supervisor-20261112"
+predicate = "depends_on"
+object = "decision-rocm-container-preparation-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-supervisor-design-review-20261112"
+type = "Finding"
+label = "Actual Claude conditionally accepts sole ROCm preparation supervisor design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO WITH CONDITIONS on8974f3228ffa156d84aa1543bea394d27e60ee84. All six conditions now mandatory design text: relative0600 filesystem socket, exclusive0600 nonce plus peercred/MainPID/cgroup/module/source handshake, blocking FIFO writes with nonterminal earlyEOF, integrated7c693cd packager seal/source equality, exact noninteractive sudo mutation argv/pty descendant ambiguity and root system-manager fixed-unit launch with nonroot service. Raw118254bytes SHA25631f926a5ab648ca57a84975873238e3f07041a9927e8e18cee0c9920adad1e4b, wrapper75.34707485494437seconds. This amendment is not a new unconditional verdict. Memory/pagecache, roughly190MB/s IO, real TasksMax proof and absent failure receipt under signals remain risks; ProtectSystem strict deferred explicitly. Supervisor code/protocol GO required before freeze/sole preparation. No code, runtime walk/copy, unit, build, GPU or experiment."
+sources = ["docs/phase4/rocm-supervisor-design-review.json", "docs/phase4/rocm-preparation-protocol-proposal.md", "docs/phase4/rocm-preparation-accepted-source-manifest.json"]
+
+
+[[edges]]
+subject = "finding-rocm-supervisor-design-review-20261112"
+predicate = "evaluates"
+object = "decision-rocm-context-preparation-supervisor-20261112"
+
+
+[[edges]]
+subject = "finding-rocm-supervisor-design-review-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[nodes]]
+id = "comp-rocm-context-preparation-supervisor"
+type = "Component"
+label = "Fixed bounded offline preparation supervisor candidate"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Fixed controller/child admission wrapper and synthetic CPU tests implement conditional design; actual Claude code GO and immutable protocol remain prerequisites. Source/protocol pins, isolated bytecode-prefix bootstraps, nonce peercred/source/cgroup handshake, hard nonroot service limits, ownership before mutations, bounded clients/FIFOs, nullable accounting and independent task/client absence checks. Controller inherited groups are observations; service groups independently enforced. Kernel-blocked calls, root pty descendants and bounded manifest expansion can fail or leave cleanup incomplete. No actual service, installed-runtime walk/copy, model/data access, GPU, build or experiment."
+sources = ["docs/phase4/rocm-supervisor-implementation.md", "rwsp/rocm_context_prepare.py", "rwsp/rocm_context_prepare_child.py", "tests/test_rocm_prepare.py"]
+
+
+[[edges]]
+subject = "comp-rocm-context-preparation-supervisor"
+predicate = "derived_from"
+object = "decision-rocm-context-preparation-supervisor-20261112"
+
+
+[[edges]]
+subject = "comp-rocm-context-preparation-supervisor"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[nodes]]
+id = "finding-rocm-supervisor-code-no-go-20261112"
+type = "Finding"
+label = "Actual Claude rejects supervisor candidate success cleanup"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "NO GO at0aa9ab1138285894a26ea5e68f8d7fb3dd6c6423: successful owned stop can unload transient unit, leaving not-found/inactive defaults, which existing identity verification rejects as cleanup_incomplete and consumes sole attempt. This is code/design reasoning, not an observed systemd behavior. Require fresh pre-stop ownership, independent task/client absence, reject reappearance or changed identity and regression coverage. Six design conditions otherwise statically accepted; quality tradeoffs nonblocking. Reviewer focused/full unittest passed without captured counts; ontology not run. Raw145153bytes SHA2562b093a5c46eba2b78f15bb93671606f76eb25762a2e51fb0ced20d77d8296cd0 wall89.02252893196419seconds. No services, sudo, runtime copy, network or GPU. Code GO and frozen protocol remain absent."
+sources = ["docs/phase4/rocm-supervisor-code-rejected-0aa9ab1.json"]
+
+
+[[edges]]
+subject = "finding-rocm-supervisor-code-no-go-20261112"
+predicate = "evaluates"
+object = "comp-rocm-context-preparation-supervisor"
+
+
+[[edges]]
+subject = "finding-rocm-supervisor-code-no-go-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[nodes]]
+id = "finding-rocm-supervisor-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts corrected supervisor code only"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO for corrected code b768fbc35ac781e40211e94c7cc27364d626d99f only, with exact eight-source hash map in code seal. Prior0aa9ab1 NO GO remains separately recorded. Actual reviewer passed440 full tests26.8s,47 focused1.8s and ontology232nodes319edges; read whole correction diff and cleanup caller, did not re-audit unchanged pins/cache/source/IPC/six conditions. Raw128388bytes SHA25635a46405e54ba49c2cc9810f4b1948f99c7170dbc64c817506e1ec6f39e74175 wrapper87.74623794201761s. Normal stop about8.3s fits9.5s cleanup; kill/reset may exhaust reserve and refuse. Actual systemd/missing-unit output unobserved; initial _gone mismatch refuses before launch. PID cap/race, mutation gap and synthetic-test limits remain. Code seal recorded before future protocol because protocol must hash seal; no protocol/runtime GO, frozen protocol, actual service/runtime copy/model/data/GPU/engine/network or science evidence. Unknown accounting remains null."
+sources = ["docs/phase4/rocm-supervisor-code-review.json", "docs/phase4/rocm-supervisor-implementation.md"]
+
+
+[[edges]]
+subject = "finding-rocm-supervisor-code-go-20261112"
+predicate = "evaluates"
+object = "comp-rocm-context-preparation-supervisor"
+
+
+[[edges]]
+subject = "finding-rocm-supervisor-code-go-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+
+[[nodes]]
+id = "exp-rocm-context-preparation-v1"
+type = "Experiment"
+label = "Sole supervised offline installed ROCm runtime context preparation"
+evidence = "measured_local"
+status = "complete"
+recorded = "2026-11-12"
+detail = "Sole attempt at95206c69ed7fee200b934809974770e315890042 failed in2.0163691469933838 controller wall seconds; child inventory raised unexpected secret-like or ignored runtime input. Exact offending path and class unknown. API consumed/started/incomplete exist, complete absent; no complete context/image or scientific success. Service exit1 and cleanup confirmed; no retry. Frozen9058-byte protocol unchanged. Negative Run/Result recorded; actual Claude initial and targeted final evidence audits accepted the negative result only."
+sources = ["experiments/20261112-rocm-context-preparation-v1/protocol.toml", "experiments/20261112-rocm-context-preparation-v1/REPORT.md", "experiments/20261112-rocm-context-preparation-v1/manifest.json"]
+
+
+[[edges]]
+subject = "exp-rocm-context-preparation-v1"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[edges]]
+subject = "exp-rocm-context-preparation-v1"
+predicate = "depends_on"
+object = "exp-surgeon-rocm-smoke-v3"
+
+
+
+[[nodes]]
+id = "finding-rocm-preparation-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts one frozen offline context preparation attempt"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO at1ac598b for exact9058-byte protocol SHA2568d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d. Raw112893bytes SHA25681dfb850cb247bae7cf3f832c0e0eb29508f9a13ccae0404211228000f4e67b3,wrapper54.11786658002529seconds. Metadata-only admission passed within20s and verified113 accepted sources/eight additions plus review pins. External clean execution HEAD/protocol recording and empty attempt paths remain launch conditions. Actual service/IO/manifest/memory/privileged-client behavior remains unproven; code/protocol approval is not measured preparation, image/ABI/GPU/scientific or rental evidence."
+sources = ["docs/phase4/rocm-preparation-protocol-review.json", "experiments/20261112-rocm-context-preparation-v1/protocol.toml"]
+
+
+[[edges]]
+subject = "finding-rocm-preparation-protocol-go-20261112"
+predicate = "gates"
+object = "exp-rocm-context-preparation-v1"
+
+
+[[nodes]]
+id = "run-20261112-rocm-context-preparation-v1"
+type = "Run"
+label = "Sole supervised ROCm preparation exits at inventory refusal"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Clean execution95206c69ed7fee200b934809974770e315890042, frozen protocol8d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d; controllerPID625581, servicePID625810 exit1. Wall2.0163691469933838s, controllerCPU0.6608519999999999s; pre-reset serviceCPU158508000ns, peak16592896B, IORead/Write0B. Overlapping scopes not summed; manager/aggregate CPU and post-stop counters unavailable. Raw receipt/output/source/review pins in manifest; no fresh runtime investigation."
+sources = ["experiments/20261112-rocm-context-preparation-v1/manifest.json", "runs/rocm-context-preparation-20261112-local-rocm-context-v1/controller-final.json"]
+
+
+[[nodes]]
+id = "result-rocm-context-preparation-v1-20261112"
+type = "Result"
+label = "Runtime inventory refusal leaves no complete ROCm context"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Controller failed service API exit; stderr/incomplete receipt report ValueError unexpected secret-like or ignored runtime input in relative during inventory. Offending path and input class unknown, no causal inference. Consumed/started/incomplete true, complete false. Cleanup confirmed with not-found/inactive/dead unit, pre-reset921PIDs37306B and final927PIDs37841B absence scans; clients absent/errors empty. No retry, deletion, model/data/protected-row/GPU/engine/network or scientific result. Qwen unchanged per parent. Negative preparation gate only, later copy/IO/ELF/image readiness untested; actual Claude evidence GO atd806c852f95d3ef95f87c100afc8232a686d803e accepts negative evidence only."
+sources = ["experiments/20261112-rocm-context-preparation-v1/REPORT.md", "experiments/20261112-rocm-context-preparation-v1/manifest.json"]
+
+
+[[edges]]
+subject = "run-20261112-rocm-context-preparation-v1"
+predicate = "part_of"
+object = "exp-rocm-context-preparation-v1"
+
+
+[[edges]]
+subject = "result-rocm-context-preparation-v1-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-context-preparation-v1"
+
+
+[[edges]]
+subject = "result-rocm-context-preparation-v1-20261112"
+predicate = "derived_from"
+object = "exp-rocm-context-preparation-v1"
+
+
+[[nodes]]
+id = "finding-rocm-preparation-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts failed consumed ROCm preparation evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Initial actual Claude GO at2efa3a86ff378762ce020268a198658527688da9 retained: raw146718B SHA256262153e6edcba55a6b946a56f7ebbb46a7a9eefa506a44d7e0013767ebc38060 wall75.35373099602293s. Targeted final GO atd806c852f95d3ef95f87c100afc8232a686d803e verifies three evidence-only clarifications: design GO_WITH_CONDITIONS, originating packager review log and reproducible canonical source_files digest. Final raw82093B SHA256bcd41890f93c706ee5052721039866ec099d95cedbff7a7beed4f9b3c1f5b7db wall49.216372647031676s. Source/protocol/raw attempt unchanged; final reviewer did not rerun440 tests or ontology. Accepts completed negative evidence only; no retry, diagnostic execution, complete context/image, ABI/GPU/scientific or rental approval. Exact input remains unknown; cleanup confirmed."
+sources = ["docs/phase4/rocm-preparation-evidence-review.json", "docs/phase4/rocm-preparation-evidence-review-final.json", "experiments/20261112-rocm-context-preparation-v1/REPORT.md"]
+
+
+[[edges]]
+subject = "finding-rocm-preparation-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-context-preparation-v1-20261112"
+
+
+[[edges]]
+subject = "finding-rocm-preparation-evidence-go-20261112"
+predicate = "part_of"
+object = "exp-rocm-context-preparation-v1"
