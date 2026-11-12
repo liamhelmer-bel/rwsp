@@ -1,0 +1,84 @@
+# Inert source intake implementation
+
+This is code acceptance work, not a released network experiment. No frozen
+protocol, approval record, external release or downloaded source was created.
+No candidate revision availability or repository ownership was verified.
+
+The literal contract lives in `rwsp/rocm_source_intake_contract.py`. The controller
+and worker have zero-argument entrypoints. HTTP transport chooses only one of the
+two literal requests; no endpoint, revision, proxy, authorization or fallback
+comes from environment variables or callers. Imports define code and constants
+without probing the future ROOT, source store, selected host or network.
+
+`rocm_source_intake_admission.py` reuses the existing full source admission,
+bounded no-follow reads, exclusive owner-only writes, credential checks and
+process/cgroup inspectors. Admission requires the exact future ROOT, isolated
+fixed interpreter/bootstrap, full pinned source inventory, literal protocol,
+actual CODE/DESIGN/PROTOCOL review pins, user-response-bound approval and trusted
+external release. No experiment protocol exists in this change. Missing or stale
+evidence refuses before transport. Entry in the builder worktree refuses at the
+bootstrap check before target I/O. The exact attempt directory is exclusively
+created once; any later attempt refuses. Failed partial artifacts stay quarantined
+and are never returned as accepted artifacts.
+
+The future launcher must be independent of the B2 engine launcher. Before
+execution it must create the exact named service, verify its ownership/User UID
+1001, Group GID 1004, supplementary groups, process identity, clean execution head,
+and property values, then place the controller there. Both controller and its sole
+worker must occupy that same exact cgroup. **MemoryMax 1 GiB, swap zero, one CPU
+quota and TasksMax 2 apply to their combined scope.** No engine or helper belongs
+there. Both processes check their own cgroup and limits; the external release also
+binds the controller PID/start, unit UID/GID, source/protocol/review pins and approval
+record SHA. AS limits and affinity alone are not cgroup enforcement. The fixed
+bootstrap does not create or configure cgroups. Missing external launcher/property
+evidence remains a fail-closed prerequisite to the future protocol/root release.
+
+Root must match the actual explicit user approval response to the record's
+reference and text SHA before writing it. The record binds the exact protocol SHA,
+two URLs and canonical complete caps SHA. Approval of URLs alone is insufficient.
+The record is a trusted release attestation, not independent identity authentication.
+
+The worker holds two exclusive bounded files and streams fixed direct verified
+TLS connections into them. HTTP/1 framing rejects redirects/non-200 (including
+403/429), folded/duplicate/oversized headers, transfer/content-length ambiguity,
+nonidentity encoding, chunk extensions/trailers, lying lengths and trailing data.
+Missing content length uses EOF with one overflow sentinel. Chunked framing is
+strict; unsupported legal variants can fail closed. There are no retries or
+redirects. The stdlib resolver/TLS stack is borrowed, not reimplemented or claimed
+to have bounded kernel I/O latency. The worker's owned process can be terminated
+by the controller; time/resource bounds and confirmed descendant cleanup are hard
+acceptance requirements, not a total-host/kernel-latency guarantee.
+
+The archive inspector incrementally decodes a single gzip member, verifies its
+trailer through zlib and rejects concatenation/trailing bytes. It reuses strict
+tar checksum/number/path parsing. Only an optional first global PAX comment of
+at most 4096 bytes, exactly matching the revision, is recognized. Remaining records
+must be strict root-contained USTAR/GNU-compatible files, directories or inert
+links with bounded safe targets. Sparse, long-name and other extensions, devices,
+duplicates, unsafe paths, nonzero padding and trailing payloads are refused. No
+archive member is extracted, imported or executed. This intentionally narrow
+grammar may refuse the real archive; that is an incomplete attempt and cannot
+trigger a fetch to debug, retry or silent parser widening.
+
+Metadata JSON has pre-decoder byte/depth limits and post-decoder field/node limits,
+plus strict duplicate/nonfinite rejection. Only commit/tree identifiers and static
+flags leave it. SHA256 proves retained byte identity; provider association and TLS
+do not authenticate the Git tree or prove the installed binary's provenance.
+
+The 180-second main budget includes admission, both requests and validation;
+individual commit/archive allocations are 30/120 seconds within it. The owned
+controller has 10 further cleanup seconds. The file ledger reserves four 64-KiB
+receipt/latch allocations before writing bodies, and bounds combined retained
+bytes at 160 MiB. Controller/worker CPU measurements are separately labelled and
+never summed across overlapping wait/process scopes. Only static errors and
+selected bounded receipts are published. Existing client supervision checks EOF,
+owned PID/start identity and descendant absence; cleanup uncertainty is incomplete.
+
+Tests are offline and synthetic. They generate private JSON/gzip/tar bytes,
+private files and fake socket/property records; they never fetch downloaded
+source/code or probe the selected host/store/directory. The initial full pinned
+CPU suite passed 777 tests in 59.603 seconds; expanded focused tests pass 26.
+The final review seal records the final full-suite run. Quality findings and
+individual dispositions are in `rocm-source-intake-quality-dispositions.json`.
+All pre-existing 171 source files, 45 protocols and 339 nodes/465 edges remain
+unchanged pending an additive code-review Finding.

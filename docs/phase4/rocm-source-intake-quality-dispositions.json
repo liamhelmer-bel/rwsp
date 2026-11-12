@@ -1,0 +1,1104 @@
+{
+  "schema_version": 1,
+  "command": "ripwire . --quality-delta --json",
+  "exit_code": 2,
+  "base_commit": "d416b1df3",
+  "raw": {
+    "baseline": "git-HEAD",
+    "regressions": 60,
+    "minor": 0,
+    "acked": 0,
+    "preexisting-worse": 10,
+    "new-symbol": 50,
+    "gating": 10,
+    "at": "d416b1df3+dirty",
+    "r": [
+      {
+        "kind": "complexity",
+        "sym": "rwsp/rocm_source_intake_archive.py::GzipReader::read",
+        "was": 0,
+        "now": 20,
+        "p": "rwsp/rocm_source_intake_archive.py:21",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "complexity",
+        "sym": "_accepted_report",
+        "was": 0,
+        "now": 16,
+        "p": "rwsp/rocm_source_intake.py:18",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "complexity",
+        "sym": "_result",
+        "was": 17,
+        "now": 25,
+        "p": "rwsp/rocm_go_metadata.py:50",
+        "gating": true
+      },
+      {
+        "kind": "complexity",
+        "sym": "acquire",
+        "was": 0,
+        "now": 17,
+        "p": "rwsp/rocm_source_intake_worker.py:86",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "complexity",
+        "sym": "admission",
+        "was": 4,
+        "now": 23,
+        "p": "rwsp/rocm_prepare_provenance.py:169",
+        "gating": true
+      },
+      {
+        "kind": "complexity",
+        "sym": "commit_metadata",
+        "was": 0,
+        "now": 30,
+        "p": "rwsp/rocm_source_intake_archive.py:135",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "complexity",
+        "sym": "inspect_archive",
+        "was": 0,
+        "now": 52,
+        "p": "rwsp/rocm_source_intake_archive.py:73",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "complexity",
+        "sym": "response",
+        "was": 0,
+        "now": 34,
+        "p": "docs/phase4/rocm-code-v1-review.json:13",
+        "gating": true
+      },
+      {
+        "kind": "dead-code",
+        "sym": "rwsp/rocm_source_intake_archive.py::GzipReader::__init__",
+        "p": "rwsp/rocm_source_intake_archive.py:13",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "rwsp/rocm_source_intake_http.py::IntakeError::__init__",
+        "p": "rwsp/rocm_source_intake_http.py:12",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "rwsp/rocm_source_intake_http.py::Reader::__init__",
+        "p": "rwsp/rocm_source_intake_http.py:18",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "rwsp/rocm_source_intake_worker.py::Sink::__init__",
+        "p": "rwsp/rocm_source_intake_worker.py:18",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::ApprovalTests",
+        "p": "tests/test_rocm_source_intake.py:259",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::test_each_admission_gate_precedes_transport",
+        "p": "tests/test_rocm_source_intake.py:301",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::test_exact_human_record_binding_and_stale_missing_refusal",
+        "p": "tests/test_rocm_source_intake.py:260",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::test_literal_contract",
+        "p": "tests/test_rocm_source_intake.py:277",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::test_live_cgroup_properties_exact_and_no_new_privileges",
+        "p": "tests/test_rocm_source_intake.py:285",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::ArchiveTests",
+        "p": "tests/test_rocm_source_intake.py:86",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_deadline",
+        "p": "tests/test_rocm_source_intake.py:136",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_gzip_truncated_concatenated_and_trailing",
+        "p": "tests/test_rocm_source_intake.py:107",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_leading_exact_global_comment",
+        "p": "tests/test_rocm_source_intake.py:99",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_member_logical_decoded_and_entry_caps",
+        "p": "tests/test_rocm_source_intake.py:131",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_metadata_selects_only_identity",
+        "p": "tests/test_rocm_source_intake.py:140",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_metadata_strict_duplicate_depth_revision_and_size",
+        "p": "tests/test_rocm_source_intake.py:145",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_pax_grammar_and_revision",
+        "p": "tests/test_rocm_source_intake.py:102",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_tar_checksum_padding_end_and_trailing",
+        "p": "tests/test_rocm_source_intake.py:121",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_tar_duplicate_unsafe_root_and_kinds",
+        "p": "tests/test_rocm_source_intake.py:113",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_valid_inert_file_and_links",
+        "p": "tests/test_rocm_source_intake.py:90",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::Connection::__enter__",
+        "p": "tests/test_rocm_source_intake.py:70",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::Connection::__exit__",
+        "p": "tests/test_rocm_source_intake.py:73",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::Connection::__init__",
+        "p": "tests/test_rocm_source_intake.py:56",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::HttpTests",
+        "p": "tests/test_rocm_source_intake.py:153",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_all_supported_frames",
+        "p": "tests/test_rocm_source_intake.py:159",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_ambiguous_headers_chunk_grammar_and_trailers",
+        "p": "tests/test_rocm_source_intake.py:183",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_literal_request_no_environment_proxy",
+        "p": "tests/test_rocm_source_intake.py:194",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_lying_length_and_cap_sentinels",
+        "p": "tests/test_rocm_source_intake.py:176",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_non200_no_body_or_retry",
+        "p": "tests/test_rocm_source_intake.py:167",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::MemorySink::__init__",
+        "p": "tests/test_rocm_source_intake.py:78",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ReportTests::ReportTests",
+        "p": "tests/test_rocm_source_intake.py:339",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ReportTests::test_capture_cleanup_identity_and_private_stderr_refused",
+        "p": "tests/test_rocm_source_intake.py:374",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ReportTests::test_selected_result_schema_and_identity",
+        "p": "tests/test_rocm_source_intake.py:360",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ReportTests::transport",
+        "p": "tests/test_rocm_source_intake.py:343",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::WorkerTests",
+        "p": "tests/test_rocm_source_intake.py:208",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::test_builder_root_is_inert_and_refuses_before_io",
+        "p": "tests/test_rocm_source_intake.py:245",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::test_complete_synthetic_capture_and_exclusive_retry",
+        "p": "tests/test_rocm_source_intake.py:209",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::test_first_failure_no_archive_no_private_output",
+        "p": "tests/test_rocm_source_intake.py:225",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::test_missing_stale_admission_and_release_never_connect",
+        "p": "tests/test_rocm_source_intake.py:237",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::test_retention_reserved_before_write",
+        "p": "tests/test_rocm_source_intake.py:251",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::transport",
+        "p": "tests/test_rocm_source_intake.py:212",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::transport",
+        "p": "tests/test_rocm_source_intake.py:227",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "duplication",
+        "members": "rwsp/rocm_source_intake_archive.py::GzipReader::take | rwsp/rocm_source_intake_http.py::Reader::exact",
+        "tokens": 55,
+        "p": "rwsp/rocm_source_intake_archive.py:45",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "duplication",
+        "members": "tests/test_reasoning_readiness.py::Fake::__init__ | tests/test_rocm_source_intake.py::Connection::__init__",
+        "tokens": 25,
+        "p": "tests/test_reasoning_readiness.py:70",
+        "gating": true
+      },
+      {
+        "kind": "duplication",
+        "members": "tests/test_rocm_image_identity.py::IdentityAdmissionTests::test_controller_admission_failure_cannot_launch | tests/test_rocm_source_intake.py::WorkerTests::test_builder_root_is_inert_and_refuses_before_io",
+        "tokens": 82,
+        "p": "tests/test_rocm_image_identity.py:350",
+        "gating": true
+      },
+      {
+        "kind": "duplication",
+        "members": "tests/test_rocm_input_diagnostic.py::ControllerBoundaryTests::test_admission_failure_creates_no_attempt | tests/test_rocm_source_intake.py::WorkerTests::test_builder_root_is_inert_and_refuses_before_io",
+        "tokens": 79,
+        "p": "tests/test_rocm_input_diagnostic.py:330",
+        "gating": true
+      },
+      {
+        "kind": "duplication",
+        "members": "_limits | limits",
+        "tokens": 106,
+        "p": "rwsp/rocm_go_metadata_worker.py:15",
+        "gating": true
+      },
+      {
+        "kind": "duplication",
+        "members": "_released | _released_deadline",
+        "tokens": 133,
+        "p": "rwsp/rocm_source_intake_worker.py:61",
+        "gating": true
+      },
+      {
+        "kind": "error-masking",
+        "sym": "main",
+        "was": 0,
+        "now": 1,
+        "p": "docs/phase4/rocm-preparation-evidence-union-review.json:8",
+        "gating": true
+      },
+      {
+        "kind": "new-clone-of-reused-helper",
+        "sym": "_limits | limits",
+        "was": 0,
+        "now": 3,
+        "p": "rwsp/rocm_image_identity_worker.py:15",
+        "gating": true
+      },
+      {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::ApprovalTests",
+        "was": 0,
+        "now": 78,
+        "p": "tests/test_rocm_source_intake.py:259",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::ArchiveTests",
+        "was": 0,
+        "now": 65,
+        "p": "tests/test_rocm_source_intake.py:86",
+        "origin": "new-symbol"
+      }
+    ]
+  },
+  "limitations": [
+    "Unqualified symbol keys collide across unrelated existing files; old sources remain byte-identical.",
+    "Reachability does not model unittest discovery, constructors or context-manager protocols."
+  ],
+  "dispositions": [
+    {
+      "row": 1,
+      "finding": {
+        "kind": "complexity",
+        "sym": "rwsp/rocm_source_intake_archive.py::GzipReader::read",
+        "was": 0,
+        "now": 20,
+        "p": "rwsp/rocm_source_intake_archive.py:21",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained for actual Claude review: bounded explicit state-machine or fail-closed selected-schema/admission checks. Existing similarly named source is unchanged; the reported location may be a symbol-name collision. Splitting only to lower a score would obscure invariants."
+    },
+    {
+      "row": 2,
+      "finding": {
+        "kind": "complexity",
+        "sym": "_accepted_report",
+        "was": 0,
+        "now": 16,
+        "p": "rwsp/rocm_source_intake.py:18",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained for actual Claude review: bounded explicit state-machine or fail-closed selected-schema/admission checks. Existing similarly named source is unchanged; the reported location may be a symbol-name collision. Splitting only to lower a score would obscure invariants."
+    },
+    {
+      "row": 3,
+      "finding": {
+        "kind": "complexity",
+        "sym": "_result",
+        "was": 17,
+        "now": 25,
+        "p": "rwsp/rocm_go_metadata.py:50",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained for actual Claude review: bounded explicit state-machine or fail-closed selected-schema/admission checks. Existing similarly named source is unchanged; the reported location may be a symbol-name collision. Splitting only to lower a score would obscure invariants."
+    },
+    {
+      "row": 4,
+      "finding": {
+        "kind": "complexity",
+        "sym": "acquire",
+        "was": 0,
+        "now": 17,
+        "p": "rwsp/rocm_source_intake_worker.py:86",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained for actual Claude review: bounded explicit state-machine or fail-closed selected-schema/admission checks. Existing similarly named source is unchanged; the reported location may be a symbol-name collision. Splitting only to lower a score would obscure invariants."
+    },
+    {
+      "row": 5,
+      "finding": {
+        "kind": "complexity",
+        "sym": "admission",
+        "was": 4,
+        "now": 23,
+        "p": "rwsp/rocm_prepare_provenance.py:169",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained for actual Claude review: bounded explicit state-machine or fail-closed selected-schema/admission checks. Existing similarly named source is unchanged; the reported location may be a symbol-name collision. Splitting only to lower a score would obscure invariants."
+    },
+    {
+      "row": 6,
+      "finding": {
+        "kind": "complexity",
+        "sym": "commit_metadata",
+        "was": 0,
+        "now": 30,
+        "p": "rwsp/rocm_source_intake_archive.py:135",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained for actual Claude review: bounded explicit state-machine or fail-closed selected-schema/admission checks. Existing similarly named source is unchanged; the reported location may be a symbol-name collision. Splitting only to lower a score would obscure invariants."
+    },
+    {
+      "row": 7,
+      "finding": {
+        "kind": "complexity",
+        "sym": "inspect_archive",
+        "was": 0,
+        "now": 52,
+        "p": "rwsp/rocm_source_intake_archive.py:73",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained for actual Claude review: bounded explicit state-machine or fail-closed selected-schema/admission checks. Existing similarly named source is unchanged; the reported location may be a symbol-name collision. Splitting only to lower a score would obscure invariants."
+    },
+    {
+      "row": 8,
+      "finding": {
+        "kind": "complexity",
+        "sym": "response",
+        "was": 0,
+        "now": 34,
+        "p": "docs/phase4/rocm-code-v1-review.json:13",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained for actual Claude review: bounded explicit state-machine or fail-closed selected-schema/admission checks. Existing similarly named source is unchanged; the reported location may be a symbol-name collision. Splitting only to lower a score would obscure invariants."
+    },
+    {
+      "row": 9,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "rwsp/rocm_source_intake_archive.py::GzipReader::__init__",
+        "p": "rwsp/rocm_source_intake_archive.py:13",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 10,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "rwsp/rocm_source_intake_http.py::IntakeError::__init__",
+        "p": "rwsp/rocm_source_intake_http.py:12",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 11,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "rwsp/rocm_source_intake_http.py::Reader::__init__",
+        "p": "rwsp/rocm_source_intake_http.py:18",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 12,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "rwsp/rocm_source_intake_worker.py::Sink::__init__",
+        "p": "rwsp/rocm_source_intake_worker.py:18",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 13,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::ApprovalTests",
+        "p": "tests/test_rocm_source_intake.py:259",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 14,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::test_each_admission_gate_precedes_transport",
+        "p": "tests/test_rocm_source_intake.py:301",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 15,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::test_exact_human_record_binding_and_stale_missing_refusal",
+        "p": "tests/test_rocm_source_intake.py:260",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 16,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::test_literal_contract",
+        "p": "tests/test_rocm_source_intake.py:277",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 17,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::test_live_cgroup_properties_exact_and_no_new_privileges",
+        "p": "tests/test_rocm_source_intake.py:285",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 18,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::ArchiveTests",
+        "p": "tests/test_rocm_source_intake.py:86",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 19,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_deadline",
+        "p": "tests/test_rocm_source_intake.py:136",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 20,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_gzip_truncated_concatenated_and_trailing",
+        "p": "tests/test_rocm_source_intake.py:107",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 21,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_leading_exact_global_comment",
+        "p": "tests/test_rocm_source_intake.py:99",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 22,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_member_logical_decoded_and_entry_caps",
+        "p": "tests/test_rocm_source_intake.py:131",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 23,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_metadata_selects_only_identity",
+        "p": "tests/test_rocm_source_intake.py:140",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 24,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_metadata_strict_duplicate_depth_revision_and_size",
+        "p": "tests/test_rocm_source_intake.py:145",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 25,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_pax_grammar_and_revision",
+        "p": "tests/test_rocm_source_intake.py:102",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 26,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_tar_checksum_padding_end_and_trailing",
+        "p": "tests/test_rocm_source_intake.py:121",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 27,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_tar_duplicate_unsafe_root_and_kinds",
+        "p": "tests/test_rocm_source_intake.py:113",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 28,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_valid_inert_file_and_links",
+        "p": "tests/test_rocm_source_intake.py:90",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 29,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::Connection::__enter__",
+        "p": "tests/test_rocm_source_intake.py:70",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 30,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::Connection::__exit__",
+        "p": "tests/test_rocm_source_intake.py:73",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 31,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::Connection::__init__",
+        "p": "tests/test_rocm_source_intake.py:56",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 32,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::HttpTests",
+        "p": "tests/test_rocm_source_intake.py:153",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 33,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_all_supported_frames",
+        "p": "tests/test_rocm_source_intake.py:159",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 34,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_ambiguous_headers_chunk_grammar_and_trailers",
+        "p": "tests/test_rocm_source_intake.py:183",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 35,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_literal_request_no_environment_proxy",
+        "p": "tests/test_rocm_source_intake.py:194",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 36,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_lying_length_and_cap_sentinels",
+        "p": "tests/test_rocm_source_intake.py:176",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 37,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_non200_no_body_or_retry",
+        "p": "tests/test_rocm_source_intake.py:167",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 38,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::MemorySink::__init__",
+        "p": "tests/test_rocm_source_intake.py:78",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 39,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ReportTests::ReportTests",
+        "p": "tests/test_rocm_source_intake.py:339",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 40,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ReportTests::test_capture_cleanup_identity_and_private_stderr_refused",
+        "p": "tests/test_rocm_source_intake.py:374",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 41,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ReportTests::test_selected_result_schema_and_identity",
+        "p": "tests/test_rocm_source_intake.py:360",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 42,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ReportTests::transport",
+        "p": "tests/test_rocm_source_intake.py:343",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 43,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::WorkerTests",
+        "p": "tests/test_rocm_source_intake.py:208",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 44,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::test_builder_root_is_inert_and_refuses_before_io",
+        "p": "tests/test_rocm_source_intake.py:245",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 45,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::test_complete_synthetic_capture_and_exclusive_retry",
+        "p": "tests/test_rocm_source_intake.py:209",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 46,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::test_first_failure_no_archive_no_private_output",
+        "p": "tests/test_rocm_source_intake.py:225",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 47,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::test_missing_stale_admission_and_release_never_connect",
+        "p": "tests/test_rocm_source_intake.py:237",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 48,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::test_retention_reserved_before_write",
+        "p": "tests/test_rocm_source_intake.py:251",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 49,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::transport",
+        "p": "tests/test_rocm_source_intake.py:212",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 50,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::WorkerTests::transport",
+        "p": "tests/test_rocm_source_intake.py:227",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest discovery, fixture callback, constructor or context-manager entry; exercised by the synthetic tests. Static direct-call reachability is incomplete."
+    },
+    {
+      "row": 51,
+      "finding": {
+        "kind": "duplication",
+        "members": "rwsp/rocm_source_intake_archive.py::GzipReader::take | rwsp/rocm_source_intake_http.py::Reader::exact",
+        "tokens": 55,
+        "p": "rwsp/rocm_source_intake_archive.py:45",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: same short bounded exact-read shape but intentionally different gzip/header framing domains, errors and limits. No general binary-reader framework."
+    },
+    {
+      "row": 52,
+      "finding": {
+        "kind": "duplication",
+        "members": "tests/test_reasoning_readiness.py::Fake::__init__ | tests/test_rocm_source_intake.py::Connection::__init__",
+        "tokens": 25,
+        "p": "tests/test_reasoning_readiness.py:70",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: same short bounded exact-read shape but intentionally different gzip/header framing domains, errors and limits. No general binary-reader framework."
+    },
+    {
+      "row": 53,
+      "finding": {
+        "kind": "duplication",
+        "members": "tests/test_rocm_image_identity.py::IdentityAdmissionTests::test_controller_admission_failure_cannot_launch | tests/test_rocm_source_intake.py::WorkerTests::test_builder_root_is_inert_and_refuses_before_io",
+        "tokens": 82,
+        "p": "tests/test_rocm_image_identity.py:350",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: same short bounded exact-read shape but intentionally different gzip/header framing domains, errors and limits. No general binary-reader framework."
+    },
+    {
+      "row": 54,
+      "finding": {
+        "kind": "duplication",
+        "members": "tests/test_rocm_input_diagnostic.py::ControllerBoundaryTests::test_admission_failure_creates_no_attempt | tests/test_rocm_source_intake.py::WorkerTests::test_builder_root_is_inert_and_refuses_before_io",
+        "tokens": 79,
+        "p": "tests/test_rocm_input_diagnostic.py:330",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: same short bounded exact-read shape but intentionally different gzip/header framing domains, errors and limits. No general binary-reader framework."
+    },
+    {
+      "row": 55,
+      "finding": {
+        "kind": "duplication",
+        "members": "_limits | limits",
+        "tokens": 106,
+        "p": "rwsp/rocm_go_metadata_worker.py:15",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: fixed intake bootstrap/release bounds differ from accepted engine workers; widening their shared caps would weaken old admissions. Fixture similarities are intentional independent boundary assertions. No existing source changed."
+    },
+    {
+      "row": 56,
+      "finding": {
+        "kind": "duplication",
+        "members": "_released | _released_deadline",
+        "tokens": 133,
+        "p": "rwsp/rocm_source_intake_worker.py:61",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: fixed intake bootstrap/release bounds differ from accepted engine workers; widening their shared caps would weaken old admissions. Fixture similarities are intentional independent boundary assertions. No existing source changed."
+    },
+    {
+      "row": 57,
+      "finding": {
+        "kind": "error-masking",
+        "sym": "main",
+        "was": 0,
+        "now": 1,
+        "p": "docs/phase4/rocm-preparation-evidence-union-review.json:8",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained for review: top-level BaseException is fail-closed after stage recording, with trusted cleanup and static public receipt. Raw exceptions can contain network-controlled/private strings and are never published."
+    },
+    {
+      "row": 58,
+      "finding": {
+        "kind": "new-clone-of-reused-helper",
+        "sym": "_limits | limits",
+        "was": 0,
+        "now": 3,
+        "p": "rwsp/rocm_image_identity_worker.py:15",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: fixed intake bootstrap/release bounds differ from accepted engine workers; widening their shared caps would weaken old admissions. Fixture similarities are intentional independent boundary assertions. No existing source changed."
+    },
+    {
+      "row": 59,
+      "finding": {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_source_intake.py::ApprovalTests::ApprovalTests",
+        "was": 0,
+        "now": 78,
+        "p": "tests/test_rocm_source_intake.py:259",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest test-case grouping; methods are separate independent boundary tests. No production verbosity regression."
+    },
+    {
+      "row": 60,
+      "finding": {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::ArchiveTests",
+        "was": 0,
+        "now": 65,
+        "p": "tests/test_rocm_source_intake.py:86",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: unittest test-case grouping; methods are separate independent boundary tests. No production verbosity regression."
+    }
+  ]
+}
