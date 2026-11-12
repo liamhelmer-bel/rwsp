@@ -5787,3 +5787,23 @@ sources = ["docs/phase4/rocm-early-v4-code-review.json", "docs/phase4/rocm-early
 subject = "finding-rocm-early-preparation-code-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-early-preparation-v4-20261112"
+
+[[nodes]]
+id = "exp-rocm-context-early-preparation-v4"
+type = "Experiment"
+label = "Single offline omission-limited v4 preparation with bounded early diagnostics"
+evidence = "planned"
+recorded = "2026-11-12"
+status = "planned"
+detail = "Freeze for one future local offline preparation after root accepted 26161da, composed runtime CODE 5efa215 plus separately reviewed test-only fixture correction 69560d9 and seal b30d627. Exact 184-file source union and 46 historical protocols preserved. Reviewed fixed empty private role setup passed before freeze; existing-records-only preflight checked 154 runtime pins, four lock variants and host-seal identity with zero normalization changes or selector-prefix intersections, without installed runtime or private report rows. Controller main600 plus cleanup10 clipped at original610; external prelaunch45, controller guard615 plus cleanup10, in-guard postread30 and immediate separate stdlib postcheck30 are distinct scopes. Early channel uses combined512 cap, reviewed strict static decoder after owned exit/cleanup, null unknowns, no raw stderr, new clock allowance or second fallback. Historical v3 stage/cause remains unknown. Actual Claude PROTOCOL/driver GO and separate exact execution HEAD root release still required. First target invocation consumes authorization even before latch; no retry/reset/deletion/reuse. No target invocation, internet intake, engine/build, model/GPU or paid action. No scientific, ABI, B1-B10 or readiness closure."
+sources = ["experiments/20261112-rocm-context-early-preparation-v4/protocol.toml", "experiments/20261112-rocm-context-early-preparation-v4/execution-recipe.json", "docs/phase4/rocm-early-v4-preflight.json"]
+
+[[edges]]
+subject = "exp-rocm-context-early-preparation-v4"
+predicate = "derived_from"
+object = "finding-rocm-early-preparation-code-go-20261112"
+
+[[edges]]
+subject = "exp-rocm-context-early-preparation-v4"
+predicate = "part_of"
+object = "phase-4-rental-ready"

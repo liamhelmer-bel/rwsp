@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "measured_at": "26161da+staged protocol candidate",
+  "exit_code": 2,
+  "counts": {
+    "baseline": "git-HEAD",
+    "regressions": "26",
+    "minor": "2",
+    "acked": "0",
+    "preexisting-worse": "16",
+    "new-symbol": "10",
+    "gating": "14",
+    "at": "26161dac3+dirty"
+  },
+  "status": "Gate failure recorded with individually justified exceptions; independent protocol review must adjudicate each row. Prior full-suite failure separately corrected through actual CODE review before freeze.",
+  "scope": "No blanket pass or acknowledgement. All 184 accepted source/test bytes remain unchanged. Extra guard tests live only under this new experiment directory.",
+  "findings": [
+    {
+      "id": 1,
+      "kind": "complexity",
+      "sym": "main",
+      "was": "31",
+      "now": "33",
+      "sev": "minor",
+      "p": "docs/phase4/rocm-preparation-evidence-union-review.json:8",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "The dedicated one-attempt guard gained capture bookkeeping, exact-count nulling and decode-after-cleanup/close. Ordering stays explicit in one invocation; three synthetic tests execute these production branches. The index locator names a historical JSON embedding, so it is not a changed JSON function."
+    },
+    {
+      "id": 2,
+      "kind": "complexity",
+      "sym": "prelaunch",
+      "was": "19",
+      "now": "20",
+      "sev": "minor",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/launch.py:109",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "One extra bounded role/free-space admission branch enforces the accepted fixed parent design; reducing this branch would omit a required gate."
+    },
+    {
+      "id": 3,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::Clients",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:27",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+    },
+    {
+      "id": 4,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::__init__",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:29",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+    },
+    {
+      "id": 5,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::GuardTests",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:17",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+    },
+    {
+      "id": 6,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::test_arbitrary_text_discarded",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:100",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+    },
+    {
+      "id": 7,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::test_capture_failure_has_no_exact_counts",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:109",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+    },
+    {
+      "id": 8,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::test_valid_channel_only_after_cleanup",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:92",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+    },
+    {
+      "id": 9,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Service::Service",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:46",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+    },
+    {
+      "id": 10,
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Service::__init__",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:47",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+    },
+    {
+      "id": 11,
+      "kind": "duplication",
+      "members": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::cleanup | tests/test_surgeon_rocm_lifecycle.py::LifecycleTests::absence",
+      "tokens": "23",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:40",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "A 23-token synthetic cleanup receipt/event shape is intentionally local. Importing an unrelated lifecycle test fixture would couple independent tests and add unrelated runtime setup."
+    },
+    {
+      "id": 12,
+      "kind": "duplication",
+      "members": "bounded | bounded | bounded | bounded | bounded",
+      "tokens": "232",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/external-postcheck.py:33",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Pre-import and independent stdlib-only postcheck must verify nofollow stable bounded metadata before importing repository helpers. Historical frozen drivers cannot be refactored; retaining local bounded reads preserves independence."
+    },
+    {
+      "id": 13,
+      "kind": "duplication",
+      "members": "check | check | check | check | check",
+      "tokens": "19",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/external-postcheck.py:28",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Each independent verifier owns a tiny monotonic deadline check before trusted repository imports. Sharing a repository helper would defeat the pre-import/stdlib-only boundary."
+    },
+    {
+      "id": 14,
+      "kind": "duplication",
+      "members": "consume_external | consume_external",
+      "tokens": "112",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/launch.py:221",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Fixed exclusive admission consumption remains local to this frozen attempt identity; historical consumed driver recipes remain byte-exact."
+    },
+    {
+      "id": 15,
+      "kind": "duplication",
+      "members": "exclusive | exclusive | exclusive",
+      "tokens": "103",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/launch.py:98",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Dedicated final private exclusive receipt writer preserves fixed ownership/no-overwrite behavior without importing repository helpers into an independent verifier."
+    },
+    {
+      "id": 16,
+      "kind": "duplication",
+      "members": "external_inputs | external_inputs | external_inputs | external_inputs",
+      "tokens": "813",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/external-postcheck.py:111",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Independent source/review/HEAD/root-release verification must stand alone in both external scripts, with its own fixed pins and minimal-environment Git calls; no repository import is allowed in the postchecker."
+    },
+    {
+      "id": 17,
+      "kind": "duplication",
+      "members": "git | git | git",
+      "tokens": "66",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/launch.py:111",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Local nested bounded Git adapters intentionally differ between owned Clients supervision and independent stdlib subprocess verification. Historical fixed instances cannot change."
+    },
+    {
+      "id": 18,
+      "kind": "duplication",
+      "members": "git | git | git | git",
+      "tokens": "95",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/external-postcheck.py:121",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Local nested bounded Git adapters intentionally differ between owned Clients supervision and independent stdlib subprocess verification. Historical fixed instances cannot change."
+    },
+    {
+      "id": 19,
+      "kind": "duplication",
+      "members": "pairs | pairs | pairs | pairs | unique",
+      "tokens": "33",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/external-postcheck.py:101",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Duplicate-key and nonfinite JSON rejection must work before trusting repository imports and in the independent stdlib postchecker; local strict parser is a deliberate boundary."
+    },
+    {
+      "id": 20,
+      "kind": "duplication",
+      "members": "source_before_imports | source_before_imports | source_before_imports | source_before_imports | source_before_imports",
+      "tokens": "496",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/external-postcheck.py:59",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Both scripts independently hash the complete 184-file source union before trusting imports. The postchecker never imports repository code and old fixed scripts remain unchanged."
+    },
+    {
+      "id": 21,
+      "kind": "duplication",
+      "members": "strict | strict | strict | strict",
+      "tokens": "75",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/external-postcheck.py:100",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Duplicate-key and nonfinite JSON rejection must work before trusting repository imports and in the independent stdlib postchecker; local strict parser is a deliberate boundary."
+    },
+    {
+      "id": 22,
+      "kind": "new-clone-of-reused-helper",
+      "sym": "bounded | bounded | bounded | bounded | bounded",
+      "was": "0",
+      "now": "4",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/external-postcheck.py:33",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Pre-import and independent stdlib-only postcheck must verify nofollow stable bounded metadata before importing repository helpers. Historical frozen drivers cannot be refactored; retaining local bounded reads preserves independence."
+    },
+    {
+      "id": 23,
+      "kind": "new-clone-of-reused-helper",
+      "sym": "check | check | check | check | check",
+      "was": "0",
+      "now": "7",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/external-postcheck.py:28",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Each independent verifier owns a tiny monotonic deadline check before trusted repository imports. Sharing a repository helper would defeat the pre-import/stdlib-only boundary."
+    },
+    {
+      "id": 24,
+      "kind": "verbosity",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::GuardTests",
+      "was": "0",
+      "now": "100",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:17",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Single explicit injected fixture exercises production guard main and reviewed decoder without any target/service/filesystem side effect; three focused tests cover ordering, rejection and missing counts."
+    },
+    {
+      "id": 25,
+      "kind": "verbosity",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::exercise",
+      "was": "0",
+      "now": "73",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:18",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "Single explicit injected fixture exercises production guard main and reviewed decoder without any target/service/filesystem side effect; three focused tests cover ordering, rejection and missing counts."
+    },
+    {
+      "id": 26,
+      "kind": "verbosity",
+      "sym": "main",
+      "was": "113",
+      "now": "125",
+      "p": "docs/phase4/rocm-preparation-evidence-union-review.json:8",
+      "gating": "1",
+      "author_disposition": "retain_pending_independent_review",
+      "reason": "The dedicated one-attempt guard gained capture bookkeeping, exact-count nulling and decode-after-cleanup/close. Ordering stays explicit in one invocation; three synthetic tests execute these production branches. The index locator names a historical JSON embedding, so it is not a changed JSON function."
+    }
+  ]
+}

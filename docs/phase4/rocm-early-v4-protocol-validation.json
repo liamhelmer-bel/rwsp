@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "PASS_before_protocol_freeze",
+  "guard_tests": {
+    "tests": 3,
+    "status": "PASS",
+    "seconds": 0.007,
+    "scope": "Production guard main with fully injected modules and reviewed decoder; no target/service access."
+  },
+  "ontology": {
+    "nodes": 350,
+    "edges": 479,
+    "tests": 10,
+    "status": "PASS"
+  },
+  "runtime_invoked": false,
+  "prior_failed_gate": {
+    "tests": 809,
+    "seconds": 63.164,
+    "failures": 1,
+    "failed_test": "test_rocm_prepare_early.FixedTests.test_wrong_entry_location_quiet_unknown_and_no_double_report",
+    "cause": "Test assumes its checkout differs from fixed execution ROOT; first wrong-location branch does not patch __file__. At fixed ROOT the entry is valid and mocked _run returns. No live _run invocation occurred.",
+    "action": "Stop freeze. Root notified; preserve source bytes until accepted CODE correction/disposition."
+  },
+  "corrective_code": {
+    "root_accepted_commit": "26161da",
+    "reviewed_commit": "69560d9cfa2f7243c38b822b58c076880aad46bd",
+    "composed_seal_commit": "b30d627",
+    "scope": "Explicit wrong entry/child __file__ test fixtures only; all runtime source unchanged; separate actual CODE GO recorded in recipe review inventory."
+  },
+  "full_suite": {
+    "tests": 809,
+    "seconds": 65.198,
+    "failures": 0,
+    "status": "PASS",
+    "scope": "One corrected full suite inside the literal fixed execution checkout; all source bytes exactly accepted 184-file union."
+  },
+  "pre_freeze_admission": {
+    "status": "PASS",
+    "source_files": 184,
+    "execution_head": "26161da",
+    "scope": "Full real TOML plus private role admission, no controller/child/service/runtime invocation. Recheck required at frozen review HEAD.",
+    "reporting_note": "Initial display attempted nonexistent decoded selector keys after admission returned and raised KeyError; corrected summary output passed. No target action."
+  }
+}
