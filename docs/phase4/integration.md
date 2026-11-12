@@ -157,9 +157,9 @@ CPU/host-ROCm execution evidence, source identities, negative v2 result and
 consumed CPU reference stay unchanged. Trusted-runtime context budgets do not
 widen CPU packaging, remote transport or artifact ingress limits. Conditional
 packager-design requirements and unresolved alias/base ABI/dynamic/kernel/driver
-build gates remain explicit. Integration acceptance is pending independent actual Claude delta review. No real preparation,
+build gates remain explicit. Independent actual Claude delta review accepted this code-only milestone;
+the seal is below. No real preparation,
 copy, build, engine, service, network, provider or experiment was invoked.
-
 
 The accepted transport seal `0911ebbbe66261a78af5a777e4cf0ef98ce4228b`
 (code reviewed at `dd04d83f699ec3a4ec309fc4a27c9e7668dae9fd`) is now merged.
@@ -178,8 +178,8 @@ Validation at the coherent combined milestone: all 458 pinned CPU tests pass
 in 34.639 seconds; ontology and whitespace validation pass. No actual runtime
 copy, preparation, build, image, GPU import, experiment, protected row, network
 connection, engine or service was used. The consumed CPU reference remains
-unchanged. Independent actual Claude integration review is pending; this code
-milestone does not complete Phase 4 or establish rental readiness.
+unchanged. Independent actual Claude integration review is accepted for this code-only
+milestone; it does not complete Phase 4 or establish rental readiness.
 
 A production-only quality comparison was run in a detached scratch worktree
 with HEAD at premerge main `3fbe660`, copying only the merged tracked `rwsp/`
@@ -194,3 +194,28 @@ arity, constructor/public-entry dead-code reports, short-write duplication,
 cleanup/error handling and class-body verbosity. These remain visible review
 inputs and are not a zero-debt result. No unsolicited refactor of accepted
 code was made. The earlier 21 historical findings remain recorded separately.
+
+Actual Claude returned **GO with no blockers** at clean
+`a51d61cc3673e04a2c5888d93d0850404b8787d0`, based on `3fbe660`.
+The [separate integration review](transport-packager-integration-review.json)
+preserves the exact verdict and raw identity: 196,034 bytes, SHA256
+`12e6f10ccf774092a1f7a7b0f1ffb83254f7117cdd7477fcfc993a168a7f4644`,
+wrapper wall 79.1152089870302 seconds. The reviewer passed all 458 pinned CPU
+tests in 35.949 seconds, ontology 246/333, and base-to-HEAD whitespace checks.
+All 13 changed production/test files match their accepted parents exactly;
+every other production/test file equals base. All 40 protocols, execution
+evidence and schema remain preserved. Review confirmed the quality name
+collisions and disclosed inherited rows; no refactor was required.
+
+Review coverage remains limited: neither component code reviewer wrote new
+adversarial tests, and the integration reviewer did not audit individual test
+assertions. Real-scale packager I/O, manifest and address-space limits may
+refuse; alias ownership/modes, base ABI, UID/GID, dynamic loading, kernel and
+driver remain unresolved. Transport deadlines remain cooperative, collection
+assumes a private parent with no same-user concurrent writer, and receiver
+identity has no independent installation provenance. Actual runtime copying,
+building, GPU-container validation, provider billing/termination and real
+connections remain untested. The supervisor is excluded. Bead `.5.11` stays
+open for separately reviewed supervisor and preparation work; Phase 4 and
+scientific gates remain open. This seal changes metadata, documentation and
+one design-review Finding only, with no runtime, test or protocol changes.

@@ -4010,3 +4010,23 @@ sources = ["docs/phase4/remote-transport-code-review.json", "docs/phase4/remote-
 subject = "finding-bounded-remote-code-review-v2-20261112"
 predicate = "evaluates"
 object = "decision-bounded-remote-transport-design-20261112"
+
+
+[[nodes]]
+id = "finding-phase4-transport-packager-integration-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts code-only offline packager and synthetic transport integration"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO with no blockers at clean a51d61cc3673e04a2c5888d93d0850404b8787d0 based3fbe660. Raw196034 bytes SHA25612e6f10ccf774092a1f7a7b0f1ffb83254f7117cdd7477fcfc993a168a7f4644 wrapper79.1152089870302 seconds. Reviewer passed458 pinned CPU tests in35.949 seconds and ontology246/333, verified all13 changed production/test files exact accepted parents, other production/tests base-identical,40 protocols and execution evidence unchanged. Quality name collisions and29 inherited new-symbol rows retained. Neither component reviewer wrote adversarial tests and integration reviewer did not audit individual assertions. Code-only acceptance; no actual preparation/build/GPUcontainer/provider/connection/execution or rental/scientific claim. Supervisor excluded; independent installation provenance, cooperative deadlines/private-parent assumptions and real-scale packager/ABI/alias gates remain open."
+sources = ["docs/phase4/transport-packager-integration-review.json", "docs/phase4/integration.md", "docs/phase4/readiness-handoff.md"]
+
+[[edges]]
+subject = "finding-phase4-transport-packager-integration-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-container-preparation-20261112"
+
+[[edges]]
+subject = "finding-phase4-transport-packager-integration-go-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
