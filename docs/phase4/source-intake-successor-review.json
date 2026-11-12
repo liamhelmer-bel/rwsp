@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "review_kind": "DESIGN only",
+  "reviewer": "Actual Claude Opus5.5 AUTO via cli --permission-mode auto --safe-mode; Read/Bash only; no MCP/hooks",
+  "reviewed_commit": "25c61b876",
+  "root_acceptance": "pending",
+  "review_exit_code": 0,
+  "review_wrapper_wall_seconds": 194.72231057600584,
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-source-intake-successor-design/runs/reviews/source-intake-successor-design-v1.jsonl",
+  "raw_size_bytes": 306755,
+  "raw_sha256": "9008782e4ebcfa57436ef4634dfae4114f839c3d044916a57f5c4f3d8da151b6",
+  "actual_terminal_result": "I recommend **DESIGN GO** for `25c61b8`. I found no blocking findings. There are two factual corrections and four contract terms that the CODE and PROTOCOL work orders should carry explicitly.\n\n## Verdict\nThe design is concrete, small and keeps the approval boundaries in place. The utility case is real but marginal. A successful intake only yields unauthenticated candidate source for static review of parts of B1/B3/B4. That review has no active consumer while native ROCm preparation stays parked. So \"prepare\" is right only if you choose this track. Parking it is just as valid, and the design allows for that (`docs/phase4/source-intake-successor-design.md:21`).\n\n## What I checked\n- **Pins:** the synthetic script (4087 B, `bcb653e8\u2026`) and both logs match their entries in the validation file.\n- **Synthetic tests:** I re-ran them with the pinned Python 3.11.15 (`-I -B`): 4 tests OK in 0.049s, against 0.046s recorded.\n- **Ontology:** valid, 371 typed nodes and 505 edges; `tests.test_ontology` gave 10 OK. I ran the validator without `-I` so it could import from the repo.\n- **Nothing else changed:** comparing `bf4ef6c` with `25c61b8`, only the two docs were added. `rwsp/`, `tests/`, `ontology/knowledge.toml` and `experiments/` are unchanged, with 192 source/test files and 49 protocols.\n- **Source read directly:**\n  - the three frozen `read` functions (`launch.py:23-35`, `unit-gate.py:23-35`, `external-postcheck.py:23-35`), which are identical;\n  - `guard.py::bounded` (`guard.py:35-58`);\n  - the downstream reader `rwsp/rocm_context_identity.py:12-29`, which uses the tuple in `rwsp/rocm_context_fs.py:65-66`;\n  - the review and approval checks in `rwsp/rocm_source_intake_admission.py:60-100`;\n  - the fixed values in `rwsp/rocm_source_intake_contract.py`.\n- **My own in-memory checks** (reusing the script's fake stat values, no host files):\n  - All three current loaders **accept** atime, mtime or ctime changes smaller than a second. They **reject** only when the whole-second atime changes.\n  - The current loaders reject a wrong owner and a short read.\n  - `guard.bounded` returns truncated bytes on a short read when the size field doesn't change.\n\n## Corrections (non-blocking)\n1. **Line 9 overstates the current check.** `before!=after` does not compare the complete `os.stat_result`. It compares only the 10 tuple fields, where atime, mtime and ctime are whole seconds; the nanosecond values are not compared. As a result:\n   - The current check only fails when atime crosses a whole second.\n   - The current check misses mtime and ctime changes smaller than a second.\n   - The nine-field policy therefore rejects everything the old check rejects, except whole-second atime changes, and it adds nanosecond precision for mtime and ctime. That supports the design more strongly than the doc says. The wording should be corrected.\n2. **Don't copy `bounded` wholesale.** `bounded` has no check that the bytes read equal the file size. The doc's \"keep exact returned-length check\" (line 15) is therefore essential and must stay. Future tests should cover the cases I listed in item 3 below.\n\n## Terms the CODE/PROTOCOL work orders should state (non-blocking)\n3. **Stability policy: sound, but name the tests.** Excluding atime only is correct, because atime is not an integrity signal, and keeping full mode and GID is right. The masked tuple in `rocm_context_fs.py:66` drops GID and the file-type bits, and the doc correctly refuses to substitute it. Required tests:\n   - atime changes smaller than a second, and whole-second atime changes, are both accepted;\n   - mtime and ctime changes smaller than a second are rejected;\n   - a short read is rejected even when the size field doesn't change;\n   - an AST parity check that the three copies are identical and use exactly `guard.bounded`'s key tuple.\n4. **List every value to re-bind, not just identity, root and unit.** Line 25 is too loose. Current source also has:\n   - a second copy of the User-Agent string at `rwsp/rocm_source_intake_http.py:179`;\n   - `ACCEPTED`, `REVIEW`, `DESIGN`, `PROTOCOL_REVIEW`, `CODE_RAW`, `PROTOCOL_RAW`, `EXTERNAL` and `APPROVAL`, all with names not tied to the attempt;\n   - guard's `MANIFEST_SHA` and its literal count of 178 (`guard.py:61-66`).\n\n   If v2 keeps those filenames, it either overwrites tracked v1 reviews or inherits them.\n5. **Specify which design review v2 binds to.** `_reviews` accepts any design file whose `status` is `GO`, with no check of its content (`rocm_source_intake_admission.py:66-69`). A v2 protocol could therefore pin v1's design GO instead of this successor's accepted review. The approval and code-review checks are already safe: they are tied to the protocol SHA, the caps SHA (which includes attempt, root and cgroup) and the source records.\n6. **State the tradeoffs in the runtime approval question.** Skipping new bootstrap diagnostics is acceptable because one further failure ends the sequence (line 27). But the question you are asked at RUNTIME should say plainly:\n   - the fix addresses one refusal path shown in source, not the v1 cause;\n   - a second early failure will probably be just as uninformative, and it is final.\n\n## Optional\n- The loaders check `guard.py`'s bytes and then load it again from its path (`launch.py:44`), so the file could be swapped between the check and the run. The doc acknowledges this (line 17). Running the checked bytes directly would be a tiny hardening step; it isn't required.\n- Make \"only after your choice of this track\" an explicit precondition of the CODE step, not just of the paragraph at line 21.\n- The synthetic script is untracked (`runs/` is git-ignored). It can be reproduced only through its pin.\n\n## Synthetic behaviour vs. v1 cause vs. runtime authorization\n- **Synthetic behaviour (source-only):** with fake stat values, the frozen loaders reject a whole-second atime change and `bounded` does not. That's all this shows.\n- **v1 cause:** still unknown, along with stage, network, service and cleanup state. Nothing here attributes it to atime. The accepted report itself calls loader fragility \"a possibility only\".\n- **Runtime authorization:** none. The v1 approval is consumed. Any internet-and-tools run needs your new, specific approval of a reviewed v2 packet. Native ROCm stays parked, no CPU scientific study is approved, and no paid, model or GPU action is involved.\n\nI didn't read the raw prior review transcript, any stderr, private metadata, live host state or the network. I didn't run any entry `main` or the protocol, and I changed no files.",
+  "independent_checks": [
+    "Four synthetic methods PASS0.049s with pinned Python",
+    "Ontology valid371nodes505edges and10ontology testsPASS",
+    "Only two docs added;192source/test+49protocols unchanged against bf4ef6c",
+    "Additional in-memory timestamp granularity/owner/short-read checks; no host measurement"
+  ],
+  "suggestions_and_author_dispositions": [
+    {
+      "suggestion": "Stat equality is sequence equality, not every attribute; nanoseconds omitted",
+      "disposition": "Corrected; synthetic distinction only, no host measurement/cause attribution"
+    },
+    {
+      "suggestion": "Retain exact byte-length check; do not copy bounded wholesale",
+      "disposition": "Explicit CODE contract"
+    },
+    {
+      "suggestion": "Name subsecond timestamp/short-read/parity regressions",
+      "disposition": "Explicit CODE tests"
+    },
+    {
+      "suggestion": "Rebind all v2 identity, useragent, reviews/raws/manifest counts",
+      "disposition": "Enumerated CODE contract; no overwriting v1 seals"
+    },
+    {
+      "suggestion": "Bind successor actual DESIGN GO rather than inherit v1 status",
+      "disposition": "Explicit protocol/root semantic and exact size/SHA pin contract"
+    },
+    {
+      "suggestion": "Approval must acknowledge unknown v1 cause and possibly final equally-uninformative failure",
+      "disposition": "Explicit runtime question contract"
+    },
+    {
+      "suggestion": "Checked-bytes guard execution hardening",
+      "disposition": "Deferred; preserve existing acknowledged trust limit, no scope expansion"
+    },
+    {
+      "suggestion": "Make track choice explicit before CODE",
+      "disposition": "Root acceptance under existing local-engineering mandate explicit"
+    },
+    {
+      "suggestion": "Synthetic script retained only untracked by pin",
+      "disposition": "Exact path/size/SHA preserved in validation"
+    }
+  ],
+  "final_design": {
+    "path": "docs/phase4/source-intake-successor-design.md",
+    "size_bytes": 11430,
+    "sha256": "84340e9c4f0ecf80dd3faadd1d8bdcc55b0ae4c4a57c78fa51b229c954eb8be9"
+  },
+  "limits": [
+    "Actual DESIGN GO only; no code/protocol/runtime acceptance or human approval",
+    "No v1 cause/stage/network/cleanup attribution",
+    "No target, network, service, engine, model/GPU/paid action",
+    "Final author metadata and clarifications not independently rereviewed",
+    "Quality log is author-only and warnings retained; full853suite not repeated for documentation-only change; parent accepted same source bytes after853PASS65.873s"
+  ]
+}
