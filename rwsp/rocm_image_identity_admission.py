@@ -103,7 +103,7 @@ def _review_admission(protocol, protocol_bytes, deadline):
 
 
 def _external_admission(commit, source_sha, protocol_bytes, review, deadline):
-    p.private(c.EXTERNAL, 'file')
+    p.private(c, c.EXTERNAL, 'file')
     external = strict_json(p.read(c.EXTERNAL, 256 * 1024, deadline))
     expected = {'tracked_clean': True, 'execution_head': commit,
                 'protocol_sha256': p.sha(protocol_bytes), 'source_sha256': source_sha,
@@ -130,7 +130,7 @@ def _admission(deadline, worker=False):
         raise FileExistsError('ATTEMPT_CONSUMED')
     if worker:
         _private_directory(c.EVIDENCE, deadline)
-        p.private(c.EVIDENCE / 'consumed', 'file')
+        p.private(c, c.EVIDENCE / 'consumed', 'file')
         if p.read(c.EVIDENCE / 'consumed', 64, deadline) != b'one attempt; no retry\n':
             raise ValueError('LATCH')
     return {'execution_head': commit, 'source_sha256': source_sha,
@@ -162,6 +162,6 @@ class _Publisher:
         if _private_directory(c.EVIDENCE, self.deadline) != self.identity:
             raise ValueError('identity evidence root changed')
         self.total += len(payload)  # reserve even if an exclusive write fails partially
-        p.exclusive(c.EVIDENCE / name, payload, self.deadline)
+        p.exclusive(c, c.EVIDENCE / name, payload, self.deadline)
         if _private_directory(c.EVIDENCE, self.deadline) != self.identity:
             raise ValueError('identity evidence root changed')

@@ -30,7 +30,7 @@ def _encode_report(value):
 
 
 def _released_deadline(admission, deadline):
-    p.private(c.EVIDENCE / 'source-admission.json', 'file')
+    p.private(c, c.EVIDENCE / 'source-admission.json', 'file')
     release = strict_json(p.read(c.EVIDENCE / 'source-admission.json', 256 * 1024, deadline))
     if set(release) != {'source_admission', 'main_deadline'} or release['source_admission'] != admission:
         raise ValueError('RELEASE')

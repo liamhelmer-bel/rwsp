@@ -1,9 +1,12 @@
 """Synthetic-only target syscall recorder; no production target is ever opened."""
+import ast
 import hashlib
 import inspect
 import json
 import os
+from pathlib import Path
 import stat
+import tempfile
 import time
 import types
 import unittest
@@ -335,7 +338,7 @@ class IdentityAdmissionTests(unittest.TestCase):
     def test_partial_receipt_reserves_bytes_and_preserves_failure(self):
         from rwsp import rocm_image_identity_admission as admission
         with patch.object(admission, '_private_directory', return_value=(1, 2)), \
-             patch.object(admission.p, 'exclusive', side_effect=OSError('PRIVATE_PAYLOAD_MARKER')):
+             patch.object(admission.p, 'exclusive', autospec=True, side_effect=OSError('PRIVATE_PAYLOAD_MARKER')):
             publisher = admission._Publisher(time.monotonic() + 10)
             with self.assertRaises(OSError):
                 publisher.write('consumed', b'fixed')
@@ -571,8 +574,82 @@ class IdentityFailureRetentionTests(unittest.TestCase):
                 else:
                     with self.assertRaises(ValueError):
                         worker._released_deadline({}, own)
-                private.assert_called_once_with(c.EVIDENCE / 'source-admission.json', 'file')
+                private.assert_called_once_with(c, c.EVIDENCE / 'source-admission.json', 'file')
                 read.assert_called_once_with(c.EVIDENCE / 'source-admission.json', 256*1024, own)
+
+
+class IdentityUnionContractTests(unittest.TestCase):
+    def test_shared_calls_bind_current_signatures(self):
+        from rwsp import rocm_image_identity_admission as admission
+        adapted = 0
+        for module in (admission, worker, controller):
+            for node in ast.walk(ast.parse(inspect.getsource(module))):
+                if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                        and isinstance(node.func.value, ast.Name) and node.func.value.id == 'p'):
+                    continue
+                signature = inspect.signature(getattr(admission.p, node.func.attr))
+                args = [object() for _ in node.args]
+                kwargs = {item.arg: object() for item in node.keywords}
+                with self.subTest(module=module.__name__, line=node.lineno):
+                    signature.bind(*args, **kwargs)
+                    if node.func.attr in ('private', 'exclusive'):
+                        self.assertIsInstance(node.args[0], ast.Name)
+                        self.assertEqual(node.args[0].id, 'c')
+                        with self.assertRaises(TypeError):
+                            signature.bind(*args[1:], **kwargs)
+                        adapted += 1
+        self.assertEqual(adapted, 4)
+
+    def test_real_shared_helpers_on_private_synthetic_receipts(self):
+        from rwsp import rocm_image_identity_admission as admission
+        from rwsp.targets import canonical_json
+        # Use the repository's secure ancestors, never the fixed consumed ROOT.
+        parent = Path(__file__).resolve().parent
+        for path in (parent, *parent.parents):
+            info = path.lstat()
+            self.assertTrue(stat.S_ISDIR(info.st_mode))
+            self.assertIn(info.st_uid, (0, os.geteuid()))
+            self.assertEqual(info.st_mode & 0o022, 0)
+        with tempfile.TemporaryDirectory(prefix='identity-union-', dir=parent) as temporary:
+            root = Path(temporary)
+            self.assertEqual(stat.S_IMODE(root.stat().st_mode), 0o700)
+            deadline = time.monotonic() + 10
+            with patch.object(c, 'EVIDENCE', root), patch.object(c, 'EXTERNAL', root / 'external.json'), \
+                 patch.object(c, 'UID', os.geteuid()), patch.object(c, 'GID', os.getegid()):
+                protocol, review = b'synthetic protocol', {'synthetic': True}
+                expected = {'tracked_clean': True, 'execution_head': 'synthetic commit',
+                            'protocol_sha256': admission.p.sha(protocol), 'source_sha256': 'synthetic source',
+                            'argv_sha256': admission.p.sha(canonical_json(c.bootstrap(True))),
+                            'protocol_review_sha256': admission.p.sha(canonical_json(review))}
+                c.EXTERNAL.write_bytes(canonical_json(expected))
+                c.EXTERNAL.chmod(0o600)
+                self.assertEqual(admission._external_admission('synthetic commit', 'synthetic source',
+                                 protocol, review, deadline), admission.p.sha(canonical_json(expected)))
+                c.EXTERNAL.chmod(0o644)
+                with self.assertRaises(ValueError):
+                    admission._external_admission('synthetic commit', 'synthetic source', protocol, review, deadline)
+                c.EXTERNAL.chmod(0o600)
+                with patch.object(c, 'UID', os.geteuid() + 1), self.assertRaises(ValueError):
+                    admission._external_admission('synthetic commit', 'synthetic source', protocol, review, deadline)
+                publisher = admission._Publisher(deadline)
+                payload = canonical_json({'source_admission': {}, 'main_deadline': deadline - 1})
+                publisher.write('source-admission.json', payload)
+                receipt = root / 'source-admission.json'
+                self.assertEqual(receipt.read_bytes(), payload)
+                self.assertEqual(stat.S_IMODE(receipt.stat().st_mode), 0o600)
+                self.assertEqual(worker._released_deadline({}, deadline), deadline - 1)
+                receipt.chmod(0o644)
+                with self.assertRaises(ValueError):
+                    worker._released_deadline({}, deadline)
+                receipt.chmod(0o600)
+                with patch.object(c, 'UID', os.geteuid() + 1), self.assertRaises(ValueError):
+                    worker._released_deadline({}, deadline)
+                with self.assertRaises(FileExistsError):
+                    publisher.write('source-admission.json', payload)
+                self.assertEqual(publisher.total, 2 * len(payload))
+                with patch.object(c, 'UID', os.geteuid() + 1), self.assertRaises(PermissionError):
+                    publisher.write('consumed', b'synthetic')
+                self.assertFalse((root / 'consumed').exists())
 
 
 if __name__ == '__main__':
