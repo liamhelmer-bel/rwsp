@@ -11,7 +11,7 @@
   },
   "clean": false,
   "exit_code": 2,
-  "reviewer_status": "pending actual Claude AUTO challenge",
+  "reviewer_status": "Actual Claude CODE GO: code-read acceptance of complexity in _system/_versions/_run and literal adapter copy, no suppression/baseline edits; not every individual row independently cross-checked. Other row dispositions remain author assessments, not blanket reviewer acceptance.",
   "rows": [
     {
       "author_disposition": "Added narrow exception boundaries or explicit fixed-v5 identity routing required by accepted design; original combined expressions, check order and recovery unchanged. Covered by focused throw-site or binding tests; ask reviewer to challenge avoidable complexity.",

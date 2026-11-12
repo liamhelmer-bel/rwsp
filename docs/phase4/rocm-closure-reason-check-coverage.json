@@ -1,4 +1,13 @@
 {
+  "author_line_trace_audit": {
+    "evidence_class": "source-only synthetic execution coverage",
+    "executed_sites": 54,
+    "instrumentation_sites": 54,
+    "missing": [],
+    "pass": true,
+    "scope": "Line tracing original diagnostic.tag call sites in the three owned modules during actual synthetic check tests. Does not establish native ELF reachability or all boolean/syscall branches.",
+    "tests": 18
+  },
   "base_code_commit": "26594e8b3",
   "checks": {
     "deadline": {
@@ -288,6 +297,7 @@
       ]
     },
     "elf_struct_decode": {
+      "reachability": "Synthetic-only boundary reachability: all five original unpack statements execute with deliberately short mocked _read results. Native bounded pread paths may reject earlier via elf_short_read; no native bypass demonstrated.",
       "sites": [
         {
           "function": "_segments",
@@ -700,6 +710,7 @@
     "Every catalogued owned reason has an executed original check or boundary. This is reason/check-site coverage, not exhaustive boolean, syscall-position or malformed-ELF state coverage.",
     "Unexpected implicit errors, including possible _highest integer conversion limits, remain untagged/unknown; no diagnostic is inferred from messages or payload."
   ],
+  "postreview_note": "Actual Claude optional clarification incorporated in author metadata after GO; runtime source/tests remain exactly aeb894f.",
   "regression_controls": [
     "Original explicit error type, args and message checked; tag return and caught object identity checked.",
     "Original IO exception object retained; broader resolver catches preserve an existing specific deadline reason.",

@@ -1,0 +1,111 @@
+{
+  "author_validation": {
+    "frozen_protocols_exact": 48,
+    "full_suite": {
+      "code_commit": "aeb894f8a772c0adcc00625f546a517128c3bb8b",
+      "status": "PASS",
+      "tests": 853,
+      "wall_seconds": 66.116
+    },
+    "git_diff_check": "PASS",
+    "line_trace_initial_harness_failure": "Initial /tmp script omitted repository sys.path and failed import before test execution. Corrected explicit cwd insertion; 18testsPASS and54/54tag sites executed. No candidate change.",
+    "line_trace_site_audit": {
+      "evidence_class": "source-only synthetic execution coverage",
+      "executed_sites": 54,
+      "instrumentation_sites": 54,
+      "missing": [],
+      "pass": true,
+      "scope": "Line tracing original diagnostic.tag call sites in the three owned modules during actual synthetic check tests. Does not establish native ELF reachability or all boolean/syscall branches.",
+      "tests": 18
+    },
+    "old_edges_exact_in_order": 490,
+    "old_nodes_exact_in_order": 359,
+    "ontology_before_review": {
+      "edges": 490,
+      "nodes": 359,
+      "status": "valid"
+    },
+    "preliminary_runs": [
+      {
+        "finding": "old binding cardinality expected3; corrected to4 with exact v5 identity, no weakened old assertions",
+        "status": "FAIL",
+        "tests": 843,
+        "wall_seconds": 65.24
+      },
+      {
+        "qualification": "not final; hostile exception and expanded binding coverage followed",
+        "status": "PASS",
+        "tests": 844,
+        "wall_seconds": 68.968
+      }
+    ],
+    "root_adversarial_probe": "hostile exception traceback assignment preserves original after explicit scope fix; source-only synthetic, not runtime evidence",
+    "source_manifest": {
+      "all_size_sha_blob_mode": "exact",
+      "files": 192
+    },
+    "v1_producer_and_decoder_source": "exact"
+  },
+  "change_check": {
+    "at": "aeb894f8a772c0adcc00625f546a517128c3bb8b",
+    "command": "ripwire . --pr-context=26594e8 --max-tokens=1800",
+    "scope": "name-based structural counts; broad helper/fs reach59testfiles justifies fullsuite; quietstub staticzeros covered by realisolatedsubprocess positive/wronglocation tests; graph counts not dynamiccoverage",
+    "sha256": "a8cc26792993004a79949d343ecaa536c5c923ffffcc0fb7abc0dc7928c2dcbd"
+  },
+  "final_author_checks": {
+    "all_old_edges_exact_in_order": 490,
+    "all_old_nodes_exact_in_order": 359,
+    "git_diff_check": "PASS",
+    "ontology_edges": 491,
+    "ontology_nodes": 360,
+    "ontology_test_wall_seconds": 0.28,
+    "ontology_tests": 10,
+    "runtime_source_tests_changes_after_review": 0,
+    "seal_size_bytes": 39351,
+    "source_files_size_sha_blob_mode_and_seal_records_exact": 192
+  },
+  "limitations": [
+    "CODE only; no protocol freeze, future ROOT creation/probe, consumed state access, runtime/service/proc/engine/network/model/GPU/paid operations.",
+    "V4 specific check/cause and historical v3 stage/cause remain unknown.",
+    "Native unsigned ELF version-cycle reachability unestablished; controlled synthetic numeric state executes original guard.",
+    "Exception reference can retain traceback frames until consume/scope exit; no frame data inspected or serialized.",
+    "Postreview seal and appended ontology Finding are author metadata, not independently re-reviewed. Runtime source/tests remain exactly reviewed candidate."
+  ],
+  "quality_dispositions": "docs/phase4/rocm-closure-v5-quality-dispositions.json",
+  "review_kind": "CODE",
+  "reviewed_commit": "aeb894f8a772c0adcc00625f546a517128c3bb8b",
+  "reviews": [
+    {
+      "exit_code": 0,
+      "raw": {
+        "path": "/home/openclaw/repos/rwsp-phase4-rocm-closure-reason-code/runs/reviews/rocm-closure-v5-code-v1.jsonl",
+        "sha256": "ab52c731fa925597b7c56f74f904d4e236089ea957dd550f6fea20fc8e712bc9",
+        "size_bytes": 161396
+      },
+      "reviewed_commit": "aeb894f8a772c0adcc00625f546a517128c3bb8b",
+      "verdict": "**Verdict: GO.** I found no blockers. I only read what fit in the 300-second limit, so the limits are listed below.\n\n## Checks I ran myself\n| Check | Result |\n|---|---|\n| `unittest discover -s tests -p 'test_rocm_closure*.py'` | 44 tests, OK |\n| `unittest discover -s tests -p test_rocm_preparation_diagnostic.py` | 16 tests, OK |\n| `python -B -m ontology.validate` | Valid: 359 nodes, 490 edges |\n| Source manifest against `git ls-files rwsp tests` | All 192 tracked files listed, every SHA-256 matches |\n| `git diff 26594e8..HEAD` on the v1/v3/v4 literal contracts, `rocm_prepare_early_parents.py`, `experiments/`, `ontology/` | No changes |\n| `test_rocm_prepare_diagnostic_v3.py` diff | The only change is the expected count (3\u21924) plus a check that the fourth allowed binding is exactly `_CLOSURE_V5` |\n\n**Not run:**\n- `test_rocm_prepare_diagnostic_v3.py` itself.\n- Any adversarial probes of my own.\n- The manifest check was a hash-and-path presence check. I did not separately verify size, blob or mode for each file.\n- I did not walk through all 48 frozen protocols by hash. I only confirmed `experiments/` is unchanged.\n\nI did not touch the literal ROOT, the runtime, the consumed attempt, services, proc, network or GPU.\n\n## Seams reviewed (source read)\n- **Cursor (`rwsp/rocm_closure_diagnostic.py`):**\n  - It holds only `[error, code]`. Each `tag` call returns the same exception object it was given.\n  - A second `tag` on the same object keeps the first, more specific code.\n  - An invalid code clears the cursor, and helper failures leave it unchanged, so neither sticks.\n  - `take` clears the cursor before validating and needs the pending error to be the same object.\n  - `_Scope.__exit__` clears and resets on every exit and never touches exception attributes.\n  - Nothing reads exception text or arguments.\n- **Throw sites:**\n  - The original checks, their order and the combined conditions are kept. Only the raise statements are wrapped.\n  - Encoding catches are narrow (`UnicodeError`). The five struct decode sites catch `struct.error` and re-raise it.\n  - `_system`: if `FileNotFoundError` is tagged and then recovered (returns `None`), a later different error gets a null reason because the object differs.\n  - The `OSError` catches in `_system` and `_inspect` skip `TimeoutError`, so only `Budget.check` produces `deadline`.\n- **Omission classes:** they are set only in `_failure_diagnostic_v2`, only when the stage is `closure`, and regardless of what is pending. `take` still runs first, so the cursor is cleared.\n- **Category consistency:**\n  - `struct.error` falls through `failure_category` to `RuntimeError`, which matches the `elf_struct_decode` table entry.\n  - `UnicodeError` maps to `ValueError`, which matches the encoding reasons.\n- **Binding and gating:**\n  - The scope is turned on only when `c is _CLOSURE_V5`, after the existing release checks.\n  - The v1 producer and decoder are kept. The v2 decoder is separate and strict.\n  - The v2 decoder checks that cleanup is owned, checks the file's identity before and after, does one 8192-byte read, and uses a deadline of `min(outer_end-.5, now+.25)`.\n  - All the early identity sites in `_disk`, `_latch` and `_run` are wired for v5. The literal contract keeps 600+10 seconds and schema 1.\n  - Both new entry points exit with a quiet `SystemExit(1)`.\n\n## Optional improvements (not blockers)\n1. **Retained references:** a recovered, tagged `FileNotFoundError` in `_system` stays in the cursor until the next `tag` or `take`, and with it its traceback frames. This is documented and nothing is serialized. Skipping the tag on the recovered path would release it sooner, but the coverage map would need matching changes.\n2. **Coverage claims:** the struct decode sites can mostly only be reached when `_read` is patched, because `_read` already guarantees the length. `elf_version_cycle` is the same: it is reached only through synthetic state, and that limitation is disclosed. The coverage doc should describe all of these as synthetic-only reachability, not only `elf_version_cycle`.\n3. **Duplicated adapter:** `rocm_prepare_closure_parents.py` largely copies the v4 parents adapter. I accept that, because changing the frozen v4 module would be riskier.\n4. **Lazy imports:** the imports inside `_main`, `_latch` and `_run` add complexity. They are consistent with the existing pattern, so I'm not asking for a refactor.\n\n## Quality dispositions\nI confirmed that nothing in the diff adds a suppression, changes a baseline or claims a clean quality gate. I did not have time to challenge each item in `rocm-closure-v5-quality-dispositions.json`. My view on the complexity in `_system`, `_versions` and `_run` is from reading the code: it comes from wrapping the frozen checks, and lowering it would require refactoring frozen semantics, which I don't recommend. I also did not cross-check every entry in the coverage JSON against a named test.\n\nThis review gives no runtime or protocol authorization. A separate protocol and root release are still needed. The specific cause of the old v4 failure remains unknown.",
+      "wrapper_wall_seconds": 79.75740605598548
+    }
+  ],
+  "runtime_authorized": false,
+  "schema_version": 1,
+  "status": "GO",
+  "suggestion_dispositions": [
+    {
+      "disposition": "Kept accepted design and explicit lifetime/memory limitation. Removing recovered-path tag would change the exact catalog/source map and is unnecessary for correctness; nothing serialized.",
+      "topic": "retained recovered exception reference"
+    },
+    {
+      "disposition": "Incorporated per-code map and CODE wording: every struct boundary uses short mocked read buffer, no native bypass/reachability claim. Author postreview clarification only, not independently re-reviewed.",
+      "topic": "struct boundary synthetic reachability"
+    },
+    {
+      "disposition": "Reviewer accepts preserving frozen v4 defaults; retained.",
+      "topic": "literal adapter copy"
+    },
+    {
+      "disposition": "Reviewer accepts existing pattern and preserving frozen semantics; no risky refactor introduced.",
+      "topic": "lazy imports / complexity"
+    }
+  ]
+}

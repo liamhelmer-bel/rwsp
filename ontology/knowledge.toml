@@ -5943,3 +5943,17 @@ sources = ["docs/phase4/rocm-closure-reason-design.md", "docs/phase4/rocm-closur
 subject = "finding-rocm-closure-reason-design-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-closure-reason-v5-20261112"
+
+[[nodes]]
+id = "finding-rocm-closure-reason-code-go-20261112"
+type = "Finding"
+label = "Actual Claude approves source-only v5 closure diagnostic code"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO CODE GO at aeb894f, exit0 wrapper79.757406s raw161396bytes SHAab52c731fa925597b7c56f74f904d4e236089ea957dd550f6fea20fc8e712bc9. Independently44new and16old diagnostic tests PASS, ontology359nodes490edges valid,192source path/SHA checks and unchanged old contracts/protocol/ontology diff. Reviewer did not independently verify every size/blob/mode or every coverage/quality row. Author853PASS66.116s, all192size/SHA/blob/mode pins and48protocols exact, v1 producer/parser exact. Source-only line tracing18checks executes54/54 original tag sites; native reachability is not established for synthetic version-cycle or five struct short-buffer boundaries. Prior suite cardinality failure fixed with exact fourthbinding assertion; preliminary harness import error corrected before trace. Root hostileexception attribute probe led to explicit scope preserving sameobject; no exception data inspected. Quality exit2 with46gating120rows individually author-dispositioned, no suppression/clean claim; reviewer accepts frozen-check complexity and literal adapter copy but not every row independently checked. Optional synthetic reachability wording incorporated afterreview; seals/Finding/wording author metadata, source/tests unchanged from reviewedcandidate. CODE only: no futureROOT setup/probe, consumed/runtime/privatepayload/service/proc/engine/network/model/GPU/paid action, protocol/root release, science/ABI/B1-B10/readiness acceptance. V4 specific failedcheck/cause and historicalv3stage/cause remain unknown."
+sources = ["docs/phase4/rocm-closure-v5-code-review.json", "docs/phase4/rocm-closure-v5-code-review-details.json", "docs/phase4/rocm-closure-reason-check-coverage.json"]
+
+[[edges]]
+subject = "finding-rocm-closure-reason-code-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-closure-reason-v5-20261112"
