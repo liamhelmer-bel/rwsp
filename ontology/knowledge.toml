@@ -5340,3 +5340,8 @@ sources = ["experiments/20261112-rocm-image-go-buildinfo-v1/REPORT.md", "docs/ph
 subject = "result-rocm-image-go-buildinfo-v1-20261112"
 predicate = "derived_from"
 object = "run-20261112-rocm-image-go-buildinfo-v1"
+
+[[edges]]
+subject = "result-rocm-image-go-buildinfo-v1-20261112"
+predicate = "derived_from"
+object = "exp-rocm-image-go-buildinfo-v1"
