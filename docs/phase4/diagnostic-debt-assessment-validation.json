@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "phase": "ASSESSMENT",
+  "base_commit": "d8edd74c8245d149ae5c54b7c80227b59eebb597",
+  "source_test_files_unchanged": 192,
+  "protocols_unchanged": 49,
+  "ontology_unchanged": true,
+  "ontology_nodes": 366,
+  "ontology_edges": 499,
+  "focused_tests": {
+    "modules": [
+      "tests.test_rocm_input_diagnostic",
+      "tests.test_rocm_prepare"
+    ],
+    "count": 89,
+    "wall_seconds": 3.004,
+    "status": "PASS",
+    "log_path": "/tmp/rwsp-diagnostic-debt-focused.log",
+    "log_size_bytes": 188,
+    "log_sha256": "680795342afd44eba10f83b9f9ba2caec9f476356555dc9da365fb078508077a"
+  },
+  "constructed_assertions": "Exact stat list fields/order/fullmode/GID and Clients.run keyword-only observe=None PASS, no Clients instance or target probe",
+  "full_suite": "Not rerun for unchanged source/tests/ontology; root accepted baseline853 PASS66.481s is separate prior evidence",
+  "quality": "Historical integration nonclean19production/4gating and72tests/1gating retained; no new code quality measurement or suppression claimed",
+  "runtime": "No target experiment or standalone host/native probe; existing synthetic focused process tests only",
+  "review": "Actual Claude AUTO pending"
+}
