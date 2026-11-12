@@ -3702,3 +3702,22 @@ object = "decision-rocm-container-preparation-20261112"
 subject = "finding-rocm-container-design-review-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "comp-rocm-offline-context"
+type = "Component"
+label = "Separate fixed offline ROCm context preparation candidate"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Candidate implements conditional design e0e8fc5 with descriptor inventories/independent streaming copies, bounded every-ELF static inspection, private external closure, source/output verification and durable exclusive receipts. Source modes and normalized output modes remain separate. Full manifest pins source identities/bytes/aliases/locks/recipe/base/source commit. Unsupported inputs refuse; unresolved static closure, base ABI and dynamic completeness keep dry plan non-executable and image ID null. Actual Claude code GO and separately frozen committed preparation protocol remain required; no installed runtime copy, build, GPU or training executed. CPU/remote/artifact caps unchanged."
+sources = ["docs/phase4/rocm-container-implementation.md", "rwsp/rocm_container_bundle.py", "tests/test_rocm_context.py"]
+
+[[edges]]
+subject = "comp-rocm-offline-context"
+predicate = "derived_from"
+object = "decision-rocm-container-preparation-20261112"
+
+[[edges]]
+subject = "comp-rocm-offline-context"
+predicate = "part_of"
+object = "phase-4-rental-ready"
