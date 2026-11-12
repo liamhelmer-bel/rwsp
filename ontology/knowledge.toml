@@ -5943,3 +5943,31 @@ sources = ["docs/phase4/rocm-closure-reason-design.md", "docs/phase4/rocm-closur
 subject = "finding-rocm-closure-reason-design-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-closure-reason-v5-20261112"
+
+[[nodes]]
+id = "finding-rocm-closure-reason-code-go-20261112"
+type = "Finding"
+label = "Actual Claude approves source-only v5 closure diagnostic code"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO CODE GO at aeb894f, exit0 wrapper79.757406s raw161396bytes SHAab52c731fa925597b7c56f74f904d4e236089ea957dd550f6fea20fc8e712bc9. Independently44new and16old diagnostic tests PASS, ontology359nodes490edges valid,192source path/SHA checks and unchanged old contracts/protocol/ontology diff. Reviewer did not independently verify every size/blob/mode or every coverage/quality row. Author853PASS66.116s, all192size/SHA/blob/mode pins and48protocols exact, v1 producer/parser exact. Source-only line tracing18checks executes54/54 original tag sites; native reachability is not established for synthetic version-cycle or five struct short-buffer boundaries. Prior suite cardinality failure fixed with exact fourthbinding assertion; preliminary harness import error corrected before trace. Root hostileexception attribute probe led to explicit scope preserving sameobject; no exception data inspected. Quality exit2 with46gating120rows individually author-dispositioned, no suppression/clean claim; reviewer accepts frozen-check complexity and literal adapter copy but not every row independently checked. Optional synthetic reachability wording incorporated afterreview; seals/Finding/wording author metadata, source/tests unchanged from reviewedcandidate. CODE only: no futureROOT setup/probe, consumed/runtime/privatepayload/service/proc/engine/network/model/GPU/paid action, protocol/root release, science/ABI/B1-B10/readiness acceptance. V4 specific failedcheck/cause and historicalv3stage/cause remain unknown."
+sources = ["docs/phase4/rocm-closure-v5-code-review.json", "docs/phase4/rocm-closure-v5-code-review-details.json", "docs/phase4/rocm-closure-reason-check-coverage.json"]
+
+[[edges]]
+subject = "finding-rocm-closure-reason-code-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-closure-reason-v5-20261112"
+
+[[nodes]]
+id = "finding-rocm-closure-reason-quality-go-20261112"
+type = "Finding"
+label = "Actual Claude individually accepts all closure CODE quality findings"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Supplementary actual Claude Opus5.5 AUTO quality GO on unchanged aeb894f candidate, exit0 wrapper60.982132s, raw183922bytes SHA4cda5e154d504e3def58f74edfef8298046c156af9be9d9ae42c4d477bd059d4. All120rowindexes1through120 appear exactlyonce in explicit accept groups, including46gating findings; rationale challenges frozen-check complexity, literal adapter/contract copies, dynamic test and context dispatch, error masking attribution, churn and test verbosity. Independently44newtests PASS; no source changes requested. Quality remains exit2/nonclean, no suppression/baseline change. Limits: partial full-body reading outside diff hunks for _run/_system; no fullsuite or oldmodules repeated; source unchanged since prior853PASS. Supplementary raw remains at original CODEworktree absolute path, independently pinned in tracked seal/details; original supervisor raw and runtime bytes unchanged. This closes prior per-row reviewer gap, not runtime/protocol authority. No ROOT/runtime/privatepayload/host/service/proc/engine/network/model/GPU/paid action; v4 specificcause unknown. Metadata and this Finding are author transcription, not another review. Wrong or missing data stays unknown."
+sources = ["docs/phase4/rocm-closure-v5-code-review.json", "docs/phase4/rocm-closure-v5-code-review-details.json", "docs/phase4/rocm-closure-v5-quality-dispositions.json"]
+
+[[edges]]
+subject = "finding-rocm-closure-reason-quality-go-20261112"
+predicate = "evaluates"
+object = "finding-rocm-closure-reason-code-go-20261112"

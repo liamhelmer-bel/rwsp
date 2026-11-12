@@ -6,6 +6,7 @@ import stat
 
 from . import rocm_context_fs as fs
 from . import rocm_context_omission as omission
+from . import rocm_closure_diagnostic as diagnostic
 from .rocm_context_elf import inspect_elf
 
 _SYSTEM = ('/usr/lib/x86_64-linux-gnu', '/usr/lib64')
@@ -31,7 +32,7 @@ def _selected(path, inventories):
 def _selected_target(path, inventories, seen):
     path = omission.guard(path)
     if path in seen or len(seen) >= 128:
-        raise ValueError('runtime symlink cycle')
+        raise diagnostic.tag(ValueError('runtime symlink cycle'), 'selected_link_cycle')
     seen.add(path)
     root = next((root for root in inventories if path.startswith(root + '/')), None)
     if root is None:
@@ -68,7 +69,7 @@ def _system(path, budget):
         path = omission.guard(path)
         root, name = posixpath.dirname(path), posixpath.basename(path)
         if root not in _SYSTEM or not name or name in seen or len(seen) >= 128:
-            raise ValueError('external library escapes literal system directories or cycles')
+            raise diagnostic.tag(ValueError('external library escapes literal system directories or cycles'), 'system_link_boundary')
         seen.add(name)
         try:
             with fs.open_absolute(root, budget) as fd:
@@ -79,14 +80,23 @@ def _system(path, budget):
                     row['kind'] = 'file'
                     return {'root': root, 'name': name, 'row': row, 'links': links}
                 if not stat.S_ISLNK(st.st_mode):
-                    raise ValueError('external dependency is not a regular file or alias')
+                    raise diagnostic.tag(ValueError('external dependency is not a regular file or alias'), 'system_entry_kind')
                 target = os.readlink(name, dir_fd=fd)
-                if len(target.encode()) > fs._MAX_PATH:
-                    raise ValueError('external library alias too long')
+                try:
+                    if len(target.encode()) > fs._MAX_PATH:
+                        raise diagnostic.tag(ValueError('external library alias too long'), 'system_alias_length')
+                except UnicodeError as error:
+                    diagnostic.tag(error, 'system_alias_encoding')
+                    raise
                 links.append({'path': path, 'target': target, 'identity': row['identity']})
                 path = _canonical(posixpath.normpath(target if target.startswith('/') else root + '/' + target))
-        except FileNotFoundError:
+        except FileNotFoundError as error:
+            diagnostic.tag(error, 'system_io')
             return None
+        except OSError as error:
+            if not isinstance(error, TimeoutError):
+                diagnostic.tag(error, 'system_io')
+            raise
 
 
 def _paths(origin, report):
@@ -131,13 +141,18 @@ def _dependency(needed, origin, report, inventories, budget):
 
 def _inspect(root, name, expected, budget):
     omission.guard(root + '/' + name)
-    with fs.open_absolute(root, budget) as fd, fs.regular_fd(fd, name, budget) as stream:
-        if fs.identity(os.fstat(stream)) != expected:
-            raise ValueError('ELF input changed before inspection')
-        report = inspect_elf(stream, budget.check)
-        if fs.identity(os.fstat(stream)) != expected:
-            raise ValueError('ELF input changed during inspection')
-        return report
+    try:
+        with fs.open_absolute(root, budget) as fd, fs.regular_fd(fd, name, budget) as stream:
+            if fs.identity(os.fstat(stream)) != expected:
+                raise diagnostic.tag(ValueError('ELF input changed before inspection'), 'elf_identity_before')
+            report = inspect_elf(stream, budget.check)
+            if fs.identity(os.fstat(stream)) != expected:
+                raise diagnostic.tag(ValueError('ELF input changed during inspection'), 'elf_identity_after')
+            return report
+    except OSError as error:
+        if not isinstance(error, TimeoutError):
+            diagnostic.tag(error, 'input_io')
+        raise
 
 
 class _Resolution:
@@ -148,7 +163,7 @@ class _Resolution:
             for name, row in inv['entries'].items():
                 budget.check()
                 if row['kind'] != 'directory' and core(name):
-                    raise ValueError('selected tree contains excluded core library or alias')
+                    raise diagnostic.tag(ValueError('selected tree contains excluded core library or alias'), 'selected_core_entry')
         self.reports, self.external, self.names = {}, {}, {}
         self.queue = [(root, name, row['identity']) for root, inv in inventories.items()
                       for name, row in inv['entries'].items() if row['kind'] == 'file']
@@ -156,7 +171,7 @@ class _Resolution:
     def _name(self, name, canonical):
         fs.relative(name)
         if '/' in name or core(name) or name in self.names and self.names[name] != canonical:
-            raise ValueError('private library name collision or core replacement')
+            raise diagnostic.tag(ValueError('private library name collision or core replacement'), 'private_name_conflict')
         self.names[name] = canonical
 
     def _external(self, needed, canonical, candidate):
@@ -177,12 +192,12 @@ class _Resolution:
         if path in self.reports:
             return
         if core(name):
-            raise ValueError('selected tree contains excluded core library')
+            raise diagnostic.tag(ValueError('selected tree contains excluded core library'), 'selected_core_file')
         report = _inspect(root, name, expected, self.budget)
         if report is None:
             return
         if report['soname'] and core(report['soname']):
-            raise ValueError('selected ELF has excluded core SONAME')
+            raise diagnostic.tag(ValueError('selected ELF has excluded core SONAME'), 'selected_core_soname')
         self.reports[path] = report
         report['dependencies'] = []
         loader = report['interpreter']
@@ -202,7 +217,7 @@ class _Resolution:
         for path, candidate in self.external.items():
             report = self.reports.get(path)
             if report is None:
-                raise ValueError('external dependency is not ELF')
+                raise diagnostic.tag(ValueError('external dependency is not ELF'), 'external_not_elf')
             if report['soname']:
                 self._name(report['soname'], path)
             candidate['aliases'] = sorted(n for n, target in self.names.items() if target == path and n != candidate['name'])

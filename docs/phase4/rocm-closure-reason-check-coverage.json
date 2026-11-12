@@ -1,0 +1,743 @@
+{
+  "author_line_trace_audit": {
+    "evidence_class": "source-only synthetic execution coverage",
+    "executed_sites": 54,
+    "instrumentation_sites": 54,
+    "missing": [],
+    "pass": true,
+    "scope": "Line tracing original diagnostic.tag call sites in the three owned modules during actual synthetic check tests. Does not establish native ELF reachability or all boolean/syscall branches.",
+    "tests": 18
+  },
+  "base_code_commit": "26594e8b3",
+  "checks": {
+    "deadline": {
+      "sites": [
+        {
+          "function": "Budget.check",
+          "line": 29,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(TimeoutError('runtime preparation deadline'), 'deadline')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inventory_budget_and_deadline"
+      ]
+    },
+    "directory_canonical": {
+      "sites": [
+        {
+          "function": "open_absolute",
+          "line": 74,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(ValueError('noncanonical absolute directory'), 'directory_canonical')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_directory_and_file_policy"
+      ]
+    },
+    "directory_policy": {
+      "sites": [
+        {
+          "function": "_directory",
+          "line": 62,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(ValueError('unsafe runtime directory ownership or mode'), 'directory_policy')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_directory_and_file_policy"
+      ]
+    },
+    "elf_address_mapping": {
+      "sites": [
+        {
+          "function": "_address",
+          "line": 52,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('ambiguous or unmapped ELF virtual address'), 'elf_address_mapping')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_segment_address_and_dynamic_checks"
+      ]
+    },
+    "elf_aux_chain": {
+      "sites": [
+        {
+          "function": "_versions",
+          "line": 118,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('inconsistent ELF auxiliary chain'), 'elf_aux_chain')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_version_checks"
+      ]
+    },
+    "elf_aux_cycle_budget": {
+      "sites": [
+        {
+          "function": "_versions",
+          "line": 108,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('ELF version auxiliary cycle or budget'), 'elf_aux_cycle_budget')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_version_checks"
+      ]
+    },
+    "elf_duplicate_dependency": {
+      "sites": [
+        {
+          "function": "inspect_elf",
+          "line": 166,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('duplicate ELF dependency'), 'elf_duplicate_dependency')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inspect_header_and_post_header_checks"
+      ]
+    },
+    "elf_duplicate_tag": {
+      "sites": [
+        {
+          "function": "_single",
+          "line": 82,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('duplicate singleton ELF dynamic tag'), 'elf_duplicate_tag')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_segment_address_and_dynamic_checks"
+      ]
+    },
+    "elf_dynamic_alignment": {
+      "sites": [
+        {
+          "function": "_dynamic",
+          "line": 64,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('misaligned ELF dynamic table'), 'elf_dynamic_alignment')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_segment_address_and_dynamic_checks"
+      ]
+    },
+    "elf_dynamic_tables": {
+      "sites": [
+        {
+          "function": "_dynamic",
+          "line": 59,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('multiple ELF dynamic tables'), 'elf_dynamic_tables')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_segment_address_and_dynamic_checks"
+      ]
+    },
+    "elf_dynamic_termination": {
+      "sites": [
+        {
+          "function": "_dynamic",
+          "line": 76,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('ELF dynamic table lacks terminator'), 'elf_dynamic_termination')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_segment_address_and_dynamic_checks"
+      ]
+    },
+    "elf_header": {
+      "sites": [
+        {
+          "function": "inspect_elf",
+          "line": 145,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('unsupported ELF class, endian, machine or header'), 'elf_header')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inspect_header_and_post_header_checks"
+      ]
+    },
+    "elf_identity_after": {
+      "sites": [
+        {
+          "function": "_inspect",
+          "line": 150,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('ELF input changed during inspection'), 'elf_identity_after')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_input_identity_and_io"
+      ]
+    },
+    "elf_identity_before": {
+      "sites": [
+        {
+          "function": "_inspect",
+          "line": 147,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('ELF input changed before inspection'), 'elf_identity_before')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_input_identity_and_io"
+      ]
+    },
+    "elf_interpreters": {
+      "sites": [
+        {
+          "function": "inspect_elf",
+          "line": 154,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('multiple ELF interpreters'), 'elf_interpreters')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inspect_header_and_post_header_checks"
+      ]
+    },
+    "elf_missing_strings": {
+      "sites": [
+        {
+          "function": "inspect_elf",
+          "line": 162,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('ELF dynamic string table missing'), 'elf_missing_strings')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inspect_header_and_post_header_checks"
+      ]
+    },
+    "elf_program_table": {
+      "sites": [
+        {
+          "function": "_segments",
+          "line": 39,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('unsupported ELF program table'), 'elf_program_table')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_segment_address_and_dynamic_checks"
+      ]
+    },
+    "elf_range": {
+      "sites": [
+        {
+          "function": "_read",
+          "line": 16,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('ELF range outside bounded file'), 'elf_range')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_read_and_strings"
+      ]
+    },
+    "elf_short_read": {
+      "sites": [
+        {
+          "function": "_read",
+          "line": 19,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('short ELF read'), 'elf_short_read')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_read_and_strings"
+      ]
+    },
+    "elf_string_encoding": {
+      "sites": [
+        {
+          "function": "_cstring",
+          "line": 32,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(error, 'elf_string_encoding')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_read_and_strings"
+      ]
+    },
+    "elf_string_offset": {
+      "sites": [
+        {
+          "function": "_cstring",
+          "line": 25,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('ELF string offset out of bounds'), 'elf_string_offset')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_read_and_strings"
+      ]
+    },
+    "elf_string_termination": {
+      "sites": [
+        {
+          "function": "_cstring",
+          "line": 28,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('unterminated or oversized ELF string'), 'elf_string_termination')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_read_and_strings"
+      ]
+    },
+    "elf_struct_decode": {
+      "reachability": "Synthetic-only boundary reachability: all five original unpack statements execute with deliberately short mocked _read results. Native bounded pread paths may reject earlier via elf_short_read; no native bypass demonstrated.",
+      "sites": [
+        {
+          "function": "_segments",
+          "line": 44,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(error, 'elf_struct_decode')"
+        },
+        {
+          "function": "_dynamic",
+          "line": 71,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(error, 'elf_struct_decode')"
+        },
+        {
+          "function": "_versions",
+          "line": 100,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(error, 'elf_struct_decode')"
+        },
+        {
+          "function": "_versions",
+          "line": 114,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(error, 'elf_struct_decode')"
+        },
+        {
+          "function": "inspect_elf",
+          "line": 141,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(error, 'elf_struct_decode')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_struct_decode_boundaries"
+      ]
+    },
+    "elf_type": {
+      "sites": [
+        {
+          "function": "inspect_elf",
+          "line": 147,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('unsupported ELF type'), 'elf_type')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inspect_header_and_post_header_checks"
+      ]
+    },
+    "elf_version_chain": {
+      "sites": [
+        {
+          "function": "_versions",
+          "line": 121,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('inconsistent ELF version chain'), 'elf_version_chain')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_version_checks"
+      ]
+    },
+    "elf_version_cycle": {
+      "sites": [
+        {
+          "function": "_versions",
+          "line": 94,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('ELF version cycle'), 'elf_version_cycle')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_version_cycle_guard_with_synthetic_offset_state"
+      ]
+    },
+    "elf_version_entry": {
+      "sites": [
+        {
+          "function": "_versions",
+          "line": 103,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('unsupported ELF version entry'), 'elf_version_entry')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_version_checks"
+      ]
+    },
+    "elf_version_requirements": {
+      "sites": [
+        {
+          "function": "_versions",
+          "line": 90,
+          "path": "rwsp/rocm_context_elf.py",
+          "statement": "diagnostic.tag(ValueError('invalid ELF version requirements'), 'elf_version_requirements')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_version_checks"
+      ]
+    },
+    "external_not_elf": {
+      "sites": [
+        {
+          "function": "_Resolution.result",
+          "line": 220,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('external dependency is not ELF'), 'external_not_elf')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_selected_core_and_private_names"
+      ]
+    },
+    "file_policy": {
+      "sites": [
+        {
+          "function": "regular_fd",
+          "line": 145,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(ValueError('unsafe runtime file'), 'file_policy')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_directory_and_file_policy"
+      ]
+    },
+    "input_io": {
+      "sites": [
+        {
+          "function": "_inspect",
+          "line": 154,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(error, 'input_io')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_input_identity_and_io"
+      ]
+    },
+    "inventory_budget": {
+      "sites": [
+        {
+          "function": "Budget.entry",
+          "line": 43,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(ValueError('runtime inventory budget exceeded'), 'inventory_budget')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inventory_budget_and_deadline"
+      ]
+    },
+    "link_cycle": {
+      "sites": [
+        {
+          "function": "_resolve_components",
+          "line": 239,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(ValueError('runtime symlink cycle'), 'link_cycle')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inventory_links"
+      ]
+    },
+    "link_missing": {
+      "sites": [
+        {
+          "function": "_resolve_components",
+          "line": 233,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(ValueError('runtime link target missing from inventory'), 'link_missing')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inventory_links"
+      ]
+    },
+    "link_traversal": {
+      "sites": [
+        {
+          "function": "_resolve_components",
+          "line": 236,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(ValueError('runtime link traverses non-directory'), 'link_traversal')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inventory_links"
+      ]
+    },
+    "omission_contract": {
+      "sites": [
+        {
+          "classification": "trusted omission class at API catch; identity lookup already consumed",
+          "function": "_failure_diagnostic_v2",
+          "path": "rwsp/rocm_container_bundle.py"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_diagnostic.py::CursorTests::test_omission_classification_clears_unrelated_pending"
+      ]
+    },
+    "omitted_input": {
+      "sites": [
+        {
+          "classification": "trusted omission class at API catch; identity lookup already consumed",
+          "function": "_failure_diagnostic_v2",
+          "path": "rwsp/rocm_container_bundle.py"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_diagnostic.py::CursorTests::test_omission_classification_clears_unrelated_pending"
+      ]
+    },
+    "path_encoding": {
+      "sites": [
+        {
+          "function": "relative",
+          "line": 51,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(error, 'path_encoding')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_relative_checks"
+      ]
+    },
+    "path_name_policy": {
+      "sites": [
+        {
+          "function": "relative",
+          "line": 56,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(ValueError('unexpected secret-like or ignored runtime input'), 'path_name_policy')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_relative_checks"
+      ]
+    },
+    "path_shape": {
+      "sites": [
+        {
+          "function": "relative",
+          "line": 49,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(ValueError('invalid runtime relative path'), 'path_shape')"
+        },
+        {
+          "function": "relative",
+          "line": 54,
+          "path": "rwsp/rocm_context_fs.py",
+          "statement": "diagnostic.tag(ValueError('invalid runtime relative path'), 'path_shape')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_relative_checks"
+      ]
+    },
+    "private_name_conflict": {
+      "sites": [
+        {
+          "function": "_Resolution._name",
+          "line": 174,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('private library name collision or core replacement'), 'private_name_conflict')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_selected_core_and_private_names"
+      ]
+    },
+    "selected_core_entry": {
+      "sites": [
+        {
+          "function": "_Resolution.__init__",
+          "line": 166,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('selected tree contains excluded core library or alias'), 'selected_core_entry')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_selected_core_and_private_names"
+      ]
+    },
+    "selected_core_file": {
+      "sites": [
+        {
+          "function": "_Resolution.record",
+          "line": 195,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('selected tree contains excluded core library'), 'selected_core_file')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_selected_core_and_private_names"
+      ]
+    },
+    "selected_core_soname": {
+      "sites": [
+        {
+          "function": "_Resolution.record",
+          "line": 200,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('selected ELF has excluded core SONAME'), 'selected_core_soname')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_selected_core_and_private_names"
+      ]
+    },
+    "selected_link_cycle": {
+      "sites": [
+        {
+          "function": "_selected_target",
+          "line": 35,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('runtime symlink cycle'), 'selected_link_cycle')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_selected_cycle_and_recovered_missing"
+      ]
+    },
+    "system_alias_encoding": {
+      "sites": [
+        {
+          "function": "_system",
+          "line": 89,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(error, 'system_alias_encoding')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_system_kind_alias_and_positive"
+      ]
+    },
+    "system_alias_length": {
+      "sites": [
+        {
+          "function": "_system",
+          "line": 87,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('external library alias too long'), 'system_alias_length')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_system_kind_alias_and_positive"
+      ]
+    },
+    "system_entry_kind": {
+      "sites": [
+        {
+          "function": "_system",
+          "line": 83,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('external dependency is not a regular file or alias'), 'system_entry_kind')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_system_kind_alias_and_positive"
+      ]
+    },
+    "system_io": {
+      "sites": [
+        {
+          "function": "_system",
+          "line": 94,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(error, 'system_io')"
+        },
+        {
+          "function": "_system",
+          "line": 98,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(error, 'system_io')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_system_io_identity_recovery_and_timeout"
+      ]
+    },
+    "system_link_boundary": {
+      "sites": [
+        {
+          "function": "_system",
+          "line": 72,
+          "path": "rwsp/rocm_context_resolve.py",
+          "statement": "diagnostic.tag(ValueError('external library escapes literal system directories or cycles'), 'system_link_boundary')"
+        }
+      ],
+      "tests": [
+        "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_system_boundary"
+      ]
+    }
+  },
+  "evidence_class": "synthetic-source-check-tests",
+  "integrated_controls": [
+    "tests/test_rocm_closure_diagnostic.py: actual API catch consumes before restoration and reporting, report failure preserves first redacted error",
+    "tests/test_rocm_closure_diagnostic.py: hostile exception attribute reads/writes and formatter, exact identity, nested scope, helper failure, strict v2 schema, bounded one-read cleanup and identity gates",
+    "tests/test_rocm_closure_binding.py: isolated quiet stubs, fixed literal and immutable binding, original-clock fallback, private role parent checks"
+  ],
+  "limitations": [
+    "elf_version_cycle uses a synthetic int subclass whose addition remains stationary. The original cycle check executes; native ELF reachability is not established. Unsigned ordinary offsets increase without Python integer wrap and zero offsets fail the preceding chain consistency check.",
+    "elf_aux_cycle_budget executes the aggregate unique-name budget with real unsigned packed version records and a reduced fixed test limit. It does not claim native auxiliary-cycle reachability.",
+    "Malformed struct-decode boundary tests replace the bounded-read result with a short bytes buffer to execute every original unpack statement and preserve the resulting struct.error object; they do not claim a normal pread can bypass the existing short-read check.",
+    "ELF and resolver unit fixtures mock bounded filesystem or parser inputs where necessary. All directory/file objects are synthetic and no installed runtime, system-library contents, consumed attempt or future execution ROOT is read.",
+    "Every catalogued owned reason has an executed original check or boundary. This is reason/check-site coverage, not exhaustive boolean, syscall-position or malformed-ELF state coverage.",
+    "Unexpected implicit errors, including possible _highest integer conversion limits, remain untagged/unknown; no diagnostic is inferred from messages or payload."
+  ],
+  "postreview_note": "Actual Claude optional clarification incorporated in author metadata after GO; runtime source/tests remain exactly aeb894f.",
+  "regression_controls": [
+    "Original explicit error type, args and message checked; tag return and caught object identity checked.",
+    "Original IO exception object retained; broader resolver catches preserve an existing specific deadline reason.",
+    "Selected missing inventory and external missing library recoveries still return None; a later distinct error consumes null.",
+    "Unrelated TimeoutError from each resolver boundary remains null; actual Budget.check deadline receives deadline.",
+    "Positive controls cover admitted relative paths, directory mode, selected links, regular system entry, bounded read, strings, address mapping, dynamic termination, empty versions, plain text and valid minimal ELF.",
+    "Unresolved dependency remains data; wrong stage suppresses a pending fixed reason; one take consumes it."
+  ],
+  "result": {
+    "status": "PASS",
+    "tests": 18
+  },
+  "schema": "rwsp-rocm-closure-reason-check-coverage-v1",
+  "scope": "Owned resolver, ELF and filesystem closure-reachable check instrumentation only; not runtime outcome evidence or complete branch coverage.",
+  "sources": {
+    "rwsp/rocm_context_elf.py": {
+      "sha256": "ad7e8cf24d1e466ffcdcd413577160a6f5a1c2a09bfe543ac7df24ef0714e545",
+      "size_bytes": 7983
+    },
+    "rwsp/rocm_context_fs.py": {
+      "sha256": "65bea8ca74e7d57d611cd68d2a6755bf8f5b1f799ff56eed8e9c4888212f8b6c",
+      "size_bytes": 16514
+    },
+    "rwsp/rocm_context_resolve.py": {
+      "sha256": "51faa0b2fb3038678e78e62bb5efe3b44635edd0cf588ed5e551b18a90ca3295",
+      "size_bytes": 11683
+    }
+  },
+  "test_command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -B -m unittest discover -s tests -p test_rocm_closure_checks.py"
+}

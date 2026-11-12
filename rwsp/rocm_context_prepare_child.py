@@ -85,7 +85,13 @@ def _main(c):
         if extra:
             raise ValueError('duplicate release')
         p.check(deadline)
-        bundle.prepare_runtime_context(c.ATTEMPT)
+        from .rocm_prepare_binding import _CLOSURE_V5
+        if c is _CLOSURE_V5:
+            from . import rocm_closure_diagnostic as diagnostic
+            with diagnostic.scope():
+                bundle.prepare_runtime_context(c.ATTEMPT)
+        else:
+            bundle.prepare_runtime_context(c.ATTEMPT)
     finally:
         sock.close()
 
