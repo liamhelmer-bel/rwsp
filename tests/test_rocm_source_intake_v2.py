@@ -2,6 +2,7 @@
 import ast
 import copy
 import hashlib
+import json
 import os
 from pathlib import Path
 import stat
@@ -106,21 +107,74 @@ class SuccessorBindingTests(unittest.TestCase):
     def test_active_identity_paths_and_both_user_agents_are_v2(self):
         self.assertEqual(c.ATTEMPT, '20261112-rocm-podman-source-intake-v2')
         self.assertEqual(c.UNIT, 'rwsp-phase4-rocm-podman-source-intake-v2.service')
-        for value in (c.ROOT, c.PROTOCOL, c.EVIDENCE, c.ACCEPTED, c.REVIEW,
-                      c.PROTOCOL_REVIEW, c.CODE_RAW, c.PROTOCOL_RAW, c.EXTERNAL, c.APPROVAL):
-            self.assertNotIn('source-intake-v1', str(value))
+        self.assertEqual(c.ROOT, Path('/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2'))
+        self.assertEqual(c.PROTOCOL, c.ROOT/'experiments/20261112-rocm-podman-source-intake-v2/protocol.toml')
+        self.assertEqual(c.EVIDENCE, c.ROOT/'runs/20261112-rocm-podman-source-intake-v2')
+        expected = {'ACCEPTED': 'docs/phase4/rocm-source-intake-v2-accepted-source-manifest.json',
+                    'REVIEW': 'docs/phase4/rocm-source-intake-v2-code-review.json',
+                    'PROTOCOL_REVIEW': 'docs/phase4/rocm-source-intake-v2-protocol-review.json',
+                    'CODE_RAW': 'runs/reviews/rocm-source-intake-v2-code-accepted.jsonl',
+                    'PROTOCOL_RAW': 'runs/reviews/rocm-source-intake-v2-protocol-accepted.jsonl',
+                    'EXTERNAL': 'runs/rocm-source-intake-v2-external-admission.json',
+                    'APPROVAL': 'runs/rocm-source-intake-v2-human-approval.json'}
+        for name, path in expected.items():
+            self.assertEqual(getattr(c, name), c.ROOT/path)
         self.assertEqual(c.DESIGN.name, 'source-intake-successor-review.json')
+        self.assertEqual(c.fixed_protocol()['user_agent'], 'rwsp-source-intake-v2')
         from tests.test_rocm_source_intake import Connection, MemorySink, deadline
         from rwsp import rocm_source_intake_http as http
         connection = Connection(b'HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n')
         with patch.object(http, '_connect', return_value=connection):
             http.capture(0, MemorySink(), deadline())
         self.assertIn(('User-Agent: '+c.fixed_protocol()['user_agent']+'\r\n').encode(), connection.sent[0])
+        guard_paths = {expected[key] for key in ('ACCEPTED', 'REVIEW', 'PROTOCOL_REVIEW', 'PROTOCOL_RAW', 'EXTERNAL', 'APPROVAL')}
+        guard_paths.update({'runs/reviews/rocm-source-intake-v2-root-release.json',
+                            'runs/rocm-source-intake-v2-invocation.json',
+                            'runs/rocm-source-intake-v2-external-postcheck.json',
+                            'runs/rocm-source-intake-v2-external-outcome.json'})
         for name in ENTRIES + ('guard.py',):
             text = (DIRECTORY/name).read_text()
             self.assertNotIn('source-intake-v1', text)
-            self.assertNotIn('rocm-source-intake-root-release.json', text)
+            literals = [node.value for node in ast.walk(ast.parse(text))
+                        if isinstance(node, ast.Constant) and isinstance(node.value, str)]
+            artifact_paths = {value for value in literals if 'rocm-source-intake-' in value}
+            self.assertEqual(artifact_paths, guard_paths if name == 'guard.py'
+                             else {'runs/reviews/rocm-source-intake-v2-root-release.json'})
+        guard = ast.parse((DIRECTORY/'guard.py').read_text())
+        paths = {'RELEASE': 'runs/reviews/rocm-source-intake-v2-root-release.json',
+                 'REVIEW': expected['PROTOCOL_REVIEW'], 'EXTERNAL': expected['EXTERNAL'],
+                 'INVOCATION': 'runs/rocm-source-intake-v2-invocation.json',
+                 'POSTCHECK': 'runs/rocm-source-intake-v2-external-postcheck.json',
+                 'OUTCOME': 'runs/rocm-source-intake-v2-external-outcome.json'}
+        assignments = {node.targets[0].id: node.value for node in guard.body if isinstance(node, ast.Assign)}
+        for name, path in paths.items():
+            self.assertEqual(ast.dump(assignments[name]), ast.dump(ast.parse('ROOT / '+repr(path), mode='eval').body))
 
+
+class SourceManifestTests(unittest.TestCase):
+    def test_manifest_matches_files_and_guard_hash_and_both_counts(self):
+        root = DIRECTORY.parents[1]
+        payload = (root/'docs/phase4/rocm-source-intake-v2-accepted-source-manifest.json').read_bytes()
+        guard = ast.parse((DIRECTORY/'guard.py').read_text())
+        manifest_sha = next(node.value.value for node in guard.body if isinstance(node, ast.Assign)
+                            and node.targets[0].id == 'MANIFEST_SHA')
+        self.assertEqual(hashlib.sha256(payload).hexdigest(), manifest_sha)
+        rows = json.loads(payload)['files']
+        self.assertEqual(len(rows), 193)
+        self.assertEqual([row['path'] for row in rows], sorted({row['path'] for row in rows}))
+        # The guard's pre-import and postcheck literals must both name this inventory.
+        counts = [node.value for node in ast.walk(guard) if isinstance(node, ast.Constant) and node.value == 193]
+        self.assertEqual(len(counts), 2)
+        for row in rows:
+            path = root/row['path']
+            data = path.read_bytes()
+            self.assertEqual(len(data), row['size_bytes'])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row['sha256'])
+            self.assertEqual(hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest(), row['git_blob'])
+            self.assertEqual('100755' if path.stat().st_mode & 0o111 else '100644', row['mode'])
+
+
+class DesignReviewTests(unittest.TestCase):
     def test_design_review_semantics_refuse_stale_go(self):
         # Explicitly synthetic records in memory; no approval/release is written.
         records = {'rwsp/synthetic.py': {'size_bytes': 0}}
@@ -133,9 +187,11 @@ class SuccessorBindingTests(unittest.TestCase):
         review = canonical_json({'status': 'GO', 'protocol_sha256': hashlib.sha256(payload).hexdigest(),
                                  'raw_sha256': 'a'*64, 'raw_size_bytes': 1})
         protocol = {'reviews': {'code': {}, 'code_raw': {}, 'design': {}}}
-        for field in (None, 'review_kind', 'reviewed_commit', 'raw_sha256', 'final_design'):
+        for field in (None, 'status', 'review_kind', 'reviewed_commit', 'raw_sha256', 'final_design', 'actual_v1'):
             value = copy.deepcopy(design)
-            if field:
+            if field == 'actual_v1':
+                value = json.loads((DIRECTORY.parents[1]/'docs/phase4/rocm-source-provenance-intake-design-review.json').read_bytes())
+            elif field:
                 value[field] = {} if field == 'final_design' else 'stale-v1'
             def pin(path, *args):
                 return {c.REVIEW: canonical_json(code), c.CODE_RAW: raw, c.DESIGN: canonical_json(value),

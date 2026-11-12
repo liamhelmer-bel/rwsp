@@ -12,7 +12,7 @@ import tomllib
 ROOT = Path('/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2')
 ATTEMPT = '20261112-rocm-podman-source-intake-v2'
 DIRECTORY = ROOT / 'experiments' / ATTEMPT
-MANIFEST_SHA = 'd7cecbd8982cad9c468147294ac62622be958a5e5c0c789689440d77c4103793'
+MANIFEST_SHA = '84af1e0eb2e43663e2bd2e56ccd7aa8f982f8de0c8bd2c1e3f770416bc172d6f'
 INTERPRETER = '/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11'
 RELEASE = ROOT / 'runs/reviews/rocm-source-intake-v2-root-release.json'
 REVIEW = ROOT / 'docs/phase4/rocm-source-intake-v2-protocol-review.json'

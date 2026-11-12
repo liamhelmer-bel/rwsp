@@ -17,5 +17,25 @@
   ],
   "limitations": [
     "This is not a quality PASS; actual Claude CODE review must assess the retained copies and dispositions. No suppression or baseline reset."
-  ]
+  ],
+  "postreview_delta": {
+    "base": "b3932bd",
+    "exit_code": 2,
+    "counts": {
+      "baseline": "git-HEAD",
+      "regressions": "9",
+      "minor": "0",
+      "acked": "0",
+      "preexisting-worse": "4",
+      "new-symbol": "5",
+      "gating": "4",
+      "at": "b3932bdce+dirty"
+    },
+    "raw": {
+      "path": "runs/reviews/source-intake-v2-code-delta-quality-v3.txt",
+      "size_bytes": 4861,
+      "sha256": "0b8561bc8ca4c2dc951e5c25530abf4b5a7b783a6cf3d635c1f31fbde43faabf"
+    },
+    "disposition": "Four unchanged historical fixture gates remain; new discovery rows are synthetic unittest classes/method. Split manifest and design test classes to remove the intermediate class-verbosity regression. Actual delta review pending."
+  }
 }
