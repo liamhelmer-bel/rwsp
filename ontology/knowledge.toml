@@ -3842,9 +3842,9 @@ id = "exp-rocm-context-preparation-v1"
 type = "Experiment"
 label = "Sole supervised offline installed ROCm runtime context preparation"
 evidence = "planned"
-status = "planned"
+status = "running"
 recorded = "2026-11-12"
-detail = "One fixed nonroot offline context preparation after actual packager and corrected supervisor code GO. Frozen protocol binds exact source/review hashes, literal controller/service commands,600s main plus10s cleanup,2GiB service AS/memory,32GiB payload/3GiB file/32MiB manifest and100GiB free-disk admission. No runtime/model/data reads have occurred for this attempt. First failure stops and consumed attempts cannot retry. Completion requires exact API manifest and source binding, exit0 and independent service/client cleanup; missing measurements remain null. Preparation does not build an image or establish ABI/GPU/scientific/rental readiness. Protocol review remains pending before execution."
+detail = "One fixed nonroot offline context preparation after actual packager and corrected supervisor code GO. Frozen protocol binds exact source/review hashes, literal controller/service commands,600s main plus10s cleanup,2GiB service AS/memory,32GiB payload/3GiB file/32MiB manifest and100GiB free-disk admission. No runtime/model/data reads have occurred for this attempt. First failure stops and consumed attempts cannot retry. Completion requires exact API manifest and source binding, exit0 and independent service/client cleanup; missing measurements remain null. Preparation does not build an image or establish ABI/GPU/scientific/rental readiness. Protocol GO is recorded; execution is admitted next and no measured result is yet claimed."
 sources = ["experiments/20261112-rocm-context-preparation-v1/protocol.toml", "docs/phase4/rocm-supervisor-code-review.json", "docs/phase4/rocm-context-code-review.json"]
 
 [[edges]]
@@ -3856,3 +3856,18 @@ object = "phase-4-rental-ready"
 subject = "exp-rocm-context-preparation-v1"
 predicate = "depends_on"
 object = "exp-surgeon-rocm-smoke-v3"
+
+
+[[nodes]]
+id = "finding-rocm-preparation-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts one frozen offline context preparation attempt"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO at1ac598b for exact9058-byte protocol SHA2568d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d. Raw112893bytes SHA25681dfb850cb247bae7cf3f832c0e0eb29508f9a13ccae0404211228000f4e67b3,wrapper54.11786658002529seconds. Metadata-only admission passed within20s and verified113 accepted sources/eight additions plus review pins. External clean execution HEAD/protocol recording and empty attempt paths remain launch conditions. Actual service/IO/manifest/memory/privileged-client behavior remains unproven; code/protocol approval is not measured preparation, image/ABI/GPU/scientific or rental evidence."
+sources = ["docs/phase4/rocm-preparation-protocol-review.json", "experiments/20261112-rocm-context-preparation-v1/protocol.toml"]
+
+[[edges]]
+subject = "finding-rocm-preparation-protocol-go-20261112"
+predicate = "gates"
+object = "exp-rocm-context-preparation-v1"
