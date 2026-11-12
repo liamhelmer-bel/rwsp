@@ -6052,3 +6052,31 @@ sources = ["docs/phase4/rocm-closure-v5-evidence-review.json", "docs/phase4/rocm
 subject = "finding-rocm-closure-v5-evidence-go-20261112"
 predicate = "evaluates"
 object = "exp-rocm-context-closure-preparation-v5"
+
+[[nodes]]
+id = "decision-park-rocm-preparation-after-v5-20261112"
+type = "Decision"
+label = "Park native preparation and request the existing finite human direction"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Source-only design after accepted negative v5: no demonstrated parser correctness defect or causal predicate/input inference. Existing synthetic range guard tests cover all four conditions; retain deliberate8MiB/EOF limits and consumed attempts. Do not propose v6 diagnostic merely to improve observability while B1-B10 remain independent blockers. Recommend presenting existing sealed finite source-intake approval packet as conditional packaging next step, or new explicit CPU scientific direction; source intake does not authenticate binary/Git tree or clear readiness. Existing reasoning stop and engineering-only Phase4 waiver do not authorize a new scientific comparison. No implementation/protocol/runtime/native payload/host/service/proc/network/model/GPU/paid action. Actual Claude DESIGN GO on d154556; source-only reachability/cap-policy/limitedintakeyield/sealedbranch clarifications incorporated. Authorized local debt assessment rwsp-8mu.5.6.1 remains separate; do not claim all projectwork blocked. Postreview wording not independently rereviewed."
+sources = ["docs/phase4/elf-range-next-step-design.md", "experiments/20261112-rocm-context-closure-preparation-v5/REPORT.md", "docs/phase4/rocm-source-intake-protocol-preparation.md"]
+
+[[edges]]
+subject = "decision-park-rocm-preparation-after-v5-20261112"
+predicate = "derived_from"
+object = "result-rocm-context-closure-preparation-v5-20261112"
+
+[[nodes]]
+id = "finding-elf-range-next-design-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts parking native diagnostics with a finite human direction"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO DESIGN GO no blockers on d154556ec1e3b743d239b884d25b6b03df05978d,179.234751s exit0 raw292749bytes SHA4667b0826e122bb26c67184e19b432ece81cb5dd141242e5b4e2c349687f88c2. Independently28closure/ontologytestsPASS0.315s,ontology367/500, old366nodes499edges exact/source192/protocol49 unchanged/logpins; full853PASS66.809s author-only. All4frozenv4/v5Clients/ServicequalitywarningsACCEPT,exit2retained,nosuppression. Fiveoptional suggestions incorporated: source-only predicate reachability, conditionalcap-policyassessment withoutcauseclaim, openauthorizedlocaldebtassessment separate, sourceintakeyieldB1/B3/B4conditional/crunnotcovered/metadataforgeable/transitivegaps, sealedbranch. Reviewer pread shorthand corrected: refusalbeforecall,positive/shortreadmocked,nonativereads. Recommendationparksnativepreparation, notallprojectwork; no v6 orscientificscopewaiver. Finalwording/seal/Finding authorpostreviewnotrereviewed. No target/privatepayload/host/service/proc/network/model/GPU/paid action."
+sources = ["docs/phase4/elf-range-next-step-design.md", "docs/phase4/elf-range-next-step-quality.json", "docs/phase4/elf-range-next-step-review.json"]
+
+[[edges]]
+subject = "finding-elf-range-next-design-go-20261112"
+predicate = "evaluates"
+object = "decision-park-rocm-preparation-after-v5-20261112"
