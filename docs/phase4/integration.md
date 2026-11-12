@@ -31,3 +31,12 @@ were removed to suppress the report.
 
 Final branch evidence and independent Claude integration review are recorded
 separately; this note does not authorize a new execution at the merged source.
+
+The accepted private-devpts evidence seal `3db9841970df80f5d76a39f55285bb96bb1cb14f`
+was merged separately. Its completed experiment status and narrowed successor
+decision are retained; its intentional deletion of the broad supersedes edge
+is respected. The resulting graph has 221 nodes and 297 edges before final
+ROCm evidence ingestion. All final-devpts nodes are exact and ROCm-only nodes
+remain unchanged. See the [local readiness handoff](readiness-handoff.md) for
+the validated CPU reference and the separate GPU/provider approval gaps. This
+integration makes no numerical or frozen-protocol changes.

@@ -1,0 +1,95 @@
+# Phase 4 local readiness and approval handoff
+
+The accepted result is a tiny offline CPU engineering consistency pass. It does
+not establish GPU, remote execution, rental readiness or WSP efficacy. The
+[sealed devpts report](../../experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md)
+records the sole matching-source host and container executions, their immutable
+artifacts and actual Claude evidence acceptance. No execution is authorized by
+this handoff.
+
+## Concrete CPU packaging reference
+
+The [reference spec](cpu-container-reference-spec.json) is a validated data-only
+transcription of the accepted CPU container configuration, with canonical spec
+SHA256 `c17cf7c2dec03eedf675bf7fa302bb244c6556784eb91eceb4379eff3a8e0ea2`.
+It replaces the generic template's original run/protocol identities and null
+image with the actual accepted devpts identities. Its run ID identifies an
+already consumed attempt; it must never be submitted as another execution.
+It provides a concrete starting point for reviewing any successor design.
+
+| Pin | Accepted reference |
+|---|---|
+| Executed source | `be6f2ed13da4cd529162de2cc95fe1017084a941` |
+| Frozen protocol | `experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml`, SHA256 `a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e` |
+| Model and data | Exact model initialization, synthetic manifest and three split hashes in the reference spec; seed 0, sampling seed 11 |
+| Runtime | CPU Python 3.11.15, Torch 2.10.0+cpu, CPU lock SHA256 `170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad` |
+| Local image/config ID | `sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d` |
+| Tracked source aggregate | `abb8880b439fd8dbbc71181be8d88290a7dfc8c21c713fc65027ef7d4ad9b596` |
+
+The image field is the tested local image/config ID, not a published registry
+manifest digest or proof of portability to another OS/architecture. The CPU
+image proves no GPU compatibility. The spec captures bounded inner run limits;
+the frozen protocol and report additionally bind private-devpts argv, source
+bundle, reviewed supervisor, outer limits/latches and cleanup evidence. A spec
+alone does not encode or replace those execution requirements.
+
+The 523-parameter unpretrained typed-action model performed one SFT update and
+one GRPO update using reward-only synthetic rows. All 16 fresh verifier calls,
+model/patch/base restores and exact host/container parameter-hash comparisons
+passed. Container inner wall was 37.14034703996731 seconds and charged CPU was
+36.873268 seconds; outer wall was 38.06231937103439 seconds. Engine-service CPU
+remains unknown, so complete outer compute accounting is not claimed. These
+measurements are specific to the accepted fixture, not throughput estimates
+for a pretrained model or rented hardware.
+
+The [estimate](cpu-container-reference-estimate.json) keeps rate, conditional
+cost and hard cap null. Its requested 600-second bound is a limit, not a
+measured device workload or price quote. The [approval report](cpu-container-reference-approval.json)
+returns `launch_allowed: false`; no human approval is asserted. This reference
+is unpaid, so the validator's missing list does not enumerate paid-provider
+gaps. Those gaps remain mandatory for a paid successor.
+
+## Separate GPU and remote gates
+
+ROCm v2 failed with LLVM's file-too-large error. Its incomplete statistics and
+initial cleanup uncertainty remain negative evidence; no successful GRPO,
+restore or complete GPU result is inferred. ROCm v3 design review is pending
+at this handoff. CUDA execution, a tested GPU image, a concrete remote execution
+adapter and independently verified provider termination/expiry are untested or
+unimplemented. Passing the CPU container does not discharge these gates.
+
+A provider-specific GPU proposal needs the provider and exact resource/hardware,
+backend/runtime/image identities, billing rate and hard monetary cap. Missing
+provider/resource/rate/cap values remain null. With those inputs, a separate
+successor protocol and run spec must bind the accepted source, model/data/split
+pins, unique run identities, resource limits, execution adapter and independently
+verified termination/expiry behavior. Freeze and commit that protocol before
+execution, obtain actual Claude review, and obtain the user's specific paid-run
+approval bound to the final immutable spec hash and cost estimate. The existing
+CPU protocol's attempts are consumed, and the integration source has not been
+experimentally executed. Neither local-experiment approval nor a valid JSON
+contract authorizes a paid launch.
+
+## Human interface and internal boundary
+
+The frontend must accept human-language intent and present understandable
+plans, results and approval choices. Internally, orchestration may use typed
+actions, tensor/weight patches or other efficient representations; English is
+not a constraint. The present tiny fixture exercises three typed action IDs,
+context tokens and hashed artifact/evidence references. It does not demonstrate
+a conversational frontend or a pretrained general-purpose orchestrator.
+
+Any future language frontend should translate intent into explicit typed task,
+action and artifact contracts at the trusted boundary. Independent verifier
+results and resource/approval checks continue to bind exact identities. A more
+efficient nonlanguage representation must account for its encoding, transfer,
+decoding and compute costs before an efficiency claim. This preserves a usable
+human interface without assuming that inter-model communication must be prose.
+
+## Integration review scope
+
+This handoff adds documentation and data-only validated references. It changes
+no numerical behavior, runtime, frozen protocol, experiment or service. The
+initial integrated implementation passed all 348 pinned CPU tests; final
+branch-evidence integration and independent actual Claude integration review
+are recorded separately in [the integration note](integration.md).
