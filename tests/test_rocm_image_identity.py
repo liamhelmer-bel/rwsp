@@ -219,7 +219,8 @@ class IdentityTargetTests(unittest.TestCase):
                     if actual == name:
                         node.st_ctime_ns += 1
             fixture.post = change
-            self.assertIn(self.run_fixture(fixture)['reason'], ('FILE_CHANGED', 'ANCESTOR_CHANGED'))
+            self.assertEqual(self.run_fixture(fixture)['reason'],
+                             'FILE_CHANGED' if name == 'podman' else 'ANCESTOR_CHANGED')
 
     def test_size_and_deadline_caps(self):
         for size in (0, 3, 128 * 1024**2 + 1):
@@ -466,6 +467,41 @@ class IdentityRealSyntheticFilesystemTests(unittest.TestCase):
                 self.assertLessEqual(sum(row[0] == 'open' for row in trace), 6)
                 self.assertLessEqual(sum(row[0] in ('stat', 'fstat') for row in trace), 32)
                 self.assertNotIn('SYNTHETIC_MARKER', json.dumps(result))
+
+
+class IdentityReviewRegressionTests(unittest.TestCase):
+    def test_post_open_deadline_keeps_target_close_role(self):
+        fixture = _Fixture()
+        proxy = fixture.adapter()
+        clock = [0.0]
+        def opened(name, flags, *, dir_fd=None):
+            fd = fixture.open(name, flags, dir_fd=dir_fd)
+            if name == 'podman':
+                clock[0] = 11.0
+            return fd
+        def close(fd):
+            name = fixture.fds[fd][0]
+            fixture.close(fd)
+            if name == 'podman':
+                raise OSError('PRIVATE_PAYLOAD_MARKER')
+        proxy.open, proxy.close = opened, close
+        with patch.object(t, 'os', proxy), patch.object(t.time, 'monotonic', side_effect=lambda: clock[0]):
+            report = t._Target(10.0).run()
+        self.assertEqual(report['reason'], 'DEADLINE')
+        self.assertEqual(report['cleanup_failures'], ['TARGET_CLOSE'])
+        self.assertEqual(report['rows'], [])
+        self.assertFalse(fixture.fds)
+        self.assertNotIn('PRIVATE_PAYLOAD_MARKER', json.dumps(report))
+
+    def test_unexpected_adapter_exception_has_only_worker_enum(self):
+        with patch.object(worker, '_limits'), patch.object(worker, '_admission', return_value={}), \
+             patch.object(worker, '_released_deadline', return_value=time.monotonic()+10), \
+             patch.object(worker, '_self_credentials', return_value={'start': 1}), \
+             patch.object(worker, '_Target') as target, \
+             patch.object(worker.os, 'write', side_effect=lambda fd, data: len(data)) as output:
+            target.return_value.run.side_effect = RuntimeError('PRIVATE_PAYLOAD_MARKER')
+            self.assertEqual(worker.main(), 1)
+        output.assert_called_once_with(2, b'WORKER_FAILURE\n')
 
 
 class IdentityFailureRetentionTests(unittest.TestCase):

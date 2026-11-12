@@ -4682,3 +4682,18 @@ sources = ["docs/phase4/rocm-image-identity-code-review-v1.json"]
 subject = "finding-rocm-image-passive-identity-code-timeout-20261112"
 predicate = "evaluates"
 object = "finding-rocm-image-passive-identity-code-candidate-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-image-passive-identity-scoped-code-reviews-20261112"
+type = "Finding"
+label = "Actual focused passive identity code reviews require whole-code composition"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude target scope A GO_WITH_CONDITIONS and boundary scope B GO at exact b13c217fa128ce933ec5469c62b76d8f8820862e, not whole-code or protocol/runtime approval. A independently17 synthetic tests, B15 synthetic tests and147source pins. Narrow followups correct post-open deadline close-role label and exact stability assertions, document per-target completed-observation versus global digest acceptance, test unexpected-adapter exception static worker redaction, clarify future review source_sha256 map versus external receipt hash, and remove redundant post-source failure enum. Prior timeout remains negative. Seven binding design conditions, old5cebd14 supersession wording and each12source/2test quality finding plus target-class verbosity require final independent whole-code judgement. No installed target/ancestor I/O or new measured result."
+sources = ["docs/phase4/rocm-image-identity-code-target-review-v2.json", "docs/phase4/rocm-image-identity-code-boundary-review-v2.json", "docs/phase4/rocm-image-identity-code-candidate.json"]
+
+[[edges]]
+subject = "finding-rocm-image-passive-identity-scoped-code-reviews-20261112"
+predicate = "evaluates"
+object = "finding-rocm-image-passive-identity-code-candidate-20261112"

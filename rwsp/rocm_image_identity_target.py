@@ -30,6 +30,7 @@ class _Target:
         self.deadline = deadline
         self.opens = self.stats = self.bytes = self.sentinels = 0
         self.fds = []
+        self.fd_roles = {}
         self.ancestors = []
         self.cleanup_failures = []
         self.observations = [{'index': index, 'state': 'not_attempted', 'reason': 'NONE',
@@ -47,6 +48,7 @@ class _Target:
         self.opens += 1
         fd = os.open(name, flags, dir_fd=parent)
         self.fds.append(fd)  # own even if the post-syscall deadline check refuses
+        self.fd_roles[fd] = 'ANCESTOR_CLOSE' if flags & os.O_DIRECTORY else 'TARGET_CLOSE'
         self._check()
         return fd
 
@@ -112,6 +114,7 @@ class _Target:
             self.cleanup_failures.append(reason)
         # A failed close has uncertain disposition. Never retry a possibly reused fd.
         self.fds.remove(fd)
+        del self.fd_roles[fd]
 
     def _hash(self, fd, size):
         digest = hashlib.sha256()
@@ -179,13 +182,15 @@ class _Target:
             reason = 'IO'
         finally:
             for fd in reversed(tuple(self.fds)):
-                self._close(fd, 'ANCESTOR_CLOSE')
+                self._close(fd, self.fd_roles[fd])
         if reason == 'NONE' and self.cleanup_failures:
             reason = 'CLEANUP'
         if reason != 'NONE':
             if attempted:
                 self.observations[attempted - 1].update(state='incomplete', reason=reason)
             rows = []  # no accepted digest from an incomplete attempt
+        # Per-target state describes completed observations, never global digest
+        # acceptance: any incomplete run has no accepted rows, including earlier files.
         return {'status': 'complete' if reason == 'NONE' else 'incomplete',
                 'reason': reason, 'rows': rows, 'observations': self.observations,
                 'cleanup_failures': self.cleanup_failures, 'attempted': attempted,

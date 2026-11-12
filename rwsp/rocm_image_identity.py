@@ -136,7 +136,7 @@ def _remember_result(final, result, record):
     report = result['report']
     if report['reason'] != 'NONE':
         final['first_failure'] = report['reason']
-    if not result['post_admission']:
+    if not result['post_admission'] and report['reason'] != 'SOURCE_POST_ADMISSION':
         final['subsequent_failures'].append('WORKER_SOURCE_POST_ADMISSION')
     final.update(target_observations=report['observations'],
                  target_counts={key: report[key] for key in ('attempted', 'not_attempted', 'target_opens', 'target_stats', 'bytes_read', 'sentinel_requests')},

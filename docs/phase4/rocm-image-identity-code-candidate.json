@@ -279,9 +279,9 @@
       "git_mode": "100644"
     },
     "rwsp/rocm_image_identity.py": {
-      "sha256": "e4ecf8726a97715669e79a8d05b779b49d11bb94b76ee3c8c492681373783c08",
-      "size_bytes": 12888,
-      "git_blob": "e3fc9914cee442738ca892271f88a0d1cc098aeb",
+      "sha256": "b0ce1fc1bb7f08a8f6d408a92a6c6e8e715e5c2bf6fdc2866daf69042b4ca9b1",
+      "size_bytes": 12936,
+      "git_blob": "8a0dc223c99d719bfdf35cdfea683a1a2b8d9d1d",
       "git_mode": "100644"
     },
     "rwsp/rocm_image_identity_admission.py": {
@@ -297,9 +297,9 @@
       "git_mode": "100644"
     },
     "rwsp/rocm_image_identity_target.py": {
-      "sha256": "fbb81af2dfb3b65b68b7852657c02e4daac6d88f38c380310501590c7f12fa8c",
-      "size_bytes": 7391,
-      "git_blob": "67cfc25354a326b7d7bd424d11d7ef9c0958eaf2",
+      "sha256": "2e7e98de41aa73a6b299814317f0eefd78498fbeaccb9c671a61be12c794e4f4",
+      "size_bytes": 7709,
+      "git_blob": "2eb22dd103734e4acea2ca702b251db8506098a2",
       "git_mode": "100644"
     },
     "rwsp/rocm_image_identity_worker.py": {
@@ -753,9 +753,9 @@
       "git_mode": "100644"
     },
     "tests/test_rocm_image_identity.py": {
-      "sha256": "a7a242bfceb40f76e71f3585485088adfee53f275c970f121eb3e3e29fb0ba8c",
-      "size_bytes": 27995,
-      "git_blob": "3c706e06d912e5a110632062c0b00b913e918782",
+      "sha256": "24cd1fdde082697e94aedb15a4579c728cc75dc86791b2d400848f5b8a1b8b32",
+      "size_bytes": 29812,
+      "git_blob": "3d4a9f11863d4654a75a77b04f0c06d05a416827",
       "git_mode": "100644"
     },
     "tests/test_rocm_image_planner.py": {
@@ -885,20 +885,20 @@
       "git_mode": "100644"
     }
   },
-  "source_map_sha256": "ae0a5955912ef7b0603d9d47cbe68279d5cd1e2d7c2ba46080b5f602805182a7",
+  "source_map_sha256": "bdce0d2c596b0c4cbdda63714c52e0eff67d5a8df7754dd96d2905bdc5e8db70",
   "validation": {
-    "focused_tests": 31,
+    "focused_tests": 33,
     "both_package_and_discovery": true,
-    "ontology_nodes": 283,
-    "ontology_edges": 389,
+    "ontology_nodes": 284,
+    "ontology_edges": 390,
     "diff_check": "pass",
     "full_suite": {
-      "tests": 607,
+      "tests": 609,
       "status": "pass",
-      "wall_seconds": 39.719,
-      "log_path": "runs/reviews/rocm-image-identity-fixed-full-tests.log",
-      "size_bytes": 762,
-      "sha256": "0dda22e229053fa52087f02112a562a1cea6fcf35720b31f351be5d5867c6da8",
+      "wall_seconds": 42.841,
+      "log_path": "runs/reviews/rocm-image-identity-final-candidate-full-tests.log",
+      "size_bytes": 764,
+      "sha256": "ef21558c1589469bc50d5a9b870f4ccb80556779c6c646894c0e4a7b98a9ddfa",
       "interpreter": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
       "argv": [
         "-B",
@@ -1358,7 +1358,7 @@
       ]
     }
   },
-  "quality_disposition": "Unchanged accepted source is not edited. Avoidable credential/observer copies were removed by direct composition. Distinct fixed-root admission/publisher/limit/report safeguards retain structural clone findings, including new-vs-existing comparisons classified as preexisting-worse by unqualified-name matching. No acknowledgments or suppressed findings. Independent reviewer must assess remaining debt. Fix delta retains one source gating class-verbosity regression (_Target140to168) for bounded negative numeric observations/close separation; test fix delta exits0. Original12source/2test findings remain above, not erased by committed comparison floor. Independent review must judge tradeoffs.",
+  "quality_disposition": "Unchanged accepted source is not edited. Avoidable credential/observer copies were removed by direct composition. Distinct fixed-root admission/publisher/limit/report safeguards retain structural clone findings, including new-vs-existing comparisons classified as preexisting-worse by unqualified-name matching. No acknowledgments or suppressed findings. Independent reviewer must assess remaining debt. Fix delta retains one source gating class-verbosity regression (_Target140to168) for bounded negative numeric observations/close separation; test fix delta exits0. Original12source/2test findings remain above, not erased by committed comparison floor. Independent review must judge tradeoffs. Post-A/B narrow delta source/test exit0 against b13c217; prior comparison floors and all recorded original findings remain explicit. Scope A judged Target verbosity justified; final independent reviewer must judge each original finding on current code.",
   "seam_trace": [
     "main -> fixed bootstrap/credentials -> bounded full rwsp/tests source map -> exact code/design/protocol seals and raw bytes -> external0600 clean-HEAD assertion",
     "exclusive fixed evidence directory -> exclusive consumed receipt -> exactly one Clients worker -> independent worker admission plus consumed-latch check",
@@ -1402,6 +1402,199 @@
       "sha256": "134cd6fa83043d221b37b1aa8dbdbe07fcf9f1a35f4ec907bf80f97d7cc26bfd",
       "size_bytes": 4319,
       "raw": "<!-- ripwire quality-delta: only what a change made WORSE against the floor named by baseline= below. FOUR floors, and they are not interchangeable: sidecar = the pinned .ripwire_quality_baseline snapshot, honored only because it was pinned at the CURRENT git HEAD; git-HEAD = no sidecar existed, so the working tree was auto-compared against the HEAD tree; git-HEAD (stale sidecar removed) = a sidecar existed, was pinned at a DIFFERENT sha, and this run DELETED it from your working tree before falling back to HEAD (re-pin with quality-baseline); git-HEAD (stale sidecar ignored) = same staleness verdict, but the file was left on disk (the read-only MCP arm, or an unlink that failed). Only the first is a floor YOU chose; the other three compare against HEAD, so anything already committed cannot appear. at= is the git commit (plus a dirty marker when the working tree differs) this list was computed at. Findings: complexity over the ccx bar, verbosity (LOC)/nesting/params regressions, new duplication, newly-dead, new public api-surface (contract drift), error-masking, short-horizon churn, new clone of a reused helper. THREE independent axes, applied in this order: (1) acked findings are suppressed entirely (acked= counts them, honestly); (2) ORIGIN \u2014 a finding on a symbol that EXISTED at the baseline is preexisting-worse (no origin= attribute), one that exists only because the code is NEW carries origin=\"new-symbol\"; (3) MATERIALITY \u2014 a small numeric delta is sev=\"minor\". EXIT 2 fires only on preexisting-worse AND major, i.e. gating=\"N\" above; new-symbol rows never gate. Clone kinds classify by their member set (a group is new-symbol only if EVERY member is new); short-horizon-churn is preexisting by construction. exit 0 is NOT a verdict on the new-symbol rows \u2014 nothing that existed got worse, but the new debt is yours: read them. LIMIT: origin is canonId identity (path::scope::name), so a RENAMED or MOVED symbol reads as new \u2014 a regression carried in with a move classifies new-symbol and will not gate. Descriptive: weigh + fix the real ones, do not game the number (a wrong abstraction beats a low score). Each row carries kind= (which of the measured axes regressed) and sym= (the canonical id it regressed on) \u2014 except duplication rows, which name the whole clone group rather than one symbol: members= is the group's member list and tokens= its shared normalized-token count (the same per-group pair the clones verb reports) \u2014 plus p=\"path:line\" (root-relative; the first-sorting member for the clone kinds; omitted, never faked, when no locator resolves), and every row the header's gating= counter counts also carries a gating attribute set to 1 \u2014 those are the rows the exit code fires on, and they are now marked positively rather than by the ABSENCE of sev/origin. (This sentence deliberately spells no attribute=value literal: the header counters are parsed by grep in several gates, and a quoted numeric example here would be matched first.) --><quality-delta baseline=\"git-HEAD\" regressions=\"6\" minor=\"0\" acked=\"0\" preexisting-worse=\"0\" new-symbol=\"6\" gating=\"0\" at=\"0ccbd72bb+dirty\"><r kind=\"dead-code\" sym=\"test_rocm_image_identity.py::IdentityFailureRetentionTests::IdentityFailureRetentionTests\" origin=\"new-symbol\" p=\"test_rocm_image_identity.py:471\"/><r kind=\"dead-code\" sym=\"test_rocm_image_identity.py::IdentityFailureRetentionTests::test_close_failures_do_not_mask_first_refusal\" origin=\"new-symbol\" p=\"test_rocm_image_identity.py:472\"/><r kind=\"dead-code\" sym=\"test_rocm_image_identity.py::IdentityFailureRetentionTests::test_controller_retains_refusal_before_postadmission_failure\" origin=\"new-symbol\" p=\"test_rocm_image_identity.py:492\"/><r kind=\"dead-code\" sym=\"test_rocm_image_identity.py::IdentityFailureRetentionTests::test_release_deadline_can_only_shrink_and_has_fixed_private_path\" origin=\"new-symbol\" p=\"test_rocm_image_identity.py:526\"/><r kind=\"dead-code\" sym=\"test_rocm_image_identity.py::IdentityFailureRetentionTests::test_worker_retains_refusal_after_postadmission_failure\" origin=\"new-symbol\" p=\"test_rocm_image_identity.py:504\"/><r kind=\"verbosity\" sym=\"test_rocm_image_identity.py::IdentityFailureRetentionTests::IdentityFailureRetentionTests\" was=\"0\" now=\"69\" origin=\"new-symbol\" p=\"test_rocm_image_identity.py:471\"/></quality-delta>"
+    }
+  },
+  "future_review_schema": {
+    "code_review_json": {
+      "path": "docs/phase4/rocm-image-identity-code-review.json",
+      "required_values": {
+        "status": "GO",
+        "source_sha256": "FULL path-keyed map exactly equal to protocol.sources and this candidate source_sha256, with each row sha256,size_bytes,git_blob,git_mode",
+        "raw_sha256": "SHA256 of exact final whole CODE accepted raw copy at predeclared code_raw path",
+        "raw_size_bytes": "exact integer byte size of that accepted raw"
+      }
+    },
+    "external_receipt_json": {
+      "source_sha256": "SHA256(canonical_json(full path-keyed source map)); a digest string, unlike code_review_json.source_sha256 map"
+    },
+    "not_created_in_code_phase": true
+  },
+  "scoped_reviews": [
+    "docs/phase4/rocm-image-identity-code-target-review-v2.json",
+    "docs/phase4/rocm-image-identity-code-boundary-review-v2.json"
+  ],
+  "review_followups": [
+    "A1 fixed internal descriptor role immediately after open before post-open deadline; synthetic deadline plus close failure asserts TARGET_CLOSE.",
+    "A2 per-target complete means completed numeric observation, never global digest acceptance; any incomplete run rows remain empty.",
+    "A3 worker redacts unexpected adapter exception to only WORKER_FAILURE; new synthetic test proves no stdout or fabricated target metadata.",
+    "A4 exact FILE_CHANGED for file descriptor and ANCESTOR_CHANGED for each directory descriptor.",
+    "A5 real socket open may refuse IO rather than TYPE; mocks test TYPE, real FIFO test is nonblocking, direct cap-negative tests exercise private adapter boundary; scope limitation explicit.",
+    "B1 exact future review schema documents code source_sha256 fullmap versus external source_sha256 hash.",
+    "B2 redundant post-source enum omitted when it is already the first failure.",
+    "B3 trusted source path-read/lstat TOCTOU accepted as non-atomic limitation; no untrusted Python sandbox claim.",
+    "B4 unused exception variable informational, does not affect redaction.",
+    "B5 and seven-design/quality conformance remain for whole CODE composition review; scoped GOs do not settle original12+2 findings."
+  ],
+  "quality_review_rationale": [
+    {
+      "finding": {
+        "kind": "complexity",
+        "sym": "_result",
+        "was": "14",
+        "now": "18",
+        "p": "rocm_image_identity.py:63",
+        "gating": "1"
+      },
+      "proposed_rationale": "Current _result delegates numeric accounting and closed observation schema to separate validators; remaining branches independently require EOF, exact one identity, confirmed absence, canonical report, admission equality and exit/status agreement. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "complexity",
+        "sym": "_source_files",
+        "was": "27",
+        "now": "37",
+        "p": "rocm_image_identity_admission.py:23",
+        "gating": "1"
+      },
+      "proposed_rationale": "Full source admission independently checks fixed rwsp/tests map, counts/bytes, closed row schema, bytes SHA, git blob/mode, no source hardlinks or group/other writes. Each rejects a different malformed provenance condition; accepted legacy source admission has a different manifest contract. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "duplication",
+        "members": "_limits | _limits",
+        "tokens": "100",
+        "p": "rocm_image_identity_worker.py:13",
+        "gating": "1"
+      },
+      "proposed_rationale": "Small literal check must verify phase-specific worker5/controller15 CPU limits alongside unchanged hard AS/FSIZE/CORE and inherited umask; accepted predecessor uses another phase policy. Extracting a configurable helper would add a policy override surface. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "duplication",
+        "members": "_private_directory | _private_directory",
+        "tokens": "79",
+        "p": "rocm_image_identity_admission.py:140",
+        "gating": "1"
+      },
+      "proposed_rationale": "Small fixed 0700 owner1001/group1004 evidence predicate reuses accepted descriptor-relative open. Existing predecessor predicate is bound to its phase root/caps; no public configurable policy helper introduced. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "duplication",
+        "members": "_result | _result",
+        "tokens": "408",
+        "p": "rocm_image_identity.py:63",
+        "gating": "1"
+      },
+      "proposed_rationale": "Clients capture is directly reused unchanged. Phase-specific result validator has a new bounded observation/cleanup envelope, two-target status/counters, post-admission flag and no incomplete digest rows. Reusing legacy result schema would reject correct new reports or loosen legacy API. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "duplication",
+        "members": "_review | _review",
+        "tokens": "41",
+        "p": "rocm_image_identity_admission.py:63",
+        "gating": "1"
+      },
+      "proposed_rationale": "Tiny read+hash+strict-JSON seal admission wrapper has literal256KiB bound and static identity refusal; existing helpers bind different roots/sizes/errors. Similarity accepted only if reviewer judges explicit fixed boundary worthwhile. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "duplication",
+        "members": "rocm_context_fs.py::Budget::check | rocm_image_identity_target.py::_Target::_check",
+        "tokens": "21",
+        "p": "rocm_context_fs.py:24",
+        "gating": "1"
+      },
+      "proposed_rationale": "Target deadline check emits only target enum DEADLINE and owns target-only open/stat/read counters; accepted filesystem Budget raises its own pathful exception. Reuse would couple target redaction and exception semantics to broader source/receipt traversal. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "duplication",
+        "members": "rocm_image_identity_admission.py::_Publisher::__init__ | rocm_input_provenance.py::_Publisher::__init__",
+        "tokens": "22",
+        "p": "rocm_image_identity_admission.py:149",
+        "gating": "1"
+      },
+      "proposed_rationale": "Three fixed publication state fields mirror accepted publisher, but publisher deadline/path/evidence cap are fixed to passive identity phase. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "duplication",
+        "members": "rocm_image_identity_admission.py::_Publisher::write | rocm_input_provenance.py::_Publisher::write",
+        "tokens": "150",
+        "p": "rocm_image_identity_admission.py:154",
+        "gating": "1"
+      },
+      "proposed_rationale": "New publisher retains accepted exclusive nofollow bounded write pattern while binding fixed identity evidence root,1MiB aggregate and closed five receipt filenames. Legacy publisher defaults/API remain untouched; parameterizing accepted writer would broaden reviewed policy surface. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "duplication",
+        "members": "rocm_image_identity_target.py::_Target::__init__ | rocm_input_inventory.py::_Inventory::__init__",
+        "tokens": "38",
+        "p": "rocm_image_identity_target.py:29",
+        "gating": "1"
+      },
+      "proposed_rationale": "Counter/deadline/fd initialization is structurally similar; this adapter has exactly two hardcoded binaries, byte/hash counters, fixed close-role map and bounded numeric observations. Existing inventory root traversal and policy are deliberately not reused. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "new-clone-of-reused-helper",
+        "sym": "rocm_context_fs.py::Budget::check | rocm_image_identity_target.py::_Target::_check",
+        "was": "0",
+        "now": "40",
+        "p": "rocm_context_fs.py:24",
+        "gating": "1"
+      },
+      "proposed_rationale": "Target deadline check emits only target enum DEADLINE and owns target-only open/stat/read counters; accepted filesystem Budget raises its own pathful exception. Reuse would couple target redaction and exception semantics to broader source/receipt traversal. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "new-clone-of-reused-helper",
+        "sym": "rocm_image_identity_admission.py::_Publisher::write | rocm_input_provenance.py::_Publisher::write",
+        "was": "0",
+        "now": "45",
+        "p": "rocm_image_identity_admission.py:154",
+        "gating": "1"
+      },
+      "proposed_rationale": "New publisher retains accepted exclusive nofollow bounded write pattern while binding fixed identity evidence root,1MiB aggregate and closed five receipt filenames. Legacy publisher defaults/API remain untouched; parameterizing accepted writer would broaden reviewed policy surface. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "duplication",
+        "members": "test_rocm_image_identity.py::IdentityAdmissionTests::test_controller_admission_failure_cannot_launch | test_rocm_input_diagnostic.py::ControllerBoundaryTests::test_admission_failure_creates_no_attempt",
+        "tokens": "82",
+        "p": "test_rocm_image_identity.py:344",
+        "gating": "1"
+      },
+      "proposed_rationale": "Regression asserts new controller admission cannot create attempt or launch worker; parallel legacy test guards a different entry/module. Independent fixed-entry security assertions intentionally remain readable rather than test mixin parameterization. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    },
+    {
+      "finding": {
+        "kind": "duplication",
+        "members": "test_rocm_image_identity.py::IdentityAdmissionTests::test_group_mismatch_refuses_without_mutation | test_rocm_input_diagnostic.py::CredentialTests::test_inherited_groups_refuse_without_mutation",
+        "tokens": "111",
+        "p": "test_rocm_image_identity.py:322",
+        "gating": "1"
+      },
+      "proposed_rationale": "Regression directly asserts unchanged accepted credential helper refuses inherited group mismatch without setuid/setgid/setgroups; new module imports the accepted implementation. Similar assertion guards the new boundary without changing legacy test API. This remains a reviewer judgement, not an acknowledgement or quality waiver."
+    }
+  ],
+  "quality_final_delta": {
+    "source": {
+      "exit_code": 0,
+      "path": "runs/reviews/rocm-image-identity-final-source-quality.xml",
+      "sha256": "f4753a305f8f94485f363093bff821bfe64d36e993764180b7c035264433857f",
+      "size_bytes": 3300,
+      "raw": "<!-- ripwire quality-delta: only what a change made WORSE against the floor named by baseline= below. FOUR floors, and they are not interchangeable: sidecar = the pinned .ripwire_quality_baseline snapshot, honored only because it was pinned at the CURRENT git HEAD; git-HEAD = no sidecar existed, so the working tree was auto-compared against the HEAD tree; git-HEAD (stale sidecar removed) = a sidecar existed, was pinned at a DIFFERENT sha, and this run DELETED it from your working tree before falling back to HEAD (re-pin with quality-baseline); git-HEAD (stale sidecar ignored) = same staleness verdict, but the file was left on disk (the read-only MCP arm, or an unlink that failed). Only the first is a floor YOU chose; the other three compare against HEAD, so anything already committed cannot appear. at= is the git commit (plus a dirty marker when the working tree differs) this list was computed at. Findings: complexity over the ccx bar, verbosity (LOC)/nesting/params regressions, new duplication, newly-dead, new public api-surface (contract drift), error-masking, short-horizon churn, new clone of a reused helper. THREE independent axes, applied in this order: (1) acked findings are suppressed entirely (acked= counts them, honestly); (2) ORIGIN \u2014 a finding on a symbol that EXISTED at the baseline is preexisting-worse (no origin= attribute), one that exists only because the code is NEW carries origin=\"new-symbol\"; (3) MATERIALITY \u2014 a small numeric delta is sev=\"minor\". EXIT 2 fires only on preexisting-worse AND major, i.e. gating=\"N\" above; new-symbol rows never gate. Clone kinds classify by their member set (a group is new-symbol only if EVERY member is new); short-horizon-churn is preexisting by construction. exit 0 is NOT a verdict on the new-symbol rows \u2014 nothing that existed got worse, but the new debt is yours: read them. LIMIT: origin is canonId identity (path::scope::name), so a RENAMED or MOVED symbol reads as new \u2014 a regression carried in with a move classifies new-symbol and will not gate. Descriptive: weigh + fix the real ones, do not game the number (a wrong abstraction beats a low score). Each row carries kind= (which of the measured axes regressed) and sym= (the canonical id it regressed on) \u2014 except duplication rows, which name the whole clone group rather than one symbol: members= is the group's member list and tokens= its shared normalized-token count (the same per-group pair the clones verb reports) \u2014 plus p=\"path:line\" (root-relative; the first-sorting member for the clone kinds; omitted, never faked, when no locator resolves), and every row the header's gating= counter counts also carries a gating attribute set to 1 \u2014 those are the rows the exit code fires on, and they are now marked positively rather than by the ABSENCE of sev/origin. (This sentence deliberately spells no attribute=value literal: the header counters are parsed by grep in several gates, and a quoted numeric example here would be matched first.) --><quality-delta baseline=\"git-HEAD\" regressions=\"1\" minor=\"1\" acked=\"0\" preexisting-worse=\"1\" new-symbol=\"0\" gating=\"0\" at=\"b13c217fa+dirty\"><r kind=\"verbosity\" sym=\"rocm_image_identity_target.py::_Target::_Target\" was=\"168\" now=\"173\" sev=\"minor\" p=\"rocm_image_identity_target.py:28\"/></quality-delta>"
+    },
+    "test": {
+      "exit_code": 0,
+      "path": "runs/reviews/rocm-image-identity-final-test-quality.xml",
+      "sha256": "2d0673701f0b15e0f41e37134333ac66b8fe4370498f7ab03908cb815eda18de",
+      "size_bytes": 4032,
+      "raw": "<!-- ripwire quality-delta: only what a change made WORSE against the floor named by baseline= below. FOUR floors, and they are not interchangeable: sidecar = the pinned .ripwire_quality_baseline snapshot, honored only because it was pinned at the CURRENT git HEAD; git-HEAD = no sidecar existed, so the working tree was auto-compared against the HEAD tree; git-HEAD (stale sidecar removed) = a sidecar existed, was pinned at a DIFFERENT sha, and this run DELETED it from your working tree before falling back to HEAD (re-pin with quality-baseline); git-HEAD (stale sidecar ignored) = same staleness verdict, but the file was left on disk (the read-only MCP arm, or an unlink that failed). Only the first is a floor YOU chose; the other three compare against HEAD, so anything already committed cannot appear. at= is the git commit (plus a dirty marker when the working tree differs) this list was computed at. Findings: complexity over the ccx bar, verbosity (LOC)/nesting/params regressions, new duplication, newly-dead, new public api-surface (contract drift), error-masking, short-horizon churn, new clone of a reused helper. THREE independent axes, applied in this order: (1) acked findings are suppressed entirely (acked= counts them, honestly); (2) ORIGIN \u2014 a finding on a symbol that EXISTED at the baseline is preexisting-worse (no origin= attribute), one that exists only because the code is NEW carries origin=\"new-symbol\"; (3) MATERIALITY \u2014 a small numeric delta is sev=\"minor\". EXIT 2 fires only on preexisting-worse AND major, i.e. gating=\"N\" above; new-symbol rows never gate. Clone kinds classify by their member set (a group is new-symbol only if EVERY member is new); short-horizon-churn is preexisting by construction. exit 0 is NOT a verdict on the new-symbol rows \u2014 nothing that existed got worse, but the new debt is yours: read them. LIMIT: origin is canonId identity (path::scope::name), so a RENAMED or MOVED symbol reads as new \u2014 a regression carried in with a move classifies new-symbol and will not gate. Descriptive: weigh + fix the real ones, do not game the number (a wrong abstraction beats a low score). Each row carries kind= (which of the measured axes regressed) and sym= (the canonical id it regressed on) \u2014 except duplication rows, which name the whole clone group rather than one symbol: members= is the group's member list and tokens= its shared normalized-token count (the same per-group pair the clones verb reports) \u2014 plus p=\"path:line\" (root-relative; the first-sorting member for the clone kinds; omitted, never faked, when no locator resolves), and every row the header's gating= counter counts also carries a gating attribute set to 1 \u2014 those are the rows the exit code fires on, and they are now marked positively rather than by the ABSENCE of sev/origin. (This sentence deliberately spells no attribute=value literal: the header counters are parsed by grep in several gates, and a quoted numeric example here would be matched first.) --><quality-delta baseline=\"git-HEAD\" regressions=\"5\" minor=\"1\" acked=\"0\" preexisting-worse=\"1\" new-symbol=\"4\" gating=\"0\" at=\"b13c217fa+dirty\"><r kind=\"dead-code\" sym=\"test_rocm_image_identity.py::IdentityReviewRegressionTests::IdentityReviewRegressionTests\" origin=\"new-symbol\" p=\"test_rocm_image_identity.py:472\"/><r kind=\"dead-code\" sym=\"test_rocm_image_identity.py::IdentityReviewRegressionTests::opened\" origin=\"new-symbol\" p=\"test_rocm_image_identity.py:477\"/><r kind=\"dead-code\" sym=\"test_rocm_image_identity.py::IdentityReviewRegressionTests::test_post_open_deadline_keeps_target_close_role\" origin=\"new-symbol\" p=\"test_rocm_image_identity.py:473\"/><r kind=\"dead-code\" sym=\"test_rocm_image_identity.py::IdentityReviewRegressionTests::test_unexpected_adapter_exception_has_only_worker_enum\" origin=\"new-symbol\" p=\"test_rocm_image_identity.py:496\"/><r kind=\"verbosity\" sym=\"test_rocm_image_identity.py::IdentityTargetTests::IdentityTargetTests\" was=\"162\" now=\"163\" sev=\"minor\" p=\"test_rocm_image_identity.py:90\"/></quality-delta>"
     }
   }
 }
