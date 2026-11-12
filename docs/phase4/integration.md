@@ -40,3 +40,18 @@ ROCm evidence ingestion. All final-devpts nodes are exact and ROCm-only nodes
 remain unchanged. See the [local readiness handoff](readiness-handoff.md) for
 the validated CPU reference and the separate GPU/provider approval gaps. This
 integration makes no numerical or frozen-protocol changes.
+
+The exact ROCm negative-evidence head
+`2d27ad871761b9f9e84f7ecd9480fba35b51b20b` is integrated without later v3
+changes. The graph now has 225 nodes and 302 edges, preserving each branch's
+intentional status/decision changes and edge deletion. All 37 protocols from
+the accepted devpts head and 38 from the ROCm evidence head remain byte-identical.
+Actual Claude accepted the ROCm negative evidence at its design-only descendant;
+raw audit identity and scope are recorded in the readiness handoff. The audit
+confirms failed/incomplete evidence, not a GPU pass. No runtime or numerical
+code changed in these evidence merges. The previously reported inherited
+quality findings remain, with no integration refactor to suppress them.
+
+Final evidence-integrated validation: all 348 pinned CPU unit tests passed in
+24.441 seconds; ontology validation and whitespace checks passed. No experiment,
+engine, service, GPU import or protected split row was accessed for this work.

@@ -3265,9 +3265,9 @@ id = "exp-surgeon-rocm-smoke-v2"
 type = "Experiment"
 label = "Revised offline host ROCm surgeon with inspect-before-stop accounting"
 evidence = "planned"
-status = "planned"
+status = "complete"
 recorded = "2026-11-12"
-detail = "Supersedes unexecuted v1 after actual Claude design NO GO, preserving its frozen protocol and no invented Run/Result. RemainAfterExit yes without wait/pipe/collect; poll exited/failed, require cached CPUUsageNSec/MemoryPeak/Result/TasksCurrent0 and empty cgroup or bounded proof of absent membership BEFORE stop/reset/not-found. Missing cached stats or cleanup is incomplete. All eight Claude conditions frozen, same numerical fixture and bounded host-only GPU engineering scope. Accepted CPU implementation required before code review and accepted corrected host evidence before execution. Fresh actual Claude design/code GO pending."
+detail = "Supersedes unexecuted v1 after actual Claude design NO GO, preserving its frozen protocol and no invented Run/Result. RemainAfterExit yes without wait/pipe/collect; poll exited/failed, require cached CPUUsageNSec/MemoryPeak/Result/TasksCurrent0 and empty cgroup or bounded proof of absent membership BEFORE stop/reset/not-found. Missing cached stats or cleanup is incomplete. All eight Claude conditions frozen, same numerical fixture and bounded host-only GPU engineering scope. Accepted CPU implementation required before code review and accepted corrected host evidence before execution. Actual Claude design and corrected code GO preceded the sole attempt; it failed with LLVM File too large and incomplete accounting. No retry or readiness claim."
 sources = ["experiments/20261112-surgeon-rocm-smoke-v2/protocol.toml", "docs/phase4/surgeon-rocm-design-v2.md", "docs/phase4/rocm-design-v1-review.json"]
 
 [[edges]]
@@ -3604,3 +3604,64 @@ sources = ["docs/phase4/devpts-evidence-review.json", "experiments/20261112-surg
 subject = "finding-private-devpts-evidence-review-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-devpts-smoke-v1"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts corrected Torch library seal for sole host attempt"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude code-v2 GO at ef259e8bfee868afd77e1f26fc3116e7ead83a6e; raw163864bytes SHA25626bf2f5377d6bacc139a17538b010b8c118b361d3dd32696bdb2a4842a4b87af,wrapper126.170820343seconds. Both venv import extensions/all Torch library roots and resolved dependencies sealed. Review approved source correctness only; subsequent sole execution failed."
+sources = ["docs/phase4/rocm-code-v2-review.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-rocm-v2-host"
+type = "Run"
+label = "Sole ROCm host attempt fails after SFT and 16 verifier calls"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Source ef259e8,tracked30bc407d3a86caf14ba1ccc24d04e7bbffb23a32c01b55086cd28ff50510130a. Ledger41a50c6759d819d10630ac59104bb33e2d6b395bad46002327b4de9e9e23fc8b,error/incomplete51.99311459902674wall,612.079036chargedCPU=12.079036outer+600conservativeunknownunit. Admission gfx1151/HIP7.2.53211,allocatorfraction0.0625. Saved SFT2612bytes,16okverifier/trajectorypairs anddistinctPIDs; noGRPOcheckpoint/workerresult/restore/allocatorpeaks. LLVM File too large exit1. No retry."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v2/REPORT.md", "experiments/20261112-surgeon-rocm-smoke-v2/manifest.json"]
+
+[[nodes]]
+id = "result-surgeon-rocm-v2-host-stop"
+type = "Result"
+label = "GPU engineering and complete accounting remain unpassed"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Raw terminalCPU34807904000ns,MemoryPeak1688866816bytes,TasksCurrent[not set]; coupled validator leaves unitCPUunknown,terminalstatsnull,accountingincomplete. Originalcleanupfalse despite absentcgroup+955PID41527byteproof; separate root exactownedfailedunit reset yieldsnotfound and doesnotretroactivelyrepairledger.14originalartifactidentities verified;27filesmanifested. Missing GRPO/restore/endtoend pass,container/CUDA/rental/scientificreadiness. No protectedrows or new model computation in evidenceaudit."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v2/REPORT.md", "experiments/20261112-surgeon-rocm-smoke-v2/manifest.json"]
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-static-failure-hypothesis-20261112"
+type = "Finding"
+label = "Worker file limit is a plausible LLVM failure cause, not established"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Static source sets GPUworker hard/soft RLIMIT_FSIZE16MiB before imports; bridge doesnotalterparentlimit and relay/verifier are separateprocesses. Journal File too large is consistent with compiler/runtime regularoutput exceedinglimit aftersavedrollouts,beforeGRPOcompletion. No filename,stack,compilerinvocation or scratchartifact identifies exactcause; no fulltmpfs/specificcache/bridgeinheritance claim. No fix executed."
+sources = ["rwsp/surgeon_rocm.py", "rwsp/surgeon_training.py", "rwsp/surgeon_rocm_runtime.py", "experiments/20261112-surgeon-rocm-smoke-v2/REPORT.md"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-code-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[edges]]
+subject = "run-20261112-surgeon-rocm-v2-host"
+predicate = "part_of"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[edges]]
+subject = "result-surgeon-rocm-v2-host-stop"
+predicate = "derived_from"
+object = "run-20261112-surgeon-rocm-v2-host"
+
+[[edges]]
+subject = "result-surgeon-rocm-v2-host-stop"
+predicate = "derived_from"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-static-failure-hypothesis-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-rocm-smoke-v2"

@@ -53,8 +53,20 @@ gaps. Those gaps remain mandatory for a paid successor.
 
 ROCm v2 failed with LLVM's file-too-large error. Its incomplete statistics and
 initial cleanup uncertainty remain negative evidence; no successful GRPO,
-restore or complete GPU result is inferred. ROCm v3 design review is pending
-at this handoff. CUDA execution, a tested GPU image, a concrete remote execution
+restore or complete GPU result is inferred. Actual Claude accepted the v2
+negative evidence without required corrections;
+all 27 manifest files were verified. The audited negative-evidence tree is
+`2d27ad871761b9f9e84f7ecd9480fba35b51b20b`; the audit ran at its design-only
+descendant `9b0e758b3d343d28116ca32d20351fca41e5dc2a`. Raw audit: 215,206 bytes,
+SHA256 `fd4505e87feb8c12f63ad8754d29cd5524fc6646f62835544e373740334f9593`,
+wrapper wall 134.16647906799335 seconds. The local review summary is
+`/home/openclaw/repos/rwsp-phase4-rocm/runs/reviews/phase4-rocm-v2-evidence-audit-summary.json`;
+its tracked metadata seal will arrive separately. Evidence acceptance confirms
+a failed attempt with incomplete accounting, not GPU success.
+
+ROCm v3 has design GO and implementation is underway on an isolated branch;
+that design and implementation are outside this integrated milestone.
+CUDA execution, a tested GPU image, a concrete remote execution
 adapter and independently verified provider termination/expiry are untested or
 unimplemented. Passing the CPU container does not discharge these gates.
 
