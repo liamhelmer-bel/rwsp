@@ -24,6 +24,11 @@
       "path": "/home/openclaw/repos/rwsp-phase4-source-intake-v2-protocol/runs/reviews/source-intake-v2-protocol-quality.txt",
       "size_bytes": 4392,
       "sha256": "7da03a4adee5467151968b35ae5dbcb9647147b66f5b14a0bc28d5c6dd376ed3"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-source-intake-v2-protocol/runs/reviews/source-intake-v2-protocol-fullsuite.log",
+      "size_bytes": 1017,
+      "sha256": "4679f9e244a46299cb9e601161f2876f8dc8de44b166cb7262b47069927ce15b"
     }
   ],
   "scope": "Static/source and mock-only credential execution; audit rejects future ROOT paths/network; no actual human approval/release/target/service/network",
@@ -37,5 +42,22 @@
     "No executable packet or actual protocol GO yet",
     "Protocol review and specific human approval pending",
     "No future execution-root existence probe or creation; no host prelude execution"
-  ]
+  ],
+  "focused_modules": [
+    "tests.test_rocm_source_intake",
+    "tests.test_rocm_source_intake_v2",
+    "tests.test_ontology"
+  ],
+  "author_fullsuite_before_review_seals": "862PASS67.337s after plannedExperiment addition; later Finding validation recorded separately",
+  "limitations_postreview": "Review seals/docs/new Finding not independently rereviewed; frozenprotocol/recipe/source/drivers unchanged",
+  "final_author_validation": {
+    "ontology": "373nodes507edges valid",
+    "fullsuite": "862PASS64.455s after final Finding",
+    "pin": {
+      "path": "/home/openclaw/repos/rwsp-phase4-source-intake-v2-protocol/runs/reviews/source-intake-v2-protocol-final-fullsuite.log",
+      "size_bytes": 1017,
+      "sha256": "22e6abb8631a65ee25123c0b47faf2ad45f2b88879d0acd9672080a4867a6aa2"
+    },
+    "preservation": "All193source/test, four CODE drivers, all135 preexisting experiment files incl49historicalprotocols unchanged against9e67046; frozenprotocol/recipe exactbd6ea91"
+  }
 }

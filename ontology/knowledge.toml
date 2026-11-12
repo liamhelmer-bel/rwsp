@@ -6142,3 +6142,17 @@ sources = ["experiments/20261112-rocm-podman-source-intake-v2/protocol.toml", "e
 subject = "exp-rocm-podman-source-intake-v2"
 predicate = "depends_on"
 object = "decision-rocm-source-provenance-intake-20261112"
+
+[[nodes]]
+id = "finding-rocm-source-intake-v2-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts frozen v2 source-intake packet without runtime authority"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude AUTO PROTOCOL GO for bd6ea91 after262.540775seconds exit0. Independently6synthetic/50focused tests and193source/fourdrivers/49historicalprotocol exact bindings, closed typed43-field intake and mock reviews positive/sixnegative; strict future/consumedROOT/network hooks not triggered. No actual runtime or human approval, no v1 cause attribution or readiness/native/scientific claim. Useful metadata/runtime terms incorporated: conditional inert source utilityB1/B3/B4, v2-only operator source/receipts pinned in future evidence, complete bounded thin review, named focused modules. Final author metadata/Finding not rereviewed; protocol/recipe/source/drivers stay frozen. Specific new actual human internet+tools approval and exactHEAD root release remain required."
+sources = ["docs/phase4/rocm-source-intake-v2-protocol-review.json", "docs/phase4/rocm-source-intake-v2-protocol-review-details.json", "docs/phase4/rocm-source-intake-v2-protocol-preparation.md"]
+
+[[edges]]
+subject = "finding-rocm-source-intake-v2-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-podman-source-intake-v2"

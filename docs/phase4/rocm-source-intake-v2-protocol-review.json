@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "review_kind": "PROTOCOL only",
+  "reviewed_commit": "bd6ea91f95fd4c1d850b4ca724d004ed973b8655",
+  "reviewer": "Actual Claude Opus5.5 AUTO cli --permission-mode auto --safe-mode, Read/Bash only, strict noMCP/hooks",
+  "review_exit_code": 0,
+  "review_wrapper_wall_seconds": 262.5407752029714,
+  "runtime_authorized": false,
+  "protocol_freeze_commit": "bd6ea91f95fd4c1d850b4ca724d004ed973b8655",
+  "protocol_sha256": "a2c038e085f0dc4d7be17e64c7bbec472f41225783a926855c772dbf2f2e64f8",
+  "protocol_size_bytes": 2293,
+  "drivers": {
+    "external-postcheck.py": {
+      "git_blob": "02f955da8f6b1d38392d2b41c1b556ce2178e6c6",
+      "mode": "100644",
+      "sha256": "56f70b50cad8430e1526b1787a0dd639e63ef18a7ba22834ed9c67cbf8531f81",
+      "size_bytes": 2477
+    },
+    "guard.py": {
+      "git_blob": "6551397f5937aff6d7874a55fc40750e3c3cc65f",
+      "mode": "100644",
+      "sha256": "e4d505166e591b20f8b72526871e7f3fdaecae90009d314a050a8add7780ce5b",
+      "size_bytes": 21661
+    },
+    "launch.py": {
+      "git_blob": "14f63ed27f6b6ec6ca5763f7573b4cd5418b4d13",
+      "mode": "100644",
+      "sha256": "f30d3dc86e3812c8d4b205ccba70c4df5669d2d1957844d3819a91df82802da1",
+      "size_bytes": 2435
+    },
+    "unit-gate.py": {
+      "git_blob": "ac654d59a9b855aa4fe7e1819e3e0e7bebbdbbcb",
+      "mode": "100644",
+      "sha256": "376c3c835c1877811670d3b95fe12ed34451d09b3b34cc64b9786a7e3cdf5ef9",
+      "size_bytes": 2450
+    }
+  },
+  "recipe_sha256": "a9e1aa93fa49987ff56f931d22d44bfd746769618fa4ecf291a943bb6a4e25ce",
+  "recipe_size_bytes": 18372,
+  "raw_sha256": "0140afedcedbd81e7287e24981eab97326e9129cfea873e5bd2b1c2a458e4568",
+  "raw_size_bytes": 444867,
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/reviews/rocm-source-intake-v2-protocol-accepted.jsonl",
+  "actual_raw_path": "/home/openclaw/repos/rwsp-phase4-source-intake-v2-protocol/runs/reviews/source-intake-v2-protocol-v1.jsonl",
+  "review_details": "docs/phase4/rocm-source-intake-v2-protocol-review-details.json",
+  "root_acceptance": "pending",
+  "human_approval": "ABSENT; specific new internet+tools approval required",
+  "suggestions_and_author_dispositions": [
+    {
+      "suggestion": "State source utility positively",
+      "disposition": "Approval question and postreview packet text explicitly inert candidate bytes for static review relevant to partsB1/B3/B4, conditional only."
+    },
+    {
+      "suggestion": "Operator wrapper source/receipt paths need v2 identity and evidence pins",
+      "disposition": "Runtime preparation must use new v2-only operator consumed/result names outside five guard latch paths; root reviews before sole invocation and evidence manifest pins source/receipts. No wrapper or receipts created in executionROOT during protocol phase."
+    },
+    {
+      "suggestion": "Complete guard.inputs thin-review fields and caps",
+      "disposition": "All exact fields present; thin below65536 and actualraw below2097152 bytes."
+    },
+    {
+      "suggestion": "Name focused modules",
+      "disposition": "Validation metadata now explicitly names all three; actual reviewer independently50tests twice."
+    }
+  ],
+  "limits": [
+    "Technical PROTOCOL GO only; root acceptance/human approval/exactHEAD release absent",
+    "No v1 cause/stage/network/cleanup attribution; no readiness/scientific/native resumption",
+    "Final author review seals/ontologyFinding/doc clarifications not independently rereviewed",
+    "Interpreter/stdlib/platformstartup and authenticated-path reload trust limits unchanged",
+    "Source utility conditional; no cryptographic Git-tree/binary/crun/B1-B10 proof",
+    "No actual target/network/engine/model/GPU/paid action; another failure ends sequence"
+  ]
+}
