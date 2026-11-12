@@ -1,0 +1,65 @@
+# Frozen source-only protocol. Human internet+tools approval remains pending.
+# No source extraction/execution; no model, training, dataset, split or seed applies.
+# unit_gate_pin = {"git_blob":"795e39a19c15f4133e900a49b5f5a4684c19f924","mode":"100644","sha256":"537a5ba891db6099a91025e4a1bb1bd82f8dd86594464b23fc96d8ea4378b2b2","size_bytes":2286}
+# Driver pins are transport provenance; the closed parsed schema stays unchanged.
+[intake]
+attempt = "20261112-rocm-podman-source-intake-v1"
+root = "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1"
+urls = ["https://api.github.com/repos/containers/podman/commits/ee099ca84b6c99376cefa765c84bf2082628e336", "https://codeload.github.com/containers/podman/tar.gz/ee099ca84b6c99376cefa765c84bf2082628e336"]
+uid = 1001
+gid = 1004
+groups = [1002, 1004, 1005]
+main_seconds = 180
+cleanup_seconds = 10
+as_bytes = 1073741824
+retained_bytes = 167772160
+free_disk_bytes = 2147483648
+member_bytes = 16777216
+logical_bytes = 1073741824
+decoded_bytes = 1176152064
+archive_entries = 100000
+path_bytes = 4096
+pax_bytes = 4096
+json_depth = 32
+json_nodes = 50000
+json_fields = 10000
+header_bytes = 32768
+header_count = 100
+line_bytes = 8192
+commit_bytes = 1048576
+archive_bytes = 134217728
+commit_seconds = 30
+archive_seconds = 120
+user_agent = "rwsp-source-intake-v1"
+accept_encoding = "identity"
+cgroup = "/system.slice/rwsp-phase4-rocm-podman-source-intake-v1.service"
+memory_max = 1073741824
+cpu_max = "100000 100000"
+pids_max = 2
+no_new_privileges = true
+tls_verify = true
+network_human_approval_required = true
+cost_usd = 0
+retry = false
+redirect = false
+extract = false
+execute_download = false
+git_tree_verified = false
+binary_provenance_verified = false
+
+[source_manifest]
+path = "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/docs/phase4/rocm-source-intake-accepted-source-manifest.json"
+sha256 = "536f4a3c8945f88df57061dc67235440784ae386c81c703433f69cfd1b0489d3"
+size_bytes = 36095
+
+[reviews.code]
+sha256 = "692e908291e1cf51c46621b68247031079a5933e293fbaf7fd79c37e3b2834ed"
+size_bytes = 40040
+
+[reviews.design]
+sha256 = "f184ebef9fe3b53345d4f88ec015a4830948f76fb20447849b9ef2ddbf2d6f92"
+size_bytes = 6137
+
+[reviews.code_raw]
+sha256 = "3b86f08460228023d2f4ffa7cdda4fbb556203c09f93d2ae9b6e1ed3f1027da5"
+size_bytes = 134065

@@ -5772,3 +5772,23 @@ sources = ["docs/phase4/rocm-source-intake-code-review.json", "docs/phase4/rocm-
 subject = "finding-rocm-source-intake-code-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-source-provenance-intake-20261112"
+
+[[nodes]]
+id = "exp-rocm-podman-source-intake-v1"
+type = "Experiment"
+label = "Proposed single bounded inert Podman candidate-source intake"
+evidence = "planned"
+recorded = "2026-11-12"
+status = "planned"
+detail = "Preparation only: exact two public commit/archive URLs from embedded candidate revision; 180 main plus10 cleanup, 190 external service scope, 1GiB/CPU1/Tasks2, zero dollars, no redirects/retries/proxy/auth, no extraction or downloaded execution. Accepted b2e53b5 178-file CODE snapshot remains fixed, 46 old protocols immutable. Fixed inline trusted stdlib root credential prelude clears environment, exact group/GID/UID drop plus CapEff0/NNP verification before any repository read; same-PID unprivileged gate creates external admission and calls original controller under original clock. Separate driver provenance comment/recipe/release leaves closed protocol schema and accepted source manifest unchanged. Actual Claude PROTOCOL/driver review pending; actual human internet+tools approval remains absent. No future execution ROOT created or probed, human record/root release written, live unit/cgroup/host-target/network action performed. Local full real TOML/178-source admission uses explicitly labelled synthetic private approval/review fixtures, not human or actual-review evidence. No endpoint availability, Git-tree/binary provenance, B1-B10, scientific or readiness claim."
+sources = ["experiments/20261112-rocm-podman-source-intake-v1/protocol.toml", "experiments/20261112-rocm-podman-source-intake-v1/execution-recipe.json", "docs/phase4/rocm-source-intake-protocol-preparation.md"]
+
+[[edges]]
+subject = "exp-rocm-podman-source-intake-v1"
+predicate = "depends_on"
+object = "decision-rocm-source-provenance-intake-20261112"
+
+[[edges]]
+subject = "exp-rocm-podman-source-intake-v1"
+predicate = "depends_on"
+object = "finding-rocm-source-intake-code-go-20261112"
