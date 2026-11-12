@@ -3844,7 +3844,7 @@ label = "Sole supervised offline installed ROCm runtime context preparation"
 evidence = "measured_local"
 status = "complete"
 recorded = "2026-11-12"
-detail = "Sole attempt at95206c69ed7fee200b934809974770e315890042 failed in2.0163691469933838 controller wall seconds; child inventory raised unexpected secret-like or ignored runtime input. Exact offending path and class unknown. API consumed/started/incomplete exist, complete absent; no complete context/image or scientific success. Service exit1 and cleanup confirmed; no retry. Frozen9058-byte protocol unchanged. Negative Run/Result recorded; actual Claude evidence audit pending."
+detail = "Sole attempt at95206c69ed7fee200b934809974770e315890042 failed in2.0163691469933838 controller wall seconds; child inventory raised unexpected secret-like or ignored runtime input. Exact offending path and class unknown. API consumed/started/incomplete exist, complete absent; no complete context/image or scientific success. Service exit1 and cleanup confirmed; no retry. Frozen9058-byte protocol unchanged. Negative Run/Result recorded; actual Claude initial and targeted final evidence audits accepted the negative result only."
 sources = ["experiments/20261112-rocm-context-preparation-v1/protocol.toml", "experiments/20261112-rocm-context-preparation-v1/REPORT.md", "experiments/20261112-rocm-context-preparation-v1/manifest.json"]
 
 [[edges]]
@@ -3887,7 +3887,7 @@ type = "Result"
 label = "Runtime inventory refusal leaves no complete ROCm context"
 evidence = "measured_local"
 recorded = "2026-11-12"
-detail = "Controller failed service API exit; stderr/incomplete receipt report ValueError unexpected secret-like or ignored runtime input in relative during inventory. Offending path and input class unknown, no causal inference. Consumed/started/incomplete true, complete false. Cleanup confirmed with not-found/inactive/dead unit, pre-reset921PIDs37306B and final927PIDs37841B absence scans; clients absent/errors empty. No retry, deletion, model/data/protected-row/GPU/engine/network or scientific result. Qwen unchanged per parent. Negative preparation gate only, later copy/IO/ELF/image readiness untested; actual Claude evidence audit pending."
+detail = "Controller failed service API exit; stderr/incomplete receipt report ValueError unexpected secret-like or ignored runtime input in relative during inventory. Offending path and input class unknown, no causal inference. Consumed/started/incomplete true, complete false. Cleanup confirmed with not-found/inactive/dead unit, pre-reset921PIDs37306B and final927PIDs37841B absence scans; clients absent/errors empty. No retry, deletion, model/data/protected-row/GPU/engine/network or scientific result. Qwen unchanged per parent. Negative preparation gate only, later copy/IO/ELF/image readiness untested; actual Claude evidence GO atd806c852f95d3ef95f87c100afc8232a686d803e accepts negative evidence only."
 sources = ["experiments/20261112-rocm-context-preparation-v1/REPORT.md", "experiments/20261112-rocm-context-preparation-v1/manifest.json"]
 
 [[edges]]
@@ -3903,4 +3903,23 @@ object = "run-20261112-rocm-context-preparation-v1"
 [[edges]]
 subject = "result-rocm-context-preparation-v1-20261112"
 predicate = "derived_from"
+object = "exp-rocm-context-preparation-v1"
+
+[[nodes]]
+id = "finding-rocm-preparation-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts failed consumed ROCm preparation evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Initial actual Claude GO at2efa3a86ff378762ce020268a198658527688da9 retained: raw146718B SHA256262153e6edcba55a6b946a56f7ebbb46a7a9eefa506a44d7e0013767ebc38060 wall75.35373099602293s. Targeted final GO atd806c852f95d3ef95f87c100afc8232a686d803e verifies three evidence-only clarifications: design GO_WITH_CONDITIONS, originating packager review log and reproducible canonical source_files digest. Final raw82093B SHA256bcd41890f93c706ee5052721039866ec099d95cedbff7a7beed4f9b3c1f5b7db wall49.216372647031676s. Source/protocol/raw attempt unchanged; final reviewer did not rerun440 tests or ontology. Accepts completed negative evidence only; no retry, diagnostic execution, complete context/image, ABI/GPU/scientific or rental approval. Exact input remains unknown; cleanup confirmed."
+sources = ["docs/phase4/rocm-preparation-evidence-review.json", "docs/phase4/rocm-preparation-evidence-review-final.json", "experiments/20261112-rocm-context-preparation-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-rocm-preparation-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-context-preparation-v1-20261112"
+
+[[edges]]
+subject = "finding-rocm-preparation-evidence-go-20261112"
+predicate = "part_of"
 object = "exp-rocm-context-preparation-v1"
