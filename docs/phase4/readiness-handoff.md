@@ -98,6 +98,29 @@ independently verified provider termination/expiry remain untested or
 unimplemented. Neither the CPU container nor the ROCm host pass discharges
 these separate gates.
 
+## Local preparation increment
+
+The separately reviewed offline ROCm context packager is integrated from seal
+`7c693cd2299fa424764c0c8427afa724e7475181`; actual Claude accepted code
+`42a9a426ea9578f910b3bf3803dcf4a7b1dc498c`. This is code acceptance for a
+later separately frozen preparation-only attempt, with synthetic CPU tests.
+No installed runtime copy, real context preparation, build or image exists
+from this increment. The [packager implementation note](rocm-container-implementation.md)
+and [code review](rocm-context-code-review.json) record its limits and scope.
+
+The fixed trusted-runtime context has separate budgets from CPU packaging and
+remote/artifact ingress. Its dry build plan remains `executable=false` and
+`image_id=null`. Real-scale I/O/deadline and manifest/memory limits may refuse
+honestly. Base ABI, dynamic loading, UID/GID, kernel/driver and alias COPY
+ancestor ownership/modes remain unresolved build gates. An independent hard
+OS preparation supervisor and separately frozen attempt protocol are distinct
+requirements; the pending supervisor proposal is not integrated or accepted
+by this code merge. None of these source preparations proves GPU-container
+execution or portability. Independent review of the combined increment is
+pending.
+
+## Provider-specific paid-run gate
+
 A provider-specific GPU proposal needs the provider and exact resource/hardware,
 backend/runtime/image identities, billing rate and hard monetary cap. Missing
 provider/resource/rate/cap values remain null. With those inputs, a separate

@@ -140,3 +140,23 @@ seconds, ontology validates with 236 typed nodes and 319 edges, and whitespace
 checks pass. Existing ontology entries and the earlier integration audit remain
 unchanged. This seal changes only review metadata, documentation and its new
 Finding/evaluation edges; runtime, tests and frozen protocols are unchanged.
+
+## Offline context and transport integration increment
+
+Bead `rwsp-8mu.5.11` starts from published main `3fbe660`. The accepted offline
+ROCm packager seal `7c693cd2299fa424764c0c8427afa724e7475181` is merged first;
+its exact source acceptance is `42a9a426ea9578f910b3bf3803dcf4a7b1dc498c`.
+This adds reviewed context-preparation code and synthetic tests, not an actual
+runtime copy, build, image or GPU result. The ontology append conflict was
+resolved as the main-preserving structural union (241 nodes, 327 edges before
+transport ingestion). All 40 protocols from main and 39 from the packager
+parent remain byte-identical. No manual source or test edit was needed.
+
+The separate supervisor design is not part of this increment. Existing
+CPU/host-ROCm execution evidence, source identities, negative v2 result and
+consumed CPU reference stay unchanged. Trusted-runtime context budgets do not
+widen CPU packaging, remote transport or artifact ingress limits. Conditional
+packager-design requirements and unresolved alias/base ABI/dynamic/kernel/driver
+build gates remain explicit. Integration acceptance is pending the accepted
+transport seal and independent actual Claude delta review. No real preparation,
+copy, build, engine, service, network, provider or experiment was invoked.
