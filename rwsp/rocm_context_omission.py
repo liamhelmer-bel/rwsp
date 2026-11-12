@@ -92,11 +92,18 @@ class _Selection:
         if not isinstance(path, str) or not path.startswith('/'):
             raise OmissionContractError()
         path = posixpath.normpath('/' + path.lstrip('/'))
-        for alias, target in self.aliases:
-            if path == alias or path.startswith(alias + '/'):
-                path = target + path[len(alias):]
-                break
-        return path
+        seen = set()
+        for _ in range(128):
+            if path in seen:
+                raise OmissionContractError()
+            seen.add(path)
+            for alias, target in self.aliases:
+                if path == alias or path.startswith(alias + '/'):
+                    path = posixpath.normpath(target + path[len(alias):])
+                    break
+            else:
+                return path
+        raise OmissionContractError()
 
     def guard(self, path):
         path = self.normalize(path)
@@ -108,7 +115,7 @@ class _Selection:
 
     def identity_guard(self, info):
         for anchor in self.anchors:
-            if anchor.kind == 'file' and (info.st_dev, info.st_ino) == anchor.recorded[:2]:
+            if (info.st_dev, info.st_ino) == anchor.recorded[:2]:
                 raise OmittedInputError()
 
     def expected(self, root):
@@ -283,6 +290,7 @@ def check_identity(info):
 
 @contextmanager
 def source_pass(root):
+    root = guard(root)
     seen = set()
     token = _PASS.set((root, seen))
     try:

@@ -118,3 +118,81 @@ deriving from `fixtures.ContextCase`. No production source byte changed from
 The corrected package invocation passed 58 tests in 4.730s. The full discovery rerun passed 606 tests in 42.135s; its hashes are recorded
 in the validation receipt. Root will
 perform focused actual Claude audit shards; independent review remains pending.
+
+## Scoped actual review and practical fixes
+
+Actual Claude Part A and Part B each returned a **scoped GO** for exact
+`66b063fe2111ece9819a2d4975bdcf7ee78d7744`. Part A tested30cases in1.17s;
+Part B tested58cases in4.464s, both validating285nodes/393edges. Neither is a
+whole-feature approval. Raw sizes, SHA256, wrapper timings and exact result text
+are preserved in `rocm-narrow-packaging-code-review-v2.json`. The following
+source revisions are not covered by either GO and await targeted actual review.
+
+A1: inventory now keys its source pass by the same canonical descriptor path
+that was opened, and `source_pass` also normalizes its input. Exact stat-pinned
+anchors prune first; every surviving child namespace is then guarded before
+lstat/directory admission/open/recursive scandir. Synthetic noncanonical alias
+inventory still prunes successfully, while a parent walk traps every attempted
+open or scandir of the omitted directory.
+
+A2: known device/inode guarding now covers both file and directory anchors.
+Directory components in absolute and parent-relative opens are checked before
+open and again on the resulting descriptor; traversal checks the descriptor
+before recursion. A synthetic stat substitution represents a directory alias
+without mounts or host access. This covers the known directory identity only;
+physical aliases to unknown descendants and mutation races remain limitations.
+
+A3: lexical alias normalization applies up to128 fixed rewrites, normalizes each
+result and rejects repeated paths or an exhausted bound. Synthetic two-hop,
+cycle and indefinitely expanding alias fixtures fail closed as appropriate.
+There is no OS symlink resolution added to the normalizer.
+
+B1: required host-seal pin paths must equal their normalized form. A changed
+spelling is fatal before candidate selection or content reads; no required pin
+is skipped or reinterpreted. Locks and the seal path use the same exact-spelling
+requirement. Synthetic154-pin and lock-alias conflicts prove this stop. Root's
+final-worktree, existing-records-only preflight must count154pins/four lock-path
+variants, **zero normalization changes**, and zero omission conflicts before
+protocol freeze; any change or conflict stops. This builder did not perform it.
+
+B2: public safe exceptions are constructed inside the catch and raised after
+leaving it (and, for preparation, after resource-limit restoration). Their
+`__context__` and `__cause__` are null; original sensitive objects are not
+attached. Static class mapping, fixed receipt strings and rendered-traceback
+redaction remain tested in preparation and reverification. The successor child
+process still needs its own fixed nonzero/no-traceback process boundary.
+
+B3: ordinary missing inventory targets and unsupported search components keep
+their prior unresolved rows. An active-scope cross-root symlink landing outside
+every inventoried root now fails with `OmissionContractError`, rather than
+returning None and continuing a search. This explicit fail-closed difference
+may prevent future preparation; no runtime compatibility is claimed and no
+unfrozen preflight walk was performed. B4: future trusted admission still binds
+source HEAD/full source/protocol and completion manifest externally; the local
+verifier does not independently admit the current source commit or scope.
+B5: `_dependency` computes `_paths` once; host lock-path variants are likewise
+computed once outside the154-pin loop.
+
+The full synthetic suite passed611tests in41.314s. Subsequent test-only callback
+deduplication and grouping left production bytes unchanged; the final package
+invocation passed63tests in4.626s. No extra full rerun was needed for those
+fixture-only edits. Validation receipts pin the source, tests and log bytes.
+
+Quality evidence is intentionally retained at both floors. At revision66b063,
+initial root delta exited2 with12gating findings; after callback deduplication
+and grouping it exited2 with8gating findings, all short-horizon review-driven
+churn (six source symbols and two test symbols). They are retained and not
+acknowledged, suppressed or undone. Root scope also indexed an ignored review
+summary JSON as new verbosity: that is an out-of-code artifact, preserved intact.
+Separate actual source/test scopes (`ripwire rwsp --quality-delta` and
+`ripwire tests --quality-delta`) both exit0/gating0 at revision66b063: source
+has1minor finding, tests have1minor plus9new structural dead-code flags.
+
+For the original task floor, a disposable detached worktree at`faa4763d6` held
+copies of final `rwsp/` and `tests/` only and ran those same separate scoped
+commands against its actual git HEAD. It was then removed. No baseline/ack was
+written. Source delta exits0 with7findings (2minor,5new); test delta exits0
+with47findings (1minor,46new). New production findings include anchor decoder
+complexity16 and selection LOC63; retained test debt includes47-token synthetic
+metadata-mutation duplication and test-class LOC340. Scoped structural passes
+do not erase the separately reported root-scope churn failure.

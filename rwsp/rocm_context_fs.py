@@ -77,8 +77,10 @@ def open_absolute(path, budget=None):
                 continue
             if budget:
                 budget.check()
+            omission.check_identity(os.stat(part, dir_fd=fd, follow_symlinks=False))
             child = os.open(part, _DIRECTORY, dir_fd=fd)
             try:
+                omission.check_identity(os.fstat(child))
                 _directory(os.fstat(child))
             except BaseException:
                 os.close(child)
@@ -106,8 +108,10 @@ def parent_fd(root_fd, path, create=False, budget=None):
                     os.mkdir(part, 0o700, dir_fd=fd)
                 except FileExistsError:
                     pass
+            omission.check_identity(os.stat(part, dir_fd=fd, follow_symlinks=False))
             child = os.open(part, _DIRECTORY, dir_fd=fd)
             try:
+                omission.check_identity(os.fstat(child))
                 _directory(os.fstat(child))
             except BaseException:
                 os.close(child)
@@ -159,6 +163,7 @@ def _source_names(fd, prefix, budget):
     for name in _names(fd, budget):
         path = name if not prefix else prefix + '/' + name
         if not omission.prune(fd, name, path, budget):
+            omission.descriptor_path(fd, name)
             yield name, path
 
 
@@ -179,6 +184,7 @@ def _walk(fd, prefix, records, budget):
             row['kind'] = 'directory'
             child = os.open(name, _DIRECTORY, dir_fd=fd)
             try:
+                omission.check_identity(os.fstat(child))
                 if identity(os.fstat(child)) != row['identity']:
                     raise ValueError('runtime directory changed before traversal')
                 omission.register_child(fd, child, name)
@@ -200,7 +206,7 @@ def inventory(path, budget):
     with open_absolute(path, budget) as fd:
         root_identity = identity(os.fstat(fd))
         records = {}
-        with omission.source_pass(str(path)):
+        with omission.source_pass(omission.descriptor_path(fd) or str(path)):
             _walk(fd, '', records, budget)
         if identity(os.fstat(fd)) != root_identity:
             raise ValueError('runtime root changed during inventory')

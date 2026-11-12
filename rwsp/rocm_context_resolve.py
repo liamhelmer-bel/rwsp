@@ -110,7 +110,6 @@ def _dependency(needed, origin, report, inventories, budget):
         omission.guard(posixpath.join(directory, needed))
     if core(needed):
         return {'needed': needed, 'status': 'base-ABI-unverified'}
-    paths, unknown = _paths(origin, report)
     if unknown:
         return {'needed': needed, 'status': 'unresolved', 'reason': 'unsupported loader search', 'search': unknown}
     # Only the ELF's explicit paths and fixed default directories are searched.

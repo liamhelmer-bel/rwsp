@@ -87,7 +87,8 @@ def _cross_aliases(inventories):
 def _lock_pins(budget):
     pins = []
     for path, expected in _LOCKS:
-        omission.guard(_ROOT / path)
+        if omission.guard(_ROOT / path) != str(_ROOT / path):
+            raise omission.OmissionContractError()
         payload = identity.bounded_read(_ROOT / path, 1024 * 1024, budget)
         if identity.digest(payload) != expected:
             raise ValueError('fixed environment lock changed')
@@ -97,18 +98,21 @@ def _lock_pins(budget):
 
 def _pins(inventories, budget):
     pins = _lock_pins(budget)
-    omission.guard(_HOST_SEAL)
+    if omission.guard(_HOST_SEAL) != str(_HOST_SEAL):
+        raise omission.OmissionContractError()
     seal_bytes = identity.bounded_read(_HOST_SEAL, 1024 * 1024, budget)
     if identity.digest(seal_bytes) != _HOST_SEAL_SHA:
         raise ValueError('accepted host v3 seal changed')
     seal = identity.strict_json(seal_bytes)
     if not isinstance(seal.get('files'), list) or len(seal['files']) != 154:
         raise ValueError('accepted host v3 seal must contain 154 pins')
+    lock_paths = [str(base / item[0]) for base in (_ROOT, _HOST_SEAL.parents[2]) for item in _LOCKS]
     for pin in seal['files']:
         budget.check()
-        path = omission.guard(pin['path'])
+        path = pin['path']
+        if omission.guard(path) != path:
+            raise omission.OmissionContractError()
         selected = resolver._selected(path, inventories)
-        lock_paths = [str(base / item[0]) for base in (_ROOT, _HOST_SEAL.parents[2]) for item in _LOCKS]
         if selected != path and resolver._canonical(str(Path(path).parent)) not in resolver._SYSTEM and path not in lock_paths:
             raise ValueError('host v3 seal contains an unexpected source')
         with fs.open_absolute(str(Path(path).parent), budget) as root, fs.regular_fd(root, Path(path).name, budget) as fd:
@@ -350,9 +354,10 @@ def prepare_runtime_context(attempt_id):
                                      'reason': 'fatal omitted runtime input' if isinstance(error, omission.OmittedInputError) else 'runtime preparation failed'}, failure_budget, 8192), failure_budget)
         except (OSError, ValueError, TimeoutError, MemoryError):
             pass  # Missing complete is authoritative even if failure reporting itself failed.
-        raise redacted from None
     finally:
         resource.setrlimit(resource.RLIMIT_AS, previous)
+    # Raise after leaving the original exception handler: no private __context__.
+    raise redacted from None
 
 
 def _verify_context(attempt_id, selection):
@@ -394,4 +399,5 @@ def verify_context(attempt_id):
         with omission.activate(selection):
             return _verify_context(attempt_id, selection)
     except BaseException as error:
-        raise _redacted_failure(error) from None
+        redacted = _redacted_failure(error)
+    raise redacted from None

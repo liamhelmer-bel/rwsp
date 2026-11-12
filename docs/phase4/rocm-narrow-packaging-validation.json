@@ -4,13 +4,14 @@
   "scope": "code and synthetic fixtures only",
   "unittest": {
     "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -m unittest discover -s tests",
-    "tests": 606,
-    "seconds": 42.135,
-    "result": "PASS"
+    "tests": 611,
+    "seconds": 41.314,
+    "result": "PASS",
+    "scope": "final production bytes; before later test-only callback deduplication/grouping"
   },
   "ontology": {
-    "nodes": 285,
-    "edges": 393,
+    "nodes": 286,
+    "edges": 394,
     "result": "PASS"
   },
   "quality_delta": {
@@ -25,28 +26,28 @@
   },
   "files": {
     "rwsp/rocm_context_omission.py": {
-      "size": 12486,
-      "sha256": "7a5aee02f369c8ccd7d1cfc14db9829606930ca4b6d5eec7649970f5d819dd9a"
+      "size": 12735,
+      "sha256": "adfd874ba025778561e8dd41323e871de502d249b57e2d05d7d91866c3e1c8bc"
     },
     "rwsp/rocm_context_fs.py": {
-      "size": 15568,
-      "sha256": "34be0998e5ea38d936bf4d7c1f47e54a7529ce6c64b7131bc8bcc2a2c6371833"
+      "size": 15988,
+      "sha256": "5ab652213dd2fa73d9716a1cd1ac1b62ea714a3f4ab7d5c9268a088feeb17e50"
     },
     "rwsp/rocm_context_resolve.py": {
-      "size": 10697,
-      "sha256": "144b57d620ce9024f370852020051202017c69952854f4154733c8e6cd1fff77"
+      "size": 10653,
+      "sha256": "77dd9f9cd466555a483caab43aaaaff75efe371e8569e0c86ba7d22aa750e302"
     },
     "rwsp/rocm_container_bundle.py": {
-      "size": 21337,
-      "sha256": "3bd6acc4bb24e815a8d9f97e8f3e8562a4f7efaa526ff480b69db738ebd6da05"
+      "size": 21657,
+      "sha256": "f7d51f56db160301177b1fcfc9ce7b4cbbdd462e9ee33611b3a12df376f1ef64"
     },
     "tests/test_rocm_context.py": {
       "size": 22532,
       "sha256": "88d9c7d1eabd0bf21a0ca79e3d1967ca6f694fb1aa0663ea2d911b15aca7f5a7"
     },
     "tests/test_rocm_omission.py": {
-      "size": 24122,
-      "sha256": "d1b91ab58e5a1d1262819f0bcc5744c9af975a7a4c85b745540d6ce9fbe423af"
+      "size": 28821,
+      "sha256": "c74960a40440d0901c41fea5cdfa75aac06dcbb2db0b2c6c4045fd571cbcca1c"
     },
     "runs/narrow-builder-unittest-final.log": {
       "size": 761,
@@ -63,17 +64,49 @@
     "runs/narrow-builder-package-v2.log": {
       "size": 157,
       "sha256": "2e07f6fe9c5920d206037651f8773d92add29ff7fd6f7ed85dea4d4a9224e65e"
+    },
+    "runs/narrow-builder-unittest-v3.log": {
+      "size": 766,
+      "sha256": "b4e8eca198a5a71b677d767f7fec0e098ee1ced2ba43ffbb6b8aea0063d09496"
+    },
+    "runs/narrow-builder-focused-v3-final.log": {
+      "size": 162,
+      "sha256": "fd150035358217c1b59579ac6f427772bb1db7864fe5c97342679658d1f6b44c"
+    },
+    "runs/narrow-builder-quality-v3.xml": {
+      "size": 7754,
+      "sha256": "963c5adbac2bdd5951b057e80f3d2ff2bd920a9080de8a9d3c2e629a3d523316"
+    },
+    "runs/narrow-builder-quality-v3-final.xml": {
+      "size": 7133,
+      "sha256": "4a005d7d05f98ed476a2d22cb6efc9b43f2f9de79af0f7c619929fbc58687bd2"
+    },
+    "runs/narrow-builder-quality-v3-source.xml": {
+      "size": 3294,
+      "sha256": "de4fc8f15ff6f44e71fec62145e017773195c60fc459e8a24f08012207a9a1c9"
+    },
+    "runs/narrow-builder-quality-v3-tests.xml": {
+      "size": 4690,
+      "sha256": "d500c31cfd7b3bda2cce73621835a6d656ee7396009bde484d7e5f19a63f34ee"
+    },
+    "runs/narrow-builder-quality-v3-task-rwsp.xml": {
+      "size": 4056,
+      "sha256": "6c6cc687e0f92648ac021671ca26f1566e058bf77242cc00ab5204c4562c29c9"
+    },
+    "runs/narrow-builder-quality-v3-task-tests.xml": {
+      "size": 10753,
+      "sha256": "f9f64c531a3d2f98381fd5963415604195245e7a5d1ad4f95e0d119e1bceaa0e"
     }
   },
-  "independent_code_review": "pending root actual Claude",
+  "independent_code_review": "prior two scoped GOs exact66b063; final targeted rereview pending",
   "runtime_preparation": "not performed",
   "focused_package": {
     "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -m unittest tests.test_rocm_omission tests.test_rocm_context",
-    "tests": 58,
-    "seconds": 4.73,
-    "result": "PASS"
+    "tests": 63,
+    "seconds": 4.626,
+    "result": "PASS",
+    "scope": "final production and test bytes"
   },
-  "production_unchanged_from": "6955e7d719cd571418242f4b3931ed8e94bfdb18",
   "partial_independent_review": {
     "result": "timeout_no_final_verdict_not_approval",
     "seconds": 300.02387520699995,
@@ -82,5 +115,102 @@
     "raw_sha256": "2e3c40533f17a667418cea714056c56c736ee2eb59a177223e427cfe53a63385",
     "wrapper": "/tmp/rwsp-narrow-packaging-code-v1-wrapper.json",
     "finding": "package test import failed; corrected to package fixture import"
+  },
+  "scoped_actual_reviews": {
+    "source": "66b063fe2111ece9819a2d4975bdcf7ee78d7744",
+    "parts": [
+      "A scoped GO",
+      "B scoped GO"
+    ],
+    "whole_feature_approval": false,
+    "later_source_changes_reviewed": false,
+    "receipt": "docs/phase4/rocm-narrow-packaging-code-review-v2.json"
+  },
+  "quality_revision_and_task": {
+    "revision_root_initial": {
+      "counts": {
+        "baseline": "git-HEAD",
+        "regressions": "30",
+        "minor": "9",
+        "acked": "0",
+        "preexisting-worse": "21",
+        "new-symbol": "9",
+        "gating": "12",
+        "at": "66b063fe2+dirty"
+      },
+      "exit": 2,
+      "log": "runs/narrow-builder-quality-v3.xml"
+    },
+    "revision_root_final": {
+      "counts": {
+        "baseline": "git-HEAD",
+        "regressions": "26",
+        "minor": "8",
+        "acked": "0",
+        "preexisting-worse": "16",
+        "new-symbol": "10",
+        "gating": "8",
+        "at": "66b063fe2+dirty"
+      },
+      "exit": 2,
+      "log": "runs/narrow-builder-quality-v3-final.xml"
+    },
+    "revision_source": {
+      "counts": {
+        "baseline": "git-HEAD",
+        "regressions": "1",
+        "minor": "1",
+        "acked": "0",
+        "preexisting-worse": "1",
+        "new-symbol": "0",
+        "gating": "0",
+        "at": "66b063fe2+dirty"
+      },
+      "exit": 0,
+      "log": "runs/narrow-builder-quality-v3-source.xml"
+    },
+    "revision_tests": {
+      "counts": {
+        "baseline": "git-HEAD",
+        "regressions": "10",
+        "minor": "1",
+        "acked": "0",
+        "preexisting-worse": "1",
+        "new-symbol": "9",
+        "gating": "0",
+        "at": "66b063fe2+dirty"
+      },
+      "exit": 0,
+      "log": "runs/narrow-builder-quality-v3-tests.xml"
+    },
+    "task_source": {
+      "counts": {
+        "baseline": "git-HEAD",
+        "regressions": "7",
+        "minor": "2",
+        "acked": "0",
+        "preexisting-worse": "2",
+        "new-symbol": "5",
+        "gating": "0",
+        "at": "faa4763d6+dirty"
+      },
+      "exit": 0,
+      "log": "runs/narrow-builder-quality-v3-task-rwsp.xml"
+    },
+    "task_tests": {
+      "counts": {
+        "baseline": "git-HEAD",
+        "regressions": "47",
+        "minor": "1",
+        "acked": "0",
+        "preexisting-worse": "1",
+        "new-symbol": "46",
+        "gating": "0",
+        "at": "faa4763d6+dirty"
+      },
+      "exit": 0,
+      "log": "runs/narrow-builder-quality-v3-task-tests.xml"
+    },
+    "disposition": "Root delta remains failed on8review-driven short-horizon-churn gates; ignored review-summary JSON out-of-code artifact retained. Scoped source/tests pass structurally at both66b063 andfaa4763d6. No baseline or acknowledgments written."
   }
 }

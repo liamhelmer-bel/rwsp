@@ -4717,3 +4717,17 @@ sources = ["docs/phase4/rocm-narrow-packaging-implementation.md", "docs/phase4/r
 subject = "artifact-rocm-narrow-packaging-implementation-candidate-20261112"
 predicate = "supports"
 object = "decision-rocm-narrow-packaging-builder-handoff-20261112"
+
+[[nodes]]
+id = "finding-rocm-narrow-packaging-code-scoped-go-20261112"
+type = "Finding"
+label = "Two actual Claude scoped code GOs identify practical hardening before final acceptance"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude PartsA/B each scopedGO only at exact66b063fe2111ece9819a2d4975bdcf7ee78d7744, not whole-feature acceptance or approval of later source changes. A raw261054B SHAb906a3b5d548e1be947cb9accbe1c337d58088d638f25a9f5515c2422abd1404 wall163.61927595699672s tested30PASS1.17s; B raw226771B SHA9d2ac2223fc56e2e3368cb8742ea02619705ed8a3e03103c1ea1954c4ed3e550 wall124.29279471904738s tested58PASS4.464s. Both ontology285nodes393edges. Practical findings: normalize pass roots and guard before parent/alias directory traversal, include known directory dev/ino, bound multi-hop alias closure, preserve required seal-pin spelling or fail, detach original exception context, compute loader paths once, document unsupported cross-root fatal behavior and external source/protocol admission. Builder incorporated changes with synthetic regressions; targeted actual rereview remains pending, no final seal claim. No real report/runtime access or preparation/protocol/scientific approval."
+sources = ["docs/phase4/rocm-narrow-packaging-code-review-v2.json", "docs/phase4/rocm-narrow-packaging-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-narrow-packaging-code-scoped-go-20261112"
+predicate = "evaluates"
+object = "artifact-rocm-narrow-packaging-implementation-candidate-20261112"

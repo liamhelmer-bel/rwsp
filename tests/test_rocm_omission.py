@@ -1,6 +1,6 @@
 """Invented names and local synthetic metadata only; never read the fixed report."""
 import base64
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from dataclasses import FrozenInstanceError
 import hashlib
 import inspect
@@ -21,6 +21,16 @@ from rwsp import rocm_context_identity as ident
 from rwsp.targets import canonical_json
 from rwsp.rocm_input_inventory import _tuple as diagnostic_tuple
 
+
+
+@contextmanager
+def forbid_open(test, *names):
+    original = os.open
+    def checked(path, *args, **kwargs):
+        test.assertNotIn(os.fsdecode(path), names)
+        return original(path, *args, **kwargs)
+    with patch.object(os, 'open', side_effect=checked):
+        yield
 
 
 def changed_stat(info, field):
@@ -103,11 +113,7 @@ class OmissionTests(fixtures.ContextCase):
 
     def test_prune_before_name_directory_admission_or_open(self):
         self.fixture()
-        actual_open = os.open
-        def safe_open(path, *args, **kwargs):
-            self.assertNotIn(os.fsdecode(path), ('synthetic-hidden.pem', 'synthetic-prune', 'never-opened'))
-            return actual_open(path, *args, **kwargs)
-        with o.activate(self.selection), patch.object(os, 'open', side_effect=safe_open):
+        with o.activate(self.selection), forbid_open(self, 'synthetic-hidden.pem', 'synthetic-prune', 'never-opened'):
             budget = self.budget()
             first = fs.inventory(self.roots[0][0], budget)
             second = fs.inventory(self.roots[1][0], budget)
@@ -237,6 +243,15 @@ class OmissionTests(fixtures.ContextCase):
             b._interpreter({})
         with o.activate(self.selection), patch.object(b, '_ROCM_VENV', str(self.pruned)), self.assertRaises(o.OmittedInputError):
             b._cross_aliases({})
+
+    def test_required_pin_alias_normalization_is_fatal_before_selection(self):
+        self.fixture()
+        seal = canonical_json({'files': [{'path': '/opt/rocm/ordinary', 'size_bytes': 0, 'sha256': '0' * 64}] * 154})
+        seal_path = self.file('metadata/seal-alias.json', seal)
+        with o.activate(self.selection), patch.object(b, '_HOST_SEAL', seal_path), patch.object(b, '_HOST_SEAL_SHA', hashlib.sha256(seal).hexdigest()), patch.object(b, '_lock_pins', return_value=[]), patch.object(r, '_selected', side_effect=AssertionError('pin reinterpreted')), self.assertRaises(o.OmissionContractError):
+            b._pins({}, self.budget())
+        with o.activate(self.selection), patch.object(b, '_ROOT', Path('/opt/rocm')), patch.object(b, '_LOCKS', (('ordinary', '0' * 64),)), patch.object(ident, 'bounded_read', side_effect=AssertionError('lock reinterpreted')), self.assertRaises(o.OmissionContractError):
+            b._lock_pins(self.budget())
 
     def test_source_rewalk_same_selection_and_mutation_fatal(self):
         self.fixture()
@@ -372,6 +387,53 @@ class OmissionTests(fixtures.ContextCase):
 
 
 
+class TraversalReviewTests(fixtures.ContextCase):
+    fixture = OmissionTests.fixture
+
+    def test_alias_noncanonical_pass_prunes_but_parent_walk_never_enters(self):
+        self.fixture()
+        with o.activate(self.selection), forbid_open(self, 'synthetic-prune'):
+            self.assertEqual(fs.inventory('/opt/rocm/./', self.budget())['entries'], {})
+        hidden = self.root / 'parent/runtime/omitted'
+        hidden.mkdir(parents=True)
+        (hidden / 'sentinel').write_bytes(b'never listed')
+        selected = o._Selection((anchor(hidden, hidden.parent, 'rocm', 'directory'),), ())
+        actual_scandir = os.scandir
+        def safe_scandir(fd):
+            self.assertNotEqual(os.fstat(fd).st_ino, hidden.stat().st_ino)
+            return actual_scandir(fd)
+        with o.activate(selected), forbid_open(self, 'omitted'), patch.object(os, 'scandir', side_effect=safe_scandir), self.assertRaises(o.OmittedInputError):
+            fs.inventory(str(hidden.parent.parent), self.budget())
+
+    def test_known_directory_identity_refused_before_any_alias_open(self):
+        self.fixture()
+        alias = self.pruned.parent / 'ordinary-directory'
+        alias.mkdir()
+        self.file('rocm/ordinary-directory/leaf')
+        actual_stat = os.stat
+        omitted_info = self.pruned.stat()
+        def alias_stat(path, *args, **kwargs):
+            return omitted_info if os.fsdecode(path) == alias.name else actual_stat(path, *args, **kwargs)
+        with o.activate(self.selection), patch.object(os, 'stat', side_effect=alias_stat), forbid_open(self, alias.name):
+            with self.assertRaises(o.OmittedInputError), fs.open_absolute(str(alias), self.budget()):
+                pass
+            with self.assertRaises(o.OmittedInputError):
+                fs.inventory(self.roots[1][0], self.budget())
+            with fs.open_absolute(self.roots[1][0], self.budget()) as fd:
+                with self.assertRaises(o.OmittedInputError), fs.parent_fd(fd, alias.name + '/leaf', budget=self.budget()):
+                    pass
+
+    def test_multihop_alias_closure_cycle_and_expanding_chain_refuse(self):
+        self.fixture()
+        aliases = (('/synthetic-a', '/synthetic-b'), ('/synthetic-b', '/opt/rocm')) + self.selection.aliases
+        with o.activate(o._Selection(self.anchors, aliases)), self.assertRaises(o.OmittedInputError):
+            o.guard('/synthetic-a/./synthetic-prune/child')
+        for aliases in ((('/synthetic-a', '/synthetic-b'), ('/synthetic-b', '/synthetic-a')),
+                        (('/synthetic-a', '/synthetic-a/deeper'),)):
+            with o.activate(o._Selection(self.anchors, aliases)), self.assertRaises(o.OmissionContractError):
+                o.guard('/synthetic-a/child')
+
+
 class OmissionBundleTests(fixtures.ContextCase):
     def test_end_to_end_synthetic_omissions_manifest_and_final_rewalks(self):
         stack = fixtures.BundleTests.fixture(self)
@@ -426,9 +488,26 @@ class RedactionTests(fixtures.ContextCase):
                 except expected as caught:
                     rendered = ''.join(traceback.format_exception(caught))
                     self.assertNotIn(sentinel, rendered)
+                    self.assertIsNone(caught.__context__)
+                    self.assertIsNone(caught.__cause__)
                     self.assertEqual(str(caught), 'runtime preparation failed')
                 else:
                     self.fail('expected public failure')
             payload = (b._attempt_path('redacted-' + name) / 'incomplete.json').read_bytes()
             self.assertNotIn(sentinel.encode(), payload)
+            self.assertIsNone(o.current())
+
+    def test_reverification_original_exception_is_detached(self):
+        stack = fixtures.BundleTests.fixture(self)
+        sentinel = 'invented-reverify-sensitive-sentinel'
+        for error, expected in ((ValueError(sentinel), ValueError), (o.OmittedInputError(), SystemExit)):
+            with patch.object(b, '_verify_context', side_effect=error):
+                try:
+                    b.verify_context('synthetic-detached')
+                except expected as caught:
+                    self.assertIsNone(caught.__context__)
+                    self.assertIsNone(caught.__cause__)
+                    self.assertNotIn(sentinel, ''.join(traceback.format_exception(caught)))
+                else:
+                    self.fail('expected public failure')
             self.assertIsNone(o.current())
