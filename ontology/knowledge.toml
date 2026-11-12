@@ -5704,3 +5704,56 @@ sources = ["docs/phase4/rocm-diagnostic-v3-evidence-review.json", "experiments/2
 subject = "finding-rocm-diagnostic-v3-evidence-go-20261112"
 predicate = "evaluates"
 object = "result-rocm-context-narrow-preparation-v3-20261112"
+
+[[edges]]
+subject = "run-20261112-rocm-context-narrow-preparation-v3"
+predicate = "derived_from"
+object = "exp-rocm-context-narrow-preparation-v3"
+
+
+[[nodes]]
+id = "finding-rocm-early-preparation-gap-20261112"
+type = "Finding"
+label = "Static controller inspection identifies early diagnostic coverage gap"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Source inspection only: bootstrap/admission/Clients/Service construction precede try; clean/disk/interpreter/service absence precede latch; final receipt depends on latch. These paths can fail without persisted controller diagnostic. Missing role parent is only a synthetic hypothesis, not v3 cause. Historical v3 stage/cause and discarded stderr remain unknown. No runtime/hostdirectory/installedruntime/service/privatepayload/model/GPU/network probes."
+sources = ["docs/phase4/rocm-early-preparation-design.md", "rwsp/rocm_context_prepare.py"]
+
+
+[[edges]]
+subject = "finding-rocm-early-preparation-gap-20261112"
+predicate = "evaluates"
+object = "result-rocm-context-narrow-preparation-v3-20261112"
+
+
+[[nodes]]
+id = "decision-rocm-early-preparation-v4-20261112"
+type = "Decision"
+label = "Design fresh fixed preparation with bounded early failure reporting"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design only: new literal v4 identity, per-call static early cursor and bounded private stderr/external receipt with safe unknown fallback, explicit fixed role-parent setup/admission and exact isolated-bootstrap synthetic tests. Existing bindings/stubs/protocols immutable, same omission policy/caps; no retry or consumedROOT probes. Shared minimal controller observability preferred over external checks alone or a framework. CODE/PROTOCOL actual Claude review, frozen admission and separate root release precede any sole fresh context invocation. Actual design review pending."
+sources = ["docs/phase4/rocm-early-preparation-design.md"]
+
+
+[[edges]]
+subject = "decision-rocm-early-preparation-v4-20261112"
+predicate = "depends_on"
+object = "finding-rocm-early-preparation-gap-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-early-preparation-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves minimal early preparation reporting design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto DESIGN GO no blockers at immutable70fdfa2; raw101146bytes SHA2561625b6a41853d4a4255241b9eaeceeeb9b492b345268d44256143e39784867bc wrapper46.646458595001604seconds exit0. Independently345nodes472edges valid10ontologytestsPASS. Author incorporated nonblocking suggestions: quiet nonzero v4exit, prebootstrapidentityunknown, existingcombined512bytecapturecap withunknownoncapturefailure, firstsnapshotbeforefinally andemitafterclose. Finalwording/dispositions/seal are authorpostreviewmetadata notrereviewed. All171source46protocolbytes old343nodes470edges exactpreserved. Parent accepted v3negativeEVIDENCEaudit; stage/cause remainsunknown. No CODE/protocol/runtime/hostdirectory/service/privatepayload/model/GPU/networkprobe; rootacceptance andfreshCODE/PROTOCOLreviews/separaterelease required."
+sources = ["docs/phase4/rocm-early-preparation-design.md", "docs/phase4/rocm-early-preparation-design-review.json"]
+
+
+[[edges]]
+subject = "finding-rocm-early-preparation-design-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-early-preparation-v4-20261112"

@@ -1,0 +1,35 @@
+{
+  "kind": "actual_claude_auto_design_review",
+  "candidate_commit": "70fdfa2c40f322383bbe54222b2331125807ab60",
+  "verdict": "GO",
+  "blockers": [],
+  "raw": {
+    "path": "/home/openclaw/repos/rwsp-phase4-rocm-early-preparation-design/runs/reviews/rocm-early-preparation-design-v1.jsonl",
+    "bytes": 101146,
+    "sha256": "1625b6a41853d4a4255241b9eaeceeeb9b492b345268d44256143e39784867bc"
+  },
+  "wrapper_wall_seconds": 46.646458595001604,
+  "exit_code": 0,
+  "validation": {
+    "nodes_at_review": 345,
+    "edges_at_review": 472,
+    "ontology_tests_passed": 10,
+    "baseline_source_test_files_unchanged": 171,
+    "baseline_protocols_unchanged": 46,
+    "baseline_nodes_preserved": 343,
+    "baseline_edges_preserved": 470
+  },
+  "post_review_author_dispositions": [
+    "Mandatory quiet nonzero v4 exit; old stubs unchanged",
+    "Identity and binding failures before bootstrap map to unknown",
+    "Reuse existing combined 512-byte output cap; capture failure produces unknown",
+    "Snapshot before finally, emit after close within original outer deadline; preserve first failure",
+    "No length-based reconstruction of discarded historical stderr"
+  ],
+  "limitations": [
+    "Design only; no code/protocol/runtime action",
+    "Postreview wording/dispositions/seal are author metadata, not independently rereviewed",
+    "Parent accepted v3 negative EVIDENCE audit; unknown historical stage/cause unchanged",
+    "Root acceptance and fresh CODE/PROTOCOL reviews/release still required"
+  ]
+}
