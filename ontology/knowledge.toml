@@ -6038,3 +6038,17 @@ object = "run-20261112-rocm-context-closure-preparation-v5"
 subject = "result-rocm-context-closure-preparation-v5-20261112"
 predicate = "derived_from"
 object = "exp-rocm-context-closure-preparation-v5"
+
+[[nodes]]
+id = "finding-rocm-closure-v5-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude approves faithful negative v5 closure-check evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO EVIDENCE GO no blockers on996a8e9, wrapper136.214492s exit0 raw210157bytes SHAa980751e138779777f76aac4dae2dcd845dd7762c3ae636f7158ffe07681e29e. Independently13size/SHA/modepins,192sourcefiles49protocolsdrivers exact, trustedharnesscopies/sourceonlysequencing, selectedpublicreceipts;365nodes498edgesvalid10ontologytestsPASS.853PASS67.344s author-only loghashchecked. All10indexedqualityrows including6gating explicitlyACCEPT; gateexit2/nonclean retained no suppression/baselinereset. Three optional wording suggestions incorporated: generic driverfailure label versus confirmedcleanup, qualityrunprecommitmetadata04edfeb+dirty, completedreviewnote. Seal/Finding/clarifications/finalcounts authorpostreview notmechanicallyrereviewed. Earlyterminal_counters/ValueError distinct APIclosure/ValueError/elf_range checkonlypredicate/input/causeunknown. Separateownedcleanup/externalabsence; missingmetricsnull noCPUscopesums. Soleattemptnegative and consumed; no retry/reset/delete/reuse/privatepayload/host/service/proc/runtime/model/GPU/network/paid probe or nextdesignchoice, no preparation/ABI/science/B1-B10/readiness acceptance."
+sources = ["docs/phase4/rocm-closure-v5-evidence-review.json", "docs/phase4/rocm-closure-v5-evidence-quality.json", "experiments/20261112-rocm-context-closure-preparation-v5/REPORT.md"]
+
+[[edges]]
+subject = "finding-rocm-closure-v5-evidence-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-closure-preparation-v5"

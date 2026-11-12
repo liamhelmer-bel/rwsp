@@ -194,7 +194,8 @@
       "pids_scanned": 915,
       "proof": "absent cgroup and bounded proc membership scan"
     },
-    "external_client_records": 8
+    "external_client_records": 8,
+    "external_status_interpretation": "Generic failed_or_cleanup_incomplete driver label: this run has controller failure and separately confirmed cleanup."
   },
   "timing": {
     "harness": {
@@ -237,11 +238,11 @@
     "Context incomplete; entries/payload and omitted descendants/bytes remain null.",
     "Own Experiment complete means stopped and recorded, retains planned evidence and original preregistration detail plus explicit negative outcome.",
     "No engine/build/model/GPU/network/paid/ABI/scientific/B1-B10/readiness closure.",
-    "Actual Claude evidence audit pending."
+    "Actual Claude EVIDENCE GO on996a8e9; three wording clarifications/seal/Finding/finalvalidationcounts added afterward, not mechanically rereviewed."
   ],
   "validation": {
-    "ontology_nodes": 365,
-    "ontology_edges": 498,
+    "ontology_nodes": 366,
+    "ontology_edges": 499,
     "fullsuite_tests": 853,
     "fullsuite_seconds": 67.344,
     "fullsuite_exit": 0,
@@ -256,6 +257,20 @@
     "quality_gate_exit": 2,
     "quality_indexed_rows": 10,
     "quality_gating_rows": 6,
-    "quality_dispositions": "docs/phase4/rocm-closure-v5-evidence-quality.json"
+    "quality_dispositions": "docs/phase4/rocm-closure-v5-evidence-quality.json",
+    "quality_run_scope": "04edfebc6+dirty: precommit metadata-only working tree, not runtime source changes",
+    "actual_claude_evidence": {
+      "verdict": "GO for faithful negative evidence",
+      "reviewed_commit": "996a8e998dbf6169e07c95866cd2ab60fc1b9c64",
+      "exit_code": 0,
+      "wrapper_wall_seconds": 136.21449212101288,
+      "raw_size_bytes": 210157,
+      "raw_sha256": "a980751e138779777f76aac4dae2dcd845dd7762c3ae636f7158ffe07681e29e",
+      "seal": "docs/phase4/rocm-closure-v5-evidence-review.json",
+      "independent_ontology_tests": 10,
+      "quality_rows_accepted": 10,
+      "gating_rows_accepted": 6,
+      "postreview_metadata": "Three optional wording changes, seal/Finding, finalvalidationcounts are author postreview metadata, not independently rereviewed."
+    }
   }
 }
