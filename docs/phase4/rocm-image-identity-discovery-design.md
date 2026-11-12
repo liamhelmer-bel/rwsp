@@ -1,0 +1,218 @@
+# Separate offline image identity discovery
+
+Design candidate only, based on accepted main
+`e93d843`. Bead `rwsp-8mu.5.4.4.3.2` remains open for actual Claude design
+review. This document freezes no protocol and authorizes no implementation or
+execution. It changes neither the accepted pure planner nor any prior attempt.
+
+The [operational contract](rocm-image-operational-gates.md) and actual
+[design verdict](rocm-image-gate-design-review.json) remain binding: engine and
+service implementation require an exact reviewed B1–B5 contract; the metadata
+fixture additionally requires B6–B10 and its own code/protocol GO. The
+[pure-code seal](rocm-image-planner-code-review.json) accepts source
+`f8084f7fc44a72fe692d50465f75adc68e8f828e` only for inert work. Its false execution
+flags never become an admission interface.
+
+## What accepted records establish
+
+These are historical pins or design requirements, not fresh host observations.
+Only tracked records were read for this proposal; no retained diagnostic report,
+discovered name, engine executable, installed runtime or source-store database
+was read. No service, sudo, GPU, model, data or network probe was performed.
+
+| Item | Accepted reference | Limit of the evidence |
+|---|---|---|
+| Selected engine/runtime paths | `/opt/podman5/bin/podman`, `/opt/podman5/bin/crun`; [build design](rocm-image-build-gate-design.md) | Paths only; current bytes, modes, owners, versions and resolution are unknown |
+| Base reference | `localhost/heterodyne-agent@sha256:8d75b6c8177bf4ac840f5a9fefa6010f2527ae981922722c2b45517462405dc1` | Classification of the digest and its config/diffID relationship are unknown |
+| Prior CPU image/config ID | `sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d` | Distinct built CPU image; never substitute it for the base |
+| Prior CPU packaging manifest | [tracked manifest](../../experiments/20261111-surgeon-training-smoke-v1/manifest.json): runtime manifest SHA256 `795aefc1d61f5915770113f3f1e80f0255bc7d0f40b143678fd1c06be6f25b84`, build record SHA256 `2624a2742bf7be9021a85e14622d880794cc91f4624b44eb8435f99f044b5c09` | Pins retained evidence; not authorization to reopen its bulk payload or inspect the live store |
+| Rootless identity | openclaw UID1001, claws GID1004; B1 | Existing subordinate ranges and helper paths/hashes/modes still need evidence; single-ID mapping in earlier CPU work is not the selected image-building contract |
+| Launcher mechanics | [supervisor design seal](rocm-supervisor-design-review.json), reviewed `8974f3228ffa156d84aa1543bea394d27e60ee84`, raw SHA256 `31f926a5ab648ca57a84975873238e3f07041a9927e8e18cee0c9920adad1e4b` | Historical systemd255/sudo-policy/group observation; does not prove current policy or engine isolation |
+| Local engine documentation | [manual attribution correction](devpts-review.md): known `/usr/share/man/man1/podman-run.1.gz`, SHA256 `4e909edb66981770629b86452b2a46ad472b676ccd7b328a0e5817e817e6ab59`, belongs to distro4.9.3 | Selected binary is separate5.x, without a matching installed manual in that record. No evidence here proves its config, helper or source-store semantics |
+
+The accepted packaging and ROCm preparation records do not supply an exact
+selected-engine helper/config/store contract. Known documentation is not a
+license to infer default paths or flags. No new broad documentation search or
+binary `--help`/`--version` execution is needed to establish that this proof is
+missing. An unreviewed saved inspect result would not discharge it either.
+
+## Stage separation and the present stop
+
+| Stage | Permitted future work after its own approvals | Hard boundary |
+|---|---|---|
+| P: passive known-path metadata | One fixed nonforking worker observes the two exact engine/runtime paths below | No file payload, hash, symlink target, directory enumeration, engine or store access |
+| I: identity/config/helper contract | New separately reviewed contract using accepted P evidence to fix bounded exact paths, bytes-to-hash and permitted nonsecret config fields | No automatic continuation from P; unknown paths or symlink resolution require explicit review before access |
+| E: source-store/base identity | New exact B1–B5 contract, code GO and separate frozen sole attempt establish nonmutating source access and OCI identity | No engine call, including help, info, inspect or save, until nonmutating namespace/store behavior and ownership are established |
+| F: metadata fixture | New B1–B10-complete code/protocol review after accepted identity evidence | No fixture freeze, load/create/export/build or context derivation follows from P/I/E |
+
+P is deliberately the only concrete discovery increment proposed for the next
+implementation review. It can produce useful observed path metadata even though
+helper/config/store identities remain absent. It cannot prove current binary
+bytes or close B1–B5. The local records do not support an exact nonmutating E
+command today. Therefore the decision is **PASSIVE metadata first, then stop**.
+Do not implement an engine adapter whose commands are completed after seeing P.
+No stage may widen the scope of a consumed protocol or continue automatically.
+
+## P: fixed metadata-only contract for review
+
+Candidate attempt identity: `20261112-rocm-image-path-metadata-v1`. Candidate
+execution worktree:
+`/home/openclaw/repos/rwsp-phase4-rocm-image-path-metadata-v1`.
+Its fixed evidence directory would be
+`runs/rocm-image-path-metadata-20261112-rocm-image-path-metadata-v1` under that
+worktree. These are proposed future paths; none is created by this design.
+
+The entire target allowlist, in order, is:
+
+1. `/opt/podman5/bin/podman`
+2. `/opt/podman5/bin/crun`
+
+No PATH lookup, alternate binary, directory traversal, target resolution or
+helper/config/store search is allowed. For each target obtain one nofollow
+`lstat` tuple, repeat it once, and record equality without claiming an atomic
+snapshot. Retain only target index and type, device, inode, uid, gid, permission
+and special mode bits, nlink, size, mtime_ns and ctime_ns. Do not open the target,
+hash bytes, call `readlink`, inspect capabilities/xattrs or follow a symlink.
+Symlink/nonregular/missing/inaccessible/changed tuples make P incomplete and
+stop; even their targets remain unknown. Parent-component resolution inherent
+in `lstat` is disclosed: P does not establish ancestor trust or race freedom.
+A later bytes-reading contract must prove safe component-by-component access;
+a pair of matching tuples does not authorize it.
+
+Run only as inherited nonroot UID1001/GID1004 with the exact historical group
+set `[1002, 1004, 1005]` from
+`rwsp/rocm_input_contract.py`; mismatch refuses, without changing groups. No sudo,
+service, engine, shell, external stat client or subprocess from the worker.
+Use one dedicated controller and one fixed trusted worker. Reuse the accepted
+`rocm_prepare_clients.Clients` bounded capture/observer/EOF/descendant accounting
+and diagnostic bootstrap/admission patterns, with a separate literal contract.
+Do not reuse the installed-runtime inventory worker or its root set. Preserve
+legacy clients and every frozen source pin; code changes need independent review.
+No public path, command, budget, environment or callable-runner injection.
+
+The fixed worker bootstrap/argv, historical interpreter identity and disclosed
+unverified stdlib provenance must be copied from the accepted diagnostic
+contract into the new code candidate and independently reviewed, rather than
+invented in a protocol later. No fresh interpreter hash/stat is authorized now.
+An admission adapter must use a TOML-representable fixed map (no TOML null);
+JSON evidence can retain null for unavailable identities. All field sets,
+canonicalization and exact expected values are closed in reviewed code before
+freeze; there are no default-derived paths.
+
+Proposed P ceilings are 10 seconds main plus 5 seconds cleanup (15 total),
+512 MiB hard address space for controller and worker, 15 CPU seconds controller
+and 5 CPU seconds worker, zero core, 1 MiB per-file output limit, 64 KiB each captured stdout/stderr and 1 MiB total retained
+metadata including receipts. At most four target `lstat` calls, two target rows,
+and one worker launch. All admission, reads and serialization must fit the main
+deadline; cleanup starts on completion or failure, nested in the fixed total.
+Reuse existing bounded 4096-PID/depth64 descendant accounting only for the
+controller's own ancestry, never as host discovery. Failure to obtain final EOF,
+reap or trusted absence by the deadline is cleanup-incomplete. No root service
+exists to clean, and no external process is signaled by UID or name.
+
+Before P: actual design GO, reviewed committed implementation and synthetic
+negative tests, then a committed immutable protocol and planned Experiment,
+then actual protocol GO and an exclusive external0600 admission receipt binding
+the actual clean execution HEAD, exact source-blob manifest, raw protocol hash,
+canonical parsed review-seal hash and fixed argv digest. Recheck clean HEAD and
+source before/after; reject existing evidence/admission/latch. Consume a distinct
+exclusive latch before the first target metadata call, including calls in an
+admission path. Never use a target precheck outside that consumed attempt.
+Code/protocol review seals must remain outside any source-map self-reference.
+No frozen protocol or Experiment is created in this design task.
+
+A bounded exclusive receipt records first failure and all subsequently observed
+cleanup failures separately, target rows attempted/not attempted, cap/EOF states,
+controller wall/self CPU and reaped-worker CPU with explicit scopes. Missing
+counters remain null with reasons; overlapping values are not summed. Failure to
+write a final receipt leaves the latch/partial evidence and an incomplete outcome.
+Success means only two repeated nofollow tuples and complete owned-client cleanup.
+It does not establish helper existence, executable bytes, namespace ownership,
+source-store identity, base config or compatibility. Preserve every refusal;
+no retry, alternate path or dynamic increase of a cap. Independent evidence review
+and ontology recording precede any separately designed I.
+
+## Required later B1–B5 contract; none is discharged by P
+
+B1 retains normal rootless mapping with existing subordinate-ID assignments and
+existing hash-pinned setuid newuidmap/newgidmap. I must pin exact helper paths,
+bytes, owner/mode/capabilities and account/range evidence using an explicitly
+reviewed nonsecret allowlist. They are unknown today. Never chmod/chown/install a
+helper or edit account/subid files. E's trusted engine ancestry must have
+NoNewPrivileges disabled so existing setuid mapping can work. A later nonroot
+diagnostic container still requires cap-drop ALL and no-new-privileges. No
+single-UID flattening, rootful or privileged fallback.
+
+B2 reuses the root system-manager ownership and bounded client mechanisms in
+`rocm_prepare_service.py`/`rocm_prepare_clients.py`, not their fixed preparation
+contract. Its TasksMax1/NNPyes/2GiB/**600+10** profile is unsuitable for image
+work. The image budget is **600 seconds main plus60 cleanup, 660 total**;
+8GiB memory/swap0/tasks512/CPUQuota400% remain the existing image proposal.
+The complete launch and effective-property contract, fixed discovery-specific
+unit (distinct from the fixture unit), exact nonroot credentials, Delegate=yes,
+NNP=no engine ancestry, private environment/cgroupfs profile and all per-command
+allocations must be written and reviewed before E. No guessed flag or inherited
+default is an executable plan. Reuse the already enumerated preparation
+stop/kill/reset-failed command shapes only after a fresh literal
+unit/Description/InvocationID/start/cgroup ownership check before every mutation.
+Retain counters before destruction; independently prove empty owned cgroup and
+absence of every owned client/helper session. Bound sudo pty output and root
+systemctl descendants; killing sudo is insufficient. Ambiguity preserves foreign
+state and makes cleanup incomplete. Missing rights refuse; no sudoers/template
+installation. P has no service launcher or root-manager cleanup path.
+
+B3 requires the precise source engine config/root/runroot/namespace identity,
+proof of which locks and state transitions even read clients perform, and how
+all client/helper/pause lifetimes are owned. UID1001 alone is not ownership.
+Do not open the live store database, copy it, enter an existing namespace, join
+or kill a shared pause process, or use a read command to discover whether it
+mutates. A source client needing unowned shared namespace/runtime state refuses.
+Neither old CPU success nor private destination state proves safe source access.
+If matching primary documentation/source and observed I identity cannot justify
+an exact nonmutating access path, E stays blocked; it is not an experiment to
+find a fallback. No `unshare`, store migration, tag change, maintenance or `--rm`.
+
+B4 requires verified selected-engine controls for private0700 graphroot, runroot,
+XDG_RUNTIME_DIR, HOME/config/cache/data, engine tmpdir and TMPDIR, fixed containers,
+storage and registry configs, no credential/proxy/hook/plugin/network inheritance,
+registry search/remapping disabled and refusing short names. Pin exact supported
+schema/controls, cgroupfs delegation and private pause placement before argv is
+written. Do not guess config filenames, environment-variable support or default
+store locations. All pause/conmon/mapping/client identities must be within the
+captured owned cgroup; include start-time evidence and final absence independent
+of image inventory. An unowned helper refuses without killing or modifying it.
+
+B5 requires evidence of schema/OS/architecture/rootfs
+type, **config digest and ordered uncompressed rootfs diffIDs**, with cryptographic
+relationships to any later OCI archive/manifest. The historical8d75 reference
+remains unclassified, not a config digest. A later private save/load uses only
+oci-archive and must compare equal config digest plus equal ordered diffIDs;
+recompression/manifest differences are separately recorded. FROM uses verified
+loaded config/image ID, never a floating tag or historical reference substitution.
+No save/load is part of P or I. A bounded search of accepted CPU packaging
+records (`packaging.md` and the training/devpts evidence manifests) found the
+base reference and prior image ID, but no pinned base OCI archive/config/diffIDs.
+This is a scoped gap, not proof no artifact exists. If another accepted manifest
+pins a suitable archive, prefer a new frozen offline archive-identity parse over
+engine access. Neither opening nor parsing archive payload is authorized now.
+Existing final-filesystem tar parsing is not an OCI-layout/config validator: reuse its bounded parsing primitives only where
+semantically applicable, and review a small pure digest/strict-JSON validator if
+needed. No new generic engine/discovery framework follows from this design.
+
+## Review disposition sought
+
+Accept or reject the narrow P design and its explicit stop. Before implementation,
+settle its literal bootstrap and exact evidence schema
+in the reviewed code contract. Before any I freeze, settle the closed helper,
+config and documentation allowlist from observed identity without credential or
+store payload reads. E still needs the complete exact B1–B5 contract described
+above; absence of selected-version nonmutating source-store proof remains a
+blocking decision, not a value to fill by probing. B6–B10 remain fixture gates.
+No acceptance here proves static ABI, imports, GPU readiness, training efficacy,
+scientific gates or rental readiness. Existing Qwen and all 42 historical
+protocols remain unchanged. Separate code audits are continuing; no new phase
+pass follows from this design.
+
+Validation for this documentation candidate: ontology valid (279 nodes,384 edges);
+10 ontology unit tests pass; `git diff --check` passes; ripwire quality delta
+against accepted HEAD reports zero regressions. No full training suite was rerun.

@@ -4604,3 +4604,17 @@ object = "result-rocm-input-diagnostic-v1-20261112"
 subject = "finding-rocm-input-diagnostic-evidence-final-go-20261112"
 predicate = "derived_from"
 object = "finding-rocm-input-diagnostic-evidence-go-20261112"
+
+[[nodes]]
+id = "decision-rocm-image-passive-identity-discovery-20261112"
+type = "Decision"
+label = "Stage passive known-path image metadata before any engine discovery"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only candidate from accepted main e93d843. The only concrete proposed next increment is a separately reviewed/frozen sole metadata attempt on the two recorded selected engine/runtime paths: repeated nofollow lstat tuples, no open/hash/readlink/traversal/engine/store/service action. Reuses trusted bounded client/admission patterns with a new fixed contract and explicit negative/incomplete accounting; historical diagnostic groups remain an admission requirement, never mutated. Helper/config/store bytes, subordinate mappings, selected-version nonmutating namespace semantics and base config/diffIDs remain unknown. Scoped accepted CPU packaging records pin the base reference and distinct prior image ID but no base archive/config/diffID evidence; a later accepted archive manifest could enable a separately frozen offline parse without engine contact. No claim that such artifacts do not exist. Matching selected-engine documentation is not established by the distro4.9.3 manual. Normal rootless helper profile with no NNP on engine ancestry, image600+60 supervision and owned cleanup, source namespace ownership, entirely private state and OCI config plus ordered diffIDs remain later exact B1-B5 review gates; B6-B10 still block fixture freeze. Actual design/code/protocol GO and exclusive admission are required before future passive execution. No protocol, Experiment, production/test change, diagnostic report access, host metadata measurement, payload/model/data/GPU/sudo/service/network action, image build or new phase/scientific/rental claim."
+sources = ["docs/phase4/rocm-image-identity-discovery-design.md", "docs/phase4/rocm-image-operational-gates.md", "docs/phase4/rocm-image-planner-code-review.json"]
+
+[[edges]]
+subject = "decision-rocm-image-passive-identity-discovery-20261112"
+predicate = "depends_on"
+object = "finding-rocm-image-gate-design-review-20261112"
