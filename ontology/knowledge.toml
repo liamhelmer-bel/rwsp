@@ -5718,3 +5718,17 @@ sources = ["docs/phase4/rocm-early-preparation-design.md"]
 subject = "decision-rocm-early-preparation-v4-20261112"
 predicate = "depends_on"
 object = "finding-rocm-early-preparation-gap-20261112"
+
+[[nodes]]
+id = "finding-rocm-early-preparation-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves minimal early preparation reporting design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto DESIGN GO no blockers at immutable70fdfa2; raw101146bytes SHA2561625b6a41853d4a4255241b9eaeceeeb9b492b345268d44256143e39784867bc wrapper46.646458595001604seconds exit0. Independently345nodes472edges valid10ontologytestsPASS. Author incorporated nonblocking suggestions: quiet nonzero v4exit, prebootstrapidentityunknown, existingcombined512bytecapturecap withunknownoncapturefailure, firstsnapshotbeforefinally andemitafterclose. Finalwording/dispositions/seal are authorpostreviewmetadata notrereviewed. All171source46protocolbytes old343nodes470edges exactpreserved. Parent accepted v3negativeEVIDENCEaudit; stage/cause remainsunknown. No CODE/protocol/runtime/hostdirectory/service/privatepayload/model/GPU/networkprobe; rootacceptance andfreshCODE/PROTOCOLreviews/separaterelease required."
+sources = ["docs/phase4/rocm-early-preparation-design.md", "docs/phase4/rocm-early-preparation-design-review.json"]
+
+[[edges]]
+subject = "finding-rocm-early-preparation-design-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-early-preparation-v4-20261112"
