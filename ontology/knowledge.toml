@@ -4240,3 +4240,123 @@ object = "result-rocm-context-preparation-v1-20261112"
 subject = "finding-rocm-preparation-evidence-go-20261112"
 predicate = "part_of"
 object = "exp-rocm-context-preparation-v1"
+
+[[nodes]]
+id = "decision-rocm-image-build-gates-20261112"
+type = "Decision"
+label = "Propose separate offline metadata fixture, derived recipe and image compatibility gates"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only proposal from accepted main13cb242. Actual Claude at052b146 conditionally permits design direction and pure planner/archive/schema/fake-state increment under four recorded conditions; service/engine implementation NO GO pending exact reviewed B1-B5, fixture freeze NO GO pending B1-B10 committed reviewed protocol. Amendments specify always-false pure API, canonical root-owned two-link10240B ustar, separate bounded export parser and conservative fake ownership reducer. Ordinary rootless mapping helpers require no NNP on engine ancestry; diagnostic-container NNP stays required. Existing reviewed sudo authorization is historical evidence, not a new policy check. Source-store read locks are permitted; shared mutation, namespace reuse and rootful fallback are not. OCI config digest and ordered uncompressed diffIDs define save/load identity; historical8d75 digest classification remains unknown. VFS projections, sampled disk floor, exact parent metadata and recipe/commit-order closure are proposed requirements, not engine evidence. Original accepted context/recipe stay immutable; full derivation/build need accepted successful preparation plus fixture result. Exact operational commands/helper/config/base identities remain blockers. No protocol frozen, no implementation or runtime/engine/service/device/model/data/network action, image or scientific/rental claim."
+sources = ["docs/phase4/rocm-image-build-gate-design.md", "docs/phase4/rocm-image-planner-contract.md", "docs/phase4/rocm-image-operational-gates.md", "docs/phase4/rocm-image-gate-design-review.json", "docs/phase4/rocm-context-code-review.json", "docs/phase4/transport-packager-integration-review.json"]
+
+
+[[edges]]
+subject = "decision-rocm-image-build-gates-20261112"
+predicate = "derived_from"
+object = "decision-rocm-container-preparation-20261112"
+
+
+[[edges]]
+subject = "decision-rocm-image-build-gates-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[edges]]
+subject = "decision-rocm-image-build-gates-20261112"
+predicate = "constrained_by"
+object = "constraint-rental-needs-human-approval"
+
+
+
+[[nodes]]
+id = "finding-rocm-image-gate-design-review-20261112"
+type = "Finding"
+label = "Actual Claude conditionally permits pure image planner only"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto at clean052b146a20dd286e0e67d5827a33050046e8019a: design direction and first pure planner/archive/schema/fake-state increment GO WITH CONDITIONS1-4; service/supervisor/engine NO GO pending B1-B5; fixture freeze NO GO pending B1-B10; derivation/full build NO GO pending accepted successful preparation and fixture result. Raw101796 bytes SHA25627fc42d2588d30c3c4062141b1be34856bbc369d5f7cbba81e849502336f4c00 wrapper94.09051822498441 seconds. Reviewer read full design and ontology delta but did not open the two prior review JSONs, relying on their description. No engine/service/runtime/network/tests, edits or commits. Exact result is sealed; subsequent amendments incorporate conditions without asserting a new unconditional verdict. Engineering design review is not an experiment result."
+sources = ["docs/phase4/rocm-image-gate-design-review.json", "docs/phase4/rocm-image-build-gate-design.md", "docs/phase4/rocm-image-planner-contract.md", "docs/phase4/rocm-image-operational-gates.md"]
+
+
+[[edges]]
+subject = "finding-rocm-image-gate-design-review-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-build-gates-20261112"
+
+
+[[edges]]
+subject = "finding-rocm-image-gate-design-review-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[nodes]]
+id = "decision-rocm-image-pure-planner-candidate-20261112"
+type = "Decision"
+label = "Implement an inert image planner and synthetic validators for independent review"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Pure implementation candidate under conditional design conditions1-4: fixed executable/service/freeze false metadata plan, exact two-symlink canonical ustar constructor and independent validator, bounded streaming final-filesystem parser, exact metadata comparison and synthetic ownership reducer. No live dispatcher, subprocess/engine/service/network/model/runtime operation, extraction or protocol freeze. Protected hashing uses nine fixed schema paths only; unsupported legitimate tar forms may refuse. Narrower parser limits and evidence exclusions are explicit in implementation document. Independent actual Claude code review is pending; B1-B10 remain open. Synthetic success cannot establish engine compatibility, actual ownership/absence or scientific performance."
+sources = ["docs/phase4/rocm-image-planner-implementation.md", "docs/phase4/rocm-image-planner-contract.md"]
+
+
+[[edges]]
+subject = "decision-rocm-image-pure-planner-candidate-20261112"
+predicate = "derived_from"
+object = "decision-rocm-image-build-gates-20261112"
+
+
+[[edges]]
+subject = "decision-rocm-image-pure-planner-candidate-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[nodes]]
+id = "finding-rocm-image-pure-planner-code-v1-20261112"
+type = "Finding"
+label = "Actual Claude accepts original pure planner and identifies GNU header ambiguity"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude pure-code GO at 45830a9faf843890a7f5b27fb94a92afcba5072b against design 83936899370f2474ddc819c9c3aff6f7a85bcb8b, no essential blockers. Ran 26 focused synthetic tests and ontology 250/342 plus one adversarial in-memory old-GNU header probe, not full CPU suite. Probe placed etc at offset 345 under name passwd; parser incorrectly treated GNU extended metadata as USTAR prefix and classified protected etc/passwd. Reviewer also noted unchecked GNU version, both nonblocking for pure-code GO but actionable before real exports. Subsequent revision rejects nonzero GNU extended region and noncanonical magic/version, with checksum-correct synthetic regressions; original GO remains source-bound and revised review is recorded separately. Raw 122916 B SHA256 96d05b69f22701d96a07a332d17298e6babf1190c235bb7c497b5402b0ca81af wrapper 60.72277428902453 s. No engine/service/runtime/network/GPU or actual GNU tar execution. Engineering review does not establish export semantics, image/ABI compatibility, B1-B10 acceptance or protocol freeze."
+sources = ["docs/phase4/rocm-image-planner-implementation.md"]
+
+
+[[edges]]
+subject = "finding-rocm-image-pure-planner-code-v1-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-pure-planner-candidate-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-image-pure-planner-code-v2-20261112"
+type = "Finding"
+label = "Actual Claude accepts GNU header correction and suggests USTAR padding hardening"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual targeted Claude pure inert code GO at f64c5f53029aeaf869372b2adb86c7a86d672e8e versus 45830a9, no blockers. Ran 28 focused tests in 0.015 s, ontology 251/343, and in-memory error-reason probes confirming GNU extended-region and magic/version mutations refuse for intended reasons. Did not repeat full CPU suite or run GNU tar, engines, services, network, source walks or model/data reads. Raw 76632 B SHA256 9ff70fe55a648deed9d734ed03c5754cdec686c97f7434c45da1016e5eb8059b wrapper 54.00884192198282 s. Suggested nonblocking USTAR padding rejection, explicit error assertions, ontology spacing corrections and review status update. These are incorporated in a subsequent candidate awaiting final targeted review; this GO remains source-bound to f64c5f5. No actual export, image/ABI, B1-B10 or protocol freeze acceptance."
+sources = ["docs/phase4/rocm-image-planner-implementation.md"]
+
+
+[[edges]]
+subject = "finding-rocm-image-pure-planner-code-v2-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-pure-planner-candidate-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-image-pure-planner-code-v3-20261112"
+type = "Finding"
+label = "Actual Claude accepts final pure image planner code with strict USTAR padding"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Final actual Claude GO for the pure inert increment at exact f8084f7fc44a72fe692d50465f75adc68e8f828e versus previous GO f64c5f5. Ran 29 focused tests in 0.015 s, ontology 252/344 and synthetic USTAR padding/protected-prefix/full 155-byte-prefix probes; no full-suite rerun, relying on builder's 487 pinned CPU tests in 36.314 s. Confirmed exact parent, clean tree, four-file +48/-7 delta, diff checks, no added imports and only two production lines changed. Raw 65143 B SHA256 0615a5bdcdbbad18f1e1e4a1f309b2d8145d4645a11fbdb3726ee94f5b789717 wrapper 36.14275491901208 s. Review seal preserves all three source-bound verdicts and verifies raw hashes/sizes. Documentation-only seal changes no source/tests. No runtime, GNU tar, engine, service, sudo, model/data/network use or protected host access. GO does not establish actual export/GNU semantics, image/ABI compatibility, B1-B10 acceptance or protocol freeze; all operational gates remain open."
+sources = ["docs/phase4/rocm-image-planner-code-review.json", "docs/phase4/rocm-image-planner-implementation.md"]
+
+
+[[edges]]
+subject = "finding-rocm-image-pure-planner-code-v3-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-pure-planner-candidate-20261112"
