@@ -5807,3 +5807,17 @@ object = "finding-rocm-early-preparation-code-go-20261112"
 subject = "exp-rocm-context-early-preparation-v4"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "finding-rocm-early-v4-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude approves frozen v4 protocol and independent guards"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto PROTOCOL and external-driver GO on immutable 53a5514, final raw 98817 bytes SHA256 1c627657c4f373062de132b16d14c30975af2ceadffe6a9ab2a7ecbffceae063, exit0 in43.192seconds. First audit timed out at300.023seconds without verdict; all three outputs preserved exclusively outside role parents with hash-bound preservation receipt before focused same-candidate continuation. Completed public full real TOML admission PASS0.013seconds,184source files exact,46historicalprotocol hashes matched,3synthetic guard tests PASS0.006seconds,350nodes479edges valid and10ontologytests PASS0.266seconds. All26quality rows including14gating findings explicitly retained by independent reviewer; measured gate failure remains recorded. Corrected fixed-checkout809PASS65.198seconds is author evidence, not reviewer rerun; prior fixture failure remains honestly recorded. Nonblocking caveats and author clarification preserve literal dedicated invocation and first-invocation no-retry rule, existing external admission latch after consumption, source-before-imports,512byte private static diagnostic after cleanup, null exact counts on capture failure, separate root release and immediate independent stdlib postcheck. Postreview seal/Finding/dispositions author changes only; no frozen protocol/driver/source change. No target invoked or runtime release, no operational/scientific/ABI/B1-B10 closure; historical v3 stage/cause unknown."
+sources = ["docs/phase4/rocm-early-v4-protocol-review.json", "experiments/20261112-rocm-context-early-preparation-v4/protocol.toml", "docs/phase4/rocm-early-v4-protocol-quality.json"]
+
+[[edges]]
+subject = "finding-rocm-early-v4-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-early-preparation-v4"

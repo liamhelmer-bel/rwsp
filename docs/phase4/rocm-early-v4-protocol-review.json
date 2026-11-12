@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "review_kind": "PROTOCOL_and_external_driver",
+  "reviewer": "claude-opus-5-5",
+  "permission_mode": "auto",
+  "reviewed_commit": "53a5514ba53db065f9e3dc1216cf15250377b311",
+  "protocol_freeze_commit": "53a5514ba53db065f9e3dc1216cf15250377b311",
+  "protocol_sha256": "7e7e382efa0125ff0553ec2a644645a709ba0c037a515068e5f91b51c44d14db",
+  "driver_sha256": "e9edccaa9733e43b0e734377c39e6e44df6db9015763d59901134c07f67a532c",
+  "postchecker_sha256": "a0384abb29b8026078b5c85fc73c658f01d74dab27073fe186b0de5500b64b86",
+  "recipe_sha256": "262126bddcc2f9f2448fef9442a27dcf02bd7afcd4ebf80f923ac9b1d5181f93",
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-protocol-accepted.jsonl",
+  "raw_sha256": "1c627657c4f373062de132b16d14c30975af2ceadffe6a9ab2a7ecbffceae063",
+  "raw_size_bytes": 98817,
+  "wrapper_exit_code": 0,
+  "wrapper_wall_seconds": 43.19216487300582,
+  "verdict": "**GO** for immutable HEAD `53a5514ba53db065f9e3dc1216cf15250377b311`. I found no blockers. HEAD is still the same and the tree is clean. In this call I only did bounded reads of `launch.py:200-362`, the tail of `external-postcheck.py` (lines 155-174), `EXECUTION.md` and the quality JSON. I didn't rerun any tests or admission, and I didn't execute anything else.\n\n## Driver boundary\n- **Source checks before imports:** the 45 s prelaunch clock starts at `launch.py:11`, before any work after the initial stdlib imports. Repository modules are imported only after the source hash and root-release checks (`launch.py:239-251`), and their origin is checked at 252-254. `external-postcheck.py` never imports repository code (line 2) and runs the source check, then the input check, then the source check again (lines 160-162).\n- **Diagnostic capture:** the 512-byte capture runs under a 615 s guard (`launch.py:274`). If capture fails, the client metadata byte counts are set to null (292-294). Decoding happens only after cleanup, the final-receipt read, the service postread and `clients.close()` (285-322 \u2192 325). The raw buffers are cleared right after decoding (326). Exceptions are saved only as `failure_category`; no messages or stderr text are kept. Success requires the controller receipt, the cleanup confirmation, a unit identity, confirmed absence, no ambiguity, tasks-absent and a post-admission match (344-348). The decoder result is never used to infer success.\n- **Root release:** it is checked separately, including file pins, the review GO/protocol/freeze match, the raw SHA and size, and the source-map digest (`launch.py:201-217`). Its absence now is expected.\n- **One attempt:** a used guard is refused (237). The admission is consumed exclusively before the controller starts (221-228, 269), and the failure receipt is written exclusively (352). `EXECUTION.md:5` makes the first invocation consume the authorization even before the latch.\n- **Clocks:** the separate budgets match `EXECUTION.md:19`. There is no minted allowance or second fallback: post-admission has a fresh 30 s scope that doesn't extend the controller, and cleanup has its own 10 s (282).\n- **Postcheck:** `EXECUTION.md:15` requires it to run immediately after the launcher, regardless of failure. It enforces its exact invocation through `sys.orig_argv` (line 158) and writes an exclusive 0600 receipt (170).\n\n**Non-blocking caveats** (please keep these explicit in the record):\n1. `launch.py:234-235` checks `sys.flags` and `len(sys.argv)` rather than an exact `orig_argv` match like the postcheck does. That's equivalent for `-I -B -S`, but weaker as a literal check.\n2. If `decode` (325) or `exclusive` (352) raised, no guard receipt would be written, so a code-level rerun would be possible. The procedural one-attempt rule at `EXECUTION.md:5` still covers this.\n3. The usual caveats stay: kernel I/O can't be interrupted, initial imports and final serialization tails are excluded, and the v3 stage/cause remains unknown. No scientific, B1\u2013B10, ABI, engine, model or GPU readiness is claimed.\n\n## Quality rows (26 total; 14 gating: 11\u201323 and 26)\n| ID | Decision | Rationale |\n|---|---|---|\n| 1 | Retain (minor) | `main` complexity 31\u219233 comes from the capture nulling and the ordering where decoding comes after cleanup and close (292-326). This ordering is required and is exercised by the guard tests. |\n| 2 | Retain (minor) | `prelaunch` +1 branch is the required role/free-space admission gate. |\n| 3\u201310 | Retain, each | False dead-code findings. These are test fixture classes and methods in `guard-tests.py` (lines 17, 27, 29, 46, 47, 92, 100, 109) run through unittest discovery or injection. The 3 tests passed in the first audit. |\n| 11 (gating) | Retain | A 23-token synthetic cleanup receipt is only incidentally like an accepted test. Importing from `rwsp/tests` would couple to the 184 pinned files. |\n| 12 (gating) | Retain | `bounded` (nofollow, stable, size-capped reads) has to exist before imports and in the stdlib-only postcheck. Sharing it would undo the independence. |\n| 13 (gating) | Retain | `check` is a 19-token deadline check needed before trusted imports. |\n| 14 (gating) | Retain | `consume_external` belongs to this attempt's identity. The historical recipes are frozen. |\n| 15 (gating) | Retain | `exclusive` is a no-overwrite writer for the 0600 receipt and stays independent of repository helpers. |\n| 16 (gating) | Retain | `external_inputs` (813 tokens) is the root-release, review and HEAD verification. Each external script must hold it on its own, and the historical copies are frozen. |\n| 17 (gating) | Retain | Nested `git` adapter in `launch.py`. The bounded local copies are an intentional, duplicate-justified pattern, and the historical instances can't change. |\n| 18 (gating) | Retain | Same as 17, in the postcheck (`external-postcheck.py:121-123`: fixed git path and env, timeout bounded by the deadline). |\n| 19 (gating) | Retain | `pairs` rejects duplicate keys and must be available before imports and in the stdlib-only postcheck. |\n| 20 (gating) | Retain | `source_before_imports` hashes the full 184-file union, which is the core independent check. |\n| 21 (gating) | Retain | `strict` rejects duplicate keys and nonfinite JSON for the same reason as 19. |\n| 22 (gating) | Retain | Clone of `bounded`, same justification as 12. |\n| 23 (gating) | Retain | Clone of `check`, same justification as 13. |\n| 24 | Retain | Verbosity in the single explicit injected fixture class. |\n| 25 | Retain | Verbosity in the `exercise` harness that runs production `main` and the accepted decoder. |\n| 26 (gating) | Retain | `main` verbosity 113\u2192125 for the same required capture and ordering logic as row 1. |\n\nI reject no rows; each has the rationale above. One recording issue to fix in a future revision, not a blocker: rows 1 and 26 point at `docs/phase4/rocm-preparation-evidence-union-review.json:8` rather than `launch.py:231`.\n\nThe location-dependent fixture failure is recorded honestly, and its correction (26161da) was reviewed and accepted. I'm relying on the first audit's record for it (809 PASS) rather than rerunning.\n\nAll completed checks from the first audit are reused as stated in your brief. None of them were redone.",
+  "runtime_authorized": false,
+  "source_files": 184,
+  "source_sha256": "dcc515d18b7b56158616dc553d6f60140dd6e8169261ca22ec106964d1c63fd9",
+  "frozen_artifacts": {
+    "protocol.toml": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/experiments/20261112-rocm-context-early-preparation-v4/protocol.toml",
+      "size_bytes": 12611,
+      "sha256": "7e7e382efa0125ff0553ec2a644645a709ba0c037a515068e5f91b51c44d14db"
+    },
+    "launch.py": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/experiments/20261112-rocm-context-early-preparation-v4/launch.py",
+      "size_bytes": 19533,
+      "sha256": "e9edccaa9733e43b0e734377c39e6e44df6db9015763d59901134c07f67a532c"
+    },
+    "external-postcheck.py": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/experiments/20261112-rocm-context-early-preparation-v4/external-postcheck.py",
+      "size_bytes": 9017,
+      "sha256": "a0384abb29b8026078b5c85fc73c658f01d74dab27073fe186b0de5500b64b86"
+    },
+    "execution-recipe.json": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/experiments/20261112-rocm-context-early-preparation-v4/execution-recipe.json",
+      "size_bytes": 8335,
+      "sha256": "262126bddcc2f9f2448fef9442a27dcf02bd7afcd4ebf80f923ac9b1d5181f93"
+    }
+  },
+  "audit_lineage": {
+    "first_audit": {
+      "status": "TIMEOUT_no_final_verdict",
+      "exit_code": 124,
+      "wall_seconds": 300.0231024370296,
+      "outputs": [
+        {
+          "original_path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-protocol-accepted.jsonl",
+          "preserved_path": "/home/openclaw/repos/rwsp-phase4-rocm-early-v4-protocol-work/runs/reviews/rocm-early-v4-protocol-partial-v1.jsonl",
+          "size_bytes": 636950,
+          "sha256": "d8ee20364acd14b83bcd01c7adcea693c4128f9e9019d18de8c625c03c2f8dde",
+          "original_identity": {
+            "st_dev": 66308,
+            "st_ino": 132784430,
+            "st_size": 636950,
+            "st_mtime_ns": 1794494778772284657,
+            "st_ctime_ns": 1794494778772284657,
+            "st_mode": 33152,
+            "st_uid": 1001,
+            "st_gid": 1004,
+            "st_nlink": 1
+          }
+        },
+        {
+          "original_path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-protocol-accepted.stderr",
+          "preserved_path": "/home/openclaw/repos/rwsp-phase4-rocm-early-v4-protocol-work/runs/reviews/rocm-early-v4-protocol-partial-v1.stderr",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_identity": {
+            "st_dev": 66308,
+            "st_ino": 132784431,
+            "st_size": 0,
+            "st_mtime_ns": 1794494478978691727,
+            "st_ctime_ns": 1794494478978691727,
+            "st_mode": 33152,
+            "st_uid": 1001,
+            "st_gid": 1004,
+            "st_nlink": 1
+          }
+        },
+        {
+          "original_path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-protocol-accepted-summary.json",
+          "preserved_path": "/home/openclaw/repos/rwsp-phase4-rocm-early-v4-protocol-work/runs/reviews/rocm-early-v4-protocol-partial-v1-summary.json",
+          "size_bytes": 306,
+          "sha256": "a97b4514ae10695a1580de57f2fa6c52dfeeb45c7492f6427ec6ac08d066be06",
+          "original_identity": {
+            "st_dev": 66308,
+            "st_ino": 132784449,
+            "st_size": 306,
+            "st_mtime_ns": 1794494779003666584,
+            "st_ctime_ns": 1794494779003666584,
+            "st_mode": 33152,
+            "st_uid": 1001,
+            "st_gid": 1004,
+            "st_nlink": 1
+          }
+        }
+      ],
+      "preservation": {
+        "path": "/home/openclaw/repos/rwsp-phase4-rocm-early-v4-protocol-work/runs/reviews/preservation.json",
+        "size_bytes": 2486,
+        "sha256": "37e61c7e1f74814229ade7acee2cc96eed55a59f4a82866daeeadbb357feb78e"
+      },
+      "disposition": "All three original audit leaves preserved byte-exact exclusively outside execution role parents, then only original leaves removed under explicit root authorization before bounded same-candidate continuation. No target invocation or experiment reset."
+    },
+    "continuation": {
+      "status": "GO",
+      "raw": {
+        "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-protocol-accepted.jsonl",
+        "size_bytes": 98817,
+        "sha256": "1c627657c4f373062de132b16d14c30975af2ceadffe6a9ab2a7ecbffceae063"
+      },
+      "stderr": {
+        "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-protocol-accepted.stderr",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "summary": {
+        "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-protocol-accepted-summary.json",
+        "size_bytes": 9103,
+        "sha256": "b874bbdce8c2d6d155781a8321cacd1a824489cb3ed20ad667f88066fa3d0577"
+      },
+      "scope": "Focused driver boundary and explicit per-ID quality decisions; completed public first-audit checks composed without repetition."
+    }
+  },
+  "completed_public_checks": {
+    "real_toml_admission": {
+      "status": "PASS",
+      "seconds": 0.013,
+      "execution_head": "53a5514ba53db065f9e3dc1216cf15250377b311",
+      "source_files": 184,
+      "preparation_and_argv_and_reviews_and_map_and_early_channel_and_allowed_leaves": "exact"
+    },
+    "historical_protocols": {
+      "count": 46,
+      "status": "all SHA256 matched"
+    },
+    "source_union": "184 unchanged from accepted 26161da",
+    "guard_tests": {
+      "tests": 3,
+      "status": "PASS",
+      "seconds": 0.006
+    },
+    "ontology": {
+      "nodes": 350,
+      "edges": 479,
+      "tests": 10,
+      "status": "PASS",
+      "seconds": 0.266
+    },
+    "tracked_status": "clean",
+    "role_metadata": "private 0700 owner1001 parents; review files0600 owner1001 single-link; artifacts empty",
+    "full_suite": {
+      "tests": 809,
+      "status": "author PASS",
+      "seconds": 65.198,
+      "scope": "Accepted corrected fixed-checkout author record, not independently rerun by reviewer. Prior location-dependent failure and separately reviewed test-only correction remain recorded."
+    }
+  },
+  "quality": {
+    "exit_code": 2,
+    "findings": 26,
+    "gating": 14,
+    "disposition": "All 26 retained by actual independent reviewer with reasons; measured gate failure remains, no blanket clean pass.",
+    "rows": [
+      {
+        "id": 1,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "The dedicated one-attempt guard gained capture bookkeeping, exact-count nulling and decode-after-cleanup/close. Ordering stays explicit in one invocation; three synthetic tests execute these production branches. The index locator names a historical JSON embedding, so it is not a changed JSON function."
+      },
+      {
+        "id": 2,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "One extra bounded role/free-space admission branch enforces the accepted fixed parent design; reducing this branch would omit a required gate."
+      },
+      {
+        "id": 3,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+      },
+      {
+        "id": 4,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+      },
+      {
+        "id": 5,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+      },
+      {
+        "id": 6,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+      },
+      {
+        "id": 7,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+      },
+      {
+        "id": 8,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+      },
+      {
+        "id": 9,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+      },
+      {
+        "id": 10,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Dynamic unittest discovery or fixture-module injection executes this exact symbol; all three guard tests pass. No production dead path is introduced."
+      },
+      {
+        "id": 11,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "A 23-token synthetic cleanup receipt/event shape is intentionally local. Importing an unrelated lifecycle test fixture would couple independent tests and add unrelated runtime setup."
+      },
+      {
+        "id": 12,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Pre-import and independent stdlib-only postcheck must verify nofollow stable bounded metadata before importing repository helpers. Historical frozen drivers cannot be refactored; retaining local bounded reads preserves independence."
+      },
+      {
+        "id": 13,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Each independent verifier owns a tiny monotonic deadline check before trusted repository imports. Sharing a repository helper would defeat the pre-import/stdlib-only boundary."
+      },
+      {
+        "id": 14,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Fixed exclusive admission consumption remains local to this frozen attempt identity; historical consumed driver recipes remain byte-exact."
+      },
+      {
+        "id": 15,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Dedicated final private exclusive receipt writer preserves fixed ownership/no-overwrite behavior without importing repository helpers into an independent verifier."
+      },
+      {
+        "id": 16,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Independent source/review/HEAD/root-release verification must stand alone in both external scripts, with its own fixed pins and minimal-environment Git calls; no repository import is allowed in the postchecker."
+      },
+      {
+        "id": 17,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Local nested bounded Git adapters intentionally differ between owned Clients supervision and independent stdlib subprocess verification. Historical fixed instances cannot change."
+      },
+      {
+        "id": 18,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Local nested bounded Git adapters intentionally differ between owned Clients supervision and independent stdlib subprocess verification. Historical fixed instances cannot change."
+      },
+      {
+        "id": 19,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Duplicate-key and nonfinite JSON rejection must work before trusting repository imports and in the independent stdlib postchecker; local strict parser is a deliberate boundary."
+      },
+      {
+        "id": 20,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Both scripts independently hash the complete 184-file source union before trusting imports. The postchecker never imports repository code and old fixed scripts remain unchanged."
+      },
+      {
+        "id": 21,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Duplicate-key and nonfinite JSON rejection must work before trusting repository imports and in the independent stdlib postchecker; local strict parser is a deliberate boundary."
+      },
+      {
+        "id": 22,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Pre-import and independent stdlib-only postcheck must verify nofollow stable bounded metadata before importing repository helpers. Historical frozen drivers cannot be refactored; retaining local bounded reads preserves independence."
+      },
+      {
+        "id": 23,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Each independent verifier owns a tiny monotonic deadline check before trusted repository imports. Sharing a repository helper would defeat the pre-import/stdlib-only boundary."
+      },
+      {
+        "id": 24,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Single explicit injected fixture exercises production guard main and reviewed decoder without any target/service/filesystem side effect; three focused tests cover ordering, rejection and missing counts."
+      },
+      {
+        "id": 25,
+        "decision": "retain",
+        "gating": false,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "Single explicit injected fixture exercises production guard main and reviewed decoder without any target/service/filesystem side effect; three focused tests cover ordering, rejection and missing counts."
+      },
+      {
+        "id": 26,
+        "decision": "retain",
+        "gating": true,
+        "review_basis": "Actual Claude final verdict quality table; IDs 3-10 explicitly grouped as each retained.",
+        "author_reason": "The dedicated one-attempt guard gained capture bookkeeping, exact-count nulling and decode-after-cleanup/close. Ordering stays explicit in one invocation; three synthetic tests execute these production branches. The index locator names a historical JSON embedding, so it is not a changed JSON function."
+      }
+    ],
+    "locator_correction": "Frozen rows1 and26 point to historical embedded JSON. Actual changed source is experiments/20261112-rocm-context-early-preparation-v4/launch.py:231. No frozen quality record changed."
+  },
+  "author_dispositions": [
+    {
+      "finding": "Launcher flags check is weaker literal enforcement than postchecker orig_argv.",
+      "disposition": "Retain frozen reviewed source. Exact dedicated -I -B -S launcher invocation is required by procedure and separate release harness."
+    },
+    {
+      "finding": "Reviewer suggested decode/exclusive failure could allow code-level retry.",
+      "disposition": "Clarification: after exclusive external admission consumption at launch.py:269, existing admission leaf is refused at line237 even if later decode or receipt writing fails. Pre-consumption failures have no persisted technical latch; procedure consumes authorization at first target invocation regardless. No retries allowed."
+    },
+    {
+      "finding": "Private diagnostic and unknown evidence boundary.",
+      "disposition": "Persist only strict accepted static decoder output; arbitrary stderr discarded. Missing remains null/unknown; historical v3 cause unknown."
+    },
+    {
+      "finding": "Review scope reporting.",
+      "disposition": "Only public tool-use/result/text were inspected to compose first audit. No private thinking read or summarized. Known-source grep rather than Semble in first audit is a procedural limitation, no operational evidence or authority expansion."
+    }
+  ],
+  "limitations": [
+    "Metadata seal, this Finding and author dispositions are post-review author changes, not independently rereviewed. Frozen protocol/drivers/recipe and184source bytes remain53a5514 exact.",
+    "Initial stdlib imports/final serialization tails excluded; synchronous kernel I/O nonpreemptible; separate scopes are not total-host termination guarantee.",
+    "No target/controller/child/service/engine/build/model/GPU/network/paid action; no readiness, ABI, B1-B10 or scientific closure.",
+    "Separate root release naming exact final execution HEAD mandatory; future runtime handled by fresh agent; immediate independent stdlib postcheck before any tracked mutation even on failure."
+  ],
+  "post_review_author_validation": {
+    "full_suite": {
+      "tests": 809,
+      "seconds": 65.999,
+      "status": "PASS",
+      "scope": "Single final suite after new ontology Finding; metadata-only changes beyond reviewed 53a5514."
+    },
+    "ontology": {
+      "nodes": 351,
+      "edges": 480,
+      "status": "valid"
+    },
+    "diff_check": "PASS"
+  }
+}
