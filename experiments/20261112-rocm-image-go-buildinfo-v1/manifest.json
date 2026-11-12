@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "attempt": "20261112-rocm-image-go-buildinfo-v1",
+  "status": "complete_with_scoped_negative",
+  "code_commit": "a2e963ead4736419ec857980a6c4a63cdb9060f5",
+  "protocol_freeze_commit": "2680d51b01727f6b101f08115941ca198945a203",
+  "protocol_sha256": "ea8706ddd03cfb19b9f9917063a320f71e7953497137cd912fdad62ff1a1e091",
+  "source_map_sha256": "9079e1a7c1960858fef2ce20b0006dcef75a6cb52324efb4d345ffa80a73b12f",
+  "source_files": 166,
+  "hardware": "local x86-64 CPU passive stdlib diagnostic; no new hardware inventory or GPU use",
+  "model_revisions": null,
+  "datasets": null,
+  "seeds": null,
+  "not_applicable_reason": "no model, data split, training, sampling or scientific comparison",
+  "root_release_verified": true,
+  "sole_attempt": true,
+  "retry": false,
+  "postcheck_status": "PASS",
+  "controller_status": "complete",
+  "target_counts": {
+    "attempted": 2,
+    "bytes_read": 50252592,
+    "not_attempted": 0,
+    "sentinel_requests": 2,
+    "target_opens": 6,
+    "target_stats": 24
+  },
+  "rows": [
+    {
+      "byte_identity_matched": true,
+      "counts": {
+        "lines": 172,
+        "quoted_keys": 0,
+        "replacements": 0,
+        "sections": 25,
+        "unselected_modules": 152,
+        "unselected_settings": 11
+      },
+      "modules": [
+        {
+          "checksum": {
+            "reason": "missing",
+            "value": null
+          },
+          "main": true,
+          "present": true,
+          "replaced": false,
+          "role": 0,
+          "version": {
+            "reason": null,
+            "value": "v5.8.8"
+          }
+        },
+        {
+          "checksum": {
+            "reason": "missing",
+            "value": null
+          },
+          "main": false,
+          "present": false,
+          "replaced": false,
+          "role": 1,
+          "version": {
+            "reason": "missing",
+            "value": null
+          }
+        },
+        {
+          "checksum": {
+            "reason": "missing",
+            "value": null
+          },
+          "main": false,
+          "present": false,
+          "replaced": false,
+          "role": 2,
+          "version": {
+            "reason": "missing",
+            "value": null
+          }
+        },
+        {
+          "checksum": {
+            "reason": "missing",
+            "value": null
+          },
+          "main": false,
+          "present": true,
+          "replaced": false,
+          "role": 3,
+          "version": {
+            "reason": null,
+            "value": "v1.43.4"
+          }
+        },
+        {
+          "checksum": {
+            "reason": "missing",
+            "value": null
+          },
+          "main": false,
+          "present": true,
+          "replaced": false,
+          "role": 4,
+          "version": {
+            "reason": null,
+            "value": "v1.2.1"
+          }
+        }
+      ],
+      "parser_status": "metadata_present",
+      "provenance": "embedded_claims_not_authenticated",
+      "role": 0,
+      "settings": {
+        "GOARCH": {
+          "reason": null,
+          "value": "amd64"
+        },
+        "GOOS": {
+          "reason": null,
+          "value": "linux"
+        },
+        "vcs": {
+          "reason": null,
+          "value": "git"
+        },
+        "vcs.modified": {
+          "reason": null,
+          "value": "false"
+        },
+        "vcs.revision": {
+          "reason": null,
+          "value": "ee099ca84b6c99376cefa765c84bf2082628e336"
+        }
+      },
+      "toolchain": {
+        "reason": null,
+        "value": "go1.26.4"
+      }
+    },
+    {
+      "byte_identity_matched": true,
+      "counts": {
+        "lines": 0,
+        "quoted_keys": 0,
+        "replacements": 0,
+        "sections": 28,
+        "unselected_modules": 0,
+        "unselected_settings": 0
+      },
+      "modules": [
+        {
+          "checksum": {
+            "reason": "missing",
+            "value": null
+          },
+          "main": false,
+          "present": false,
+          "replaced": false,
+          "role": 0,
+          "version": {
+            "reason": "missing",
+            "value": null
+          }
+        },
+        {
+          "checksum": {
+            "reason": "missing",
+            "value": null
+          },
+          "main": false,
+          "present": false,
+          "replaced": false,
+          "role": 1,
+          "version": {
+            "reason": "missing",
+            "value": null
+          }
+        },
+        {
+          "checksum": {
+            "reason": "missing",
+            "value": null
+          },
+          "main": false,
+          "present": false,
+          "replaced": false,
+          "role": 2,
+          "version": {
+            "reason": "missing",
+            "value": null
+          }
+        },
+        {
+          "checksum": {
+            "reason": "missing",
+            "value": null
+          },
+          "main": false,
+          "present": false,
+          "replaced": false,
+          "role": 3,
+          "version": {
+            "reason": "missing",
+            "value": null
+          }
+        },
+        {
+          "checksum": {
+            "reason": "missing",
+            "value": null
+          },
+          "main": false,
+          "present": false,
+          "replaced": false,
+          "role": 4,
+          "version": {
+            "reason": "missing",
+            "value": null
+          }
+        }
+      ],
+      "parser_status": "section_absent",
+      "provenance": "embedded_claims_not_authenticated",
+      "role": 1,
+      "settings": {
+        "GOARCH": {
+          "reason": "missing",
+          "value": null
+        },
+        "GOOS": {
+          "reason": "missing",
+          "value": null
+        },
+        "vcs": {
+          "reason": "missing",
+          "value": null
+        },
+        "vcs.modified": {
+          "reason": "missing",
+          "value": null
+        },
+        "vcs.revision": {
+          "reason": "missing",
+          "value": null
+        }
+      },
+      "toolchain": {
+        "reason": "missing",
+        "value": null
+      }
+    }
+  ],
+  "first_failure": null,
+  "subsequent_failures": [],
+  "cleanup": {
+    "worker": {
+      "confirmed_absent": true,
+      "errors": [],
+      "waited": []
+    },
+    "external": {
+      "confirmed_absent": true,
+      "errors": [],
+      "waited": []
+    },
+    "target_failures": []
+  },
+  "accounting": {
+    "controller_wall_seconds": 0.6194726640242152,
+    "controller_wall_scope": "bootstrap after initial stdlib imports through receipt preparation",
+    "controller_cpu_seconds": 0.334198,
+    "controller_accounting_scope": "CPU/blocks process start through receipt preparation; final serialization/write excluded",
+    "controller_inblock": 0,
+    "controller_oublock": 48,
+    "worker_wall_seconds": 0.18007976800436154,
+    "worker_cpu_seconds": 0.184441,
+    "worker_accounting_scope": "bootstrap after initial stdlib imports through postadmission; output serialization/write excluded",
+    "worker_wait_usage": [
+      {
+        "cpu_seconds": 0.192003,
+        "pid": 2111884,
+        "status": 0
+      }
+    ],
+    "aggregate_cpu_seconds": null,
+    "aggregate_cpu_reason": "scopes may overlap; not summed"
+  },
+  "external_accounting": {
+    "external_prelaunch_seconds": 0.1719780329731293,
+    "external_prelaunch_cap_seconds": 45,
+    "external_launch_cleanup_seconds": 0.7617278230027296,
+    "external_launch_cleanup_cap_seconds": 20,
+    "scope": "limits start after initial stdlib imports; startup, receipt serialization and postcheck separate; kernel I/O not preemptible"
+  },
+  "postcheck_wall_seconds": 0.08797459700144827,
+  "artifacts": {
+    "runs/rocm-image-go-buildinfo-20261112-rocm-image-go-buildinfo-v1/consumed": {
+      "size_bytes": 22,
+      "sha256": "bbe22b5a5e3991d71729a83c25c91ca73658249faaa483063edce8ae48e58bf7"
+    },
+    "runs/rocm-image-go-buildinfo-20261112-rocm-image-go-buildinfo-v1/controller-final.json": {
+      "size_bytes": 6016,
+      "sha256": "65865fc8ed4d04aa4260cf2df696dbf82b5639691c49ed014191b916716575fc"
+    },
+    "runs/rocm-image-go-buildinfo-20261112-rocm-image-go-buildinfo-v1/report.json": {
+      "size_bytes": 7631,
+      "sha256": "66e3cdca5d01a5d3337c17132d48317517d5dc03c9cdee665d1e083c09ee3625"
+    },
+    "runs/rocm-image-go-buildinfo-20261112-rocm-image-go-buildinfo-v1/source-admission.json": {
+      "size_bytes": 416,
+      "sha256": "393963bbc65f22f2a65c02a9464168b8d5e669b3db37ba4b6a3decc32873fd74"
+    },
+    "runs/rocm-image-go-buildinfo-20261112-rocm-image-go-buildinfo-v1/target-observations.json": {
+      "size_bytes": 4424,
+      "sha256": "7f6ac9f3c36ecd6cdc239c7f8a480b2bdf4cfc6ad5ab586bb57bcc78b382d5ad"
+    },
+    "runs/reviews/go-metadata-root-release.json": {
+      "size_bytes": 752,
+      "sha256": "11a1793f22b68052fcde8a41d879d3345f014ff72485c984b5b147908c1f3db6"
+    },
+    "runs/rocm-image-go-buildinfo-v1-admission.json": {
+      "size_bytes": 423,
+      "sha256": "b3125bcac143026567d86583edcb5dfe6ba09d82abe852efa82ca0004cde9a4b"
+    },
+    "runs/reviews/go-metadata-external-attempt.json": {
+      "size_bytes": 1368,
+      "sha256": "61653304ac69102f3ec39dcf56bfb05781c59bb78e083f4974bf96bdc767cc93"
+    },
+    "runs/reviews/go-metadata-external-postcheck.json": {
+      "size_bytes": 434,
+      "sha256": "35e223f1e9275a3a08f2ee3655a3f6f30db755db403beea1546fe95616887e9e"
+    },
+    "runs/reviews/go-metadata-driver.stdout": {
+      "size_bytes": 94,
+      "sha256": "b713e09768f3d733920543412f53661a6c0f895d18b1377a4d0c908cb1ccd10f"
+    },
+    "runs/reviews/go-metadata-driver.stderr": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/reviews/go-metadata-postcheck.stdout": {
+      "size_bytes": 435,
+      "sha256": "03d177c23d24eba6b60aa3f677aa6be4bdd48f2bd47aad0eda6898206550a762"
+    },
+    "runs/reviews/go-metadata-postcheck.stderr": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/phase4/rocm-go-metadata-code-review.raw.json": {
+      "size_bytes": 109388,
+      "sha256": "cf638da29d9c6696ece5f85b8424a6709d87a83684914db844a38e566da29b32"
+    },
+    "docs/phase4/rocm-go-metadata-protocol-review.raw.json": {
+      "size_bytes": 177017,
+      "sha256": "18fdcc0599c6473776bb708b94ca4f7c3ab7bbd631bd1ad318216125657db1f5"
+    },
+    "runs/reviews/phase4-rocm-go-metadata-protocol-v1.jsonl": {
+      "size_bytes": 177017,
+      "sha256": "18fdcc0599c6473776bb708b94ca4f7c3ab7bbd631bd1ad318216125657db1f5"
+    },
+    "experiments/20261112-rocm-image-go-buildinfo-v1/protocol.toml": {
+      "size_bytes": 35955,
+      "sha256": "ea8706ddd03cfb19b9f9917063a320f71e7953497137cd912fdad62ff1a1e091"
+    },
+    "experiments/20261112-rocm-image-go-buildinfo-v1/external-driver.py": {
+      "size_bytes": 12759,
+      "sha256": "c024ccf0539c995fd3ec055fcc434354979ad55affc7f9a2f36c1a39035e8296"
+    },
+    "experiments/20261112-rocm-image-go-buildinfo-v1/external-postcheck.py": {
+      "size_bytes": 8140,
+      "sha256": "bc52618f0a2305138a167aac2c7b7ab3d2137c49fb34718557c615e44558b9cc"
+    },
+    "experiments/20261112-rocm-image-go-buildinfo-v1/recipe.md": {
+      "size_bytes": 6979,
+      "sha256": "3962dd922029942acb8470f31b178c71b8d03b2ea8b3cdca7361498c691dc6b9"
+    },
+    "docs/phase4/rocm-go-metadata-code-review.json": {
+      "size_bytes": 51195,
+      "sha256": "47d2d321c1a2a2ba36040923dfdf49a007ec1cce37180712fefe3c877ec4e243"
+    },
+    "docs/phase4/rocm-go-metadata-protocol-review.json": {
+      "size_bytes": 11328,
+      "sha256": "067bf5586090344cbbe69dccf4982671da4483a4b53b5760688f3990ea02b11d"
+    },
+    "docs/phase4/rocm-next-identity-design-review.json": {
+      "size_bytes": 8662,
+      "sha256": "6ded0f54ed2339a914dc14086b0eb90c7fbf659a4bfc3e8817eb11bc69f48590"
+    },
+    "runs/reviews/go-metadata-evidence-validation.py": {
+      "size_bytes": 3738,
+      "sha256": "7014eac32ac679e9edc44d7ba707126606a587eae4e904733779f8897c9f9bf7"
+    }
+  },
+  "receipt_caveat": "target-observations.source_post_verified=false is the unchanged prepublication snapshot. Accepted report.post_admission=true, complete controller-final and later immediate externalpostcheckPASS provide final acceptance; old receipt is not rewritten.",
+  "limits": [
+    "Embedded strings are forgeable claims from matching observed bytes, not authenticated provenance or executable version.",
+    "section_absent means only no supported explicit section; not stripped, notGo or version proof.",
+    "storage/common roles and all checksums missing remain null; no inferred replacements or expanded paths.",
+    "No atomic snapshot/writer immunity; atime may change.",
+    "Scopes separate and CPU unsummed/null aggregate; startup/stdimports/tail excluded and kernel I/O not preemptible.",
+    "No B1-B10, runtime/ABI/helper/config/store/scientific/phase/sandbox/rental-readiness closure; matching offline source provenance remains next design question."
+  ],
+  "evidence_audit": "pending actual independent Claude review; no evidenceGO yet"
+}
