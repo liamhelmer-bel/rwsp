@@ -5071,7 +5071,7 @@ type = "Result"
 label = "Runtime preparation v2 incomplete with private ValueError and no package"
 evidence = "measured_local"
 recorded = "2026-11-12"
-detail = "Exit1 controllerfailed; API incomplete exact ValueError/static runtime preparation failed; stderr child output redacted. Detailedsubstage/cause unknown, no omission/input/rule attribution justified. Output only consumed/started/incomplete; no context/manifest/complete/completedpackage. Includedentry/byte totalsnull; two omissionanchors chargedzero with descendantcounts/bytesnull retained as contract not measuredsubtreetotals. External conservative status failed_or_cleanup_incomplete reflects controllerfailure although controllercleanup/externalclients/taskabsence confirmed. No image/build/engine/model/GPU/network/scientific acceptance. Consumed state immutable, no retry/reset/delete/partialreuse; separatefuturedesign required. Actual evidence audit pending."
+detail = "Exit1 controllerfailed; API incomplete exact ValueError/static runtime preparation failed; stderr child output redacted. Detailedsubstage/cause unknown, no omission/input/rule attribution justified. Output only consumed/started/incomplete; no context/manifest/complete/completedpackage. Includedentry/byte totalsnull; two omissionanchors chargedzero with descendantcounts/bytesnull retained as contract not measuredsubtreetotals. External conservative status failed_or_cleanup_incomplete reflects controllerfailure although controllercleanup/externalclients/taskabsence confirmed. No image/build/engine/model/GPU/network/scientific acceptance. Consumed state immutable, no retry/reset/delete/partialreuse; separatefuturedesign required. Actual Claude evidence audit GO at993f57c; metadata-only final seal and scan clarification not independently rereviewed."
 sources = ["experiments/20261112-rocm-context-narrow-preparation-v2/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v2/manifest.json"]
 
 [[edges]]
@@ -5088,3 +5088,17 @@ object = "run-20261112-rocm-context-narrow-preparation-v2"
 subject = "result-rocm-context-narrow-preparation-v2-20261112"
 predicate = "derived_from"
 object = "exp-rocm-context-narrow-preparation-v2"
+
+[[nodes]]
+id = "finding-rocm-successor-preparation-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts sole failed preparation evidence without retry"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 evidenceGO exact993f57c02405c458c7f07174440a3ed336b8f7a4; immutable raw104864bytes SHA25651f74fec699652371cff43d74a2cf5822b262c180e5490b4e71b04f32bbd5cae wrapper53.77440985501744s exit0. Independent19fileSHA/size pins, exact3APIreceipts/failure/privateunknowncause, unitidentity/admission/accounting/scopedcleanup and ontology307nodes427edgesPASS; accepted source diffempty,42oldprotocols/negative/priorreviews preserved. No controller/service/runtime/inventory/payload/omittedreport reexecution/read; no fullsuite rerun or all150source reread. Author659testsPASS42.358s after fixing metadata-only missingdirectResultExperimentedge caught byinitialontology/suite. Optional report clarification distinguishes controller921records37416bytes from external920records37317bytes. Final metadata-only seal/reportclarification/thisfinding not independentlyrereviewed. GO concerns truthfulfailedattempt evidence, no retry/futureruntime/scientific/GPU/ABI/build/model/image acceptance; bothconsumedlatches immutable. Mainontologyunion lefttoroot."
+sources = ["docs/phase4/rocm-successor-preparation-evidence-review.json", "experiments/20261112-rocm-context-narrow-preparation-v2/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v2/manifest.json"]
+
+[[edges]]
+subject = "finding-rocm-successor-preparation-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-context-narrow-preparation-v2-20261112"
