@@ -1,0 +1,558 @@
+{
+  "baseline": "b2e53b5",
+  "gating": 8,
+  "rows": [
+    {
+      "id": "Q1",
+      "finding": {
+        "kind": "complexity",
+        "sym": "_run",
+        "was": "22",
+        "now": "30",
+        "p": "rwsp/rocm_context_prepare.py:185",
+        "gating": "1"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Actual initial complexity84 was reduced30 by plain cursor assignments and private finish helper. Remaining22to30 covers v4-only partially initialized Clients, role validation and first-failure boundary, with failure-injection coverage; accepts measured regression rather than claiming clean quality."
+    },
+    {
+      "id": "Q2",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "rwsp/rocm_prepare_early.py::_Early::__init__",
+        "origin": "new-symbol",
+        "p": "rwsp/rocm_prepare_early.py:26"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Private per-call _Early constructor is invoked by actual controller and fallback; static constructor resolution misses it."
+    },
+    {
+      "id": "Q3",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ChannelTests::ChannelTests",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:33"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q4",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ChannelTests::test_exact_valid_record_and_null_unknown_fallback",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:34"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q5",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ChannelTests::test_first_failure_and_one_nonblocking_pipe_write",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:63"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q6",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ChannelTests::test_malformed_duplicate_extra_private_and_oversized_never_leak",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:47"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q7",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ChannelTests::test_missing_full_closed_regular_pipe_and_expired_budget_are_bounded",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:74"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q8",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ChannelTests::test_real_full_closed_and_absent_stderr_pipe_do_not_block",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:88"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q9",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ChannelTests::test_serialization_failure_and_hostile_error_formatter_remain_private",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:126"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q10",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::Client::Client",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:188"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q11",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::Client::__init__",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:189"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q12",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ControllerTests::ControllerTests",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:176"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q13",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ControllerTests::setUp",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:177"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q14",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ControllerTests::test_every_pre_latch_failure_with_partial_clients_is_reported_after_close",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:211"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q15",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ControllerTests::test_final_receipt_failure_and_close_only_failure_and_success",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:269"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q16",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ControllerTests::test_first_failure_survives_close_and_no_latch_or_api_launch",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:234"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q17",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ControllerTests::test_post_latch_failure_cleanup_and_final_receipt_do_not_lose_first_failure",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:258"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q18",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::DiskAdmissionTests::DiskAdmissionTests",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:462"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q19",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::DiskAdmissionTests::setUp",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:463"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q20",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::FixedTests::FixedTests",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:138"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q21",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::FixedTests::test_literal_binding_old_identities_preserved_and_clone_rejected",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:139"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q22",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::FixedTests::test_wrong_entry_location_quiet_unknown_and_no_double_report",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:159"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q23",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::Hostile::__str__",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:128"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q24",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::IsolatedBootstrapTests::IsolatedBootstrapTests",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:359"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q25",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::IsolatedBootstrapTests::test_pre_shared_import_failure_has_only_unknown_and_quiet_exit",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:448"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q26",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::IsolatedBootstrapTests::test_real_bootstrap_rejects_argv_prefix_clock_without_latching",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:438"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q27",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::IsolatedBootstrapTests::test_real_isolated_bootstrap_missing_parents_then_valid_reaches_next_stage",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:418"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q28",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ParentTests::ParentTests",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:287"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q29",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ParentTests::setUp",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:288"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q30",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ParentTests::test_explicit_setup_and_exact_prelaunch_reviews",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:298"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q31",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ParentTests::test_missing_links_wrong_modes_owner_content_and_hardlinks_refused",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:316"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q32",
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_prepare_early.py::ParentTests::test_real_latch_is_exclusive_and_revalidates_private_parents",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:346"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Unittest discovery/nested synthetic Client dynamic invocation; this exact symbol is exercised in focused and full discovery tests."
+    },
+    {
+      "id": "Q33",
+      "finding": {
+        "kind": "duplication",
+        "members": "fixed_protocol | fixed_protocol | fixed_protocol",
+        "tokens": "186",
+        "p": "rwsp/rocm_prepare_diagnostic_v3_contract.py:49",
+        "gating": "1"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Literal fixed_protocol tables intentionally repeat independent frozen identities/caps; old contracts must remain byte-for-byte and configurable selection is prohibited."
+    },
+    {
+      "id": "Q34",
+      "finding": {
+        "kind": "error-masking",
+        "sym": "rwsp/rocm_prepare_early.py::_Early::emit",
+        "was": "0",
+        "now": "1",
+        "origin": "new-symbol",
+        "p": "rwsp/rocm_prepare_early.py:52"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Best-effort bounded stderr diagnostic deliberately becomes missing/unknown on any channel error; no private message or successful outcome is fabricated. Synthetic full/closed/partial/deadline/serialization failures cover this boundary."
+    },
+    {
+      "id": "Q35",
+      "finding": {
+        "kind": "error-masking",
+        "sym": "_parents",
+        "was": "0",
+        "now": "1",
+        "origin": "new-symbol",
+        "p": "rwsp/rocm_prepare_early_parents.py:54"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Only FileExistsError from exact fixed mkdir is caught; existing entry immediately undergoes no-follow private identity and content validation, so no reset/overwrite is allowed."
+    },
+    {
+      "id": "Q36",
+      "finding": {
+        "kind": "error-masking",
+        "sym": "run",
+        "was": "0",
+        "now": "1",
+        "p": "rwsp/adversarial_run.py:169",
+        "gating": "1"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "This existing adversarial_run source is byte-identical to base; name-only run collision with new quiet v4 entry. New entry intentionally catches BaseException, preserves failed exit and emits only static fallback."
+    },
+    {
+      "id": "Q37",
+      "finding": {
+        "kind": "new-clone-of-reused-helper",
+        "sym": "fixed_protocol | fixed_protocol | fixed_protocol",
+        "was": "0",
+        "now": "6",
+        "p": "rwsp/rocm_prepare_diagnostic_v3_contract.py:49",
+        "gating": "1"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Literal fixed_protocol tables intentionally repeat independent frozen identities/caps; old contracts must remain byte-for-byte and configurable selection is prohibited."
+    },
+    {
+      "id": "Q38",
+      "finding": {
+        "kind": "short-horizon-churn",
+        "sym": "_ALLOWED",
+        "was": "0",
+        "now": "2",
+        "churn": "self",
+        "p": "rwsp/rocm_prepare_binding.py:45",
+        "gating": "1"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Narrow required identity/parent/cursor update on recently active controller or binding, covered by old and new source/production-branch tests; no unrelated churn."
+    },
+    {
+      "id": "Q39",
+      "finding": {
+        "kind": "short-horizon-churn",
+        "sym": "_disk",
+        "was": "0",
+        "now": "4",
+        "sev": "minor",
+        "churn": "ambient",
+        "p": "rwsp/rocm_context_prepare.py:59"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Narrow required identity/parent/cursor update on recently active controller or binding, covered by old and new source/production-branch tests; no unrelated churn."
+    },
+    {
+      "id": "Q40",
+      "finding": {
+        "kind": "short-horizon-churn",
+        "sym": "_latch",
+        "was": "0",
+        "now": "4",
+        "churn": "self",
+        "p": "rwsp/rocm_context_prepare.py:70",
+        "gating": "1"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Narrow required identity/parent/cursor update on recently active controller or binding, covered by old and new source/production-branch tests; no unrelated churn."
+    },
+    {
+      "id": "Q41",
+      "finding": {
+        "kind": "short-horizon-churn",
+        "sym": "_run",
+        "was": "0",
+        "now": "4",
+        "churn": "self",
+        "p": "rwsp/rocm_context_prepare.py:185",
+        "gating": "1"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Narrow required identity/parent/cursor update on recently active controller or binding, covered by old and new source/production-branch tests; no unrelated churn."
+    },
+    {
+      "id": "Q42",
+      "finding": {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::BindingTests",
+        "was": "97",
+        "now": "98",
+        "sev": "minor",
+        "p": "tests/test_rocm_prepare_diagnostic_v3.py:37"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Synthetic fixtures group related failure matrix and bootstrap cases under unittest; production branches and rejection behavior require explicit assertions, not copied runtime logic."
+    },
+    {
+      "id": "Q43",
+      "finding": {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_prepare_early.py::ChannelTests::ChannelTests",
+        "was": "0",
+        "now": "103",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:33"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Synthetic fixtures group related failure matrix and bootstrap cases under unittest; production branches and rejection behavior require explicit assertions, not copied runtime logic."
+    },
+    {
+      "id": "Q44",
+      "finding": {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_prepare_early.py::ControllerTests::ControllerTests",
+        "was": "0",
+        "now": "109",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:176"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Synthetic fixtures group related failure matrix and bootstrap cases under unittest; production branches and rejection behavior require explicit assertions, not copied runtime logic."
+    },
+    {
+      "id": "Q45",
+      "finding": {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_prepare_early.py::IsolatedBootstrapTests::IsolatedBootstrapTests",
+        "was": "0",
+        "now": "98",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:359"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Synthetic fixtures group related failure matrix and bootstrap cases under unittest; production branches and rejection behavior require explicit assertions, not copied runtime logic."
+    },
+    {
+      "id": "Q46",
+      "finding": {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_prepare_early.py::ParentTests::ParentTests",
+        "was": "0",
+        "now": "70",
+        "origin": "new-symbol",
+        "p": "tests/test_rocm_prepare_early.py:287"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Synthetic fixtures group related failure matrix and bootstrap cases under unittest; production branches and rejection behavior require explicit assertions, not copied runtime logic."
+    },
+    {
+      "id": "Q47",
+      "finding": {
+        "kind": "verbosity",
+        "sym": "_run",
+        "was": "92",
+        "now": "135",
+        "p": "rwsp/rocm_context_prepare.py:185",
+        "gating": "1"
+      },
+      "disposition": "accepted_with_reason",
+      "reason": "Linear static stage assignments plus outer initialization/close failure boundary add source lines while preserving ordered production operations; broader controller refactor would enlarge this scope."
+    }
+  ]
+}
