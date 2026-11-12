@@ -96,8 +96,9 @@ Claude reviews ran the focused suite; the final author full-suite gate required
 after the ontology addition is recorded separately in the final seal. The seal
 records both actual review candidates and scope. Quality findings and
 individual dispositions are in `rocm-source-intake-quality-dispositions.json`.
-All pre-existing 171 source files, 45 protocols and 339 nodes/465 edges remain
-unchanged pending an additive code-review Finding.
+All pre-existing 171 source files, 45 protocols and 339 nodes/465 edges are
+preserved. The additive code-review Finding brings the graph to 340 nodes/466
+edges.
 
 Actual Claude CODE GO on `7931b32` independently passed all 26 original focused
 tests and accepted all 60 original quality dispositions. Its review lacked the
@@ -125,3 +126,10 @@ The byte cap remains before decoding; depth remains before recursive parsing.
 Existing node/field/deadline/AS limits are unchanged. The 31 focused synthetic
 tests pass. The preserved v2 review/seal describe only their earlier source
 snapshot; the corrected inventory and final code seal supersede them.
+
+The final author pinned CPU suite passed **786 tests in 62.160 seconds**, after the
+UTF8 correction and final Finding update. Final real source admission verified all
+178 files (1,684,846 aggregate bytes), and the real review-pin helper accepted the
+final thin seal/raw/source map with a private synthetic protocol-review fixture.
+Those checks grant no runtime authority. Final metadata was authored after actual
+review and was not independently re-reviewed; the reviewed code remains unchanged.
