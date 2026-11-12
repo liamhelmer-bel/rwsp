@@ -1,0 +1,285 @@
+{
+  "attempt_id": "20261112-local-rocm-input-diagnostic-v1",
+  "code_commit": "7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386",
+  "controller": {
+    "aggregate_cpu_reason": "scopes may overlap; not summed",
+    "aggregate_cpu_seconds": null,
+    "cleanup": {
+      "confirmed_absent": true,
+      "errors": [],
+      "waited": []
+    },
+    "controller_accounting_scope": "CPU/blocks process start through receipt preparation; final serialization/write excluded",
+    "controller_cpu_seconds": 0.557851,
+    "controller_inblock": 0,
+    "controller_oublock": 32,
+    "controller_wall_scope": "bootstrap after initial stdlib imports through receipt preparation",
+    "controller_wall_seconds": 0.8718158349511214,
+    "error_type": null,
+    "image_id": null,
+    "missing_worker_accounting_reason": null,
+    "retry": false,
+    "status": "incomplete",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 2135,
+    "worker_cpu_seconds": 0.525891,
+    "worker_wait_usage": [
+      {
+        "cpu_seconds": 0.534322,
+        "pid": 943744,
+        "status": 256
+      }
+    ],
+    "worker_wall_seconds": 0.5206435269792564
+  },
+  "dataset_revisions": null,
+  "evidence_handling_deviation": {
+    "correction": "Tracked/report summaries now use an explicit known-key allowlist, asserted in the packaging script. No further access was authorized by this deviation.",
+    "event": "During packaging, a tool-output filter mistakenly excluded path_b64 rather than the actual path_base64 key, emitting the two existing encoded names in internal tool output. No decoded names or file payloads were emitted and neither value was tracked."
+  },
+  "evidence_review_status": "Actual Claude GO on98b6073 for incomplete operational evidence only; subsequent documentation clarifications pending targeted rereview.",
+  "experiment_id": "exp-rocm-input-diagnostic-v1",
+  "external_admission": {
+    "execution_head": "7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386",
+    "external_parent_pid": 943553,
+    "gid": 1004,
+    "groups": [
+      1002,
+      1004,
+      1005
+    ],
+    "launch_argv_sha256": "5b4df52c287e3e4d41a8dd9744f18a8ab94c24ec1aad34c802082717b0accf6b",
+    "protocol_review_raw_sha256": "5492a1fcc2a68e88950b43f6057f7463d1fd6af6410e34bad88fee350e9a74a7",
+    "protocol_review_sha256": "63cb05d941cb8d89019b51d761126ac38f084979d64f372595956f171314b324",
+    "protocol_sha256": "4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8",
+    "reviewed_source_diff_empty": true,
+    "source_file_count": 141,
+    "source_sha256": "134e5cfbe1df582ba2697e8f079fdd90240cdcf69b36f4688c486154ebbf32f9",
+    "tracked_clean": true,
+    "uid": 1001
+  },
+  "finding_categories": [
+    {
+      "category": "name_policy",
+      "entry_kind": "regular file",
+      "gid": 1004,
+      "mode": "0644",
+      "reason": "suffix .pem",
+      "root": "cpython",
+      "size_bytes": 272441,
+      "uid": 1001
+    },
+    {
+      "category": "unsafe_directory",
+      "gid": 0,
+      "mode": "0775",
+      "reason": "group writable (mode & 0o020)",
+      "root": "rocm",
+      "size_bytes": 4096,
+      "subtree_pruned": true,
+      "uid": 0
+    }
+  ],
+  "hardware": {
+    "scope": "Local installed-runtime metadata only; no fresh hardware/device probe during packaging."
+  },
+  "interpreter": {
+    "provenance": "Historical protocol pin accepted by actual Claude protocol review; no fresh payload or stdlib identity verification."
+  },
+  "launcher": {
+    "path": "/tmp/rwsp-launch-input-diagnostic-v1.py",
+    "pin": {
+      "gid": 1004,
+      "mode": "0o644",
+      "path": "/tmp/rwsp-launch-input-diagnostic-v1.py",
+      "sha256": "91eeed6ccdf0f4c1f229cade76c39e0638e3bc55e9b826d36ebe6882f9f543cd",
+      "size_bytes": 2881,
+      "uid": 1001
+    },
+    "pin_scope": "Retrospective packaging hash only; launcher was not pinned before execution. External receipt binds launch argv and clean execution HEAD."
+  },
+  "limitations": [
+    "One unsafe directory was pruned; traversal did not establish full coverage.",
+    "Name rejection establishes neither file contents nor harmlessness; neither observation identifies the original preparation-v1 exception path.",
+    "Non-atomic observations; equal before/after root tuples do not exclude races or establish byte identity.",
+    "Worker self CPU and wait4 CPU are different scopes; controller and child accounting may overlap, so no summed total. Final controller serialization/write excluded; IO blocks are not bytes and zero inblock does not prove no reads.",
+    "Cleanup reflects accepted worker lifecycle records and EOF, not a fresh host-wide absence probe.",
+    "No image/context, GPU/model execution, training, scoring, or efficacy/rental-readiness result.",
+    "Consumed latch and raw files preserved; no retry or new runtime access during packaging."
+  ],
+  "model_revisions": null,
+  "outcome": {
+    "atomic_snapshot": false,
+    "categories": {
+      "name_policy": 1,
+      "unsafe_directory": 1
+    },
+    "coverage_gaps": 1,
+    "entries_encountered": 78366,
+    "file_contents_read": false,
+    "link_targets_read": false,
+    "status": "incomplete",
+    "stop": null
+  },
+  "parent_observed_tool_exit_status": 1,
+  "privacy_scope": "This evidence packaging commits no new discovered names or either encoded value. One observed name already exists in a prior reviewed public-CA source fixture; this does not prove the installed file harmless.",
+  "protocol": {
+    "gid": 1004,
+    "mode": "0o644",
+    "path": "experiments/20261112-rocm-input-diagnostic-v1/protocol.toml",
+    "sha256": "4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8",
+    "size_bytes": 30820,
+    "uid": 1001
+  },
+  "protocol_freeze_commit": "86fcd89695674920d9e9a068e6b5f313d62adb41",
+  "raw_evidence": [
+    {
+      "gid": 1004,
+      "mode": "0o600",
+      "path": "runs/rocm-input-diagnostic-20261112-local-rocm-input-diagnostic-v1/consumed",
+      "sha256": "bbe22b5a5e3991d71729a83c25c91ca73658249faaa483063edce8ae48e58bf7",
+      "size_bytes": 22,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o600",
+      "path": "runs/rocm-input-diagnostic-20261112-local-rocm-input-diagnostic-v1/source-admission.json",
+      "sha256": "bb566ac98389c9bb00aa0c0148441d93db5fc6270169b3142ff1c8450f1651f7",
+      "size_bytes": 366,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o600",
+      "path": "runs/rocm-input-diagnostic-20261112-local-rocm-input-diagnostic-v1/report.json",
+      "sha256": "235b17bb01511e864ea19753c4dbbc018b3e94115067ece06db3a9ee0402f59e",
+      "size_bytes": 2135,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o600",
+      "path": "runs/rocm-input-diagnostic-20261112-local-rocm-input-diagnostic-v1/controller-final.json",
+      "sha256": "9c6e2d450794d16544a2ea70aa00acdd239fdef25d4bb7b7d353524ec9c2fb0a",
+      "size_bytes": 2168,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o600",
+      "path": "runs/rocm-input-diagnostic-root-v1-admission.json",
+      "sha256": "0ac613eee0c8b0d1ce74b4d508c2e797dd6589680cfc19b7c4f6e59c69eb8543",
+      "size_bytes": 661,
+      "uid": 1001
+    }
+  ],
+  "review_pins": [
+    {
+      "gid": 1004,
+      "mode": "0o644",
+      "path": "docs/phase4/rocm-input-diagnostic-design-review-v2.json",
+      "sha256": "e0492daae3d5c585c180f4eb047541a6fc2219bdf605a9e2e62db17f34722c11",
+      "size_bytes": 6564,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o644",
+      "path": "docs/phase4/rocm-input-diagnostic-code-review.json",
+      "sha256": "0c4eb20109976dd005373eedd7aec0cd8549f6ce95b4680333ed836ca181d8b9",
+      "size_bytes": 26317,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o644",
+      "path": "docs/phase4/rocm-input-diagnostic-protocol-review.json",
+      "sha256": "5492a1fcc2a68e88950b43f6057f7463d1fd6af6410e34bad88fee350e9a74a7",
+      "size_bytes": 6512,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o644",
+      "path": "runs/reviews/rocm-input-diagnostic-protocol-v1.jsonl",
+      "sha256": "b5d6712a22f4b889fa046209e3fc6b35737eede40d3d4fefdfa91d43eed98304",
+      "size_bytes": 178369,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o644",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-builder/runs/reviews/rocm-input-diagnostic-code-v2.jsonl",
+      "sha256": "e9049f54620055c3089a6115bc084daf49ef297e3e3a5fda27bc52935e8cf644",
+      "size_bytes": 111156,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o644",
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/docs/phase4/rocm-preparation-evidence-review-final.json",
+      "sha256": "2b1d29c89f3215bddd03f41529fa36db8e3bd6259deb70e77b229323f6e4348d",
+      "size_bytes": 4305,
+      "uid": 1001
+    },
+    {
+      "gid": 1004,
+      "mode": "0o644",
+      "path": "docs/phase4/rocm-input-diagnostic-evidence-review-v1.json",
+      "sha256": "7e942bb1c7954d1d55f4d8194ba347dbd52d097234a501d2fc91601f0a8f23f0",
+      "size_bytes": 2137,
+      "uid": 1001
+    }
+  ],
+  "schema_version": 1,
+  "seeds": null,
+  "source_manifest": {
+    "gid": 1004,
+    "mode": "0o644",
+    "path": "experiments/20261112-rocm-input-diagnostic-v1/source-manifest.json",
+    "sha256": "bb12aafaa78b5fc0c1002d30d9c9e9805f01281619de087ec38ccd428db92307",
+    "size_bytes": 30386,
+    "uid": 1001
+  },
+  "validation_receipt": {
+    "gid": 1004,
+    "mode": "0o644",
+    "path": "docs/phase4/rocm-input-diagnostic-evidence-validation.json",
+    "sha256": "6895aeec56884f49cb3dcbbc236b1bced421615ad5bb0a30a35735b1c6a134d0",
+    "size_bytes": 1111,
+    "uid": 1001
+  },
+  "worker_lifecycle": [
+    {
+      "cleanup": {
+        "confirmed_absent": true,
+        "errors": [],
+        "waited": []
+      },
+      "pid": 943744,
+      "returncode": 1,
+      "stderr_bytes": 0,
+      "stdout_bytes": 2135,
+      "stream_states": {
+        "stderr": "eof",
+        "stdout": "eof"
+      },
+      "waited": [
+        {
+          "cpu_seconds": 0.534322,
+          "pid": 943744,
+          "status": 256
+        }
+      ],
+      "wall_seconds": 0.5729898000136018,
+      "worker_identity": {
+        "pid": 943744,
+        "ppid": 943553,
+        "start": 32533951,
+        "state": "R"
+      }
+    }
+  ]
+}
