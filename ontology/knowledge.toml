@@ -3635,3 +3635,22 @@ object = "run-20261112-surgeon-rocm-v3-host"
 subject = "result-surgeon-rocm-v3-host-engineering"
 predicate = "derived_from"
 object = "exp-surgeon-rocm-smoke-v3"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v3-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts the sole local HIP engineering evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Evidence GO at daef37fedc34d5bbeb6c3d12e6baceea7f461c2e with no blockers. All 24 manifested files, 19 original artifact entries, 334 source blobs and 27 immutable v2 evidence files independently verified; 365 CPU tests passed in 21.8 seconds. Raw 159617 bytes SHA256 1b1e09c217bd1a5297807e49fb6e090542c8a9edd47334df20342175d4387ee1, wrapper 101.6987763409852 seconds. Accepts local host HIP engineering and scoped complete CPU accounting; partial runtime/memory scope, nullable tasks, backend numerical differences and unproven v2 cause retained. No scientific, container, CUDA or rental readiness claim."
+sources = ["docs/phase4/rocm-v3-evidence-review.json", "experiments/20261112-surgeon-rocm-smoke-v3/REPORT.md"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v3-evidence-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[edges]]
+subject = "finding-surgeon-rocm-v3-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-surgeon-rocm-v3-host-engineering"
