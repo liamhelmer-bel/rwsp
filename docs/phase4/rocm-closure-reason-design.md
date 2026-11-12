@@ -1,0 +1,101 @@
+# Bounded closure refusal reasons for a fresh offline preparation
+
+Design only, Bead `rwsp-8mu.5.4.4.5.2.8`. This proposes local engineering work under the user's standing authorization. It grants no invocation, retry, network intake, engine action or readiness acceptance.
+
+The [v4 negative result](../../experiments/20261112-rocm-context-early-preparation-v4/REPORT.md) records one consumed attempt: the early controller boundary reported `terminal_counters / ValueError`, while the API reported `closure / ValueError`. Neither identifies the actual failed check or cause. Preparation is incomplete. Its code, frozen protocol and consumed checkout remain preserved. Historical v3 stage and cause remain unknown. The accepted negative evidence and completed-meaning-stopped Experiment metadata are the starting point, not a reason to reinterpret an earlier failure.
+
+## Smallest useful change
+
+Keep the existing incomplete receipt, bounded controller read and early channel. Add one closed, optional **refusal reason** to the API diagnostic for a new literal v5 binding. Tag the existing exception at the check that refuses; never derive a reason from a message, path, traceback, dynamic type name or installed input. A reason identifies a check observed during the future attempt, not the underlying cause, offending input or proof that a proposed remedy is safe.
+
+The source seam is `rocm_container_bundle._copy_context -> rocm_context_resolve.closure -> _Resolution` and the nested ELF and filesystem helpers. `_failure_diagnostic` already freezes stage/category before API cleanup; `rocm_context_prepare._api_failure_diagnostic` reads only the bounded incomplete receipt after owned cleanup. Existing `rocm_prepare_early` already covers early controller failure. These are reused. No new reporter, tracing framework, per-file event stream or diagnostic-only runtime experiment is proposed.
+
+A single ripwire task map confirmed the closure entry and caller, and surfaced a different `_Refusal` pattern plus an older input-inventory message classifier. Neither is copied: changing the original exception class or matching exception text is unnecessary here. The Semble-located diagnostic producer/validator and their direct source contracts determine this design; ripwire's name-based map is not data-flow or runtime evidence.
+
+## Preserve exception behavior with a private cursor
+
+Add one small `rwsp/rocm_closure_diagnostic.py` module containing the finite vocabulary, a private per-call cursor and three operations: activate/reset a scope, tag an error with a fixed reason, and take a reason for the escaping error. Follow the existing omission module's ContextVar scoping pattern. Do not add a dependency or configure this through environment, CLI, protocol options or caller-provided callbacks.
+
+Only the new v5 child, after the existing authenticated controller release, activates this scope around its one call to `bundle.prepare_runtime_context`. Prior bindings never activate it. The cursor contains at most **one exception reference and one closed reason**, not a list or traceback snapshot. Reset the ContextVar token and clear both fields unconditionally on scope exit, including success, `BaseException`, failure to write a receipt and nested calls. Tests must prove fresh/nested scopes do not inherit pending reasons. Retaining an exception reference can retain its traceback until replacement/consumption; this bounded temporary retention is explicit, and no traceback is inspected or persisted.
+
+The tag operation returns the **identical exception object**. A throw site changes only from raising its existing built-in exception to raising that same newly constructed exception through the tag helper. Type, args, message, chaining, check order and recovery behavior stay unchanged. The helper does not mutate the exception, read its attributes, call a formatter, inspect its args or name its class. When disabled it retains nothing. It performs no I/O, clock change, logging or allocation proportional to input. Invalid/nonliteral reasons and helper failures must not replace the original exception: they leave the finer reason unavailable.
+
+For an already-tagged identical error, a broader enclosing tag preserves the earlier, more specific reason. A different error replaces the pending identity/reason. At the API catch, take a reason only when `pending_error is escaping_error`, the current stage is exactly `closure`, and the code/category pair is in the fixed table. Then clear the pending reference before cleanup. A mismatch returns null and clears it. Thus the deliberately recovered missing-inventory-link `ValueError` cannot explain a later unrelated failure; no sticky "first error ever" state is allowed. Existing `_selected_in_root` recovery remains unchanged, including its preexisting static-message sentinel; the new diagnostic itself never matches text. If an inner finally replaces an error before the API boundary, only the error that actually escapes can match. This does not recover a suppressed earlier failure.
+
+Known error boundaries that already propagate an exception may tag and bare-re-raise it, preserving the object. No added catch may suppress, retry, convert, reclassify or continue past a refusal. In particular, a generic boundary must not overwrite a specific tag or manufacture an integrity conclusion. Unexpected exceptions retain the existing category and null reason. A successful closure still returns precisely its existing manifest data; unresolved dependencies remain unresolved data, not newly raised failures.
+
+## Closed reason catalog and coverage obligation
+
+The builder freezes a source-visible mapping from each relevant existing throw/check to one of the codes below and its existing diagnostic category. A code carries no path, name, index, ordinal, count, size, hash, errno, address, ELF value or selector identifier. Reasons for an existing combined check remain combined: do not split or reorder the condition just to emit a more specific code. No host or private-runtime inspection is needed to implement this mapping.
+
+| Source and existing check | Fixed reason(s) | Existing category |
+| --- | --- | --- |
+| Resolver selected-root cycle/depth | `selected_link_cycle` | ValueError |
+| Resolver external directory/name/cycle combined check | `system_link_boundary` | ValueError |
+| Resolver external non-file/non-link; oversized alias | `system_entry_kind`, `system_alias_length` | ValueError |
+| Resolver external alias strict UTF-8 encoding boundary | `system_alias_encoding` | ValueError |
+| Resolver pre/post ELF identity comparison | `elf_identity_before`, `elf_identity_after` | ValueError |
+| Resolver selected tree core exclusion; record core exclusion; SONAME core exclusion | `selected_core_entry`, `selected_core_file`, `selected_core_soname` | ValueError |
+| Resolver combined private-name/core/collision check | `private_name_conflict` | ValueError |
+| Resolver external candidate not ELF | `external_not_elf` | ValueError |
+| ELF read range; short read | `elf_range`, `elf_short_read` | ValueError |
+| ELF string offset; missing/oversized terminator | `elf_string_offset`, `elf_string_termination` | ValueError |
+| ELF program table; address mapping | `elf_program_table`, `elf_address_mapping` | ValueError |
+| ELF multiple dynamic tables; alignment/item bound; absent terminator | `elf_dynamic_tables`, `elf_dynamic_alignment`, `elf_dynamic_termination` | ValueError |
+| ELF duplicate singleton tag | `elf_duplicate_tag` | ValueError |
+| ELF version requirements; cycle; unsupported entry | `elf_version_requirements`, `elf_version_cycle`, `elf_version_entry` | ValueError |
+| ELF auxiliary cycle/budget; auxiliary chain; version chain | `elf_aux_cycle_budget`, `elf_aux_chain`, `elf_version_chain` | ValueError |
+| ELF combined class/endian/machine/header check; type | `elf_header`, `elf_type` | ValueError |
+| ELF multiple interpreters; missing strings; duplicate dependency | `elf_interpreters`, `elf_missing_strings`, `elf_duplicate_dependency` | ValueError |
+| ELF strict string decoding and struct decoding boundaries | `elf_string_encoding`, `elf_struct_decode` | ValueError / existing RuntimeError respectively |
+| Closure-reachable filesystem relative-path shape (both checks); name policy; UTF-8 encoding boundary | `path_shape`, `path_name_policy`, `path_encoding` | ValueError |
+| Filesystem directory ownership/mode; noncanonical absolute directory; unsafe file | `directory_policy`, `directory_canonical`, `file_policy` | ValueError |
+| Filesystem inventory-backed link missing; non-directory traversal; cycle/depth | `link_missing`, `link_traversal`, `link_cycle` | ValueError |
+| Filesystem entry/file/total budget combined check | `inventory_budget` | ValueError |
+| Existing deadline check | `deadline` | TimeoutError |
+| Existing omission exceptions, recognized from the same trusted class checks already used by the API | `omitted_input`, `omission_contract` | OmittedInputError / OmissionContractError |
+| Narrow resolver input-open/inspect or fixed-system probe syscall boundary | `input_io`, `system_io` | PermissionError / FileNotFoundError / FileExistsError / OSError |
+
+The catalog covers every explicit `ValueError` currently reachable through closure and the known encoding/struct/syscall boundaries. The builder must check this statement against the exact implementation before claiming coverage; an uncatalogued reachable throw is a review blocker, not grounds to silently add a guessed reason. Omission exceptions use only their existing broad class; do not distinguish anchors, selector membership, pruned descendants or installed names. Budget and I/O codes describe an actual check or boundary, not a fabricated cause. The syscall tags exclude timeouts, omission classes and MemoryError, preserve narrower tags, and do not inspect errno. Any unanticipated error, parse failure, unsupported diagnostic, capture failure, exhausted budget or missing receipt stays null at the finer reason level. No number is fabricated from missing data.
+
+Instrumentation is confined to `rocm_context_resolve`, `rocm_context_elf` and the filesystem helper throw sites actually used by closure. Shared helper tags can execute during another v5 stage, but no finer reason is published outside `closure`. There is no tagging of training, scoring, engine, inventory traversal bodies, copy loops or other unrelated subsystems. The only new omission handling is class recognition at the existing API catch; omission logic itself stays unchanged.
+
+## Versioned wire contract and fixed identity
+
+Prior API diagnostics remain exactly version 1 with keys `version`, `stage`, `category`; their old validator and all historical frozen protocol/driver/contract/stub bytes remain unchanged. New v5 uses diagnostic version 2 with exactly `version`, `stage`, `category`, `reason`. Version is exact integer 2, stage and category use the existing closed sets, and reason is either null or an exact built-in string from the catalog with the corresponding existing category. Reason must be null outside stage `closure`. Null means no finer evidence and never a successful check. The existing top-level incomplete status/error_type/reason contract remains unchanged; the new field is nested diagnostic.reason, not a replacement for the top-level static explanation.
+
+Keep `_failure_diagnostic` v1 intact. The API catch selects a small v2 producer only while the private v5 scope is active; that producer derives the same v1 stage/category and consumes the matching reason before cleanup. The controller dispatches by the identity of the new fixed binding to a separate strict v2 validator; old bindings continue through the existing v1 validator. V2 accepts no extra keys, bool-as-int, string subclasses, wrong code/category pair, unknown code or reason outside closure. Malformed receipt means an all-null unknown diagnostic. A valid stage/category with null reason is still available at the coarser level. The original owned-cleanup prerequisite, private-file identity checks, single read, 8192-byte cap and existing quarter-second read scope inside the original outer deadline stay unchanged. No reread, fallback walk or new time allowance.
+
+Use a new literal contract, e.g. `_CLOSURE_V5`, ROOT `/home/openclaw/repos/rwsp-phase4-rocm-context-closure-v5`, attempt `20261112-local-rocm-context-closure-v5`, distinct unit/evidence/output/protocol paths and fixed quiet child/controller stubs. Do not create or probe that ROOT during DESIGN or CODE. Extend `_ALLOWED` by one identity, preserving the old literal contracts. Wire v5 into the already-reviewed original-clock validation, role-parent admission and early-enabled branches; do not inherit the legacy permissive missing-clock path. Reuse the existing early channel unchanged, including its literal `RWSP_EARLY_V4` transport prefix, schema 1 and combined 512-byte cap: the fresh v5 driver explicitly pins that legacy transport, and it is never attempt identity or a finer API reason. No generic profile selector or configurable prefix is required.
+
+Role-parent support should reuse the private reviewed helpers through a small fixed adapter where practical, with immutable v4 defaults and literal v5 review/release/admission leaf names. If reuse requires a wider refactor, retain a small literal v5 adapter instead; code review must justify the simpler surface. Both stubs preserve quiet nonzero exits, exactly-once shared handoff and no second fallback. Keep the 600-second main plus 10-second cleanup clipped at the original 610-second boundary, existing external 45/615+10/30/30 scopes, AS 2 GiB, TasksMax 1, private network/devices, all byte/file/entry/resource budgets and omission pins. Existing synchronous-kernel-I/O and startup/serialization limitations remain.
+
+## Synthetic acceptance before any fresh runtime
+
+All tests use constructed metadata, bytes, temporary synthetic trees, mocks and the pinned CPU interpreter. No installed runtime, private report rows, consumed output, target/root/service/proc/GPU/model/data/network probe is permitted. Table-driven tests must execute the real relevant checks rather than merely feed a reason enum into the producer.
+
+- For each cataloged refusal, produce a synthetic input reaching the original check, assert unchanged exception identity/type/args/message and unchanged acceptance/recovery outcome, and assert the expected static reason. Include positive controls, combined-condition semantics, both identity comparisons, malformed ELF table/string/version families, nested symlink and descriptor ownership/type checks, and no new raises for existing unresolved dependency data.
+- Recovered `link_missing` followed by unrelated ValueError/OSError must return null, a later tagged failure must replace it, same-error broad retag must preserve specificity, and fresh/nested calls must not inherit state. Prove reference clearing after take, success, failed encoding/write and BaseException exit. Cleanup errors cannot change the already-frozen diagnostic.
+- Adversarial errors have formatters, args/attribute accessors and dynamic class names that would fail or leak if inspected; test the tag/take helpers inspect none of them, do not mutate errors, and do not persist private synthetic markers. Invalid reason types, invalid codes, code/category mismatches and helper failures preserve original error propagation and yield null.
+- Strict v2 producer/decoder round trip, all malformed key/type/version/reason/category/closure combinations, unavailable or changed private receipts, original cleanup gate and exact read budget/cap; assert only public enums/null leave the validator and unknown remains null.
+- Re-run old v1 diagnostic and early/bootstrap tests with identical expected wire shapes. Under exact isolated `-I -B -S` synthetic bootstraps, test v5 path identity, original clock admission, role parents, v5 activation only after release, exactly one API handoff, quiet failures and zero target calls. Test fixtures set their own synthetic `__file__` explicitly, avoiding the prior checkout-location accident.
+
+The coverage report is a small source-check-to-test mapping, not a runtime inventory. Code review must independently challenge that mapping and reason privacy. Full unit suite and ontology validation are required after implementation, and actual Claude AUTO must review code and run meaningful synthetic tests before root accepts it. The ripwire quality delta and measured rows need explicit dispositions; do not claim a clean gate if exceptions remain.
+
+## Ordered phases and gates
+
+DESIGN (this Bead): freeze this concrete source-only plan, obtain actual Claude AUTO DESIGN review and incorporate findings. Add only design/Finding ontology evidence; do not invent measured results. Root independently accepts it. The review must challenge cursor complexity against a simpler alternative, exception identity/recovery/cleanup semantics, coverage, privacy, new binding/old-wire compatibility and unchanged budgets.
+
+CODE (fresh subagent and new child Bead at phase start): implement the small cursor/tagging module, literal v5 contract/stubs/role adapter, the narrowly scoped shared producer/validator/child wiring and synthetic tests. Freeze the exact source map and actual reviewed candidate; preserve all old protocols/source lineage and consumed attempts. Obtain actual Claude AUTO CODE review/tests; fix blockers and review meaningful corrections. No target ROOT setup, service or runtime walk/copy occurs in this phase.
+
+PROTOCOL (another fresh subagent and Bead): only after accepted CODE, create a fresh isolated fixed ROOT and explicitly set up private empty role parents before freezing. Freeze a new full real-TOML protocol and planned Experiment, hash all source/reviews/model-independent runtime metadata and historical protocols, and commit before execution. Use existing-records-only pin/omission admission, never installed payload discovery or private report-row reads. Actual Claude AUTO PROTOCOL/driver GO and separate root verification/release for the exact clean execution HEAD are prerequisites. Preserve first-invocation consumption even on pre-latch failure. No execution authority follows from design or review alone.
+
+RUNTIME/EVIDENCE (another fresh subagent and Bead): root releases at most one frozen offline context-preparation attempt, followed immediately by the independently bounded stdlib source postcheck before receipt reads or tracked writes. Stop on the first gate failure, preserve consumed state, record negative or positive engineering evidence and separate cleanup/source/CPU scopes. Actual Claude AUTO EVIDENCE review follows. No retry/reset/deletion/migration/partial reuse or exploratory target diagnosis. A reason, if available, informs a later reviewed decision; it is not authorization to relax a check.
+
+The network source-intake proposal remains separately pending the user's specific internet-data-plus-tool-use approval. This local design does not answer that question. B1–B10 remain open; completed context preparation, ABI compatibility, science/WSP advantage, model training, GPU/rental readiness and paid work remain unestablished.
+
+## Author checks before independent design review
+
+At the source-only design candidate, ontology validation passed with 358 nodes / 489 edges; all 809 existing tests passed in 65.076 seconds in the pinned CPU environment. All 184 source/test files, all 48 frozen protocol bytes and all prior 356 nodes / 487 edges exactly match parent `f93548c`. These validate this documentation/ontology change; they do not exercise the proposed implementation or establish catalog coverage.
+
+The repository-wide ripwire quality delta returned exit 2 with two gating dead-code rows: frozen v4 `guard-tests.py::Clients::Clients` and `guard-tests.py::Service::Service`. Both files and symbols are unchanged by this design. They are test doubles installed into the launcher's imported module rather than called by a lexically visible constructor reference; the static report is retained and offered to the reviewer as an unchanged-fixture exception, not described as a clean quality gate. No baseline, acknowledgement or frozen fixture was altered to suppress it.
