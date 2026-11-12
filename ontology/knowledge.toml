@@ -4897,3 +4897,32 @@ object = "decision-rocm-successor-preparation-code-candidate-20261112"
 subject = "finding-rocm-successor-preparation-code-whole-go-20261112"
 predicate = "derived_from"
 object = "finding-rocm-successor-preparation-code-scoped-go-20261112"
+
+
+[[nodes]]
+id = "artifact-rocm-successor-prefreeze-counts-20261112"
+type = "Artifact"
+label = "Final fixed successor worktree existing-records preflight passes"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "At exact acceptedmain1cb9f7bf86b42ce8f88fc226ffd7e9803a68701d in fixed successor protocol ROOT, accepted bounded seal/report readers and lexical selection normalization/guard found154hostpins and4lockvariants,0normalization changes and0omission conflicts inboth. Allpins retained. Fixed2135byte diagnosticreport accepted by exactSHA/schema/nofollow identity validation; no names/rows/encodednames emitted or retained in trackedmetadata. Manifest pins existingseal andcountsartifact SHA/size andmethod. No runtime input inventory/stat/readlink/payload, service, privileged entry, engine/model/GPU/network experiment. This clears only metadata prefreeze condition, not protocol/runtime GO."
+sources = ["docs/phase4/rocm-successor-prefreeze-stop-manifest.json", "docs/phase4/rocm-successor-prefreeze-stop.md"]
+
+[[nodes]]
+id = "finding-rocm-successor-toml-null-admission-blocker-20261112"
+type = "Finding"
+label = "Accepted successor admission requires null values unavailable in TOML"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Beforeprotocolfreeze, codeinspection exact4bfb2ba finds provenance.admission uses tomllib.loads then directly passes protocol.omissions to exact omission_contract requiring descendant_count and descendant_bytes bothNone and bothkeys. TOML hasnonull; realparserrejectsunquoted null/None/nil andstrings/omittedkeys cannot satisfycanonicalJSON/exactkeys. Inmemoryobject passes butnofullvalidTOML canadmit. Syntheticfixture mocksfullparser; realroundtriptest coverspreparationtableonly. STOP before newprotocol/plannedExperiment orruntime/controller/service entry; v2unconsumed, consumedv1unchanged. Source/tests/all42protocols remainunchanged. Separate successorcode/review and realfullprotocolserializationregression required; no silentfix orGO inferred. This is inspectionnegative, not measured experiment result."
+sources = ["docs/phase4/rocm-successor-prefreeze-stop.md", "rwsp/rocm_prepare_provenance.py", "rwsp/rocm_prepare_completion.py", "tests/test_rocm_prepare_successor.py"]
+
+[[edges]]
+subject = "finding-rocm-successor-toml-null-admission-blocker-20261112"
+predicate = "evaluates"
+object = "decision-rocm-successor-preparation-code-candidate-20261112"
+
+[[edges]]
+subject = "artifact-rocm-successor-prefreeze-counts-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"

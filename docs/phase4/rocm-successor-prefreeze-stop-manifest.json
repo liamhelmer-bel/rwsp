@@ -1,0 +1,65 @@
+{
+  "attempt_consumed": false,
+  "attempt_id": "20261112-local-rocm-context-narrow-v2",
+  "counts_artifact": {
+    "path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-protocol/runs/rocm-successor-prefreeze-metadata/counts.json",
+    "sha256": "b996c5a2df0cdabd78c89c931c6fc06f3388d2929b8a95d0b7dfff2caf50bb5e",
+    "size_bytes": 444
+  },
+  "finding": "TOML parser cannot produce required None descendant_count and descendant_bytes; provenance directly forwards parsed omissions to exact-null omission_contract; test only real-roundtrips preparation while mocking full parser.",
+  "hardware": "Metadata/synthetic CPU only; no model or GPU; hardware resources not queried.",
+  "metadata_method": "Accepted identity.bounded_read seal <=1MiB and SHA; omission.load accepted fixed2135B nofollow report reader; selection.normalize and guard lexical comparisons on154existingpinstrings plus4lockvariants; no runtime inventory/stat/readlink/payload. All pins retained.",
+  "models_revisions": "not applicable",
+  "preflight": {
+    "host_pins": {
+      "count": 154,
+      "normalization_changes": 0,
+      "omission_conflicts": 0
+    },
+    "lock_paths": {
+      "count": 4,
+      "normalization_changes": 0,
+      "omission_conflicts": 0
+    },
+    "report_bytes": 2135,
+    "report_sha256": "235b17bb01511e864ea19753c4dbbc018b3e94115067ece06db3a9ee0402f59e",
+    "root_matches_fixed": true,
+    "schema_version": 1,
+    "scope": "existing records only; no runtime input I/O",
+    "status": "PASS"
+  },
+  "protocol_created": false,
+  "records": {
+    "path": "/home/openclaw/repos/rwsp-phase4-rocm/runs/phase4-surgeon-rocm-v3/runtime-seal.json",
+    "record_count": 154,
+    "sha256": "07eaf908ce81e159342eefb956c03f6b1d045fd4e80eb73d6f28575c0b07ba0e",
+    "size_bytes": 32422
+  },
+  "reviewed_source_commit": "4bfb2ba7191e60739caf668cf54472fbeefd863d",
+  "runtime_input_io": false,
+  "schema_version": 1,
+  "seeds": "not applicable",
+  "source_commit": "1cb9f7bf86b42ce8f88fc226ffd7e9803a68701d",
+  "status": "STOP_BEFORE_FREEZE",
+  "unit_invoked": false,
+  "validation": {
+    "diff_check": "PASS",
+    "frozen_protocols_preserved": 42,
+    "full_cpu_log": {
+      "path": "/tmp/rwsp-successor-prefreeze-stop-tests.log",
+      "sha256": "98c2d3263cc0a4563f4bad67370b5cb1e3bbac9b87e78e66110b1acb2594a3fc",
+      "size_bytes": 809
+    },
+    "full_cpu_status": "PASS",
+    "full_cpu_tests": 654,
+    "full_cpu_wall_seconds": 42.072,
+    "ontology_edges": 413,
+    "ontology_nodes": 297,
+    "ontology_status": "PASS",
+    "prior_ontology_edges_preserved": 411,
+    "prior_ontology_nodes_preserved": 295,
+    "quality_delta_gates": 0,
+    "quality_delta_regressions": 0,
+    "source_files_preserved": 150
+  }
+}
