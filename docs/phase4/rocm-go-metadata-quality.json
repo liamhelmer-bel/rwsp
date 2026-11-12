@@ -662,7 +662,7 @@
     }
   ],
   "status": "NONZERO_PENDING_INDEPENDENT_DISPOSITION",
-  "baseline_commit": "4edd69c0f45d832e044e7e51929045ac6e608859",
+  "baseline_commit": "4edd69c0f53e104a924fa440d4967b4199e7d05b",
   "command": "ripwire . --quality-delta --json",
   "exit_code": 2,
   "blanket_pass": false
