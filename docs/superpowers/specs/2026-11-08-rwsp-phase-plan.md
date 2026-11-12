@@ -155,6 +155,10 @@ Claude reviews/tests the code, accounting and evidence, with fixes reviewed befo
 
 ## Phase 4 — rental-ready training packaging (`rwsp-8mu.5`)
 
+### Approved engineering-only gate waiver — 2026-11-11
+
+After the bounded reasoning readiness attempt produced no valid final answers, the user chose A: proceed with Phase 4 local training and packaging while explicitly waiving the unmet Phase 3 gate. This permits the [Phase 4 engineering design](../../phase4/design.md) and separately frozen synthetic smoke. All Phase 3 negative/ceiling results and stops remain unchanged; there is no scientific pass, WSP advantage, Phase 5 authorization or paid-run approval. The final human decision still requires a concrete provider, rate, hard cap, verified provider termination/expiry and approval for that specific immutable run spec.
+
 Build a versioned trajectory format, thin SFT/GRPO adapters using the same verifier, pinned
 environments, reproducible containers, SSH orchestration, artifact ingestion and cost estimation.
 Run a tiny local end-to-end training check including one GRPO step. Aim for a container CPU

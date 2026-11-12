@@ -2973,3 +2973,38 @@ object = "exp-reasoning-readiness-v1"
 subject = "finding-reasoning-evidence-review-20261111"
 predicate = "verifies"
 object = "result-reasoning-readiness-v1-20261111"
+
+
+[[nodes]]
+id = "decision-phase4-engineering-waiver-20261111"
+type = "Decision"
+label = "User authorizes Phase 4 engineering despite unmet Phase 3 gate"
+evidence = "user_requirement"
+recorded = "2026-11-11"
+detail = "User chose A: proceed with Phase4 local surgeon training and packaging, explicitly waiving unmet Phase3 gate without scientific success. Preserve all previous stops/results and final isolation. Fresh builder and actual Claude auto design/code/evidence reviews remain required. No Phase5 scope, paid run or internet-data-plus-tools experiment approved. Specific provider/rate/cap/termination evidence and immutable run approval required before spend."
+sources = ["docs/phase4/design.md", "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md"]
+
+[[nodes]]
+id = "exp-surgeon-training-smoke-v1"
+type = "Experiment"
+label = "Offline tiny typed-action surgeon training engineering smoke"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-11"
+detail = "Freeze synthetic reward/held_out/final manifests and deterministic523parameter FP32 GRU initialization before optimization. One SFT update,one sampled GRPO update with two groups of8 action tokens,16 existing trusted fresh-process synthetic KL verifier calls,zero-variance abort/no resampling,exact safe model and registry restores. CPU locked runtime,600wall/1200chargedCPU,8GiB workerAS,no network/tools/generatedPython/pretrainedmodel. Optional distinct container consistency branch only after successful host and pinned offline image. Engineering plumbing only; no efficacy,language-surgeon,TRL compatibility,unseen-task,LoRA/WSP or scientific pass. ActualClaude design/code GO precede root execution; missing container/GPU/remote inputs stay missing."
+sources = ["experiments/20261111-surgeon-training-smoke-v1/protocol.toml", "docs/phase4/design.md", "docs/phase4/synthetic-data-manifest.json", "docs/phase4/model-init-manifest.json"]
+
+[[edges]]
+subject = "phase-4-rental-ready"
+predicate = "constrained_by"
+object = "decision-phase4-engineering-waiver-20261111"
+
+[[edges]]
+subject = "exp-surgeon-training-smoke-v1"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-surgeon-training-smoke-v1"
+predicate = "constrained_by"
+object = "decision-phase4-engineering-waiver-20261111"
