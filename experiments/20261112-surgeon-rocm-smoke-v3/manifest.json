@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "experiment_id": "exp-surgeon-rocm-smoke-v3",
+  "source": {
+    "commit": "1571ed4ee31a1c58d83de50e46f989625157d8fe",
+    "tracked_sha256": "622c53b261949dd965b8471a046663efe3529b13f427013fa1df4324c8dd0caa"
+  },
+  "protocol_sha256": "b0949649f1ea367dfecb99bd962f49478fa8fedd0285bf30ea98155f18aea7b6",
+  "ledger_sha256": "d1d999d49d00e243a815c61b72b05667b64ba5d1987dcf82a30ae193bb83aa33",
+  "runtime_seal_sha256": "07eaf908ce81e159342eefb956c03f6b1d045fd4e80eb73d6f28575c0b07ba0e",
+  "seeds": {
+    "model": 0,
+    "rollout": 11
+  },
+  "hardware": {
+    "allocator_cap_bytes": 8589934592,
+    "allocator_fraction": 0.0625,
+    "architecture": "gfx1151",
+    "cudnn_enabled": false,
+    "device": "AMD Radeon Graphics",
+    "device_total_memory_bytes": 137438953472,
+    "hip": "7.2.53211",
+    "python_version": "3.11.15",
+    "scope": "Caching allocator only; driver/GTT allocations may escape memory cgroup.",
+    "torch_distribution": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+    "torch_version": "2.10.0+rocm7.2.4.git3d3aa833"
+  },
+  "status": "ok",
+  "accounting_complete": true,
+  "scientific_pass": false,
+  "saved_verifier_calls": 16,
+  "distinct_verifier_pids": 16,
+  "saved_trajectory_rows": 16,
+  "saved_byte_audit": {
+    "original_artifact_entries": 19,
+    "source_git_blobs": 334,
+    "checkpoint_parameter_hashes": 14,
+    "parameters_per_checkpoint": 523,
+    "reward_negative_saved_kl": true,
+    "evidence_digest_match": true,
+    "probability_logp_tolerance": 1e-06,
+    "runtime_seal_file_entries": 154,
+    "runtime_seal_scope": "154 file pins: not all installed package source bytes, kernel/driver/firmware or compiler caches; no new runtime execution in evidence audit."
+  },
+  "cpu_predecessor": {
+    "ledger_sha256": "7b21b60e8b2392c14264f5418b9ec8b2c5a9f75fd179def2e1f858b79306a815",
+    "source": {
+      "commit": "456755c549ccb0c260e0b6685af7f87c5c3f9f28",
+      "tracked_sha256": "2d0f105bc8ac81470360a05d078144234cb9fe838a0db8bc5ee19c9ff160f3e7"
+    }
+  },
+  "files": [
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/artifact-manifest.json",
+      "size_bytes": 2644,
+      "sha256": "18cf5648a91b0d00238570ce50e58d2e3b0ca231ccf1da399e537645825ffeac"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/candidates/505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a.safetensors",
+      "size_bytes": 90,
+      "sha256": "505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/candidates/a9be91c164a19977cdcf68aa96b55555a2dd82bfb0738cc776bfc3167d459f46.safetensors",
+      "size_bytes": 90,
+      "sha256": "a9be91c164a19977cdcf68aa96b55555a2dd82bfb0738cc776bfc3167d459f46"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/candidates/e30ee6a7d49e228f4c44bf6cb2f89e68c25f2ae65d5f86ce55d01015ad58ec89.safetensors",
+      "size_bytes": 90,
+      "sha256": "e30ee6a7d49e228f4c44bf6cb2f89e68c25f2ae65d5f86ce55d01015ad58ec89"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/grpo.safetensors",
+      "size_bytes": 2612,
+      "sha256": "f3f08b678f848c742e6adab29ff8863001bb2bbeff2b46bb1a6b23864ee20935"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/job.json",
+      "size_bytes": 35728,
+      "sha256": "757dc9973620f925887bdf7c3020c1784f919a668b217e4075ce91cde2048ea8"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/ledger.json",
+      "size_bytes": 46780,
+      "sha256": "d1d999d49d00e243a815c61b72b05667b64ba5d1987dcf82a30ae193bb83aa33"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/namespace.json",
+      "size_bytes": 250,
+      "sha256": "459034a8f62b1ed6c23ee904f1f48ce4564583114a5f0c24299078d59c318444"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/provenance.json",
+      "size_bytes": 36768,
+      "sha256": "bbb1945f0f6e81e5bf319b0fbf7928888ba73f2eefd9e0dd5cdb3f54c15e998b"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/envelope.json",
+      "size_bytes": 196,
+      "sha256": "440d029e65462144bce1e3822a7ddd8f0f77516209bebdd322138d3c55bb8a2b"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/manifest.json",
+      "size_bytes": 288,
+      "sha256": "49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/payload.safetensors",
+      "size_bytes": 90,
+      "sha256": "505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/runtime-seal.json",
+      "size_bytes": 32422,
+      "sha256": "07eaf908ce81e159342eefb956c03f6b1d045fd4e80eb73d6f28575c0b07ba0e"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/runtime.json",
+      "size_bytes": 412,
+      "sha256": "fd624e6f888385962e6196c65abf8c2fa21919c45f3c2c440b01066dc6daef50"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/service.json",
+      "size_bytes": 3826,
+      "sha256": "8c3d3f06b982cb897b85b37c6fd08ea29773437ebe0fdb86b4d47ee808b9073d"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/sft.safetensors",
+      "size_bytes": 2612,
+      "sha256": "2f1bd4d626be385986e66f666df1e149fe676b577b0a4e0473221b35997abdb5"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/stage.json",
+      "size_bytes": 71,
+      "sha256": "fdd867d64f8a5a9850d5750bf57abff5c1c18dff02634f8d1df487861b56590a"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/trajectories.jsonl",
+      "size_bytes": 13693,
+      "sha256": "7eecb9c8e439175c8bbe6301600830e87956839c1f2c16c2fff84d0dc3d7bb9b"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/verifier-evidence.json",
+      "size_bytes": 18593,
+      "sha256": "aed3398ba5e5ef6de4a7994daab29f46b74d708d7bf4409855b2520278cb13c3"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3/worker-result.json",
+      "size_bytes": 6859,
+      "sha256": "3e7bc40b5180d5b4a48427990635aaf96add96113fd5e9b1277531d8355d7126"
+    },
+    {
+      "path": "runs/phase4-surgeon-rocm-v3.attempt.json",
+      "size_bytes": 130,
+      "sha256": "93c7826da5d3f9074bcb172757f8cec27819748fcd6a6cbcfa3a52fcf30a5ac6"
+    },
+    {
+      "path": "runs/reviews/phase4-rocm-v3-code-approval.json",
+      "size_bytes": 305,
+      "sha256": "b9137a253c7d97a1a27867e9ba7fced1dd59b8766e612d169a38b8e59f6d75d9"
+    },
+    {
+      "path": "runs/reviews/phase4-rocm-v3-code-review.jsonl",
+      "size_bytes": 224647,
+      "sha256": "a3b44283afe5870d33b6bade73d67f31de509bfa1383a73d0bb872f21bdb6909"
+    },
+    {
+      "path": "runs/reviews/phase4-rocm-v3-code-review-summary.json",
+      "size_bytes": 7124,
+      "sha256": "cee997f625dc11679ff08b878b6743daad1494dd42634f21744a97f7fd63f403"
+    }
+  ]
+}

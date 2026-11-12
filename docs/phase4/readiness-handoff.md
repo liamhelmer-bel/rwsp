@@ -1,11 +1,12 @@
 # Phase 4 local readiness and approval handoff
 
-The accepted result is a tiny offline CPU engineering consistency pass. It does
-not establish GPU, remote execution, rental readiness or WSP efficacy. The
+Accepted evidence covers tiny offline CPU host/container consistency and a
+separate local host ROCm engineering pass. It does not establish GPU-container,
+CUDA, remote execution, rental readiness or WSP efficacy. The
 [sealed devpts report](../../experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md)
-records the sole matching-source host and container executions, their immutable
-artifacts and actual Claude evidence acceptance. No execution is authorized by
-this handoff.
+and [sealed ROCm v3 report](../../experiments/20261112-surgeon-rocm-smoke-v3/REPORT.md)
+bind each execution to its own source, protocol, runtime and artifacts. No
+execution is authorized by this handoff.
 
 ## Concrete CPU packaging reference
 
@@ -15,7 +16,9 @@ SHA256 `c17cf7c2dec03eedf675bf7fa302bb244c6556784eb91eceb4379eff3a8e0ea2`.
 It replaces the generic template's original run/protocol identities and null
 image with the actual accepted devpts identities. Its run ID identifies an
 already consumed attempt; it must never be submitted as another execution.
-It provides a concrete starting point for reviewing any successor design.
+It provides a concrete CPU packaging reference for reviewing a successor
+design. It is not a future GPU run spec; changing its backend or image cannot
+create one.
 
 | Pin | Accepted reference |
 |---|---|
@@ -61,14 +64,39 @@ descendant `9b0e758b3d343d28116ca32d20351fca41e5dc2a`. Raw audit: 215,206 bytes,
 SHA256 `fd4505e87feb8c12f63ad8754d29cd5524fc6646f62835544e373740334f9593`,
 wrapper wall 134.16647906799335 seconds. The local review summary is
 `/home/openclaw/repos/rwsp-phase4-rocm/runs/reviews/phase4-rocm-v2-evidence-audit-summary.json`;
-its tracked metadata seal will arrive separately. Evidence acceptance confirms
-a failed attempt with incomplete accounting, not GPU success.
+the [tracked v2 audit seal](rocm-v2-evidence-review.json) now records that
+acceptance. This confirms a failed attempt with incomplete accounting; the
+original ledger and external reset remain separate.
 
-ROCm v3 has design GO and implementation is underway on an isolated branch;
-that design and implementation are outside this integrated milestone.
-CUDA execution, a tested GPU image, a concrete remote execution
-adapter and independently verified provider termination/expiry are untested or
-unimplemented. Passing the CPU container does not discharge these gates.
+The sole ROCm v3 host attempt passed at source
+`1571ed4ee31a1c58d83de50e46f989625157d8fe`, tracked-source SHA256
+`622c53b261949dd965b8471a046663efe3529b13f427013fa1df4324c8dd0caa`.
+It used the admitted local gfx1151/HIP 7.2.53211 runtime, the same tiny
+523-parameter FP32 fixture and seeds, one SFT/GRPO step, 16 unchanged trusted
+CPU verifier calls, and exact within-backend model/patch/base restores.
+Wall was 45.12668514001416 seconds and charged CPU was 47.665083 seconds;
+scoped accounting and cleanup passed, with final serialization excluded.
+Nullable TasksCurrent stayed null and independent task-absence proof was
+retained. CPU/HIP checkpoint bits differ as allowed; these runs support no
+backend speed or quality comparison. The partial runtime seal and Torch
+allocator counters are not a complete reproducible image or full shared
+GPU/driver-memory accounting. The successful successor does not prove the
+v2 failure cause.
+
+Actual Claude accepted v3 evidence at
+`daef37fedc34d5bbeb6c3d12e6baceea7f461c2e`, with no blockers, checking
+all 24 manifested files, 19 original artifact entries, 334 source blobs and
+27 preserved v2 evidence files, and passing 365 CPU tests. The
+[tracked v3 audit seal](rocm-v3-evidence-review.json) records raw 159,617 bytes,
+SHA256 `1b1e09c217bd1a5297807e49fb6e090542c8a9edd47334df20342175d4387ee1`,
+wrapper wall 101.6987763409852 seconds. The accepted branch seal is
+`102f8916b481a6e36c5abcf8f1f53faaa9c31a4f`.
+
+This establishes only the local host ROCm engineering path. GPU-container
+execution, CUDA, a tested GPU image, a concrete remote execution adapter and
+independently verified provider termination/expiry remain untested or
+unimplemented. Neither the CPU container nor the ROCm host pass discharges
+these separate gates.
 
 A provider-specific GPU proposal needs the provider and exact resource/hardware,
 backend/runtime/image identities, billing rate and hard monetary cap. Missing
@@ -100,13 +128,15 @@ human interface without assuming that inter-model communication must be prose.
 
 ## Integration review scope
 
-This handoff adds documentation and data-only validated references. It changes
-no numerical behavior, runtime, frozen protocol, experiment or service. The
+This handoff records source-bound evidence and data-only references; it does
+not change frozen protocols or authorize experiments or services. The
 initial integrated implementation passed all 348 pinned CPU tests. Actual
 Claude accepted the evidence-integrated milestone at `5ee1ac9`, with no
 blockers, 348 passing CPU tests and ontology 225/302 before sealing. Acceptance
-is limited to merging this engineering milestone. The 21 inherited quality
-findings remain. Review metadata and scope are recorded in
+covered that earlier milestone. The v3 integration adds the independently
+accepted lifecycle implementation, tests and host evidence; independent
+Claude review of this integration delta is pending. The 21 historical inherited
+quality findings remain documented. Review metadata and scope are recorded in
 [the integration note](integration.md) and [review record](integration-review.json).
 
 At the merged source, the reviewed ROCm hook adds

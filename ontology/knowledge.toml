@@ -3264,7 +3264,7 @@ sources = ["docs/phase4/rocm-design-v1-review.json", "runs/reviews/phase4-rocm-d
 id = "exp-surgeon-rocm-smoke-v2"
 type = "Experiment"
 label = "Revised offline host ROCm surgeon with inspect-before-stop accounting"
-evidence = "planned"
+evidence = "measured_local"
 status = "complete"
 recorded = "2026-11-12"
 detail = "Supersedes unexecuted v1 after actual Claude design NO GO, preserving its frozen protocol and no invented Run/Result. RemainAfterExit yes without wait/pipe/collect; poll exited/failed, require cached CPUUsageNSec/MemoryPeak/Result/TasksCurrent0 and empty cgroup or bounded proof of absent membership BEFORE stop/reset/not-found. Missing cached stats or cleanup is incomplete. All eight Claude conditions frozen, same numerical fixture and bounded host-only GPU engineering scope. Accepted CPU implementation required before code review and accepted corrected host evidence before execution. Actual Claude design and corrected code GO preceded the sole attempt; it failed with LLVM File too large and incomplete accounting. No retry or readiness claim."
@@ -3684,3 +3684,150 @@ object = "exp-surgeon-devpts-smoke-v1"
 subject = "finding-phase4-integration-go-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "decision-surgeon-rocm-v3-20261112"
+type = "Decision"
+label = "Design a distinct bounded ROCm successor after preserving failed v2 evidence"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Standing offline local authorization permits a distinct engineering protocol after negative v2 evidence is sealed. Test the unproven worker file-limit hypothesis with global trusted-worker hard/soft RLIMIT_FSIZE128MiB, retaining private1GiB scratch and16MiB retained artifacts. Separate valid CPU/memory counters from unset TasksCurrent with independent task-absence proof; preserve numerical failures and measured counters separately. Exact-owned post-stop failed units require reset-failed before strict notfound. No numerical/dependency/service-state changes; actual Claude evidence audit and v3 design/code GO required before sole execution."
+sources = ["docs/phase4/surgeon-rocm-design-v3.md", "experiments/20261112-surgeon-rocm-smoke-v2/REPORT.md"]
+
+[[nodes]]
+id = "exp-surgeon-rocm-smoke-v3"
+type = "Experiment"
+label = "Distinct offline host ROCm compiler-file and terminal-accounting successor"
+evidence = "measured_local"
+status = "complete"
+recorded = "2026-11-12"
+detail = "One new fixed v3 output/latch/unit/scratch; v2 failure remains immutable. Same523FP32parameters, manifests,seeds0/11,one SFT/GRPO,16 unchanged CPU-verifier calls,GPU sampling/logp boundary and exact restore. Trusted worker global128MiB regular-file limit tests an unproven LLVM File too large hypothesis;1GiB private tmpfs,16MiB retained artifacts and original IPC/verifier caps preserved. Independent strict terminal CPU/memory fields plus raw nullable TasksCurrent and bounded task-absence proof; preserve usable measurements on failure. Exact-owned state-specific stop/reset with post-stop failed reset and notfound. Worker deadline550/outerreserve95,terminalgrace5,boundedpoll11101;outer650wall/1200chargedCPU/unit600 unchanged. Actual Claude evidence/design/code review and accepted corrected CPU-host evidence prerequisite. Sole v3 attempt at1571ed4 passed host engineering, accounting and cleanup; see measured Run/Result. No retry, CPU fallback, container/CUDA/rental/scientific claim."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v3/protocol.toml", "docs/phase4/surgeon-rocm-design-v3.md"]
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v3"
+predicate = "supersedes"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v3"
+predicate = "depends_on"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v3"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-surgeon-rocm-v3-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts failed v2 evidence without readiness claims"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO at9b0e758 for negative evidence only; all27identities and324sourceblobs verified, original incomplete accounting and external cleanup preserved. Raw215206bytes SHA256fd4505e87feb8c12f63ad8754d29cd5524fc6646f62835544e373740334f9593,wrapper134.166479068seconds."
+sources = ["docs/phase4/rocm-v2-evidence-review.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-evidence-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v3-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves v3 implementation with seven required conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO FOR IMPLEMENTATION at9b0e758, not code/launch approval. Raw291252bytes SHA25693664ee62122ba330760cdfc3d61894f21c6de1d28dd0bdb9655e8e25203610d,wrapper131.972723826seconds. Seal carries prior relay/escaped-verifier/removed-scan contracts with frozenv3 taskcounter precedence. ExactDescription, independent retained counters, worstcase deadline reserves, honest native grace, unknownCPU convention and regression tests required."
+sources = ["docs/phase4/rocm-v3-design-review.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v3-design-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[nodes]]
+id = "finding-surgeon-rocm-combined-review-incomplete-20261112"
+type = "Finding"
+label = "Combined evidence/design review timed out without verdict"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Hard300second wrapper stopped combined review; no final verdict and no acceptance. Raw451104bytes SHA256bbc2aa8be4afb08f99e81a8665d70542626246893273102382a0250fe5cf6561,wrapper300.025113383seconds. Subsequent separate reviews supply their own verdicts."
+sources = ["docs/phase4/rocm-combined-review-incomplete.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-combined-review-incomplete-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v3-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts exact v3 code for one frozen host attempt"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Code GO at1571ed4ee31a1c58d83de50e46f989625157d8fe, tracked622c53b261949dd965b8471a046663efe3529b13f427013fa1df4324c8dd0caa. Raw224647bytes SHA256a3b44283afe5870d33b6bade73d67f31de509bfa1383a73d0bb872f21bdb6909; wrapper148.43246146303136seconds. Review is source acceptance only; execution and evidence audit separate."
+sources = ["docs/phase4/rocm-v3-code-review.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-rocm-v3-host"
+type = "Run"
+label = "Sole local HIP surgeon completes SFT GRPO and sixteen CPU verifiers"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Source1571ed4; ledgerd1d999d49d00e243a815c61b72b05667b64ba5d1987dcf82a30ae193bb83aa33. One523parameter FP32 SFT and GRPO step; sixteen successful distinct CPU verifier PIDs and reward trajectories; GPU placement and model/patch/base exact restores true, greedy[2,2,2,2]. Runtime gfx1151/HIP7.2.53211 with distinct distribution/runtime Torch identities. No retry or protected rows."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v3/REPORT.md", "experiments/20261112-surgeon-rocm-smoke-v3/manifest.json"]
+
+[[nodes]]
+id = "result-surgeon-rocm-v3-host-engineering"
+type = "Result"
+label = "Host engineering passes with scoped complete CPU accounting and cleanup"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Statusok,45.12668514001416wallseconds; chargedCPU47.665083=36.139955unit+11.525128outer. Accountingcomplete with final serialization exclusion, cleanuptrue, scientificpassfalse. MemoryPeak1750130688; TasksCurrentunset remainsnull, independent947PID41399byteabsenceproof. SFTloss1.1177759170532227; GRPOloss-1.4901161193847656e-08; postKL1.756299752742052e-06. All19originalartifacts,334sourceblobs,14checkpointtensorhashes verified;24filesmanifested. CPU/HIP bits differ as allowed. Runtime154pins are partial; driver/native GPUmemory accounting incomplete in scope. No speed/WSP efficacy/container/CUDA/rental claim; successful successor doesnotprove v2causalhypothesis."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v3/REPORT.md", "experiments/20261112-surgeon-rocm-smoke-v3/manifest.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v3-code-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[edges]]
+subject = "run-20261112-surgeon-rocm-v3-host"
+predicate = "part_of"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[edges]]
+subject = "result-surgeon-rocm-v3-host-engineering"
+predicate = "derived_from"
+object = "run-20261112-surgeon-rocm-v3-host"
+
+[[edges]]
+subject = "result-surgeon-rocm-v3-host-engineering"
+predicate = "derived_from"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v3-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts the sole local HIP engineering evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Evidence GO at daef37fedc34d5bbeb6c3d12e6baceea7f461c2e with no blockers. All 24 manifested files, 19 original artifact entries, 334 source blobs and 27 immutable v2 evidence files independently verified; 365 CPU tests passed in 21.8 seconds. Raw 159617 bytes SHA256 1b1e09c217bd1a5297807e49fb6e090542c8a9edd47334df20342175d4387ee1, wrapper 101.6987763409852 seconds. Accepts local host HIP engineering and scoped complete CPU accounting; partial runtime/memory scope, nullable tasks, backend numerical differences and unproven v2 cause retained. No scientific, container, CUDA or rental readiness claim."
+sources = ["docs/phase4/rocm-v3-evidence-review.json", "experiments/20261112-surgeon-rocm-smoke-v3/REPORT.md"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v3-evidence-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[edges]]
+subject = "finding-surgeon-rocm-v3-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-surgeon-rocm-v3-host-engineering"

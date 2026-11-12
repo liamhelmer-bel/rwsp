@@ -80,3 +80,41 @@ Seal validation: ontology is valid with 226 typed nodes and 304 edges; all 348
 pinned CPU tests passed in 22.181 seconds and whitespace checks passed. Existing
 ontology entries are unchanged; only the review finding and its two evaluation
 edges were appended. Runtime, tests and frozen protocols are unchanged.
+
+## Accepted local host ROCm v3 integration
+
+This successor merge starts from published milestone `f86a046` and integrates
+exact accepted ROCm seal `102f8916b481a6e36c5abcf8f1f53faaa9c31a4f`.
+Execution remains bound to `1571ed4ee31a1c58d83de50e46f989625157d8fe`, not the
+merged source. The accepted v3 evidence establishes local host HIP engineering
+only. Its implementation changes trusted worker file-size and lifecycle
+accounting/cleanup behavior; the numerical fixture is unchanged. No manual
+production or test edits were made in integration. The only ontology conflict
+was an append conflict; the structural union preserves all accepted entries,
+with the ROCm branch's intentional completed v2 `measured_local` label retained.
+Devpts remains completed `measured_local`, its broad supersedes edge stays
+removed, and the accepted earlier corrected CPU host remains accepted.
+
+The resulting graph has 235 typed nodes and 317 edges. All 39 protocols in each
+accepted parent remain byte-identical (40 protocols in the merged tree).
+Existing v2 negative report/manifest and frozen protocols are preserved. The
+accepted CPU reference spec is unchanged and remains a consumed CPU reference,
+not a future GPU run spec. GPU-container, CUDA, full runtime/driver-memory
+sealing, remote adapter/provider billing termination, rental and scientific
+gates remain open. Remote transport design is separate and is not merged here.
+
+Production-scoped `ripwire rwsp --quality-delta`, against premerge main
+`f86a046`, exits 0: no gating regressions and one inherited minor complexity
+increase in `_removed_cgroup_absence` (19 to 21), already present in reviewed
+v3 source. No baseline or suppression was changed. The 21 findings from the
+earlier broad integration scan remain historical inherited findings; this
+production-scoped result does not erase them. Independent actual Claude review
+of this integration delta is pending.
+
+Validation for this v3 integration: all 370 pinned CPU tests passed in 22.506
+seconds; ontology 235/317 and whitespace checks passed. V2 negative report and
+manifest match the accepted negative-evidence head exactly; the three
+main-specific devpts implementation/test files remain byte-identical to main.
+The CPU reference spec, estimate and denied approval report reproduce exactly.
+No experiment, engine, service, GPU import, network or actual protected split
+row was accessed for this integration.

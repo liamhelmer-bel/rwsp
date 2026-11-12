@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "reviewed_commit": "1571ed4ee31a1c58d83de50e46f989625157d8fe",
+  "reviewed_tracked_sha256": "622c53b261949dd965b8471a046663efe3529b13f427013fa1df4324c8dd0caa",
+  "raw_path": "runs/reviews/phase4-rocm-v3-code-review.jsonl",
+  "raw_size_bytes": 224647,
+  "raw_sha256": "a3b44283afe5870d33b6bade73d67f31de509bfa1383a73d0bb872f21bdb6909",
+  "summary_path": "runs/reviews/phase4-rocm-v3-code-review-summary.json",
+  "summary_size_bytes": 7124,
+  "summary_sha256": "cee997f625dc11679ff08b878b6743daad1494dd42634f21744a97f7fd63f403",
+  "wrapper_wall_seconds": 148.43246146303136,
+  "scope": "Actual Claude auto code GO for one frozen v3 host engineering attempt only; execution success is separate measured evidence. Final five-field gate equals consumed provenance. A draft gate with extra source files field was corrected before launch; no preflight/attempt consumed it (root observation)."
+}

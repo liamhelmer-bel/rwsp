@@ -105,7 +105,7 @@ def trusted_worker_environment(environment):
                 'TOKENIZERS_PARALLELISM': 'false'}
     if any(environment[key] != value for key, value in expected.items()):
         raise ValueError('unapproved offline/thread worker controls')
-    scratch = Path('/tmp/rwsp-phase4-surgeon-rocm-v2')
+    scratch = Path('/tmp/rwsp-phase4-surgeon-rocm-v3')
     for key in ('HOME', 'TMPDIR', 'XDG_CACHE_HOME'):
         path = Path(environment[key])
         if '..' in path.parts or (path != scratch and scratch not in path.parents):

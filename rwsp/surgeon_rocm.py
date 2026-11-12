@@ -17,8 +17,8 @@ from .targets import canonical_json, read_regular, strict_json
 from .training_smoke import ROOT, digest, write_json, source_identity, prepare, _hash_worker_artifacts
 from .surgeon_rocm_runtime import inside_preflight, seal_runtime, verify_runtime_seal, check_expected_processes
 
-PROTOCOL = Path('experiments/20261112-surgeon-rocm-smoke-v2/protocol.toml')
-OUTPUT = ROOT / 'runs/phase4-surgeon-rocm-v2'
+PROTOCOL = Path('experiments/20261112-surgeon-rocm-smoke-v3/protocol.toml')
+OUTPUT = ROOT / 'runs/phase4-surgeon-rocm-v3'
 CPU_LEDGER = Path('/home/openclaw/repos/rwsp-phase4-containerfix/runs/phase4-surgeon-accounting-v1/ledger.json')
 CPU_LEDGER_SHA = '7b21b60e8b2392c14264f5418b9ec8b2c5a9f75fd179def2e1f858b79306a815'
 CPU_SOURCE = {'commit': '456755c549ccb0c260e0b6685af7f87c5c3f9f28',
@@ -37,16 +37,16 @@ def _cpu_evidence():
 
 
 def _review_gate(source):
-    gate = strict_json(read_regular(ROOT / 'runs/reviews/phase4-rocm-code-approval.json', 65536))
+    gate = strict_json(read_regular(ROOT / 'runs/reviews/phase4-rocm-v3-code-approval.json', 65536))
     if set(gate) != {'status', 'commit', 'tracked_sha256', 'review_raw_sha256', 'design_head'}:
         raise ValueError('invalid code review approval contract')
     if gate['status'] != 'GO' or any(gate[key] != source[key] for key in ('commit', 'tracked_sha256')):
         raise ValueError('actual code review approval missing for current source')
-    if gate['design_head'] != '117752a73991bbf28dd095b514c7a56b1370b177':
+    if gate['design_head'] != '9b0e758b3d343d28116ca32d20351fca41e5dc2a':
         raise ValueError('design approval identity mismatch')
     from .targets import require_hash
     require_hash(gate['review_raw_sha256'])
-    raw = read_regular(ROOT / 'runs/reviews/phase4-rocm-code-review.jsonl', 64 * 1024**2)
+    raw = read_regular(ROOT / 'runs/reviews/phase4-rocm-v3-code-review.jsonl', 64 * 1024**2)
     if digest(raw) != gate['review_raw_sha256']:
         raise ValueError('actual code review raw evidence hash mismatch')
     return gate
@@ -107,6 +107,32 @@ def _worker_result(output):
     return result
 
 
+def _final_validation(source, runtime, output, deadline):
+    """Interrupt trusted synchronous integrity work within the final outer reserve."""
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError('outer deadline before final validation')
+    previous = signal.getsignal(signal.SIGALRM)
+    previous_timer = signal.getitimer(signal.ITIMER_REAL)
+    if previous_timer != (0.0, 0.0):
+        raise ValueError('final validation requires an unoccupied deadline timer')
+    signal.signal(signal.SIGALRM, _deadline)
+    signal.setitimer(signal.ITIMER_REAL, remaining)
+    try:
+        if source is not None and source_identity() != source:
+            raise ValueError('source changed during GPU attempt')
+        if runtime is not None:
+            verify_runtime_seal(runtime, deadline)
+        artifacts = _hash_worker_artifacts(output)
+        if time.monotonic() >= deadline:
+            raise TimeoutError('outer deadline during final validation')
+        return artifacts
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+        signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+
+
 def run(output=OUTPUT):
     if output != OUTPUT or any(path.is_symlink() for path in (ROOT / 'runs', output)) or output.exists():
         raise ValueError('fixed fresh ROCm output required')
@@ -114,7 +140,7 @@ def run(output=OUTPUT):
     deadline = started + 650
     output.parent.mkdir(exist_ok=True)
     with (output.parent / (output.name + '.attempt.json')).open('xb') as stream:
-        stream.write(canonical_json({'experiment_id': 'exp-surgeon-rocm-smoke-v2',
+        stream.write(canonical_json({'experiment_id': 'exp-surgeon-rocm-smoke-v3',
                                      'protocol_sha256': digest(read_regular(ROOT / PROTOCOL, 65536))}))
     output.mkdir(mode=0o700)
     source = runtime = worker = None
@@ -131,13 +157,11 @@ def run(output=OUTPUT):
         worker = _worker_result(output)
     except Exception as error:
         failure = f'{type(error).__name__}: {error}'[:2000]
-    # Final validation is real accounted work, including Git clients and runtime reads.
+    # Final validation remains accounted and has an absolute outer-deadline watchdog.
+    final_valid = False
     try:
-        if source is not None and source_identity() != source:
-            raise ValueError('source changed during GPU attempt')
-        if runtime is not None:
-            verify_runtime_seal(runtime, deadline)
-        artifacts = _hash_worker_artifacts(output)
+        artifacts = _final_validation(source, runtime, output, deadline)
+        final_valid = True
     except Exception as error:
         failure = failure or f'final validation: {type(error).__name__}: {error}'[:2000]
     unit_cpu = (service.get('terminal_stats') or {}).get('cpu_seconds')
@@ -145,13 +169,19 @@ def run(output=OUTPUT):
     measured_unit = type(unit_cpu) in (int, float) and math.isfinite(unit_cpu) and unit_cpu >= 0
     charged = outer_cpu + (unit_cpu if measured_unit else 600)
     wall = time.monotonic() - started
-    complete = not failure and measured_unit and service.get('cleanup_confirmed') is True and worker is not None
+    memory = (service.get('terminal_stats') or {}).get('memory_peak_bytes')
+    measured_memory = type(memory) is int and 0 <= memory < 2**64 - 1
+    complete = (final_valid and measured_unit and measured_memory
+                and service.get('resource_accounting_complete') is True
+                and service.get('cleanup_confirmed') is True)
     if wall > 650 or charged > 1200:
         failure, complete = failure or 'outer resource cap exceeded', False
-    ledger = {'schema_version': 1, 'experiment_id': 'exp-surgeon-rocm-smoke-v2', 'backend': 'rocm_host',
-              'status': 'ok' if complete else 'error', 'failure': failure, 'accounting_complete': complete,
+    ledger = {'schema_version': 1, 'experiment_id': 'exp-surgeon-rocm-smoke-v3', 'backend': 'rocm_host',
+              'status': 'ok' if complete and not failure and worker is not None else 'error', 'failure': failure, 'accounting_complete': complete,
               'wall_seconds': wall, 'charged_cpu_seconds': charged, 'outer_self_reaped_client_cpu_seconds': outer_cpu,
               'unit_cpu_seconds': unit_cpu if measured_unit else None,
+              'unit_memory_peak_bytes': memory if measured_memory else None,
+              'unknown_cpu_charge_note': None if measured_unit else '600 seconds is a conservative charging convention, not a proven upper bound; accounting incomplete.',
               'unmeasured_unit_conservative_charge_seconds': None if measured_unit else 600,
               'source': source, 'service': service, 'result': worker, 'scientific_pass': False,
               'scope': 'Host ROCm tiny engineering only; container/CUDA/rental unmeasured.',
@@ -164,7 +194,7 @@ def run(output=OUTPUT):
 
 
 def _deadline(signum, frame):
-    raise TimeoutError('internal GPU worker deadline exhausted')
+    raise TimeoutError('ROCm operational deadline exhausted')
 
 
 def worker(job_path):
@@ -180,7 +210,7 @@ def worker(job_path):
     signal.signal(signal.SIGALRM, _deadline)
     signal.setitimer(signal.ITIMER_REAL, remaining)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    resource.setrlimit(resource.RLIMIT_FSIZE, (16 * 1024**2, 16 * 1024**2))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (128 * 1024**2, 128 * 1024**2))
     resource.setrlimit(resource.RLIMIT_CPU, (580, 580))
     namespace = inside_preflight()
     if source_identity() != job['source'] or digest(read_regular(ROOT / PROTOCOL, 65536)) != job['protocol_sha256']:

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "reviewed_head": "9b0e758b3d343d28116ca32d20351fca41e5dc2a",
+  "status": "INCOMPLETE_NO_VERDICT",
+  "raw_path": "runs/reviews/phase4-rocm-v2-evidence-v3-design-review.jsonl",
+  "raw_bytes": 451104,
+  "raw_sha256": "bbc2aa8be4afb08f99e81a8665d70542626246893273102382a0250fe5cf6561",
+  "wrapper_wall_seconds": 300.0251133829588,
+  "scope": "Evidence/design review only; not code or launch approval.",
+  "reason": "Hard300s wrapper timeout, no final result/verdict; incomplete combined review confers no acceptance."
+}

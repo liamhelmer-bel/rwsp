@@ -17,8 +17,8 @@ from .training_smoke import ROOT, digest, write_json
 
 CPU_PYTHON = Path('/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python')
 ROCM_PYTHON = Path('/home/openclaw/repos/rwsp-phase3/environments/phase3-rocm/.venv/bin/python')
-SCRATCH = Path('/tmp/rwsp-phase4-surgeon-rocm-v2')
-UNIT = 'rwsp-phase4-surgeon-rocm-v2.service'
+SCRATCH = Path('/tmp/rwsp-phase4-surgeon-rocm-v3')
+UNIT = 'rwsp-phase4-surgeon-rocm-v3.service'
 CAP = 8 * 1024**3
 
 
