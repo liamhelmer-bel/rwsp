@@ -91,9 +91,10 @@ private files and fake socket/property records; they never fetch downloaded
 source/code or probe the selected host/store/directory. The initial full pinned
 CPU suite passed 777 tests in 59.603 seconds; expanded focused tests pass 26.
 The immutable candidate's final full run passed 781 tests in 59.894 seconds.
-The later static-failure/TLS delta passes 30 focused synthetic tests; the full
-suite was not repeated for that bounded delta or metadata seal. The final review
-seal records both actual review candidates and scope. Quality findings and
+The later static-failure/TLS delta passes 30 focused synthetic tests. Actual
+Claude reviews ran the focused suite; the final author full-suite gate required
+after the ontology addition is recorded separately in the final seal. The seal
+records both actual review candidates and scope. Quality findings and
 individual dispositions are in `rocm-source-intake-quality-dispositions.json`.
 All pre-existing 171 source files, 45 protocols and 339 nodes/465 edges remain
 unchanged pending an additive code-review Finding.

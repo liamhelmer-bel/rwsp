@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "review": {
+    "status": "GO",
+    "reviewed_commit": "0795cb6b3bc3671592fbfc881a6dfaab25fb7100",
+    "composes_prior_go_commit": "7931b32ebe6844ba5566ef82f57174c2d62c5495",
+    "composition": "The prior actual CODE GO on 7931b32 is recorded in docs/phase4/rocm-source-intake-code-review-v1.json: 26/26 focused tests, all 60 quality rows accepted, rejected_row_ids [], runtime_authorized false, NB1-NB6, and the preserved disclosure of one accidental ls of the future ROOT. The delta 7931b32..HEAD (8c9eae4, d3444f1, 0795cb6) touches only rwsp/rocm_source_intake.py (+28/-?), rwsp/rocm_source_intake_http.py (+3/-1), tests/test_rocm_source_intake.py (+71), code.md, the delta quality dispositions, the new manifest, and the review record. No endpoint, URL, header, cap, authority, admission or approval logic changed. The delta closes prior NB2 in part (ragged EOF is now an error; the handshake timeout is refreshed) and NB3 in part (incomplete worker runs now record the worker's enumerated report stage as first_failure). The prior GO composes with this delta.",
+    "tests": {
+      "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -B -m unittest tests.test_rocm_source_intake -v",
+      "result": "Ran 30 tests in 0.439s OK",
+      "expected_count": 30,
+      "new_tests_passed": [
+        "HttpTests.test_tls_requires_close_notify_and_verified_context",
+        "HttpTests.test_tls_timeout_uses_remaining_budget_after_connect",
+        "ControllerFailureTests.test_private_parent_prerequisite_and_latch_order",
+        "ControllerFailureTests.test_missing_admission_static_unknown_and_no_output_creation"
+      ],
+      "full_suite_run_by_reviewer": false,
+      "worktree_clean_after": true
+    },
+    "manifest_verification": {
+      "path": "docs/phase4/rocm-source-intake-accepted-source-manifest.json",
+      "bytes": 36095,
+      "within_65536_cap": true,
+      "sha256": "668798622c6bb4800a556a00591b3b91533e32ed960b2d8239cdfb8be478748d",
+      "schema_version": 1,
+      "manifest_count": 178,
+      "actual_tracked_rwsp_tests_count": 178,
+      "duplicates": false,
+      "sorted_by_path": true,
+      "row_keys": [
+        "git_blob",
+        "mode",
+        "path",
+        "sha256",
+        "size_bytes"
+      ],
+      "complete_pins_equal_actual": true,
+      "method": "Compared every row with `git ls-files -s -- rwsp tests` (path, mode, blob) and the worktree bytes (size, SHA256). `git hash-object` blobs match the worktree. There are no mismatches and no untracked unignored files under rwsp/ or tests/.",
+      "current_tree_clean": true
+    },
+    "blocking_findings": [],
+    "nonblocking_findings": [
+      {
+        "id": "D1",
+        "file": "rwsp/rocm_source_intake.py:94-106",
+        "finding": "_static_failure makes one os.write of a payload under 120 bytes and swallows OSError. The stage and category are whitelisted, and anything else falls back to ADMISSION/receipt_unavailable. No exception text or path is included. If stderr is closed, nothing is emitted, which is what the documented external launcher capture covers. It is also not reported whether the write was partial, and code.md correctly says a partial capture is not success. Accepted."
+      },
+      {
+        "id": "D2",
+        "file": "rwsp/rocm_source_intake.py:112-131",
+        "finding": "The stage ordering is correct. LIMITS, ADMISSION, FREE_DISK and ATTEMPT_CREATE run before the latch. consumed=True is set only after the exclusive mkdir, so a mkdir FileExistsError on a second attempt emits only a static before_latch record and never overwrites a prior receipt (the test proves this). Clients() moved after stage=WORKER, so a constructor failure is now correctly attributed to WORKER. A latch or release write failure after mkdir still tries controller-final.json, and if that fails, falls back to receipt_unavailable."
+      },
+      {
+        "id": "D3",
+        "file": "rwsp/rocm_source_intake.py:143-144",
+        "finding": "On WORKER_INCOMPLETE, first_failure now takes report['stage'], which _result has already validated against a closed enum. If cleanup or close later fails on a run whose worker status was complete, status becomes incomplete with first_failure None and the failure appears only in subsequent_failures. This behavior predates the delta and is diagnostic only, not unsafe."
+      },
+      {
+        "id": "D4",
+        "file": "rwsp/rocm_source_intake_http.py:161-163, 22-32",
+        "finding": "Setting suppress_ragged_eofs=False makes an EOF without close_notify raise SSLEOFError. receive() catches only socket.timeout, so this propagates as a non-IntakeError and collapses to 'stage_failure' (the same granularity issue as prior NB3). It fails closed. A server that omits close_notify on EOF-framed bodies would make the single attempt incomplete. The refreshed timeout max(.001, remaining) after check(deadline) is proven by the synthetic clock test (10.0 then 3.0, and refusal before wrap_socket once the deadline has passed). The handshake is still bounded only by the socket timeout, not by kernel or OpenSSL internals, which is already documented."
+      },
+      {
+        "id": "D5",
+        "file": "tests/test_rocm_source_intake.py:232-276",
+        "finding": "The controller tests patch c.ROOT and c.EVIDENCE to a TemporaryDirectory under tests/ and mock limits/admission/statvfs/Clients. Real exclusive writes go only to that synthetic fixture, so no selected ROOT is touched. The second test mocks os.mkdir and http._connect and proves that no mkdir or transport happens on an admission failure."
+      },
+      {
+        "id": "D6",
+        "file": "rwsp/__pycache__/ (ignored)",
+        "finding": "An ignored rwsp/__pycache__/ directory exists in the builder worktree. It is not tracked, not in the manifest, and not created by this review (which ran -B). It has no bearing on the builder review. The future admission tree walk must still refuse or exclude such artifacts in the target ROOT, as already designed."
+      },
+      {
+        "id": "D7",
+        "file": "docs/phase4/rocm-source-intake-code.md, rocm-source-intake-code-review-v1.json",
+        "finding": "The docs accurately record that the full suite was not repeated for the delta (the last full run was 781 tests in 59.894 s on 7931b32), and they preserve the prior reviewer's scope violation as a limitation, not as evidence. The parent ROOT/runs prerequisite is assigned to the future launcher, and the intake does not create parents before admission."
+      }
+    ],
+    "quality_dispositions": {
+      "source": "docs/phase4/rocm-source-intake-delta-quality-dispositions.json (base 7931b32, 8 rows, all retain_for_independent_review)",
+      "row_decisions": [
+        {
+          "row": 1,
+          "kind": "dead-code",
+          "sym": "ControllerFailureTests (class)",
+          "decision": "accept",
+          "reason": "A unittest TestCase subclass, discovered and run (2 tests pass)."
+        },
+        {
+          "row": 2,
+          "kind": "dead-code",
+          "sym": "ControllerFailureTests::output",
+          "decision": "accept",
+          "reason": "A closure installed as the os.write side_effect and exercised for stderr capture."
+        },
+        {
+          "row": 3,
+          "kind": "dead-code",
+          "sym": "test_missing_admission_static_unknown_and_no_output_creation",
+          "decision": "accept",
+          "reason": "A unittest method, run and passing."
+        },
+        {
+          "row": 4,
+          "kind": "dead-code",
+          "sym": "test_private_parent_prerequisite_and_latch_order",
+          "decision": "accept",
+          "reason": "A unittest method, run and passing."
+        },
+        {
+          "row": 5,
+          "kind": "dead-code",
+          "sym": "test_tls_requires_close_notify_and_verified_context",
+          "decision": "accept",
+          "reason": "A unittest method, run and passing."
+        },
+        {
+          "row": 6,
+          "kind": "dead-code",
+          "sym": "test_tls_timeout_uses_remaining_budget_after_connect",
+          "decision": "accept",
+          "reason": "A unittest method, run and passing."
+        },
+        {
+          "row": 7,
+          "kind": "error-masking",
+          "sym": "_static_failure",
+          "decision": "accept",
+          "reason": "It swallows only an OSError from the final best-effort static stderr write, after the fail-closed status is already decided. The return code stays 1 and nothing is masked into success (see D1)."
+        },
+        {
+          "row": 8,
+          "kind": "verbosity",
+          "sym": "HttpTests (53->77, gating)",
+          "decision": "accept",
+          "reason": "Two focused synthetic TLS tests were added to a test class. This is unittest grouping and does not reduce clarity."
+        }
+      ],
+      "rejected_row_ids": []
+    },
+    "runtime_authorized": false,
+    "scope_limitations": [
+      "This CODE delta review does not authorize the network experiment, contract bootstrap, launcher, or any runtime. The frozen protocol, protocol review, external release and human approval remain external prerequisites and were not exercised.",
+      "The full suite was not re-run. Only the 30 focused synthetic tests were run, as instructed.",
+      "Review was static plus synthetic only. Reused helpers outside the diff were not re-reviewed beyond the controller finally block, _result report validation and HTTP receive().",
+      "The real endpoint's TLS close_notify behavior and the real archive's grammar compatibility (prior NB1) remain unknown."
+    ],
+    "prohibited_actions_occurred": {
+      "network": false,
+      "downloaded_source_or_code": false,
+      "model_or_engine_calls": false,
+      "future_root_or_selected_target_probe": false,
+      "home_models_probe": false,
+      "selected_host_store_ancestor_directory_probes": false,
+      "contract_bootstrap_or_experiment_executed": false,
+      "code_edits": false,
+      "statement": "Commands touched only the current builder worktree's tracked files (git diff/ls-files/hash-object, sed, cat, wc, sha256sum, an isolated python3 -I manifest check) and the synthetic tests' TemporaryDirectory fixtures under tests/. No command referenced /home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1, /home/models, or any selected target. The only out-of-worktree path used was the specified phase3-cpu venv interpreter."
+    }
+  },
+  "capture": {
+    "exit_code": 0,
+    "wrapper_wall_seconds": 71.44163848494645,
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-builder/runs/reviews/rocm-source-intake-code-delta-v2.jsonl",
+    "bytes": 150603,
+    "sha256": "fe107cbf8359e3dc766db33c95764d883dac83dcdc5b9a27558588a698162d35"
+  },
+  "prior_review": "docs/phase4/rocm-source-intake-code-review-v1.json",
+  "future_raw_copy": {
+    "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/reviews/rocm-source-intake-code-accepted.jsonl",
+    "sha256": "fe107cbf8359e3dc766db33c95764d883dac83dcdc5b9a27558588a698162d35",
+    "size_bytes": 150603
+  },
+  "current_accepted_raw": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-builder/runs/reviews/rocm-source-intake-code-accepted.jsonl",
+  "future_raw_copy_created": false,
+  "scope_disclosure": "Prior review accidentally ls future ROOT with output discarded/unused; no authorized observation or provenance evidence. Delta review reports no prohibited probes or network."
+}

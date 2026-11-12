@@ -5628,3 +5628,17 @@ sources = ["docs/phase4/rocm-source-provenance-intake-design-review.json", "docs
 subject = "finding-rocm-source-intake-design-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-source-provenance-intake-20261112"
+
+[[nodes]]
+id = "finding-rocm-source-intake-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts inert bounded source intake code and focused hardening delta"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual independent Claude AUTO CODE GO 7931b32ebe6844ba5566ef82f57174c2d62c5495 no blockers; 26 synthetic tests PASS0.215s, all60qualityrows accepted; wrapper234.610735s exit0 raw451050bytes SHAe20a95afbdfc47467ea315452749a520667b078ecd56889705aa91592f559258. Prior reviewer disclosed one accidental ls futureROOT, output discarded/unused, no writes; scope violation preserved, not authorized observation or source/provenance evidence. Actual focused delta GO 0795cb6b3bc3671592fbfc881a6dfaab25fb7100 composes priorGO; 30tests PASS0.439s/all8deltarows accepted; wrapper71.441638s exit0 raw150603bytes SHAfe107cbf8359e3dc766db33c95764d883dac83dcdc5b9a27558588a698162d35. Delta reviewer verified full178source inventory36095bytes SHA668798622c6bb4800a556a00591b3b91533e32ed960b2d8239cdfb8be478748d exact actualpaths/SHA/size/blob/mode; no prohibited probe/network reported. Author full pinnedCPU781tests PASS59.894s before bounded static-error/TLS delta, then30focused PASS0.423s; Final ontology-required author fullsuite recorded in final seal, outside actual Claude review. Reused source admission verified178records1683545bytes. Fixed cgroup1GiB/oneCPU/Tasks2 applies aggregate controller+worker, ownership and actual human-response-bound release external failclosed prereqs; AS/affinity not cgroup. Exact2URLs/180+10/$0/strict HTTP-gzip-tar-JSON bounds, no extraction or downloaded execution. Narrow grammar and TLS EOF policy may refuse real archive/endpoint; availability and real properties unverified. No frozenprotocol, network acquisition, selected source/host/store probe by author, runtime release or human approval record. Raw futureliteral location not created; accepted local exactraw retained for later exclusivecopy. Seal/Finding metadata postreview not independentlyrereviewed; accepted source bytes unchanged. No Git-tree/binaryauth/B1-B10/scientific/readiness closure. Root acceptance pending."
+sources = ["docs/phase4/rocm-source-intake-code-review.json", "docs/phase4/rocm-source-intake-code-review-details.json", "docs/phase4/rocm-source-intake-code-review-v1.json", "docs/phase4/rocm-source-intake-code.md"]
+
+[[edges]]
+subject = "finding-rocm-source-intake-code-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-source-provenance-intake-20261112"
