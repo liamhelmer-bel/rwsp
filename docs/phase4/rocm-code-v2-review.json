@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "reviewed_commit": "ef259e8bfee868afd77e1f26fc3116e7ead83a6e",
+  "reviewed_tracked_sha256": "30bc407d3a86caf14ba1ccc24d04e7bbffb23a32c01b55086cd28ff50510130a",
+  "raw_path": "runs/reviews/phase4-rocm-code-review-v2.jsonl",
+  "raw_size_bytes": 163864,
+  "raw_sha256": "26bf2f5377d6bacc139a17538b010b8c118b361d3dd32696bdb2a4842a4b87af",
+  "summary_path": "runs/reviews/phase4-rocm-code-review-v2-summary.json",
+  "summary_size_bytes": 7330,
+  "summary_sha256": "4831cf539c95e0cf9b187f8d01f367e37de41e07e8101257fcede4eae53dc2c5",
+  "wrapper_wall_seconds": 126.1708203429589,
+  "scope": "Code review accepted one frozen v2 host attempt; actual attempt subsequently failed. No execution success inferred."
+}
