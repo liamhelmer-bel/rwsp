@@ -1,9 +1,12 @@
 # Separate offline image identity discovery
 
-Design candidate only, based on accepted main
-`e93d843`. Bead `rwsp-8mu.5.4.4.3.2` remains open for actual Claude design
-review. This document freezes no protocol and authorizes no implementation or
-execution. It changes neither the accepted pure planner nor any prior attempt.
+Actual Claude **GO_WITH_CONDITIONS** for passive P only at exact
+`c7875b02b24d8ce46e2b5cda195c71c3cbc80cd4`; [source-bound seal](rocm-image-identity-design-review.json).
+The seven literal implementation conditions below are binding. These later
+clarifications are not a new reviewed source or unconditional approval. Based on accepted main
+`e93d843`. Design Bead `rwsp-8mu.5.4.4.3.2` is complete; fresh implementation
+is tracked by `rwsp-8mu.5.4.4.3.2.2`. The review permits a fresh passive P implementation candidate
+under its conditions; this document freezes no protocol or execution approval. It changes neither the accepted pure planner nor any prior attempt.
 
 The [operational contract](rocm-image-operational-gates.md) and actual
 [design verdict](rocm-image-gate-design-review.json) remain binding: engine and
@@ -140,7 +143,8 @@ Proposed P ceilings are 10 seconds main plus 5 seconds cleanup (15 total),
 and 5 CPU seconds worker, zero core, 1 MiB per-file output limit, 64 KiB each captured stdout/stderr and 1 MiB total retained
 metadata including receipts. At most two target rows and one worker launch;
 only the four fixed ancestor directories and two fixed final components may be
-opened or examined, with at most six opens and32 stat/fstat calls. Close each
+opened or examined, with at most six target-adapter opens and32 target-adapter
+stat/fstat calls. Close each
 target descriptor before changing targets; close retained ancestors at final
 exit. The byte caps are maxima, not a claim that
 hashing that much data fits the hard10-second main deadline. All admission, reads and serialization must fit the main
@@ -265,6 +269,34 @@ pass follows from this design.
 The identity revision supersedes the metadata-only proposal at `5cebd14`; no
 extra metadata-only attempt is implemented or frozen.
 
-Validation for this documentation candidate: ontology valid (280 nodes,386 edges);
-10 ontology unit tests pass; `git diff --check` passes; ripwire quality delta
-against accepted HEAD reports zero regressions. No full training suite was rerun.
+Validation for this documentation seal: ontology valid (281 nodes,387 edges);
+10 ontology unit tests pass; `git diff --check` passes. Source-scoped
+`ripwire rwsp --quality-delta` reports zero regressions. The whole-worktree
+scan exits0 but reports one new verbosity row in the untracked raw-review summary
+under `runs/reviews/`; no production source changed and that artifact is preserved.
+No full training suite was rerun.
+
+## Binding actual Claude review conditions
+
+The following seven conditions are retained verbatim from the source-bound
+review of `c7875b0`. They apply before code GO or protocol freeze.
+
+1. **Test seam without injection.** The negative tests need to fake things like root ownership on synthetic fixtures. Do that only through a private, module-internal seam. The production entry point must take no target, root, policy, budget or callable argument. A test must assert that the literal two-target tuple and the ownership predicate can't be overridden from argv, environment or protocol.
+2. **Prove which files were opened.** "Only synthetic fixtures are opened" must be checked by recording every `os.open`/`openat`/`fstatat`/`stat` call in the worker. The tests assert the exact call sequence and that the counts stay within 6 opens and 32 stats. Add a negative test where a 7th open or 33rd stat refuses.
+3. **Short reads.** Loop on short reads until the size from the pre-read `fstat` is reached, with `EINTR` retries bounded by the deadline. A zero-byte read before that size means truncated and incomplete. Any byte returned by the EOF sentinel means grew and refuses. Each case needs its own test, plus a test that a 4-byte file with valid ELF magic and nothing else is handled as the code defines.
+4. **Ownership policy fixed before freeze.** The admission predicate (root or UID1001 owner, no group/other write bits, on all 4 directories and both files) is written literally in the reviewed code. The setuid/setgid/sticky bits and `nlink` are recorded as observations only, unless review explicitly makes them refusals. There's no fallback after a refusal. Tests cover: a directory owned by another UID, a group-writable directory, an other-writable target, and a refusal that happens before any target byte is read.
+5. **Swap tests per component.** Replace each of `opt`, `podman5`, `bin` and the final file, by rename or symlink, between open and the post-check. Each must give INCOMPLETE with no accepted digest. A FIFO, socket or directory as the final file must refuse without blocking.
+6. **Clean evidence.** Evidence and errors carry only fixed target indexes, enum-coded reasons, digests and numeric metadata. No exception text, paths beyond the fixed allowlist, or file bytes. Test this by planting a marker byte string in the synthetic payload and asserting it appears nowhere in the evidence or receipt.
+7. **Ontology wording.** Before or with the code change, add the superseded commit `5cebd14` to the superseded node's provenance. Its current source is the live doc, which no longer contains that design. This is a wording fix, not a blocker for P itself.
+
+Counter-boundary clarification for implementation and actual code review: the
+6-open/32-stat ceilings apply to the target-observation adapter, including all
+ancestor and file operations. They are not a claim about total Python-process
+filesystem syscalls. Bootstrap, import, source admission and exclusive receipt
+I/O have separate fixed allowlists/caps and accounting, and cannot call the
+target adapter before the consumed latch. Private tests record every target
+adapter operation and assert its exact order plus absence of any other host
+target access; a7th target open or33rd target stat refuses before its syscall.
+Actual code review must trace this boundary and the independently bounded
+admission paths. Preserve `Clients` default API and legacy behavior; later
+full-source-union integration requires its own independent review.
