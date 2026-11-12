@@ -15,20 +15,22 @@ structurally from `rocm_prepare_narrow_contract.py`. Do not build a registry,
 factory, configurable profile, inherited contract or general policy framework.
 Add `_DIAGNOSTIC_V3` in `rocm_prepare_binding.py` using the existing `_Binding`
 and freeze construction. Preserve `_SUCCESSOR` construction and every old literal
-value, including its ROOT/ATTEMPT/UNIT. Change `_ALLOWED` to the one-element tuple
-`(_DIAGNOSTIC_V3,)`: only identity of that object passes `_require`, including
-at both existing shared `_run` and `_main` boundaries before side effects.
-An equal copy or old `_SUCCESSOR` must fail. No runtime string/path/env/protocol,
+value, including its ROOT/ATTEMPT/UNIT. Extend `_ALLOWED` to exactly `(_SUCCESSOR, _DIAGNOSTIC_V3)`: only identity
+of these code-defined objects passes shared `_run`/`_main` guards before side
+effects. Equal copies/arbitrary objects fail. The old object keeps only its old
+fixed authority, never the new ROOT/attempt. No runtime string/path/env/protocol,
 CLI or caller argument selects a binding; imports themselves perform no I/O.
 
 Add only `rocm_context_prepare_diagnostic_v3.run()` and
 `rocm_context_prepare_diagnostic_v3_child.main()`, zero-argument fixed stubs that
 check their own exact module location, then call shared `_run(_DIAGNOSTIC_V3)`
 and `_main(_DIAGNOSTIC_V3)` respectively, with existing static failure redaction.
-Make existing narrow-v2 entry stubs refuse unconditionally before any side effect;
-keep original legacy entries refusing. These changes apply only to new source,
-never the original consumed worktree. Preserve old contract tables and payloads
-as historical reference. Old stubs cannot gain v3 authority or fallback.
+Leave existing narrow-v2 stubs unchanged: their fixed own-module-location
+checks reject invocation from new v3 ROOT before shared work. Original legacy
+entries keep refusing. Existing consumed-latch and source admission checks stay
+additional protections. Tests prove old stubs reject from v3 checkout before
+shared `_run`/`_main` or I/O. Never modify original consumed worktrees. Preserve
+old tables, payloads and compatibility; old stubs gain no v3 authority/fallback.
 
 Shared controller/child/provenance/IPC/service/client algorithms remain shared.
 Only literal binding construction imports the new contract. Fixed stubs import
@@ -46,7 +48,7 @@ which remains literal1001 in both contracts. Path is supplied by the packager's
 already-admitted attempt, not c.ROOT/EVIDENCE/OUTPUT; exclusive uses no `_require`.
 Its nofollow private parent writer, regular-file/UID/nlink/mode validation and
 0400-to0600 owner-write relaxation stay unchanged. Test this actual path with
-v3 synthetic fixtures; do not widen `_ALLOWED` to keep this UID-only use alive.
+v3 synthetic fixtures; this UID-only use does not depend on `_ALLOWED` membership.
 A future expansion of exclusive's binding dependencies would need fresh review.
 
 ## Exact literal v3 identity
@@ -133,8 +135,9 @@ records. This design does not execute that preflight or claim current pins pass.
 ## Synthetic CODE gates and later authority
 
 Builder must prove exact independently authored v3 argv/properties/bootstrap,
-location refusal, zero-argument entries, rejected old/equal/arbitrary bindings,
-immutable old tables and AST boundary. Test shared controller/child integration
+location refusal, zero-argument entries, rejected equal/arbitrary bindings,
+immutable old tables, unchanged old entries and AST boundary. Prove fixed old
+entries cannot access v3 paths, and fixed new entries cannot access old paths. Test shared controller/child integration
 on private fixtures at existing process seams, no systemctl or real installed
 runtime. Prove single API call after verified release, v3 OUTPUT agreement,
 real exclusive diagnostic publication with preserved fixedUID1001 semantics,
