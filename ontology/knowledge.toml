@@ -4697,3 +4697,18 @@ sources = ["docs/phase4/rocm-image-identity-code-target-review-v2.json", "docs/p
 subject = "finding-rocm-image-passive-identity-scoped-code-reviews-20261112"
 predicate = "evaluates"
 object = "finding-rocm-image-passive-identity-code-candidate-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-image-passive-identity-whole-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts isolated passive identity code and synthetic tests"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual whole CODE GO at exact69a9679467ded4d31e2c7eb56b694c6c702cdff5 after scoped A/B and narrow fixes. Independent reviewer verified147full source pins and canonical map digest, reread all seven sealed design conditions and old5cebd14 supersession node, and independently ran609CPU synthetic tests in38.999seconds. Wrapper90.57981850299984seconds, raw171732bytes SHA256888cad0f6529d6b341883908d2d20336404145402e57091821c0e1dbc3570844 copied exactly once to predeclared ignored reserved raw path. Each12source/2test quality finding and target-class growth individually accepted, no global quality pass or suppression. Root explicitly accepts bounded trusted-root/same-UID source path-read/lstat TOCTOU tradeoff, not an untrusted Python sandbox. Earlier timeout remains no approval and scoped reviews remain scoped. Code/synthetic review only; no actual target/ancestor I/O, protocol freeze, runtime, offline attempt, measured scientific result or phase closure. Independent future protocol review, external root admission, sole offline attempt and later main source-union integration review remain required."
+sources = ["docs/phase4/rocm-image-identity-code-review.json", "docs/phase4/rocm-image-identity-code-candidate.json"]
+
+[[edges]]
+subject = "finding-rocm-image-passive-identity-whole-code-go-20261112"
+predicate = "evaluates"
+object = "finding-rocm-image-passive-identity-code-candidate-20261112"
