@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "GO_WITH_CONDITIONS",
+  "scope": "DESIGN ONLY; fresh implementation candidate under binding conditions; no protocol/target/runtime/engine GO",
+  "reviewed_commit": "837e74f17067af74e560900e7fa20601995bfb27",
+  "reviewed_base": "32ab155788c84c5d8fd190af16a253165e1cbb71",
+  "reviewed_diff_sha256": "d79246d1cbea284dbafba262f791eea67de849ad3c81b30ba973e67f1f0274e3",
+  "reviewer": "claude-opus-5-5",
+  "author": "Codex GPT-6",
+  "mode": "cross-model",
+  "permission_mode": "auto",
+  "raw_path": "runs/reviews/phase4-rocm-next-go-buildinfo-design-v1.jsonl",
+  "raw_size_bytes": 108402,
+  "raw_sha256": "eeafd3a62598233bb6ccfa394caed6280d9ed17964e271949ecbc76783ce9ba1",
+  "wrapper_wall_seconds": 64.82885327201802,
+  "exit_code": 0,
+  "hard_process_group_kill_seconds": 300,
+  "requested_final_before_seconds": 150,
+  "tools": [
+    "Read",
+    "Bash"
+  ],
+  "hooks_disabled": true,
+  "mcp_servers": {},
+  "source_sha256": {
+    "docs/phase4/rocm-next-identity-discovery-design.md": "e6f61799b5b740db76214595754e8dc1c12f756709209efadedb351eb2c966eb",
+    "docs/phase4/rocm-next-identity-design-inputs.json": "c01ac1c322bf1a6aab3856721f0ffcc2eb022826fb33a45244d400167080dd41"
+  },
+  "final_result": "**Verdict: GO_WITH_CONDITIONS** for exact commit `837e74f`. This approves a fresh implementation candidate only. It gives no protocol, runtime, engine or target authority.\n\n**Repository checks**\n- HEAD is `837e74f17067af74e560900e7fa20601995bfb27` and the tree is clean.\n- `32ab155..HEAD` adds 2 docs and changes `ontology/knowledge.toml` with additions only (0 deleted lines).\n- Nothing changed under `rwsp`, `tests` or `experiments`. There are still 147 tracked source files and 43 protocols.\n- All 12 repository input pins in `rocm-next-identity-design-inputs.json` match their size and SHA256. I did not rehash the three installed Go reference files.\n- **Ontology:** the old graph had 290 nodes and 398 edges, and all of them are still present and identical. The new graph has 292 nodes and 400 edges. `ontology.validate` says valid, and the 10 ontology tests pass (`unittest`, because pytest isn't in that venv).\n\n**What holds up**\n- The two exact historical paths, sizes and hashes are fixed. The parser runs only on the same transient buffer that was already hashed, with no reopen and no persisted bytes.\n- The supported format is narrow: ELF64LE x86-64, an explicit `.go.buildinfo` section, and flags exactly 2. Flags 2 is the correct inline, little-endian value, and pointer size 8 is a harmless extra check.\n- The 16-byte module framing constants match Go's `infoStart`/`infoEnd`.\n- The caps are bounded: varints up to 10 bytes and canonical, section and name tables, lines, strings and values.\n- `h1:` checksum grammar (43 characters plus `=`, decoding to 32 bytes) is correct.\n- Status enums keep a negative result (absent, unsupported or malformed metadata) separate from a failed or incomplete attempt. \"Absent\" does not mean stripped or not Go, and `crun` is never assumed to be Go.\n- Using a pure Python-stdlib parser instead of running `go version -m`, `readelf` or a new dependency is justified. New modules are added without touching consumed source, and `inspect_elf` is correctly not called on these targets.\n- The B1\u2013B10 non-closure, the forgeability caveat, the freeze/latch/review chain and the source-intake fallback are all sound.\n\n**Conditions (to settle in code review; no new design loop)**\n1. **Quoted build settings would make podman a guaranteed negative.** Go quotes any build-setting value containing a space, tab, quote or backtick. Release builds almost always have such values, for example `-ldflags=` with `-X \u2026` or `-tags=\u2026`. Lines 149\u2013150 and 158 can be read as \"any quoting anywhere makes the whole row unsupported\", which would make the slice useless for podman.\n   - **Correction:** a `build` line whose key is unquoted and not on the allowlist is counted and skipped without parsing its value. Line splitting stays safe because Go's quoting never puts a raw LF inside a value.\n   - Only a quoted key, or a quoted value on an allowlisted key, gives `unsupported_value` for that one field.\n   - Whole-row `unsupported_records` is kept for framing errors, unknown record types, or wrong field counts on `path`/`mod`/`dep`/`=>` lines.\n   - Add a synthetic test with a quoted `-ldflags` alongside valid selected fields.\n2. **Make the record grammar explicit.** Records are tab-delimited, with exact field counts per record type: `mod` and `dep` carry 2\u20133 fields after the tag, and `=>` follows only a `mod` or `dep` line. Freeze this together with the regexes.\n\n**Nonblocking suggestions**\n- The version regex rejects common prerelease forms such as `-rc.1` and `vX.Y.Z-rc.1.0.<ts>-<hash>`. The design already accepts null plus `unsupported_value` for these, which is fine.\n- A toolchain string with a suffix such as ` X:boringcrypto` becomes `unsupported_value`, which is also fine.\n- State that the role-enum mapping for the main module comes from the `mod` line, while the `path` line is never emitted.\n\n**Limits**\n- I made no `/opt` or target access, ran no Go or binaries, read no raws or transcripts, and made no edits or commits.\n- I did not read the installed Go reference files. The framing constants and flag semantics above were checked against my own knowledge of Go's reader.\n\nModel: Opus 5.5 (`claude-opus-5-5`).",
+  "binding_conditions": [
+    "Skip and count an unquoted unselected build-setting key without parsing its value, including quoted ldflags/tags. Raw LF/NUL/size bounds still apply. Add a synthetic quoted-ldflags record alongside valid selected metadata.",
+    "A quoted key or a quoted value on an allowlisted key is unsupported_value for that field only, not whole-row unsupported_records; preserve other valid selected fields with explicit field-level null/reason. Never unquote/evaluate or emit the unknown key/value.",
+    "Freeze exact tab-delimited grammar in code review: path has one field after tag; mod/dep have2or3 fields after tag; replacement has3fields and directly follows one mod/dep with no prior replacement; build has bounded key=value payload. Whole-row unsupported_records for unknown records, framing errors or malformed path/mod/dep/replacement counts. No partial values from structurally rejected rows.",
+    "Main-module role mapping comes from mod line, never the path line; path and all unselected names are not emitted.",
+    "Future fresh builder starts from accepted integrated main eb7a256d1f0e71f8e69f8565bf05427434c48bb6 or accepted later main, with156integratedsource and current c-first provenance helper contracts. Historical147source statements describe this reviewed passive-base design only; preserve consumed worktrees and do not reintroduce pre-integration helper interfaces. Reconcile the new source map and actual code GO on that fresh integrated base.",
+    "Historical passive frozen protocol identity.groups=[1002,1004,1005], uid1001,gid1004, is the source of proposed worker credential pins. Exact inherited credentials must be independently admitted at future launch; mismatch refuses with no account/group migration or assumption that the historical set is current."
+  ],
+  "minor_dispositions": [
+    "Common prerelease/toolchain suffixes outside fixed subset remain null+unsupported_value; no expanded parser required.",
+    "Reviewer explicitly places grammar/quoted-settings conditions in future CODE review and says no new design loop. Exact reviewed design and input pins remain unchanged in this metadata seal."
+  ],
+  "root_acceptance": "Root accepted exact conditional837e74f design with every binding condition and authorized metadata-only seal; no extra design round. Root owns Bead closure and fresh-builder dispatch.",
+  "validation": {
+    "author_ontology_nodes": 292,
+    "author_ontology_edges": 400,
+    "author_ontology_tests": 10,
+    "independent_ontology_nodes": 292,
+    "independent_ontology_edges": 400,
+    "independent_ontology_tests": 10,
+    "preserved_nodes": 290,
+    "preserved_edges": 398,
+    "preserved_protocols": 43,
+    "historical_source_files_unchanged": 147,
+    "repository_input_pins": 12,
+    "diff_check": "PASS",
+    "full_suite": "not run; design-only"
+  },
+  "review_limits": "Reviewer did not access targets/opt, execute Go or binaries, read raws or installed Go references; framing/flags knowledge check plus author pinned local references. No new measured binary or scientific result.",
+  "implementation_authorized": false,
+  "protocol_freeze_authorized": false,
+  "engine_authorized": false
+}
