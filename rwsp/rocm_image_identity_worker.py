@@ -1,4 +1,5 @@
-"""Fixed trusted metadata worker; never forks, reads payloads or resolves symlinks."""
+"""Fixed trusted worker hashes bounded binary bytes; never forks or resolves links."""
+import math
 import os
 import resource
 import sys
@@ -7,7 +8,8 @@ import time
 from . import rocm_image_identity_contract as c
 from .rocm_image_identity_target import _Target
 from .rocm_image_identity_admission import _admission, _self_credentials
-from .targets import canonical_json
+from .targets import canonical_json, strict_json
+from . import rocm_prepare_provenance as p
 
 
 def _limits(worker):
@@ -27,29 +29,57 @@ def _encode_report(value):
     return data
 
 
+def _released_deadline(admission, deadline):
+    p.private(c.EVIDENCE / 'source-admission.json', 'file')
+    release = strict_json(p.read(c.EVIDENCE / 'source-admission.json', 256 * 1024, deadline))
+    if set(release) != {'source_admission', 'main_deadline'} or release['source_admission'] != admission:
+        raise ValueError('RELEASE')
+    shared = release['main_deadline']
+    if type(shared) is not float or not math.isfinite(shared) or not time.monotonic() < shared <= deadline:
+        raise ValueError('RELEASE_DEADLINE')
+    return shared
+
+
 def main():
     started = getattr(sys, '_rwsp_identity_started', time.monotonic())
     try:
         _limits(True)
         admission = _admission(started + c.MAIN_SECONDS, worker=True)
-        identity = _self_credentials(started + c.MAIN_SECONDS)
-        report = _Target(started + c.MAIN_SECONDS).run()
+        deadline = _released_deadline(admission, started + c.MAIN_SECONDS)
+        identity = _self_credentials(deadline)
+        report = _Target(deadline).run()
+        post_admission = True
+        try:
+            if _admission(deadline, worker=True) != admission:
+                raise ValueError('POST_ADMISSION')
+        except BaseException:
+            post_admission = False
+            if report['reason'] == 'NONE':
+                report['reason'] = 'SOURCE_POST_ADMISSION'
+            report.update(status='incomplete', rows=[])
+        usage = resource.getrusage(resource.RUSAGE_SELF)
         value = {'admission': admission, 'pid': os.getpid(), 'start': identity['start'],
-                 'report': report, 'worker_wall_seconds': time.monotonic() - started,
-                 'worker_cpu_seconds': resource.getrusage(resource.RUSAGE_SELF).ru_utime
-                 + resource.getrusage(resource.RUSAGE_SELF).ru_stime}
-        if _admission(started + c.MAIN_SECONDS, worker=True) != admission:
-            raise ValueError('POST_ADMISSION')
+                 'report': report, 'post_admission': post_admission,
+                 'worker_wall_seconds': time.monotonic() - started,
+                 'worker_cpu_seconds': usage.ru_utime + usage.ru_stime,
+                 'worker_accounting_scope': 'bootstrap after initial stdlib imports through postadmission; output serialization/write excluded'}
         data = _encode_report(value)
         view = memoryview(data)
         while view:
-            if time.monotonic() >= started + c.MAIN_SECONDS:
-                raise TimeoutError('identity worker output deadline')
-            view = view[os.write(1, view):]
+            if time.monotonic() >= deadline:
+                raise TimeoutError('OUTPUT_DEADLINE')
+            count = os.write(1, view)
+            if count <= 0:
+                raise OSError('OUTPUT_WRITE')
+            view = view[count:]
         return 0 if report['status'] == 'complete' else 1
-    except BaseException as error:
-        # Exception messages and tracebacks may contain private discovered names.
-        os.write(2, b'WORKER_FAILURE\n')
+    except BaseException:
+        # If output is impossible or the controller kills us, the consumed latch
+        # persists. No target reason is fabricated when no report was received.
+        try:
+            os.write(2, b'WORKER_FAILURE\n')
+        except OSError:
+            return 1
         return 1
 
 

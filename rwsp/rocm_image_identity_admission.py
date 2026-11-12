@@ -109,7 +109,7 @@ def _external_admission(commit, source_sha, protocol_bytes, review, deadline):
                 'protocol_sha256': p.sha(protocol_bytes), 'source_sha256': source_sha,
                 'argv_sha256': p.sha(canonical_json(c.bootstrap(True))),
                 'protocol_review_sha256': p.sha(canonical_json(review))}
-    if external != expected:
+    if external != expected or external.get('tracked_clean') is not True:
         raise ValueError('EXTERNAL_ADMISSION')
     return p.sha(canonical_json(external))
 
@@ -129,6 +129,7 @@ def _admission(deadline, worker=False):
     if not worker and os.path.lexists(c.EVIDENCE):
         raise FileExistsError('ATTEMPT_CONSUMED')
     if worker:
+        _private_directory(c.EVIDENCE, deadline)
         p.private(c.EVIDENCE / 'consumed', 'file')
         if p.read(c.EVIDENCE / 'consumed', 64, deadline) != b'one attempt; no retry\n':
             raise ValueError('LATCH')
@@ -153,7 +154,8 @@ class _Publisher:
 
     def write(self, name, payload):
         p.check(self.deadline)
-        if '/' in name or name in ('', '.', '..'):
+        if name not in ('consumed', 'source-admission.json', 'target-observations.json',
+                        'report.json', 'controller-final.json'):
             raise ValueError('identity receipt name')
         if len(payload) > c.EVIDENCE_BYTES or self.total + len(payload) > c.EVIDENCE_BYTES:
             raise ValueError('identity evidence cap')

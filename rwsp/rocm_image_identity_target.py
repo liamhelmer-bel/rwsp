@@ -31,6 +31,10 @@ class _Target:
         self.opens = self.stats = self.bytes = self.sentinels = 0
         self.fds = []
         self.ancestors = []
+        self.cleanup_failures = []
+        self.observations = [{'index': index, 'state': 'not_attempted', 'reason': 'NONE',
+                              'before': None, 'after': None, 'ancestors': [],
+                              'ancestor_after': [], 'names': []} for index in (0, 1)]
 
     def _check(self):
         if time.monotonic() >= self.deadline:
@@ -79,20 +83,35 @@ class _Target:
             self.ancestors.append((fd, _metadata(info)))
             parent = fd
 
-    def _stable(self, fd, before, name):
+    def _stable(self, fd, before, index):
+        observed = self.observations[index]
         after = _metadata(self._stat(fd))
+        observed['after'] = after
         if after != before:
             raise _Refusal('FILE_CHANGED')
         for ancestor, expected in self.ancestors:
-            if _metadata(self._stat(ancestor)) != expected:
+            actual = _metadata(self._stat(ancestor))
+            observed['ancestor_after'].append(actual)
+            if actual != expected:
                 raise _Refusal('ANCESTOR_CHANGED')
-        for index, child in enumerate(('opt', 'podman5', 'bin')):
-            named = _metadata(self._stat(self.ancestors[index][0], child))
-            if named != self.ancestors[index + 1][1]:
+        for offset, child in enumerate(('opt', 'podman5', 'bin')):
+            named = _metadata(self._stat(self.ancestors[offset][0], child))
+            observed['names'].append(named)
+            if named != self.ancestors[offset + 1][1]:
                 raise _Refusal('NAME_CHANGED')
-        if _metadata(self._stat(self.ancestors[-1][0], name)) != after:
+        named = _metadata(self._stat(self.ancestors[-1][0], ('podman', 'crun')[index]))
+        observed['names'].append(named)
+        if named != after:
             raise _Refusal('NAME_CHANGED')
         return after
+
+    def _close(self, fd, reason):
+        try:
+            os.close(fd)
+        except OSError:
+            self.cleanup_failures.append(reason)
+        # A failed close has uncertain disposition. Never retry a possibly reused fd.
+        self.fds.remove(fd)
 
     def _hash(self, fd, size):
         digest = hashlib.sha256()
@@ -121,24 +140,27 @@ class _Target:
 
     def _file(self, index):
         name = ('podman', 'crun')[index]
+        observed = self.observations[index]
+        observed.update(state='attempted', ancestors=[metadata for _, metadata in self.ancestors])
         fd = self._open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC,
                         self.ancestors[-1][0])
         try:
             info = self._stat(fd)
-            _trusted(info, False)
             before = _metadata(info)
+            observed['before'] = before
+            _trusted(info, False)
             if info.st_size < 4 or info.st_size > 128 * 1024**2:
                 raise _Refusal('SIZE')
             if self.bytes + info.st_size > 256 * 1024**2:
                 raise _Refusal('BYTE_CAP')
             digest = self._hash(fd, info.st_size)
-            after = self._stable(fd, before, name)
+            after = self._stable(fd, before, index)
+            observed['state'] = 'complete'
             return {'index': index, 'sha256': digest, 'bytes': info.st_size,
                     'before': before, 'after': after,
                     'ancestors': [metadata for _, metadata in self.ancestors]}
         finally:
-            os.close(fd)
-            self.fds.remove(fd)
+            self._close(fd, 'TARGET_CLOSE')
 
     def run(self):
         rows = []
@@ -149,18 +171,24 @@ class _Target:
             for index in (0, 1):
                 attempted += 1
                 rows.append(self._file(index))
+                if self.cleanup_failures:
+                    raise _Refusal('CLEANUP')
         except _Refusal as error:
             reason = error.args[0]
         except OSError:
             reason = 'IO'
         finally:
-            for fd in reversed(self.fds):
-                os.close(fd)
-            self.fds.clear()
+            for fd in reversed(tuple(self.fds)):
+                self._close(fd, 'ANCESTOR_CLOSE')
+        if reason == 'NONE' and self.cleanup_failures:
+            reason = 'CLEANUP'
         if reason != 'NONE':
+            if attempted:
+                self.observations[attempted - 1].update(state='incomplete', reason=reason)
             rows = []  # no accepted digest from an incomplete attempt
         return {'status': 'complete' if reason == 'NONE' else 'incomplete',
-                'reason': reason, 'rows': rows, 'attempted': attempted,
+                'reason': reason, 'rows': rows, 'observations': self.observations,
+                'cleanup_failures': self.cleanup_failures, 'attempted': attempted,
                 'not_attempted': 2 - attempted, 'target_opens': self.opens,
                 'target_stats': self.stats, 'bytes_read': self.bytes,
                 'sentinel_requests': self.sentinels,

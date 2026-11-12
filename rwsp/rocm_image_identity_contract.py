@@ -35,6 +35,7 @@ def fixed_protocol():
             'target_opens': 6, 'target_stats': 32, 'eof_sentinel_bytes': 2,
             'source_entries': 1024, 'source_file_bytes': 1024**2,
             'source_total_bytes': 32 * 1024**2, 'review_bytes': 2 * 1024**2,
+            'release_deadline': 'exclusive controller receipt; shrink only within worker10seconds',
             'retry': False, 'atomic_snapshot': False, 'atime_may_change': True,
             'execute_target': False, 'readlink': False, 'network': False,
             'stdlib_provenance': 'historical interpreter; stdlib bytes not verified'}

@@ -276,8 +276,10 @@ class IdentityContractTests(unittest.TestCase):
                  'report': {'status': 'incomplete', 'reason': 'IO', 'rows': [], 'attempted': 0,
                             'not_attempted': 2, 'target_opens': 0, 'target_stats': 0,
                             'bytes_read': 0, 'sentinel_requests': 0,
-                            'atomic_snapshot': False, 'atime_may_change': True},
-                 'worker_wall_seconds': 1, 'worker_cpu_seconds': 0}
+                            'atomic_snapshot': False, 'atime_may_change': True,
+                            'cleanup_failures': [], 'observations': t._Target(time.monotonic()+10).observations},
+                 'worker_wall_seconds': 1, 'worker_cpu_seconds': 0, 'post_admission': True,
+                 'worker_accounting_scope': 'bootstrap after initial stdlib imports through postadmission; output serialization/write excluded'}
         from rwsp.targets import canonical_json
         payload = canonical_json(value)
         known = {20: {'start': 1}}
@@ -361,15 +363,23 @@ class IdentityAdmissionTests(unittest.TestCase):
 
 
 class IdentityControllerSyntheticTests(unittest.TestCase):
-    def exercise(self, *, eof=True, absent=True, partial=False):
+    def exercise(self, **options):
+        self.assertLessEqual(set(options), {'eof', 'absent', 'partial', 'target_refusal', 'post_failure'})
+        eof, absent = options.get('eof', True), options.get('absent', True)
+        partial = options.get('partial', False)
+        target_refusal, post_failure = options.get('target_refusal', False), options.get('post_failure', False)
         from contextlib import nullcontext
         from rwsp.targets import canonical_json
         fixture = _Fixture()
+        if target_refusal:
+            fixture.payload = b'NOPEPRIVATE_PAYLOAD_MARKER'
         with patch.object(t, 'os', fixture.adapter()):
             report = t._Target(time.monotonic() + 10).run()
         admission = {'execution_head': 'a' * 40, 'protocol_sha256': 'b' * 64}
         payload = canonical_json({'admission': admission, 'pid': 20, 'start': 1,
-            'report': report, 'worker_wall_seconds': 0.1, 'worker_cpu_seconds': 0.1})
+            'report': report, 'worker_wall_seconds': 0.1, 'worker_cpu_seconds': 0.1,
+            'post_admission': True,
+            'worker_accounting_scope': 'bootstrap after initial stdlib imports through postadmission; output serialization/write excluded'})
         record = {'pid': 20, 'worker_identity': {'start': 1}, 'waited': [],
                   'stream_states': {'stdout': 'eof' if eof else 'would_block', 'stderr': 'eof'},
                   'cleanup': {'confirmed_absent': True, 'errors': [], 'waited': []}}
@@ -378,13 +388,13 @@ class IdentityControllerSyntheticTests(unittest.TestCase):
             written[name] = data
             if partial and name == 'controller-final.json':
                 raise OSError('PRIVATE_PAYLOAD_MARKER')
-        with patch.object(controller, '_limits'), patch.object(controller, '_admission', return_value=admission), \
+        with patch.object(controller, '_limits'), patch.object(controller, '_admission', side_effect=[admission, ValueError('PRIVATE_PAYLOAD_MARKER') if post_failure else admission]), \
              patch.object(controller.p.fs, 'open_absolute', return_value=nullcontext(123)), \
              patch.object(controller.os, 'mkdir') as mkdir, patch.object(controller, 'Clients') as client_class, \
              patch.object(controller, '_Publisher') as publisher_class:
             client = client_class.return_value
             client.records, client.known = [record], {20: {'start': 1}}
-            client.run.return_value = (0, payload, b'')
+            client.run.return_value = (1 if target_refusal else 0, payload, b'')
             client.cleanup.return_value = {'confirmed_absent': absent, 'errors': [], 'waited': []}
             publisher_class.return_value.write.side_effect = write
             code = controller.main()
@@ -398,7 +408,7 @@ class IdentityControllerSyntheticTests(unittest.TestCase):
     def test_complete_receipt_and_owned_cleanup(self):
         code, written = self.exercise()
         self.assertEqual(code, 0)
-        self.assertEqual(list(written), ['consumed', 'source-admission.json', 'report.json', 'controller-final.json'])
+        self.assertEqual(list(written), ['consumed', 'source-admission.json', 'target-observations.json', 'report.json', 'controller-final.json'])
         self.assertEqual(json.loads(written['controller-final.json'])['status'], 'complete')
 
     def test_eof_absence_and_partial_final_fail_closed(self):
@@ -456,6 +466,77 @@ class IdentityRealSyntheticFilesystemTests(unittest.TestCase):
                 self.assertLessEqual(sum(row[0] == 'open' for row in trace), 6)
                 self.assertLessEqual(sum(row[0] in ('stat', 'fstat') for row in trace), 32)
                 self.assertNotIn('SYNTHETIC_MARKER', json.dumps(result))
+
+
+class IdentityFailureRetentionTests(unittest.TestCase):
+    def test_close_failures_do_not_mask_first_refusal(self):
+        for refuse in (False, True):
+            fixture = _Fixture()
+            if refuse:
+                fixture.payload = b'NOPEPRIVATE_PAYLOAD_MARKER'
+            proxy = fixture.adapter()
+            def close(fd):
+                fixture.close(fd)
+                raise OSError('PRIVATE_PAYLOAD_MARKER')
+            proxy.close = close
+            with patch.object(t, 'os', proxy):
+                report = t._Target(time.monotonic() + 10).run()
+            self.assertEqual(report['reason'], 'ELF' if refuse else 'CLEANUP')
+            self.assertEqual(report['rows'], [])
+            self.assertIn('TARGET_CLOSE', report['cleanup_failures'])
+            self.assertIn('ANCESTOR_CLOSE', report['cleanup_failures'])
+            self.assertFalse(fixture.fds)
+            self.assertTrue(controller._report_valid(report))
+            self.assertNotIn('PRIVATE_PAYLOAD_MARKER', json.dumps(report))
+
+    def test_controller_retains_refusal_before_postadmission_failure(self):
+        code, written = IdentityControllerSyntheticTests().exercise(target_refusal=True, post_failure=True)
+        self.assertEqual(code, 1)
+        final = json.loads(written['controller-final.json'])
+        self.assertEqual(final['first_failure'], 'ELF')
+        self.assertIn('CONTROLLER_SOURCE_POST_ADMISSION_FAILURE', final['subsequent_failures'])
+        self.assertIsNotNone(final['target_observations'][0]['before'])
+        self.assertEqual(final['target_counts']['attempted'], 1)
+        self.assertIn('target-observations.json', written)
+        self.assertNotIn('report.json', written)
+        self.assertNotIn('sha256', written['target-observations.json'].decode())
+
+    def test_worker_retains_refusal_after_postadmission_failure(self):
+        from rwsp.targets import strict_json
+        fixture = _Fixture()
+        fixture.payload = b'NOPEPRIVATE_PAYLOAD_MARKER'
+        with patch.object(t, 'os', fixture.adapter()):
+            report = t._Target(time.monotonic() + 10).run()
+        written = []
+        def write(fd, data):
+            written.append((fd, bytes(data)))
+            return len(data)
+        with patch.object(worker, '_limits'), patch.object(worker, '_admission', side_effect=[{}, ValueError('PRIVATE_PAYLOAD_MARKER')]), \
+             patch.object(worker, '_released_deadline', return_value=time.monotonic()+10), \
+             patch.object(worker, '_self_credentials', return_value={'start': 1}), \
+             patch.object(worker, '_Target') as target, patch.object(worker.os, 'write', side_effect=write):
+            target.return_value.run.return_value = report
+            self.assertEqual(worker.main(), 1)
+        value = strict_json(b''.join(data for fd, data in written if fd == 1))
+        self.assertEqual(value['report']['reason'], 'ELF')
+        self.assertFalse(value['post_admission'])
+        self.assertEqual(value['report']['rows'], [])
+        self.assertNotIn(b'PRIVATE_PAYLOAD_MARKER', b''.join(data for _, data in written))
+
+    def test_release_deadline_can_only_shrink_and_has_fixed_private_path(self):
+        from rwsp.targets import canonical_json
+        own = time.monotonic() + 10
+        for shared, valid in ((own-1, True), (own+1, False), (float('inf'), False), (0.0, False)):
+            # NaN/inf cannot be encoded in JSON; infinity is rejected at strict parsing too.
+            payload = b'{"main_deadline":1e999,"source_admission":{}}' if shared == float('inf') else canonical_json({'source_admission': {}, 'main_deadline': shared})
+            with patch.object(worker.p, 'private') as private, patch.object(worker.p, 'read', return_value=payload) as read:
+                if valid:
+                    self.assertEqual(worker._released_deadline({}, own), shared)
+                else:
+                    with self.assertRaises(ValueError):
+                        worker._released_deadline({}, own)
+                private.assert_called_once_with(c.EVIDENCE / 'source-admission.json', 'file')
+                read.assert_called_once_with(c.EVIDENCE / 'source-admission.json', 256*1024, own)
 
 
 if __name__ == '__main__':
