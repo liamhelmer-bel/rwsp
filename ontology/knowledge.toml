@@ -3416,3 +3416,18 @@ sources = ["docs/phase4/accounting-evidence-review.json", "experiments/20261112-
 subject = "finding-surgeon-accounting-evidence-review-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-accounting-smoke-v1"
+
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves ROCm v2 design with required code conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto returned GO without blockers at117752a73991bbf28dd095b514c7a56b1370b177. Raw196698bytes SHA256c8b758fb05223504b25ca62f5a1db444a98c51eb75df9e09a778b6e72a09e6b4,wrapper85.520705972seconds. All eight prior conditions plus six deadline/state-specific cleanup/strictstats/canonicaltmpfs/boundedpoll/mocktest conditions remain mandatory. Design review is not a GPU measurement or code/execution GO."
+sources = ["docs/phase4/rocm-design-v2-review.json", "runs/reviews/phase4-rocm-design-v2.jsonl", "runs/reviews/phase4-rocm-design-v2-summary.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-design-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v2"

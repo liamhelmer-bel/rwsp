@@ -37,9 +37,11 @@ def fixture_bytes(split, indices):
                                    'anchor_scale': (i + 1) / 2}) + b'\n' for i in indices)
 
 
-def prepare(root=ROOT):
+def prepare(root=ROOT, *, reward_only=False):
     manifest = strict_json(read_regular(root / 'docs/phase4/synthetic-data-manifest.json', 65536))
     for split, indices in [('reward', range(4)), ('held_out', range(4, 6)), ('final', range(6, 8))]:
+        if reward_only and split != 'reward':
+            continue
         expected = manifest['splits'][split]
         payload = fixture_bytes(split, indices)
         if digest(payload) != expected['sha256'] or len(payload) != expected['size_bytes']:
@@ -124,14 +126,19 @@ def _step(model, loss):
     before = parameter_hashes(model)
     if not torch.isfinite(loss):
         raise ValueError('invalid loss')
-    optimizer = torch.optim.Adam(model.parameters(), lr=.001, betas=(.9, .999), eps=1e-8, weight_decay=0)
+    gpu = next(model.parameters()).device.type == "cuda"
+    optimizer = torch.optim.Adam(model.parameters(), lr=.001, betas=(.9, .999), eps=1e-8, weight_decay=0, capturable=gpu)
     optimizer.zero_grad()
     loss.backward()
     gradients = [parameter.grad for parameter in model.parameters() if parameter.grad is not None]
     norm = sum(float(gradient.double().square().sum()) for gradient in gradients) ** .5
     if not gradients or not all(torch.isfinite(gradient).all() for gradient in gradients) or not norm > 0:
         raise ValueError('invalid or zero gradients')
+    if gpu and any(gradient.device.type != 'cuda' for gradient in gradients):
+        raise ValueError('gradient not on GPU')
     optimizer.step()
+    if gpu and any(value.device.type != 'cuda' for state in optimizer.state.values() for value in state.values() if torch.is_tensor(value)):
+        raise ValueError('Adam state not on GPU')
     if parameter_hashes(model) == before:
         raise ValueError('optimizer did not change model bits')
     return {'loss': float(loss.detach()), 'gradient_norm': norm, 'parameter_sha256': parameter_hashes(model)}
@@ -145,8 +152,9 @@ def _collect_rollouts(output, old, contexts, rows, bridge, identities):
     with torch.no_grad():
         old_logits = old(contexts[:2])
         old_probs = old_logits.softmax(-1)
+        old_logps = old_logits.log_softmax(-1)
         for group, row in enumerate(rows[:2]):
-            sampled = torch.multinomial(old_probs[group], 8, replacement=True, generator=generator)
+            sampled = torch.multinomial(old_probs[group].cpu(), 8, replacement=True, generator=generator)
             group_rewards = []
             for sample, action in enumerate(sampled.tolist()):
                 write_json(output / 'stage.json', {'stage': 'verifier_pending', 'group': group, 'sample': sample, 'completed_calls': len(evidence_rows)})
@@ -165,13 +173,13 @@ def _collect_rollouts(output, old, contexts, rows, bridge, identities):
                 probability = float(old_probs[group, action])
                 trajectories.append({'schema_version': 1, 'id': f'{row["id"]}-{sample}', 'split': 'reward',
                                      'context_tokens': row['context_tokens'], 'action': action, 'old_probability': probability,
-                                     'old_log_probability': float(old_logits[group].log_softmax(-1)[action]), 'reward': reward,
+                                     'old_log_probability': float(old_logps[group, action]), 'reward': reward,
                                      'provenance': identities, 'verifier': {'source_sha256': digest(read_regular(ROOT / 'rwsp/verifier.py', 65536)),
                                      'evidence_sha256': digest(canonical_json(evidence))}, 'artifact': last_patch.payload_sha256})
                 write_json(output / 'verifier-evidence.json', {'calls': evidence_rows, 'accounting': bridge.accounting})
             actions.append(sampled)
             rewards.append(group_rewards)
-    return actions, rewards, trajectories, evidence_rows, last_patch, old_logits
+    return actions, rewards, trajectories, evidence_rows, last_patch, old_logits, old_logps
 
 
 def _record_runtime(output):
@@ -199,10 +207,16 @@ def _check_restores(output, model, contexts, bridge, last_patch):
     from safetensors.torch import load, save
     from .surgeon_training import TinyPolicy, parameter_hashes
     from .registry import Registry
-    snapshot = save(model.state_dict())
+    snapshot = save({name: value.detach().cpu().contiguous() for name, value in model.state_dict().items()})
     (output / 'grpo.safetensors').write_bytes(snapshot)
     restored = TinyPolicy()
     restored.load_state_dict(load(snapshot), strict=True)
+    if parameter_hashes(restored) != parameter_hashes(model):
+        raise ValueError('CPU snapshot bits differ')
+    restored = restored.to(contexts.device)
+    if contexts.device.type == 'cuda':
+        from .surgeon_rocm_runtime import configure_policy
+        configure_policy(restored)
     if parameter_hashes(restored) != parameter_hashes(model) or not torch.equal(restored.greedy(contexts), model.greedy(contexts)):
         raise ValueError('checkpoint restore failed')
     registry = Registry(output / 'registry')
@@ -213,13 +227,17 @@ def _check_restores(output, model, contexts, bridge, last_patch):
         raise ValueError('registry restore failed')
 
 
-def train_worker(output):
+def train_worker(output, rocm=False):
     import copy
     import torch
     from safetensors.torch import save
     from .surgeon_training import TinyPolicy, initialize, parameter_hashes, sft_loss, group_advantages, grpo_loss, VerifierRewardBridge
     from .trajectories import write_trajectories
-    _record_runtime(output)
+    if rocm:
+        from .surgeon_rocm_runtime import record_gpu_runtime, configure_policy, cpu_relay
+        record_gpu_runtime(output)
+    else:
+        _record_runtime(output)
     rows = load_reward()
     model = initialize(TinyPolicy())
     init = strict_json(read_regular(ROOT / 'docs/phase4/model-init-manifest.json', 65536))
@@ -231,7 +249,10 @@ def train_worker(output):
             raise ValueError('model shape mismatch')
     contexts = torch.tensor([row['context_tokens'] for row in rows])
     labels = torch.tensor([row['sft_action'] for row in rows])
-    bridge = VerifierRewardBridge()
+    if rocm:
+        model = configure_policy(model.to('cuda:0'))
+        contexts, labels = contexts.to('cuda:0'), labels.to('cuda:0')
+    bridge = VerifierRewardBridge(verifier=cpu_relay, launcher_threads=1) if rocm else VerifierRewardBridge()
     provenance = strict_json(read_regular(output / 'provenance.json', 1048576))
     identities = {'code': digest(provenance['source']['commit'].encode()), 'protocol': provenance['protocol_sha256'],
                   'model': digest(read_regular(ROOT / 'docs/phase4/model-init-manifest.json', 65536)),
@@ -241,24 +262,26 @@ def train_worker(output):
     if not loss.item() > 0:
         raise ValueError('SFT requires positive loss')
     sft = _step(model, loss)
-    (output / 'sft.safetensors').write_bytes(save(model.state_dict()))
+    (output / 'sft.safetensors').write_bytes(save({name: value.detach().cpu().contiguous() for name, value in model.state_dict().items()}))
     write_json(output / 'stage.json', {'stage': 'sft_complete', 'sft': sft})
     old, reference = copy.deepcopy(model), copy.deepcopy(model)
     for policy in (old, reference):
         policy.requires_grad_(False)
     old_hashes = parameter_hashes(old)
-    actions, rewards, trajectories, evidence_rows, last_patch, old_logits = _collect_rollouts(output, old, contexts, rows, bridge, identities)
+    actions, rewards, trajectories, evidence_rows, last_patch, old_logits, old_logps = _collect_rollouts(output, old, contexts, rows, bridge, identities)
     write_trajectories(output / 'trajectories.jsonl', trajectories)
     advantages = group_advantages(torch.tensor(rewards, dtype=torch.float64)).float()
-    action_tensor = torch.stack(actions)
+    action_tensor = torch.stack(actions).to(contexts.device)
+    advantages = advantages.to(contexts.device)
     expanded = contexts[:2, None, :].expand(2, 8, 3).reshape(16, 3)
     logits = model(expanded).reshape(2, 8, 3)
     old_expanded = old_logits[:, None, :].expand(2, 8, 3)
-    old_logp = old_expanded.log_softmax(-1).gather(-1, action_tensor[..., None]).squeeze(-1)
-    loss, initial_kl = grpo_loss(logits, action_tensor, old_logp, reference(contexts[:2])[:, None, :].expand(2, 8, 3), advantages, torch.ones((2, 8), dtype=torch.bool))
+    old_distribution = old_logps[:, None, :].expand(2, 8, 3) if rocm else old_expanded.log_softmax(-1)
+    old_logp = old_distribution.gather(-1, action_tensor[..., None]).squeeze(-1)
+    loss, initial_kl = grpo_loss(logits, action_tensor, old_logp, reference(contexts[:2])[:, None, :].expand(2, 8, 3), advantages, torch.ones((2, 8), dtype=torch.bool, device=contexts.device))
     grpo = _step(model, loss)
     with torch.no_grad():
-        _, post_kl = grpo_loss(model(expanded).reshape(2, 8, 3), action_tensor, old_logp, old_expanded, advantages, torch.ones((2, 8), dtype=torch.bool))
+        _, post_kl = grpo_loss(model(expanded).reshape(2, 8, 3), action_tensor, old_logp, old_expanded, advantages, torch.ones((2, 8), dtype=torch.bool, device=contexts.device))
     if not torch.isfinite(post_kl) or parameter_hashes(old) != old_hashes or parameter_hashes(reference) != old_hashes:
         raise ValueError('reference mutation or nonfinite KL')
     _check_restores(output, model, contexts, bridge, last_patch)

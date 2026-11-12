@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "verdict": "GO",
+  "scope": "Design only, no execution authorization before code review and CPU prerequisite.",
+  "reviewed_commit": "117752a73991bbf28dd095b514c7a56b1370b177",
+  "raw_path": "runs/reviews/phase4-rocm-design-v2.jsonl",
+  "raw_bytes": 196698,
+  "raw_sha256": "c8b758fb05223504b25ca62f5a1db444a98c51eb75df9e09a778b6e72a09e6b4",
+  "summary_path": "runs/reviews/phase4-rocm-design-v2-summary.json",
+  "summary_bytes": 8765,
+  "summary_sha256": "a6c6ceea192ad4f264d0b0840bd55d987697afec3c547e36904103970b39ef9b",
+  "wrapper_wall_seconds": 85.520705972,
+  "conditions": "All8 priorconditions plus6 timeout/state-specificcleanup/statparse/tmpfs/poll/mocktest conditions required in code."
+}
