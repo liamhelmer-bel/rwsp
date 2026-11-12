@@ -730,5 +730,18 @@
   },
   "schema_version": 1,
   "scope": "Git source blobs only under rwsp/ and tests/; no installed runtime, model or dataset bytes read for this manifest.",
-  "source_admission_sha256": "1debffc36083a4da60acff2f187fc3b188eb835b5131f59b9f3e15a8cb4046fa"
+  "source_admission_sha256": "1debffc36083a4da60acff2f187fc3b188eb835b5131f59b9f3e15a8cb4046fa",
+  "source_admission_sha256_derivation": {
+    "algorithm": "SHA256",
+    "canonical_size_bytes": 23897,
+    "encoding": "json.dumps(value, sort_keys=True, separators=(comma, colon), allow_nan=False).encode(); default ensure_ascii=True; UTF-8; no trailing newline",
+    "input_json_pointer": "/source_files",
+    "input_receipt": {
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/source-admission.json",
+      "sha256": "6354218ec5327fdcf74785b4228316c3f10dd0978f94782ad16145ee74bb278a",
+      "size_bytes": 24257
+    },
+    "reproduction": "Recomputed from preserved existing source-admission.json only; equals source_admission_sha256 and source-manifest files object. This is not the hash of the entire receipt.",
+    "source_definition": "rwsp/rocm_prepare_provenance.py:135-137; rwsp/targets.py:14-15 at execution commit95206c69ed7fee200b934809974770e315890042"
+  }
 }

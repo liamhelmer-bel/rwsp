@@ -9,7 +9,7 @@
   "controller_pid": 625581,
   "data_scope": "Installed runtime inventory attempted by frozen child; no model, dataset or protected rows. No seed-based or scored work. Packaging only reads existing output files and Git source blobs.",
   "dataset_revisions": null,
-  "evidence_review_status": "pending_actual_claude_audit",
+  "evidence_review_status": "Actual Claude GO at2efa3a86ff378762ce020268a198658527688da9, evidence-only clarity changes pending targeted rereview.",
   "experiment_id": "exp-rocm-context-preparation-v1",
   "hardware": {
     "scope": "External admission host identity, no new device probe.",
@@ -381,9 +381,16 @@
     {
       "path": "docs/phase4/rocm-context-code-review.json",
       "pin_origin": "Existing tracked review seal; raw review not rerun for evidence packaging.",
+      "raw_identity_verification": {
+        "scope": "Existing bounded review log only, resolved relative raw_path against originating packager worktree; no runtime input access.",
+        "sha256": "3489e49fa60d19645c359bf523925ab512ea23cc92ed1e8b08e047b33bbb5605",
+        "size_bytes": 215894,
+        "status": "verified"
+      },
       "raw_path": "runs/reviews/phase4-rocm-context-code-review.jsonl",
       "raw_sha256": "3489e49fa60d19645c359bf523925ab512ea23cc92ed1e8b08e047b33bbb5605",
       "raw_size_bytes": 215894,
+      "resolved_raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-context/runs/reviews/phase4-rocm-context-code-review.jsonl",
       "reviewed_commit": "42a9a426ea9578f910b3bf3803dcf4a7b1dc498c",
       "sha256": "7a6ff5497a15d1ab1a812a876d2516df2aca3f1550d2a1f1fd14bc16d3174c92",
       "size_bytes": 7875,
@@ -398,7 +405,8 @@
       "reviewed_commit": "8974f3228ffa156d84aa1543bea394d27e60ee84",
       "sha256": "d3b6c32b0d64e646ea69486821603b57f5c7717bd11e98be136bb0f5a82da77b",
       "size_bytes": 7898,
-      "status": null
+      "status": "GO_WITH_CONDITIONS",
+      "status_origin": "verdict field of tracked seal; no unconditional GO inferred."
     },
     {
       "path": "docs/phase4/rocm-supervisor-code-review.json",
@@ -439,7 +447,7 @@
   "service_pid": 625810,
   "source_manifest": {
     "path": "experiments/20261112-rocm-context-preparation-v1/source-manifest.json",
-    "sha256": "110c5ce7662b5afb0b6631eef61e499c5f3371fb98824d0540c6268d13081c36",
-    "size_bytes": 29429
+    "sha256": "979f4d875225447db48850f69649277552ff3cb0c3cf2ee1e33bdb86bf312c49",
+    "size_bytes": 30327
   }
 }
