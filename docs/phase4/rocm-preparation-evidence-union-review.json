@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "scope": "Metadata-only exact accepted tree and typed dictionary union; no runtime/retry/readiness authorization",
+  "reviewer": "Actual Claude Opus5.5 auto",
+  "author": "Codex",
+  "reviewed_commit": "9f249e954af7cb24e43282f1bc59334e0b80d37b",
+  "main": "4edd69c0f53e104a924fa440d4967b4199e7d05b",
+  "successor": "1624b538dd59d1fc1320f38afa8cc4ab63bfb0b4",
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-evidence-union/runs/reviews/rocm-preparation-evidence-union-v1.jsonl",
+  "raw_size_bytes": 118928,
+  "raw_sha256": "58e69e3ed50c7b3122afc591a740f00456b061237b3cf61006ab48fe7fcc52cc",
+  "wrapper_exit_code": 0,
+  "wrapper_wall_seconds": 83.17353316297522,
+  "wrapper_limits": {
+    "hard_seconds": 300,
+    "requested_final_before_seconds": 120,
+    "tools": [
+      "Read",
+      "Bash"
+    ],
+    "hooks_disabled": true,
+    "mcp_servers": {},
+    "safe_mode": true,
+    "permission_mode": "auto",
+    "effort": "medium"
+  },
+  "independent_checks": {
+    "main_source_files_unchanged": 156,
+    "successor_source_files_unchanged": 150,
+    "frozen_protocols_exact": 44,
+    "shared_ontology_ids_identical": 301,
+    "ontology_nodes_exact_union": 323,
+    "ontology_edges_exact_union": 446,
+    "duplicate_edges": 0,
+    "manifest_pins_verified": 19,
+    "evidence_audit_raw_hash": "verified hash-only",
+    "ontology_validation": "PASS",
+    "ontology_tests": "PASS:10 in0.259s",
+    "beads_export_and_gitignore": "main byte/mode unchanged",
+    "successor_artifacts": "All exact, including launch.py/verify_launch.py/recipe/report/manifest/protocol and historical review records",
+    "original_consumed_root": "Unchanged at1624b53, clean, no rerun",
+    "final_successor_metadata_seal": "First independent review here; truthful negative-evidence limits retained"
+  },
+  "review_limits": [
+    "No full suite rerun; accepted unchanged main694/successor659 tests remain prior evidence",
+    "No quality gate rerun by reviewer; author FAIL7gate12new-symbol retained (accepted launch/verify artifacts plus JSON indexing effects); no global quality PASS or baseline/ack changes",
+    "No private receipt-content validation of controller921records37416bytes; only pin hashes checked",
+    "Six additional fixed raw review pins checked by author, not reviewer",
+    "No prose reread of all150 source,launch.py,verify_launch.py; exact blob+mode checks instead",
+    "Fixed pin proofs rely on non-hostile original ROOT; hashes are not atomic snapshots"
+  ],
+  "negative_history": "NO_GO_INCOMPLETE_REVIEW and original prefreeze negative preserved; failed sole preparation909a3f9, detailed cause unknown, consumed/no package/no readiness/no retry",
+  "runtime_authorized": false,
+  "retry_authorized": false,
+  "metadata_after_review": "Only this audit seal is appended after reviewed candidate; not independently rereviewed. No ontology/source/test/protocol/report/evidence bytes changed after GO."
+}

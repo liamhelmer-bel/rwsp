@@ -5301,3 +5301,128 @@ sources = ["docs/phase4/rocm-preparation-failure-diagnostic-design-review.json",
 subject = "finding-rocm-preparation-static-diagnostic-design-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-preparation-static-failure-diagnostics-20261112"
+
+[[nodes]]
+id = "exp-rocm-context-narrow-preparation-v2"
+type = "Experiment"
+label = "Sole offline omission-limited ROCm context preparation successor"
+evidence = "planned"
+recorded = "2026-11-12"
+status = "complete"
+detail = "Frozen full real-TOML protocol after accepted repair CODE70677fca and seal1e11d0a; source manifest150files30224bytes and fixed code/raw/design/diagnostic/packager evidence pinned. Both descendant wirefields exact unknown decode to unchanged runtime nulls. FinalROOT existing-records-only preflight154pins/fourlocks has zero normalization/omission conflicts; real full-tree parse and actual admission pass with only futureprotocol read substituted. Sole attempt600main+10cleanup clipped610, unchanged AS2GiB/TasksMax1/private network/devices and no engine/build/model/GPU/data/network/paidwork. Unknown omitted descendants/bytes remainnull. At freeze, sourcebound protocol/externaldriver review and root release remained required; later actual GO and root release authorized the sole failed attempt recorded by its Run/Result. Experiment complete means the stopped attempt is recorded, not preparation success. Original prefreeze negative and42oldprotocols preserved."
+protocol = "experiments/20261112-rocm-context-narrow-preparation-v2/protocol.toml"
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v2/protocol.toml", "docs/phase4/rocm-successor-prefreeze-repair-manifest.json"]
+
+
+[[edges]]
+subject = "exp-rocm-context-narrow-preparation-v2"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[edges]]
+subject = "exp-rocm-context-narrow-preparation-v2"
+predicate = "depends_on"
+object = "finding-rocm-omission-toml-repair-code-go-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-successor-protocol-initial-review-20261112"
+type = "Finding"
+label = "Initial protocol and external guard review GO requires root driver corrections"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 initialGO exactc1e7881 cleanunchanged review candidate; raw88159bytes SHA6f16d9b3e430fa23c948340de0daab38a73e51257d9496c0ce20ab3952f7a100 wrapper97.2651565609849s. Independent659CPUtestsPASS42.2s,150sourcehashchecks/optimizerefusal/missingreview-before-runtimePASS. Reviewer didnotreadeveryprotocolfield andnotedcleanup/close exceptions canpreventreceipt. Root independently requires wholeprelaunchclock before source/import and wholepostclock before scan, per-read/walkchecks, nonsymlinkrwsp/testsroots and guardedcleanup/close preservingfirstfailure. Driver-onlyrevision outside frozenprotocol; originalprotocol remainsimmutable; rereviewrequired before runtime. No service/controller/runtime/latchconsumption. Quality1initialmainverbosity/newcomplexity acceptedonlyscope; updateddrivergates remainvisible."
+sources = ["docs/phase4/rocm-successor-preparation-protocol-review-v1.json", "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py", "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py"]
+
+
+[[edges]]
+subject = "finding-rocm-successor-protocol-initial-review-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-narrow-preparation-v2"
+
+
+[[nodes]]
+id = "finding-rocm-successor-protocol-review-incomplete-20261112"
+type = "Finding"
+label = "Second actual protocol review closes driver issues but lacks full acceptance audit"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 conditionalNO_GO exactbea8c06 because mandatoryfullprotocol/designcrosscheck andontologygate unfinished; no code defectsfound. Allrootdriverclock/deadline/nonsymlinkroot/cleanupclosefindings closed;3syntheticguardtestsPASS and realunmockedp.admissionPASS0.01s; exactfixedpreparationtablePASS. Missing explicitdecodednull,experiment/execution/reviewsealdesignaudit,42oldprotocols,codeGOsize,qualitydisposition andontologycheck preventfinalGO. Raw99893bytes immutable,metadatarecordsidentity. Stop honored beforeanyruntime orattemptconsumption. Next review limitedto missingaudit with allsource/driver/protocolunchanged; no GO inferredfrompassingpartialchecks."
+sources = ["docs/phase4/rocm-successor-preparation-protocol-review-v2.json"]
+
+
+[[edges]]
+subject = "finding-rocm-successor-protocol-review-incomplete-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-narrow-preparation-v2"
+
+
+[[nodes]]
+id = "finding-rocm-successor-protocol-final-go-20261112"
+type = "Finding"
+label = "Actual focused audit accepts immutable protocol, corrected external guard and recipe"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 FINALGO exact9ea7d63762fa0c1abe67326fa96a2fc590829a6c; raw106550bytes SHAa9a055c062f61c5c2028339d01909f2cbe376ab49034df3913863ad5408385b5 wrapper95.80201881000539s exit0. Fullactualprotocol7table audit and independentrealadmission150SHA/size/blob/mode/source/reviewpinsPASS, bothwireunknown decodedNone/allotheromissions exact,42oldprotocolSHA/no-symlinkPASS,codeGO39893/manifest30224 under65536caps,ontology304/423PASS. Composesv2explicitdriverdeadline/nonsymlinkroot/guardedcleanupclose/3syntheticPASS; v2overallconditionalNO_GO remainsnegativeincompleteaudit, notinferredacceptance. Required8qualitygates explicitlyacceptedscopedbootstrapduplication/complexity/mainLOC/unittestdiscoverytradeoffs, no baseline/ack/globalpass. Reviewerreadfullprotocol/requiredterms butnotline-by-linehistoricaldesigns. Limitedfirst_failure scope and separateposterrors, allowlistedshow/exactboundcontrollercleanup+expectedcgroupabsence, nohostileroot/concurrentreplacement/atomicsource/physicalterminationguarantee explicit. Frozenprotocol unchangedc5e0bf47da50f0150d5feec6d09df09c85fa6dac15b95409ec66d35701556a69; driver37a58dd7e625e57c2c7ecaeb8bc746e17bef1fd166bb3fedbeb484e5fde1d473. Metadataonlyseal notindependentlyrereviewed. No runtime/service/latchconsumption; exactrootcoordinationrelease stillrequired."
+sources = ["docs/phase4/rocm-successor-preparation-protocol-review.json", "experiments/20261112-rocm-context-narrow-preparation-v2/protocol.toml", "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py", "experiments/20261112-rocm-context-narrow-preparation-v2/execution-recipe.json"]
+
+
+[[edges]]
+subject = "finding-rocm-successor-protocol-final-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-narrow-preparation-v2"
+
+
+[[nodes]]
+id = "run-20261112-rocm-context-narrow-preparation-v2"
+type = "Run"
+label = "Sole released offline ROCm context preparation v2 failed"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Root-released sole attempt at execution909a3f9d316b5c40c893546246484713ddba621d with immutable9799byte protocol SHA256c5e0bf47da50f0150d5feec6d09df09c85fa6dac15b95409ec66d35701556a69 and accepted150source70677fca. Both controller/API latches consumed; verified controller release preceded API entered/started/incomplete. Controller wall16.69242715399014s CPU1.212847s; service terminal CPU7.533234s peak374165504B read285667328B write8192B. Overlapping counters cannot be summed; manager/aggregateCPU null and finalserialization/engineering/reviewexcluded. Exact bound controller cleanup confirmed, external clients absent and independent expectedcgroup/proc taskabsence920records37317bytes; postadmission matches. No runtime reinventory/payload reread/retry after terminal. Bulk evidence fourteen regularfiles SHA/size pinned in tracked manifest; originalnegative/all42oldprotocols preserved."
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v2/manifest.json", "experiments/20261112-rocm-context-narrow-preparation-v2/REPORT.md"]
+
+
+[[nodes]]
+id = "result-rocm-context-narrow-preparation-v2-20261112"
+type = "Result"
+label = "Runtime preparation v2 incomplete with private ValueError and no package"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Exit1 controllerfailed; API incomplete exact ValueError/static runtime preparation failed; stderr child output redacted. Detailedsubstage/cause unknown, no omission/input/rule attribution justified. Output only consumed/started/incomplete; no context/manifest/complete/completedpackage. Includedentry/byte totalsnull; two omissionanchors chargedzero with descendantcounts/bytesnull retained as contract not measuredsubtreetotals. External conservative status failed_or_cleanup_incomplete reflects controllerfailure although controllercleanup/externalclients/taskabsence confirmed. No image/build/engine/model/GPU/network/scientific acceptance. Consumed state immutable, no retry/reset/delete/partialreuse; separatefuturedesign required. Actual Claude evidence audit GO at993f57c; metadata-only final seal and scan clarification not independently rereviewed."
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v2/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v2/manifest.json"]
+
+
+[[edges]]
+subject = "run-20261112-rocm-context-narrow-preparation-v2"
+predicate = "part_of"
+object = "exp-rocm-context-narrow-preparation-v2"
+
+
+[[edges]]
+subject = "result-rocm-context-narrow-preparation-v2-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-context-narrow-preparation-v2"
+
+
+[[edges]]
+subject = "result-rocm-context-narrow-preparation-v2-20261112"
+predicate = "derived_from"
+object = "exp-rocm-context-narrow-preparation-v2"
+
+
+[[nodes]]
+id = "finding-rocm-successor-preparation-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts sole failed preparation evidence without retry"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 evidenceGO exact993f57c02405c458c7f07174440a3ed336b8f7a4; immutable raw104864bytes SHA25651f74fec699652371cff43d74a2cf5822b262c180e5490b4e71b04f32bbd5cae wrapper53.77440985501744s exit0. Independent19fileSHA/size pins, exact3APIreceipts/failure/privateunknowncause, unitidentity/admission/accounting/scopedcleanup and ontology307nodes427edgesPASS; accepted source diffempty,42oldprotocols/negative/priorreviews preserved. No controller/service/runtime/inventory/payload/omittedreport reexecution/read; no fullsuite rerun or all150source reread. Author659testsPASS42.358s after fixing metadata-only missingdirectResultExperimentedge caught byinitialontology/suite. Optional report clarification distinguishes controller921records37416bytes from external920records37317bytes. Final metadata-only seal/reportclarification/thisfinding not independentlyrereviewed. GO concerns truthfulfailedattempt evidence, no retry/futureruntime/scientific/GPU/ABI/build/model/image acceptance; bothconsumedlatches immutable. Mainontologyunion lefttoroot."
+sources = ["docs/phase4/rocm-successor-preparation-evidence-review.json", "experiments/20261112-rocm-context-narrow-preparation-v2/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v2/manifest.json"]
+
+
+[[edges]]
+subject = "finding-rocm-successor-preparation-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-context-narrow-preparation-v2-20261112"
