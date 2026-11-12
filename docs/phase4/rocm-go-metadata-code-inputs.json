@@ -316,15 +316,15 @@
       "git_mode": "100644"
     },
     "rwsp/rocm_go_metadata_worker.py": {
-      "sha256": "e4f07875aa0214421d4e5dcf32669a26509a22794d8eda786c5b4a82dc358ab3",
-      "size_bytes": 3602,
-      "git_blob": "0e534a4c5e70232a1c1274576d02253773186c51",
+      "sha256": "e782630054ac49a9af9ae45fe5f5320606b6b66b9022c888237fe360e78fd57d",
+      "size_bytes": 3719,
+      "git_blob": "707121646437f3ab59a0ea6c75a146d70246fc0f",
       "git_mode": "100644"
     },
     "rwsp/rocm_go_records.py": {
-      "sha256": "e44a3250c1002b97bbe16b7751b9d71e38a975ebbfb7c0d2b14bb45b09e03e2e",
-      "size_bytes": 8526,
-      "git_blob": "1e216ddcdd4f52c510a4bf2017129dee03915800",
+      "sha256": "7f94bb980163fdf400af79b43f47624ac53d9e8e747e2fea77e5af774ca7c89e",
+      "size_bytes": 8488,
+      "git_blob": "a6e321cab3954735b58784d171ef7c55eaac11e3",
       "git_mode": "100644"
     },
     "rwsp/rocm_image_alias.py": {
@@ -844,15 +844,15 @@
       "git_mode": "100644"
     },
     "tests/test_rocm_go_buildinfo.py": {
-      "sha256": "b4d861551763581d9d579443615e0bbace7c39b4f82fb3f3926149369dc8c456",
-      "size_bytes": 11252,
-      "git_blob": "7d61bf770ae6a6c735fc1bbf8a4de79013ef2933",
+      "sha256": "6560465280eae5793fe5acf857c39f6784da6156348da3008a24be8b4085839a",
+      "size_bytes": 13010,
+      "git_blob": "9a0a290057cb2673d545c705fd80f43a4056a278",
       "git_mode": "100644"
     },
     "tests/test_rocm_go_metadata.py": {
-      "sha256": "8abef169bd723dec29dda24b5cafbf65ca3d5e2198ab10f2589fda9a33fb992e",
-      "size_bytes": 13985,
-      "git_blob": "a965d876150af78b70467278ce8de17d0d210849",
+      "sha256": "45925cbaed9403fd9ed0acd57a0acdd273332e0f11589ccc766d5476fd85f557",
+      "size_bytes": 14337,
+      "git_blob": "00fe19c7bb07e5982a81c3223f8c4a6085a6acca",
       "git_mode": "100644"
     },
     "tests/test_rocm_image_identity.py": {

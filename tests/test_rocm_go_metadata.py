@@ -250,3 +250,9 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(final['status'], 'cleanup_incomplete')
         self.assertEqual(final['first_failure'], 'HASH')
         self.assertEqual(final['cleanup_failures'], ['ABSENCE_UNPROVEN', 'CLOSE_FAILURE'])
+
+    def test_explicit_worker_row_and_report_caps(self):
+        with self.assertRaisesRegex(ValueError, 'ROW_CAP'):
+            worker._encode_report({'report': {'rows': [{'synthetic': 'x' * 16384}]}})
+        with self.assertRaisesRegex(ValueError, 'REPORT_CAP'):
+            worker._encode_report({'report': {'rows': []}, 'synthetic': 'x' * 32768})

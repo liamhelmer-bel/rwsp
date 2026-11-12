@@ -203,3 +203,31 @@ class ParserBoundaryTests(unittest.TestCase):
             row = parse(data)
             self.assertTrue(p.valid_row(row, 0))
             self.assertNotIn('PRIVATE', json.dumps(row))
+
+    def test_empty_optional_checksums_and_local_replacement(self):
+        row = parse(b'mod\tgithub.com/containers/podman/v5\t(devel)\t\n'
+                    b'dep\tgithub.com/containers/storage\tv1.2.3\t\n')
+        self.assertEqual(row['parser_status'], 'metadata_present')
+        self.assertEqual(row['modules'][0]['version']['reason'], 'devel')
+        self.assertEqual(row['modules'][0]['checksum']['reason'], 'missing')
+        self.assertEqual(row['modules'][1]['version']['value'], 'v1.2.3')
+        self.assertEqual(row['modules'][1]['checksum']['reason'], 'missing')
+        row = parse(b'mod\tgithub.com/containers/podman/v5\tv5.2.1\n=>\t/private\t\t\n')
+        self.assertEqual(row['parser_status'], 'metadata_present')
+        self.assertTrue(row['modules'][0]['replaced'])
+        self.assertEqual(row['modules'][0]['checksum']['reason'], 'replaced')
+        self.assertNotIn('/private', json.dumps(row))
+        row = parse(b'mod\tgithub.com/containers/podman/v5\t\t\n')
+        self.assertEqual(row['modules'][0]['version']['reason'], 'unsupported_value')
+
+    def test_unselected_setting_unicode_separators_not_records(self):
+        row = parse('build\tPRIVATE=\v\x85\u2028\u2029PRIVATE\nbuild\tGOOS=linux\n'.encode())
+        self.assertEqual(row['parser_status'], 'metadata_present')
+        self.assertEqual(row['settings']['GOOS']['value'], 'linux')
+        self.assertNotIn('PRIVATE', json.dumps(row))
+
+    def test_line_limit_is_bytes_including_lf(self):
+        text = b'build\tk=' + b'x' * (4096 - len(b'build\tk=\n')) + b'\n'
+        self.assertEqual(len(text), 4096)
+        self.assertEqual(parse(text)['parser_status'], 'metadata_present')
+        self.assertEqual(parse(text[:-1] + b'x\n')['parser_status'], 'parser_cap')

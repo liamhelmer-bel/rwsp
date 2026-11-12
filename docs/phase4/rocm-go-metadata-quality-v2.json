@@ -1,0 +1,60 @@
+{
+  "baseline": "git-HEAD",
+  "regressions": 5,
+  "minor": 0,
+  "acked": 0,
+  "preexisting-worse": 0,
+  "new-symbol": 5,
+  "gating": 0,
+  "at": "dd192d781+dirty",
+  "r": [
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserBoundaryTests::test_empty_optional_checksums_and_local_replacement",
+      "p": "tests/test_rocm_go_buildinfo.py:207",
+      "origin": "new-symbol",
+      "id": "V2Q001",
+      "author_disposition": "Retain synthetic test discovered by unittest; static call graph lacks test discovery."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserBoundaryTests::test_line_limit_is_bytes_including_lf",
+      "p": "tests/test_rocm_go_buildinfo.py:229",
+      "origin": "new-symbol",
+      "id": "V2Q002",
+      "author_disposition": "Retain synthetic test discovered by unittest; static call graph lacks test discovery."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserBoundaryTests::test_unselected_setting_unicode_separators_not_records",
+      "p": "tests/test_rocm_go_buildinfo.py:223",
+      "origin": "new-symbol",
+      "id": "V2Q003",
+      "author_disposition": "Retain synthetic test discovered by unittest; static call graph lacks test discovery."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::CaptureTests::test_explicit_worker_row_and_report_caps",
+      "p": "tests/test_rocm_go_metadata.py:254",
+      "origin": "new-symbol",
+      "id": "V2Q004",
+      "author_disposition": "Retain synthetic test discovered by unittest; static call graph lacks test discovery."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "results",
+      "was": 0,
+      "now": 89,
+      "p": "runs/reviews/phase4-rocm-go-metadata-code-v1-summary.json:7",
+      "origin": "new-symbol",
+      "id": "V2Q005",
+      "author_disposition": "Untracked reviewer result metadata is not executable candidate source; retain audit output only outside tracked tree."
+    }
+  ],
+  "status": "ZERO_GATING_WITH_EXPLICIT_ROWS",
+  "command": "ripwire . --quality-delta --json",
+  "baseline_commit": "dd192d78190ca6bb99268bd70d6aff543546895e",
+  "exit_code": 0,
+  "blanket_pass": false,
+  "prior_quality": "docs/phase4/rocm-go-metadata-quality.json"
+}

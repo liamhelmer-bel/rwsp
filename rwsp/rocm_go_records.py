@@ -91,7 +91,7 @@ def _module(parts, row, seen):
     item = row['modules'][role]
     item.update(present=True, main=parts[0] == 'mod')
     item['version'] = _field(None, 'devel') if version == '(devel)' else _selected(version, VERSION.fullmatch)
-    if len(parts) == 4:
+    if len(parts) == 4 and parts[3]:
         item['checksum'] = _selected(parts[3], _checksum)
     return item
 
@@ -104,26 +104,26 @@ def parse_records(data, toolchain, row):
         raise _RecordsNegative('malformed') from None
     if '\x00' in text or (text and not text.endswith('\n')):
         raise _RecordsNegative('malformed')
-    lines = text.splitlines(keepends=True)
-    if len(lines) > 4096 or any(len(line.encode('utf-8')) > 4096 for line in lines):
+    lines = text.split('\n')[:-1]
+    if len(lines) > 4096 or any(len(line.encode('utf-8')) + 1 > 4096 for line in lines):
         raise _RecordsNegative('parser_cap')
     row['counts']['lines'] = len(lines)
     row['toolchain'] = _selected(tool, TOOLCHAIN.fullmatch)
     seen_modules, seen_settings, singleton = set(), set(), set()
     previous, selected = None, None
     for line in lines:
-        if not line.endswith('\n') or '\r' in line:
+        if '\r' in line:
             raise _RecordsNegative('unsupported_records')
-        parts = line[:-1].split('\t')
+        parts = line.split('\t')
         tag = parts[0]
         if tag == '=>':
-            if len(parts) != 4 or previous not in ('mod', 'dep') or not all(parts[1:]):
+            if len(parts) != 4 or previous not in ('mod', 'dep') or not parts[1]:
                 raise _RecordsNegative('unsupported_records')
             row['counts']['replacements'] += 1
             if selected is not None:
                 selected.update(replaced=True, version=_field(None, 'replaced'), checksum=_field(None, 'replaced'))
         elif tag in ('mod', 'dep'):
-            if len(parts) not in (3, 4) or not all(parts[1:]):
+            if len(parts) not in (3, 4) or not parts[1]:
                 raise _RecordsNegative('unsupported_records')
             if tag == 'mod' and 'mod' in singleton:
                 raise _RecordsNegative('unsupported_records')
@@ -137,7 +137,7 @@ def parse_records(data, toolchain, row):
             # Tabs inside quoted unselected values are not parsed. Only LF frames records.
             if len(parts) < 2:
                 raise _RecordsNegative('unsupported_records')
-            _build(line[len('build\t'):-1], row, seen_settings)
+            _build(line[len('build\t'):], row, seen_settings)
         else:
             raise _RecordsNegative('unsupported_records')
         previous = tag

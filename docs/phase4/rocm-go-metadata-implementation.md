@@ -25,7 +25,8 @@ at most4096lines and4096bytes/line. No fallback scans, address dereferences,
 string dumps, unknown names, local replacement values or their hashes escape.
 
 The record grammar is literal tab-delimited: `path` has exactly1nonempty field;
-`mod`/`dep` exactly2or3nonempty fields; `=>` exactly3nonempty fields after tag,
+`mod`/`dep` exactly2or3 fields (nonempty path; optional checksum may be empty); `=>`
+exactly3 fields after tag with nonempty path and ignored possibly-empty version/checksum,
 directly following one mod/dep and never another replacement. Main and path
 records are singletons; selected module roles/settings are unique. Main-module
 role comes from `mod`, never `path`. Replacements erase selected version/checksum
@@ -48,7 +49,7 @@ Statuses are metadata_present, section_absent, unsupported_elf,
 unsupported_encoding, unsupported_records, malformed and parser_cap. These
 are completed parser negatives, distinct from incomplete I/O/hash/source/cleanup.
 The fixed selected arrays/128byte strings keep each row below16KiB; the worker
-checks the entire canonical report cap32KiB. Claims are forgeable metadata, not
+explicitly checks each row cap16KiB and the entire canonical report cap32KiB. Claims are forgeable metadata, not
 authenticated provenance or engine/runtime compatibility.
 
 The new private target adapter inherits accepted nofollow ancestry/ownership,
@@ -91,3 +92,16 @@ implementation workflow. No runtime/protocol/service/store/config/Go/compiler/
 model/GPU action or paid resource occurred. Synthetic tests do not prove either
 historical target currently contains supported metadata. No B1–B10, scientific,
 phase, sandbox or rental-readiness gate is closed by this implementation.
+
+
+The first actual Claude CODE GO for dd192d7 is preserved separately. Root then
+identified a valid-format gap: runtime/debug BuildInfo.String emits a trailing
+tab even for an empty Sum. A bounded reference-only read of installed pinned
+`/usr/lib/go-1.22/src/runtime/debug/mod.go:100–190` confirmed this behavior (no Go
+invocation or target/ancestor access). The corrected grammar accepts empty
+optional checksums as missing, and ignores empty replacement version/checksum;
+selected empty versions are field-only unsupported_value. The code also adopts
+the review's LF-only splitting and explicit row-cap suggestions. Record ordering
+remains structural rather than requiring path first: output is order-independent
+except immediate replacements, and the accepted design imposes no path-first
+requirement. A fresh actual complete source/test/conditions review is required.

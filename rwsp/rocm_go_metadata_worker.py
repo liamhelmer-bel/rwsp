@@ -24,6 +24,8 @@ def _limits(worker):
 
 
 def _encode_report(value):
+    if any(len(canonical_json(row)) > 16384 for row in value['report']['rows']):
+        raise ValueError('ROW_CAP')
     data = canonical_json(value)
     if len(data) > c.REPORT_BYTES:
         raise ValueError('REPORT_CAP')
