@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "review_kind": "actual_claude_supervisor_design_review",
+  "reviewed_commit": "8974f3228ffa156d84aa1543bea394d27e60ee84",
+  "verdict": "GO_WITH_CONDITIONS",
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/reviews/phase4-rocm-supervisor-design-review.jsonl",
+  "raw_bytes": 118254,
+  "raw_sha256": "31f926a5ab648ca57a84975873238e3f07041a9927e8e18cee0c9920adad1e4b",
+  "wrapper_wall_seconds": 75.34707485494437,
+  "final_result": "**Verdict: GO WITH CONDITIONS** (design only; nothing was launched, walked, copied, built or committed)\n\nI reviewed HEAD `8974f32` in a clean worktree, read the proposal and the packager source, and ran a few cheap static checks.\n\n**Checks that match the proposal**\n- **Signature:** `prepare_runtime_context(attempt_id)` is at `rwsp/rocm_container_bundle.py:289` in the sealed worktree.\n- **Fixed destination:** `_ROOT` is the package's parent directory and the output path is `_ROOT/artifacts/rocm-context-<id>`. Run from the execution worktree, that is exactly the proposal's API output path.\n- **Pins:** the interpreter, host seal, 600 s main budget, 10 s cleanup, 2 GiB address space, 100 GiB disk floor and UID 1001 all equal the packager constants.\n- **AS limit:** the packager refuses only a hard limit *below* 2 GiB, so `LimitAS=2147483648` is accepted as is.\n- **Source equality:** the `rwsp/` and `tests/` trees are identical between HEAD and the sealed `7c693cd` (`rocm_container_bundle.py` blob `9e10302\u2026` in both).\n- **Single process:** `rocm_context_elf.py` states \"no loader, subprocess or GPU imports\", and the packager records `children_created: False`. That fits `TasksMax=1`.\n- **Groups:** `id openclaw` gives 1004, 4, 27, 44, 993, matching the proposal.\n- **systemd 255:** the service fork and executor exec into the target, so it stays one task under `TasksMax=1`.\n\n**Blockers to fix in the supervisor and contract before freeze**\n1. **Socket path too long.** `\u2026/runs/rocm-context-preparation-20261112-local-rocm-context-v1/admission.sock` is 134 bytes, over the 108-byte `sun_path` limit, so bind/connect will fail. Specify a filesystem socket bound relative to a directory the process has changed into, or a short fixed name in a short owned directory. Abstract sockets are not an option: they are scoped to the network namespace, and `PrivateNetwork=yes` isolates it. Require the socket to be a path socket owned by the right user with mode 0600.\n2. **Handshake is underspecified.** State how the nonce gets to the child with no argv or environment override, for example a 0600 file the controller creates exclusively in the evidence directory. Also state what the controller checks before release:\n   - `SO_PEERCRED` PID equals the unit's MainPID, UID is 1001, GID is 1004;\n   - `/proc/<pid>/cgroup` equals the unit's ControlGroup;\n   - the reported `rwsp.rocm_container_bundle.__file__` and source blob hashes.\n\n   The child should also check the socket's owner and inode before trusting the release message.\n3. **FIFO writes are nonblocking.** After the child opens the FIFOs with `O_NONBLOCK`, it must clear that flag before redirecting stdout/stderr. Otherwise a full pipe raises `BlockingIOError` partway through the API run. The controller must also treat EOF before any writer connects as \"not yet started\", not as completion. Add synthetic tests for both.\n4. **The durable seal is not on this branch.** `7c693cd` is not an ancestor of HEAD, and `docs/phase4/rocm-context-code-review.json` is missing here. Bring it in, or pin it by path, bytes and SHA256, and re-verify source-blob equality before freeze. The proposal currently describes this review only as \"reported GO\".\n5. **sudo and noninteractive handling need pinning.** This host has `NOPASSWD: ALL` (so `sudo -n` works) and `Defaults use_pty`, which puts sudo between the controller and each command on a pseudo-terminal. The contract should:\n   - enumerate the exact `sudo -n` argv for `systemd-run`, `systemctl stop`, `kill` and `reset-failed`;\n   - add `--no-ask-password`;\n   - run read-only `systemctl show` without sudo;\n   - bound sudo's pty output and treat a killed sudo whose systemctl child may survive as client ambiguity, not as proof it is gone.\n6. **System unit, not a user unit.** Say explicitly that this is a system-manager unit started as root through sudo, with `User=openclaw`/`Group=claws` passed via `-p` or `--uid/--gid`. A user unit could not enforce `PrivateDevices` or `MemoryMax` reliably. Also require `systemd-run` to be given `--unit`, so that \"unit already exists\" fails instead of creating a renamed unit.\n\n**Non-blocking risks**\n- `MemoryMax=2GiB` charges page cache and dirty writeback to the unit. About 115 GB of I/O in 600 s needs roughly 190 MB/s sustained, so a time refusal is plausible. It fails closed, but say so up front.\n- With `TasksMax=1`, any unexpected thread creation fails with EAGAIN. That is fail-closed, but it is only proven by a real launch; synthetic tests can't prove it.\n- `LimitFSIZE` plus Python ignoring SIGXFSZ means an oversized write surfaces as an EFBIG exception, which is fine. A `LimitCPU` SIGXCPU or a kill leaves no `incomplete.json`; the controller receipt must cover that case.\n- Consider adding `ProtectSystem=strict` with `ReadWritePaths=` for the artifacts and evidence directories. Note that the packager may create `artifacts/` under the worktree itself.\n- `RuntimeMaxSec` counts from activation, after T0. The controller's own stop at T0+600 remains authoritative, which the proposal already has right.\n- The accounting nulls, the no-early-completion rule, the uninterruptible-task \"cleanup_incomplete\" outcome, the no-retry and no-self-pin provenance rules, and the deadlines nested inside the 610 s total are all sound as written.\n\nNone of this engineering evidence is scientific acceptance.",
+  "disposition": "All six essential conditions incorporated into the design as mandatory builder requirements, with risks retained. No new unconditional verdict, frozen protocol, supervisor code acceptance or execution result is asserted.",
+  "conditions": [
+    {
+      "number": 1,
+      "requirement": "Relative mode0600 filesystem socket under fixed single-thread cwd; no abstract socket",
+      "status": "incorporated_in_design"
+    },
+    {
+      "number": 2,
+      "requirement": "Exclusive0600 nonce file; socket/peercred/PID/cgroup/module/source identity handshake",
+      "status": "incorporated_in_design"
+    },
+    {
+      "number": 3,
+      "requirement": "Clear FIFO O_NONBLOCK before redirection; early reader EOF is not completion; tests",
+      "status": "incorporated_in_design"
+    },
+    {
+      "number": 4,
+      "requirement": "Integrate accepted packager seal7c693cd and verify existing source blob equality",
+      "status": "incorporated_in_design"
+    },
+    {
+      "number": 5,
+      "requirement": "Exact sudo-n no-ask-password mutation argv and read-only no-sudo SHOW; bounded pty descendant ambiguity",
+      "status": "incorporated_in_design"
+    },
+    {
+      "number": 6,
+      "requirement": "Explicit system-manager root launch, service nonroot identity and fixed explicit unit refusal",
+      "status": "incorporated_in_design"
+    }
+  ],
+  "preparation_executed": false,
+  "protocol_frozen": false,
+  "supervisor_code_go": false,
+  "accepted_packager_seal_commit": "7c693cd2299fa424764c0c8427afa724e7475181",
+  "accepted_source_manifest": "docs/phase4/rocm-preparation-accepted-source-manifest.json",
+  "accepted_source_manifest_bytes": 28858,
+  "accepted_source_manifest_sha256": "88a60a8c535bfdc31df6d82703c81e7a2ec62f2e2166594a1c8780d3b50a0d42",
+  "accepted_source_trees": {
+    "rwsp": "94980b41b6748d6707eb44040d1c571629b80748",
+    "tests": "c2fd0ab90d2a3178647939e4712283decbdc6e7b"
+  },
+  "existing_accepted_source_unchanged": true
+}

@@ -1,15 +1,26 @@
 # Sole local ROCm context preparation: protocol and supervisor proposal
 
-Status: **design only, pending**. Bead `rwsp-8mu.5.4.4.2`. This document is a
-reviewable operational contract, not a frozen protocol, code GO or permission to
-copy. It was written from clean candidate
-`42a9a426ea9578f910b3bf3803dcf4a7b1dc498c`; actual Claude's packager code review
-was reported GO by the controller while drafting (393 tests,30.7 seconds;
-raw215894 bytes SHA256
-`3489e49fa60d19645c359bf523925ab512ea23cc92ed1e8b08e047b33bbb5605`,
-wrapper137.822762827 seconds). Its durable seal/path must still be incorporated
-and checked before protocol freeze. No installed-runtime walk, copy, GPU
-import, device open, unit launch, engine action or experiment occurs here.
+Status: actual Claude **GO WITH CONDITIONS** on design commit
+`8974f3228ffa156d84aa1543bea394d27e60ee84`. All six essential conditions are
+incorporated below as mandatory builder requirements; this is not a new
+unconditional reviewer verdict. The [design review seal](rocm-supervisor-design-review.json)
+preserves the exact original verdict. Bead `rwsp-8mu.5.4.4.2` stays open through
+freeze/run evidence. This is an operational design, not a frozen protocol or
+copy approval. No service, installed-runtime walk/copy, build, GPU or experiment
+was performed by this design task.
+
+The [accepted packager code seal](rocm-context-code-review.json) is integrated
+from `7c693cd2299fa424764c0c8427afa724e7475181`, whose accepted implementation is
+`42a9a426ea9578f910b3bf3803dcf4a7b1dc498c`. Its raw review is215894 bytes,
+SHA256 `3489e49fa60d19645c359bf523925ab512ea23cc92ed1e8b08e047b33bbb5605`,
+wrapper137.8227628269815 seconds;393 CPU tests passed30.7 seconds.
+The [accepted source manifest](rocm-preparation-accepted-source-manifest.json)
+pins every sealed `rwsp/` and `tests/` blob, mode, size and SHA256. The original raw code review remains at
+`/home/openclaw/repos/rwsp-phase4-rocm-context/runs/reviews/phase4-rocm-context-code-review.jsonl`;
+its exact byte/hash identity is rechecked before freeze. Both source trees are
+byte/blob-identical here. Fresh supervisor work must use this existing
+execution worktree and preserve those pins except changes independently reviewed
+in its own actual code GO; there is no arbitrary source-root option.
 
 ## Exact scope and remaining gates
 
@@ -23,9 +34,9 @@ a successful copy; neither authorizes building.
 
 Before a frozen protocol exists, a fresh builder must implement the fixed
 supervisor specified here with synthetic tests. Actual Claude must review that
-code, its tests and this operational contract; root incorporates findings. The
-packager must independently have actual code GO with its exact reviewed source
-and raw review path/bytes/SHA256/wall time. Neither review can be inferred from
+code, its tests and this operational contract; root incorporates findings. The integrated
+packager code GO and its exact source/raw seal must be rechecked before freeze.
+Supervisor code GO and frozen protocol GO cannot be inferred from
 the earlier conditional design GO. No human input is currently required: these
 are concrete local engineering and review prerequisites.
 
@@ -87,56 +98,162 @@ render-group workaround or host-GPU service constant is reused.
 | Inventory | 100,000 entries; 512 UTF-8 bytes per relative path |
 | Manifest | 32 MiB canonical bytes; overflow refuses |
 | Main wall | 600 seconds from controller admission start through preparation; outer monotonic watchdog |
-| Termination/failure reserve | At most10 additional seconds; no extended cleanup retry |
+| Termination/failure reserve | At most 10 additional seconds; no extended cleanup retry |
 | Address space | Hard and soft `LimitAS=2147483648:2147483648` before Python starts |
 | Main CPU | Hard/soft `LimitCPU=600:600`; one process, no children or threads allowed |
 | Service resources | `MemoryMax=2147483648`, `MemorySwapMax=0`, `TasksMax=1`, `LimitCORE=0`, CPU/Memory/IO accounting enabled |
-| Disk admission | At least100 GiB available to openclaw on the actual destination filesystem before launch and again by API |
+| Disk admission | At least 100 GiB available to openclaw on the actual destination filesystem before launch and again by API |
 | Controller evidence/logs | 1 MiB stdout, 1 MiB stderr, 16 MiB total retained controller metadata; bounded streaming, overflow fails |
-| Buffering | At most1 MiB per read/hash chunk; no accumulating context bytes in memory |
-| Supervisor resources | 256 MiB address space and30 CPU seconds; metadata/monitoring only, no runtime hashing or copying |
+| Buffering | At most 1 MiB per read/hash chunk; no accumulating context bytes in memory |
+| Supervisor resources | 256 MiB address space and 30 CPU seconds; metadata/monitoring only, no runtime hashing or copying |
 
-The reviewed implementation may perform roughly115 GB aggregate I/O (copy,
-accepted-seal checks, ELF reads and two output rehashes) inside600 seconds; it
-may refuse on time,32 MiB serialization, unsupported ELF32/machine, dangling or
+The reviewed implementation may perform roughly 115 GB aggregate I/O (copy,
+accepted-seal checks, ELF reads and two output rehashes) inside 600 seconds; it
+may refuse on time, 32 MiB serialization, unsupported ELF32/machine, dangling or
 absolute aliases, or other fixed validation. Failure is preserved without retry.
 The future COPY of the aliases tree to `/` may affect base ancestor ownership/
 modes through chown; that is an unresolved later build gate, not permission to
 build and not evidence the base remains unchanged.
 
-The packager's cooperative deadline is insufficient for blocking read/fsync.
-The new supervisor launches exactly the above child with `/usr/bin/sudo -n
-/usr/bin/systemd-run`, `--service-type=exec`, literal unit and Description,
-`WorkingDirectory` equal to the execution worktree, the fixed User/Group and
-limits above, `UMask=0077`, `NoNewPrivileges=yes`, `KillMode=control-group`,
-`SendSIGKILL=yes`, `RuntimeMaxSec=600`, `TimeoutStopSec=10`,
-`RemainAfterExit=yes`, `PrivateDevices=yes`, `DevicePolicy=closed`,
-`PrivateNetwork=yes` and `RestrictAddressFamilies=AF_UNIX`. Do not use
-`--collect`, `--wait` or `--pipe`: the owned terminal unit stays inspectable and
-the controller monitors it independently. Set service StandardOutput/StandardError to null. The controller exclusively
-creates two0600 FIFOs under its fixed evidence directory and opens nonblocking
-readers before launch. The trusted child wrapper opens these exact FIFOs with
-O_NOFOLLOW|O_NONBLOCK, checks owner/type/identity, and redirects its stdout/stderr
-there before API work. The supervisor drains them, enforcing streaming caps.
-Its per-operation deadlines also bound blocked writer/read paths. Before wrapper
-redirection, unexpected startup errors are still service failures even if logs
-are missing. No journal fallback or unbounded file is allowed. Synthetic FIFO
-lifetime/overflow tests are required. Every effective unit property is verified
-before copying is released.
+`MemoryMax=2 GiB` also charges page cache and dirty writeback. Roughly115 GB
+in600 seconds needs about190 MB/s sustained; cache pressure makes honest memory
+or time refusal plausible. `TasksMax=1` matches static source/systemd255 exec
+analysis but unexpected threads fail with EAGAIN; actual compliance is unproven
+until the sole launch. `LimitFSIZE` may surface as EFBIG because Python ignores
+SIGXFSZ. SIGXCPU, SIGKILL or cgroup OOM may prevent `incomplete.json`; the outer
+receipt must record signal/result and absent API failure receipt without repair.
 
-A fixed child admission handshake is therefore required: the trusted wrapper
-starts in the service, reports its PID/cgroup/UID/groups/rlimits, waits on an
-owned bounded filesystem AF_UNIX socket under the evidence directory for the
-controller's release, and only then calls the
-literal API. It must not inventory the runtime before release. The command above defines the API payload. The proposed exact wrapper payload
-is `import sys; sys.path.insert(0,
-'/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol'); from
-rwsp.rocm_context_prepare_child import main; main()` with the same interpreter,
-env and flags, replacing only the literal `-c` payload. That future module accepts
-no roots, budgets, shell strings or attempt overrides; it uses this one fixed
-attempt and calls the literal API only after release. The supervisor implementation
-must pin the final wrapper bytes and exact argv before freezing the protocol. This
-missing wrapper is an explicit engineering task, not an executable command yet.
+The packager's cooperative deadline is insufficient for blocking read/fsync.
+Use a **system-manager** transient service, created as root through the fixed
+sudo-n mechanism, with service User=openclaw/Group=claws. No `--user` manager,
+login-group changes, alternate privilege mechanism or sudoers override is
+allowed. The launcher must explicitly pass the one fixed `--unit`; an existing
+unit must fail, never be renamed. Requested unit properties are fixed:
+
+```text
+Description=rwsp local ROCm context preparation 20261112-local-rocm-context-v1
+User=openclaw
+Group=claws
+SupplementaryGroups=
+WorkingDirectory=/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol
+LimitAS=2147483648:2147483648
+LimitCPU=600:600
+LimitFSIZE=3221225472:3221225472
+LimitCORE=0
+MemoryMax=2147483648
+MemorySwapMax=0
+TasksMax=1
+CPUAccounting=yes
+MemoryAccounting=yes
+IOAccounting=yes
+UMask=0077
+NoNewPrivileges=yes
+KillMode=control-group
+SendSIGKILL=yes
+RuntimeMaxSec=600
+TimeoutStopSec=10
+RemainAfterExit=yes
+PrivateDevices=yes
+DevicePolicy=closed
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+StandardOutput=null
+StandardError=null
+```
+
+The exact mutation argv vectors are fixed below. In the launch vector, each
+line in the property block above becomes one ordered `--property=<line>` token;
+the builder must materialize and test the full literal vector, not parse this
+Markdown at runtime. `CHILD` below is exactly the env/interpreter/flags from the
+API command above with its `-c` payload replaced by the single literal
+`import sys; sys.path.insert(0, '/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol'); from rwsp.rocm_context_prepare_child import main; main()`.
+That fixed module accepts no roots, budgets, strings or attempt overrides.
+
+```text
+LAUNCH: /usr/bin/sudo -n /usr/bin/systemd-run --system --no-ask-password --quiet --service-type=exec --unit=rwsp-phase4-rocm-context-preparation-v1.service [each fixed --property token above] -- [CHILD tokens]
+STOP: /usr/bin/sudo -n /usr/bin/systemctl --system --no-ask-password stop rwsp-phase4-rocm-context-preparation-v1.service
+KILL: /usr/bin/sudo -n /usr/bin/systemctl --system --no-ask-password kill --kill-whom=all --signal=SIGKILL rwsp-phase4-rocm-context-preparation-v1.service
+RESET-FAILED: /usr/bin/sudo -n /usr/bin/systemctl --system --no-ask-password reset-failed rwsp-phase4-rocm-context-preparation-v1.service
+SHOW (read only, no sudo): /usr/bin/systemctl --system --no-ask-password show --all --no-pager rwsp-phase4-rocm-context-preparation-v1.service
+```
+
+SHOW has a1-second deadline and output bounded to256 KiB and parsed only for an explicit frozen
+property allowlist. LAUNCH/STOP/KILL/RESET output each have64 KiB caps, independent
+3-second command deadlines clipped to remaining main/cleanup time. Reserve the
+last2 cleanup seconds for SHOW, task/client absence evidence and receipt write;
+do not start a mutation without that reserve. Do not use `--collect`, `--wait`
+or `--pipe`. No reset/stop/kill is issued merely because the unit name matches.
+Every mutation requires the launch/handshake ownership proof below immediately
+before invoking its exact argv. Successful exit with empty tasks uses STOP;
+KILL only follows failed bounded termination, RESET only a proven owned failed
+unit after counter capture. A preexisting/mismatched unit is never mutated.
+
+Host sudo has `Defaults use_pty`: retain it and record that sudo may supervise
+pty monitor/command descendants in distinct sessions. No `!use_pty` override or
+assumption that process-group kill reaps every sudo descendant is allowed.
+Capture the owned client process tree, start identities and wait statuses with
+bounded pty output; after timeout, kill/reap only proven owned client identities
+and verify their absence. If a killed sudo may have left systemctl/systemd-run
+alive or ownership cannot be determined, record client ambiguity and
+`cleanup_incomplete`; no mutation retry or claim of absence follows. Synthetic
+multi-session client tests must cover this. Unknown system-manager CPU remains
+unknown regardless of these client counters.
+
+ProtectSystem=strict is deliberately deferred in this preparation design:
+although exact RW artifacts/evidence parents could be precreated without the
+API attempt, the mount namespace/path exceptions and cross-worktree read
+coverage have not been implemented or reviewed. Do not silently add it or
+claim read-only source isolation. Frozen source hashes and no model-generated
+code are current integrity controls. A later reviewed hardening proposal may
+precreate only0700 owned parent directories (never the API attempt/latch) and
+prove exact ReadWritePaths; existing accepted runtime/source pins stay fixed.
+
+The controller exclusively creates two0600 FIFOs under its fixed evidence
+directory and opens nonblocking readers before launch. The child opens only
+those exact FIFOs O_NOFOLLOW|O_NONBLOCK, validates owner/type/dev/inode, then
+**clears O_NONBLOCK with fcntl before dup2/redirection** and verifies blocking
+status. The controller continuously drains bounded stdout/stderr. EOF before a
+writer connects means "not started", not exit/completion; only the separately
+verified service/PID/handshake lifecycle establishes terminal state. Poll/HUP
+must not busy-loop. Synthetic tests fill/drain the pipe, prove no
+BlockingIOError and handle early EOF, late writer, writer death and overflow.
+Before redirection startup errors may have no captured logs and still fail.
+No journal/unbounded-file fallback is allowed.
+
+For admission, each process is single-threaded and changes cwd once to the
+fixed evidence directory after opening/verifying it by no-follow descriptor.
+Bind/connect the **relative filesystem** name `admission.sock` (14 bytes), not
+the134-byte absolute path; the parent0700 directory is fixed, owner1001. Do not
+use an abstract socket across PrivateNetwork namespaces, do not change cwd
+concurrently, and use absolute paths for every other file operation. The
+controller chmods the socket0600 before accepting and records dev/inode/UID/mode
+in exclusive0600 `socket-identity.json`.
+
+Nonce delivery is exactly one exclusive0600 O_NOFOLLOW file `admission-nonce`
+in that directory, containing64 lowercase ASCII hex characters from32 bytes of
+OS randomness, fsynced with its parent before launch. No nonce comes through
+argv, environment or user input. Bounded0600 `admission-identity.json` records
+controller PID/start identity/UID/GID and expected socket identity. The child
+checks directory/file ownership, modes, single-link regular type and stable
+identity before/after reading; no source/runtime inventory precedes release.
+
+The child lstat-checks socket type/owner1001/mode0600/dev/inode against the
+identity record before and after connecting `admission.sock`; checks server
+SO_PEERCRED matches the recorded controller PID/UID/GID and start identity;
+then sends one bounded JSON hello with nonce, PID, actual UID/GID/groups,
+rlimits, cgroup, module `__file__` and accepted-source blob/hash identities.
+The controller independently checks SO_PEERCRED PID equals the captured unit
+MainPID, UID1001/GID1004; `/proc/<pid>/cgroup` equals its exact ControlGroup;
+process start identity, InvocationID, Description and effective properties;
+and reported `rwsp.rocm_container_bundle.__file__` is the fixed worktree path
+with source blobs matching the accepted manifest and independently reviewed
+wrapper/supervisor additions. Reported values alone are insufficient. Require
+nonce equality and reject duplicate/oversized/invalid messages. Only then send
+one nonce-bound release on the same verified connection. The child rechecks
+socket identity and controller credentials before trusting release, refuses
+unexpected/duplicate release and only then invokes the literal API. Bound
+socket operations by remaining outer deadline. The trusted wrapper implementation
+and exact final argv need actual Claude code review before freeze.
 
 Service runtime is an independent kernel/systemd backstop. The outer deadline
 starts earlier, immediately before admission/source/protocol checks, and ends
@@ -244,16 +361,21 @@ and typed observations are later committed. No weights or bulk context enter Git
 The supervisor Bead owns fixed source/protocol admission, the nonroot handshake,
 bounded log wiring, hard-limit property verification, one-unit ownership and
 all lifecycle/accounting receipts. Synthetic subprocess/service-adapter tests
-must exercise preexisting/mismatched units, launch ambiguity, changed InvocationID,
+must exercise relative socket path length,0600 nonce/socket identity and peercred
+refusals, source/module mismatch, blocking FIFO writes and earlyEOF, preexisting/
+mismatched units, sudo pty descendants and launch ambiguity, changed InvocationID,
 missing counters, source/protocol drift, deadline/TERM/KILL reserve, blocked I/O
 simulation, partial/complete disagreement, output overflow and exact empty-task
 proof. They must create no real services or installed-runtime walks/copies.
 
 Actual Claude must review both operational contract and implemented supervisor
 before root freezes the sole protocol and performs the attempt. This proposal
-records reported packager code GO but leaves its durable seal integration,
-supervisor GO, protocol GO, execution HEAD and all run measurements pending;
+includes the durable packager code GO seal and accepted-source equality, but
+leaves supervisor code GO, frozen protocol GO, execution HEAD and all run
+measurements pending;
 it reports no preparation result.
 
 Supervisor implementation is tracked by Bead `rwsp-8mu.5.4.4.2.1`, pending
-root design GO and fresh builder assignment.
+root acceptance of the conditional design requirements and fresh builder assignment.
+The existing execution worktree is handed to that fresh builder unchanged;
+changing paths through a dynamic root parameter is outside this design.
