@@ -72,11 +72,12 @@ def grpo_loss(logits, actions, old_log_probabilities, reference_logits, advantag
 
 class VerifierRewardBridge:
     """Trusted adapter: accepts action ID and anchor scale, never model scores/code."""
-    def __init__(self, verifier=verify_synthetic):
+    def __init__(self, verifier=verify_synthetic, launcher_threads=4):
         self.base = {'W': torch.eye(3, dtype=torch.bfloat16)}
         checkpoint = hashlib.sha256(canonical_json({'W': tensor_sha256(self.base['W'])})).hexdigest()
         self.target = TargetSpec(checkpoint, (TensorSpec('W', (3, 3), tensor_sha256(self.base['W'])),), 4096, 1.)
         self.verifier = verifier
+        self.launcher_threads = launcher_threads
         self.accounting = []
 
     def evaluate(self, action, scale):
@@ -98,8 +99,9 @@ class VerifierRewardBridge:
         finally:
             after = resource.getrusage(resource.RUSAGE_CHILDREN)
             self.accounting.append({'children_cpu_seconds': after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime,
-                                    'measurement': 'reaped RUSAGE_CHILDREN delta', 'launcher_threads': 4, 'verifier_torch_threads': 1,
-                                    'verifier_openblas_threads': None, 'verifier_openblas_note': 'launcher does not propagate OPENBLAS_NUM_THREADS; native-library thread count unmeasured'})
+                                    'measurement': 'reaped RUSAGE_CHILDREN delta', 'launcher_threads': self.launcher_threads, 'verifier_torch_threads': 1,
+                                    'verifier_openblas_threads': None, 'verifier_openblas_note': 'scoped relay supplies OPENBLAS_NUM_THREADS=1; native-library threads unmeasured' if self.launcher_threads == 1 else 'default launcher does not propagate OPENBLAS_NUM_THREADS; native-library thread count unmeasured',
+                                    'inner_verifier_launcher_threads': self.launcher_threads})
         expected = {'status': 'ok', 'kind': 'synthetic_linear_anchors', 'payload_sha256': patch.payload_sha256,
                     'target_sha256': self.target.sha256, 'anchor_sha256': hashlib.sha256(save({'inputs': inputs, 'mask': mask})).hexdigest(),
                     'base_payload_sha256': hashlib.sha256(save(self.base)).hexdigest(), 'unmasked_positions': 2,

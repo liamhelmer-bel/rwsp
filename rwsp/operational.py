@@ -1,6 +1,8 @@
 """Bounded, unscored target smoke. No benchmark answers enter this process."""
 import argparse
 from collections.abc import Callable, Mapping
+from contextlib import contextmanager
+from contextvars import ContextVar
 import hashlib
 import json
 import os
@@ -87,12 +89,40 @@ def _decode_worker(raw: bytes, diagnostic: str, returncode: int | None) -> dict:
     return report
 
 
+_WORKER_ENVIRONMENT = ContextVar('trusted_worker_environment', default=None)
+
+
+@contextmanager
+def trusted_worker_environment(environment):
+    """Trusted fixed CPU relay transport scope; never a policy-selected setting."""
+    required = {'PATH', 'HOME', 'TMPDIR', 'XDG_CACHE_HOME', 'HF_HUB_OFFLINE',
+                'TRANSFORMERS_OFFLINE', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS',
+                'OPENBLAS_NUM_THREADS', 'TOKENIZERS_PARALLELISM'}
+    if type(environment) is not dict or set(environment) != required or any(type(value) is not str for value in environment.values()):
+        raise ValueError('invalid trusted worker environment contract')
+    expected = {'PATH': os.defpath, 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
+                'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1',
+                'TOKENIZERS_PARALLELISM': 'false'}
+    if any(environment[key] != value for key, value in expected.items()):
+        raise ValueError('unapproved offline/thread worker controls')
+    scratch = Path('/tmp/rwsp-phase4-surgeon-rocm-v2')
+    for key in ('HOME', 'TMPDIR', 'XDG_CACHE_HOME'):
+        path = Path(environment[key])
+        if '..' in path.parts or (path != scratch and scratch not in path.parents):
+            raise ValueError('worker cache outside fixed private scratch')
+    token = _WORKER_ENVIRONMENT.set(dict(environment))
+    try:
+        yield
+    finally:
+        _WORKER_ENVIRONMENT.reset(token)
+
+
 def bounded_worker(arguments: list[str], seconds: float, output_bytes: int,
                    cleanup: Callable[[], None] | None = None) -> dict:
     """Total deadline, process-group cleanup and file-backed bounded child output."""
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
         process = subprocess.Popen(arguments, stdout=output, stderr=errors, start_new_session=True,
-                                   cwd=ROOT, env={"PATH": os.defpath, "HOME": str(ROOT / "artifacts/phase1/offline-home"),
+                                   cwd=ROOT, env=_WORKER_ENVIRONMENT.get() or {"PATH": os.defpath, "HOME": str(ROOT / "artifacts/phase1/offline-home"),
                                        "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
                                        "OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4",
                                        "TOKENIZERS_PARALLELISM": "false"})

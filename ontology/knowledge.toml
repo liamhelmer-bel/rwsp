@@ -3196,6 +3196,110 @@ subject = "exp-surgeon-accounting-smoke-v1"
 predicate = "supersedes"
 object = "exp-container-mapped-gid-v1"
 
+
+[[nodes]]
+id = "artifact-phase4-rocm-runtime-inventory-20261112"
+type = "Artifact"
+label = "Static local ROCm runtime and cached wheel inventory"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "Existing phase3 ROCm Python3.11.15 environment, lock and independently rehashed torch/triton wheels available without downloads. Distribution torch2.10.0+rocm7.2.4.lw.git3d3aa833 differs from static runtime version without .lw. libtorch_hip dependencies resolve through venv,/opt/rocm-7.2.4,/opt/amdgpu and system libraries; no torch import/GPU initialization or new kernel measurement. Device access and unchanged running Qwen service observed. Full ROCm venv and libmagma exceed CPU bundle ingress bounds; no ROCm image or portability claim."
+sources = ["docs/phase4/rocm-runtime-observation.json"]
+
+[[nodes]]
+id = "decision-surgeon-rocm-host-20261112"
+type = "Decision"
+label = "Prepare separate bounded host ROCm surgeon attempt using existing runtime"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Use standing local authorization for host-only engineering after accepted CPU accounting correction and actual Claude design/code GO. Genuine GPU native ATen GRU forward/backward/Adam with cudnn disabled before execution; CPU probability sampling and fixed pinned CPU-interpreter relay calling unchanged verifier/caps. Exact snapshot bits and same-backend greedy restore; no cross-backend numeric equality. Existing systemd mechanism with fixed unit, bounded private scratch, cgroup/allocator limits, complete non-overlapping outer and unit CPU accounting and confirmed cleanup. Preserve running model service and all old protocols. No new dependencies, GPU container, paid work or scientific claim."
+sources = ["docs/phase4/surgeon-rocm-design.md"]
+
+[[nodes]]
+id = "exp-surgeon-rocm-smoke-v1"
+type = "Experiment"
+label = "Separate offline host ROCm surgeon engineering smoke"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "Freeze original523FP32parameter initialization, reward-only split hashes,seeds0/11,one SFT/one GRPO,16 CPU-verifier calls and exact restore checks with HIP device placement and fixed CPU relay. Existing ROCm lock/wheel/version identities pinned; accepted clean implementation and CPU predecessor ledger sealed before import. One attempt,650outerwall/1200chargedCPU,600servicewall,16GiBcgroup/noSwap,8GiBallocator,1GiBprivate scratch,32GiBavailableRAM floor. Native ATen GRU path fixed, no adaptive fallback. Final source/result/cleanup before accounting snapshots. Failure consumes attempt. Host ROCm engineering only; shared-memory driver isolation, portable container,CUDA,rental and scientific claims remain unmet."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v1/protocol.toml", "docs/phase4/surgeon-rocm-design.md", "docs/phase4/rocm-runtime-observation.json"]
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "depends_on"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "uses"
+object = "artifact-phase4-rocm-runtime-inventory-20261112"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "constrained_by"
+object = "decision-surgeon-rocm-host-20261112"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "constrained_by"
+object = "decision-phase4-engineering-waiver-20261111"
+
+
+[[nodes]]
+id = "finding-surgeon-rocm-design-nogo-20261112"
+type = "Finding"
+label = "Actual Claude rejects v1 transient unit accounting lifecycle"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto design NO GO at d36db3e2: post-stop transient-unit CPUUsageNSec/MemoryPeak may be garbage-collected; RemainAfterExit with wait hangs. Raw178953bytes SHA2569fe613656e0f14fafac2bdd1f9feefb9400adfdb642389422267334c1b50acd0,wrapper117.494849987seconds. Eight required implementation conditions cover allocator, native GRU, escaped inner verifier cgroup containment, runtime sealing, relay environment, bounded tmpfs, inside-service gates and accepted CPU predecessor. No experiment was executed."
+sources = ["docs/phase4/rocm-design-v1-review.json", "runs/reviews/phase4-rocm-design-v1.jsonl", "runs/reviews/phase4-rocm-design-v1-summary.json"]
+
+[[nodes]]
+id = "exp-surgeon-rocm-smoke-v2"
+type = "Experiment"
+label = "Revised offline host ROCm surgeon with inspect-before-stop accounting"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "Supersedes unexecuted v1 after actual Claude design NO GO, preserving its frozen protocol and no invented Run/Result. RemainAfterExit yes without wait/pipe/collect; poll exited/failed, require cached CPUUsageNSec/MemoryPeak/Result/TasksCurrent0 and empty cgroup or bounded proof of absent membership BEFORE stop/reset/not-found. Missing cached stats or cleanup is incomplete. All eight Claude conditions frozen, same numerical fixture and bounded host-only GPU engineering scope. Accepted CPU implementation required before code review and accepted corrected host evidence before execution. Fresh actual Claude design/code GO pending."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v2/protocol.toml", "docs/phase4/surgeon-rocm-design-v2.md", "docs/phase4/rocm-design-v1-review.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-design-nogo-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-rocm-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "supersedes"
+object = "exp-surgeon-rocm-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "depends_on"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "uses"
+object = "artifact-phase4-rocm-runtime-inventory-20261112"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "constrained_by"
+object = "decision-surgeon-rocm-host-20261112"
+
 [[nodes]]
 id = "finding-surgeon-accounting-design-review-20261112"
 type = "Finding"
@@ -3374,3 +3478,31 @@ sources = ["docs/phase4/devpts-review.md", "docs/phase4/private-devpts-design.md
 subject = "finding-private-devpts-design-review-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-devpts-smoke-v1"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves ROCm v2 design with required code conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto returned GO without blockers at117752a73991bbf28dd095b514c7a56b1370b177. Raw196698bytes SHA256c8b758fb05223504b25ca62f5a1db444a98c51eb75df9e09a778b6e72a09e6b4,wrapper85.520705972seconds. All eight prior conditions plus six deadline/state-specific cleanup/strictstats/canonicaltmpfs/boundedpoll/mocktest conditions remain mandatory. Design review is not a GPU measurement or code/execution GO."
+sources = ["docs/phase4/rocm-design-v2-review.json", "runs/reviews/phase4-rocm-design-v2.jsonl", "runs/reviews/phase4-rocm-design-v2-summary.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-design-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-code-no-go-20261112"
+type = "Finding"
+label = "Actual Claude rejects incomplete preimport Torch library seal"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto code review at b6b68b4ca9fedfd5553b9fe71c1db034b3e06763 returned NO GO: both venv Torch import extensions and some torch/lib roots, including libtorch_python.so, were omitted from runtime sealing. Raw249075bytes SHA2567d0943ae10d2c578b691b399f8a54f4ef8647e566ec696a9f94eb748f97bfabb, wrapper138.697561843seconds. Other reviewed conditions confirmed;343CPUtests and ontology209/284 passed. Fix requires all regular Torch extension/library roots and mocked inclusion coverage, then fresh code review. No workload or attempt was executed; no GPU result is inferred."
+sources = ["docs/phase4/rocm-code-v1-review.json", "runs/reviews/phase4-rocm-code-v1.jsonl", "runs/reviews/phase4-rocm-code-v1-summary.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-code-no-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v2"

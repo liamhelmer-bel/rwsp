@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "verdict": "NO GO",
+  "reviewed_commit": "d36db3e2ef6313d00cf745467aa5e0372a78a348",
+  "raw_path": "runs/reviews/phase4-rocm-design-v1.jsonl",
+  "raw_bytes": 178953,
+  "raw_sha256": "9fe613656e0f14fafac2bdd1f9feefb9400adfdb642389422267334c1b50acd0",
+  "summary_path": "runs/reviews/phase4-rocm-design-v1-summary.json",
+  "summary_bytes": 9214,
+  "summary_sha256": "02305bdc62df9ab88836d371ebd3a4a2ab7d4d31a5b8acc3d89857c66cb8006a",
+  "wrapper_wall_seconds": 117.49484998703701,
+  "blocker": "B1 terminal transient-unit accounting unavailable after stop; revised v2 collects terminal cached stats before stop without --wait/--pipe/--collect.",
+  "required_conditions": 8,
+  "scope": "Design review only, not runtime result. V1 unexecuted; v2 awaits independent rereview."
+}

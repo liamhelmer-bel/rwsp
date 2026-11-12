@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-12",
+  "evidence_class": "operational_observation",
+  "scope": "Static metadata, bounded filesystem/library resolution and previously rehashed cached wheels; no torch import, GPU initialization or training measurement.",
+  "rocm_venv": "/home/openclaw/repos/rwsp-phase3/environments/phase3-rocm/.venv",
+  "cpu_verifier_python": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+  "python": "3.11.15",
+  "torch_distribution": "2.10.0+rocm7.2.4.lw.git3d3aa833",
+  "torch_runtime_version_static": "2.10.0+rocm7.2.4.git3d3aa833",
+  "hip_static": "7.2.53211",
+  "rocm_static": "7.2.4",
+  "triton_distribution": "3.6.0+rocm7.2.4.git4ed88892",
+  "safetensors_distribution": "0.8.0",
+  "numpy_distribution": "2.3.5",
+  "rocm_prefix": "/opt/rocm-7.2.4",
+  "library_resolution": {
+    "missing_ldd_dependencies": false,
+    "roots": [
+      "selected venv/torch/lib",
+      "/opt/rocm-7.2.4/lib",
+      "/opt/amdgpu/lib/x86_64-linux-gnu",
+      "system library directories"
+    ],
+    "resolved_regular_file_bytes": 5709322320,
+    "caveat": "File sizes do not measure mapped address space or working set. Libraries were resolved, not individually content-hashed; execution preflight must seal resolved files before import."
+  },
+  "packaging": {
+    "venv_regular_file_bytes": 4633179526,
+    "libmagma_bytes": 1151733184,
+    "existing_cpu_per_file_cap": 1073741824,
+    "existing_cpu_total_cap": 3221225472,
+    "gpu_image": null,
+    "decision": "Host only. Preserve CPU ingress caps; ROCm portable bundle/image remains unmet."
+  },
+  "device_access_observation": {
+    "paths": [
+      "/dev/kfd",
+      "/dev/dri/renderD128"
+    ],
+    "read_write_os_access": true,
+    "shell_supplementary_groups": [
+      "claws",
+      "openclaw",
+      "nordvpn"
+    ],
+    "caveat": "Access observation does not establish render/video membership or successful GPU initialization."
+  },
+  "service_observation": {
+    "unit": "qwen38-rocmfpx.service",
+    "active": "active",
+    "substate": "running",
+    "pid": 1203674,
+    "modified": false
+  },
+  "hardware_provenance": "Earlier local rocminfo identified gfx1151 / Radeon 8060S; not a fresh surgeon kernel measurement.",
+  "files": [
+    {
+      "path": "environments/phase3-rocm/uv.lock",
+      "bytes": 65713,
+      "sha256": "dffe226c2eecd209acd59d73020daf0ef39778ed6693045b61693dcf5496714e"
+    },
+    {
+      "path": "environments/phase3-cpu/uv.lock",
+      "bytes": 189368,
+      "sha256": "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase3/environments/phase3-rocm/.venv/lib/python3.11/site-packages/torch/version.py",
+      "bytes": 341,
+      "sha256": "11facfaf70a24e60ec0e70a49a5eea6d2690d7b5e215abdc0bf130ea546457d9"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase3/environments/phase3-rocm/.venv/lib/python3.11/site-packages/torch-2.10.0+rocm7.2.4.lw.git3d3aa833.dist-info/METADATA",
+      "bytes": 29454,
+      "sha256": "0aedfe3076196a2e36d1c79c46071641f52f5dd5cdabdd9214a743826fa8e26f"
+    }
+  ],
+  "cached_wheels": [
+    {
+      "path": "/home/openclaw/repos/rwsp-phase1/artifacts/phase1/rocm-wheels/torch-2.10.0+rocm7.2.4.lw.git3d3aa833-cp311-cp311-linux_x86_64.whl",
+      "bytes": 1647356819,
+      "sha256": "ef2fa6cb87a847e23e072fdab91b516315456581aff9a0a1bf672a5edb43d1e8",
+      "verification": "Rehashed during this static inventory; matches docs/phase1/rocm-wheels.json."
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase1/artifacts/phase1/rocm-wheels/triton-3.6.0+rocm7.2.4.git4ed88892-cp311-cp311-linux_x86_64.whl",
+      "bytes": 298493223,
+      "sha256": "cc3cc10c6b52e5b99af289df7a34263d6160584f317f3af4a7475a96c115565f",
+      "verification": "Rehashed during this static inventory; matches docs/phase1/rocm-wheels.json."
+    }
+  ]
+}

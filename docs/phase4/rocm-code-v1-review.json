@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "NO GO",
+  "reviewed_commit": "b6b68b4ca9fedfd5553b9fe71c1db034b3e06763",
+  "raw_path": "runs/reviews/phase4-rocm-code-v1.jsonl",
+  "raw_size_bytes": 249075,
+  "raw_sha256": "7d0943ae10d2c578b691b399f8a54f4ef8647e566ec696a9f94eb748f97bfabb",
+  "summary_path": "runs/reviews/phase4-rocm-code-v1-summary.json",
+  "summary_size_bytes": 8078,
+  "summary_sha256": "44988136977a2792672d7acf6acf714c79f15779bc0a71bd126b84f2ef6300fa",
+  "wrapper_wall_seconds": 138.697561843,
+  "blocker": "Runtime seal omitted both torch import extensions and some torch/lib roots, including libtorch_python.so.",
+  "response": "Resolve and pin both venv _C*.so extensions and every regular torch/lib .so root plus all ldd-resolved dependencies; add mocked inclusion regression test.",
+  "scope": "Code review only; no GPU workload, service, relay or attempt latch executed."
+}
