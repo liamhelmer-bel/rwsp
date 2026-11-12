@@ -1,0 +1,669 @@
+{
+  "baseline": "git-HEAD",
+  "regressions": 75,
+  "minor": 0,
+  "acked": 0,
+  "preexisting-worse": 28,
+  "new-symbol": 47,
+  "gating": 28,
+  "at": "4edd69c0f+dirty",
+  "r": [
+    {
+      "kind": "complexity",
+      "sym": "_section",
+      "was": 0,
+      "now": 55,
+      "p": "rwsp/rocm_go_buildinfo.py:27",
+      "origin": "new-symbol",
+      "id": "Q001",
+      "author_disposition": "Retain bounded strict decoder/schema branching: every format/range/duplicate/privacy refusal is explicit, no general parser/evaluation. Synthetic tests cover structural negatives. Independent reviewer must assess whether this specific function needs splitting."
+    },
+    {
+      "kind": "complexity",
+      "sym": "parse_records",
+      "was": 0,
+      "now": 38,
+      "p": "rwsp/rocm_go_records.py:99",
+      "origin": "new-symbol",
+      "id": "Q002",
+      "author_disposition": "Retain bounded strict decoder/schema branching: every format/range/duplicate/privacy refusal is explicit, no general parser/evaluation. Synthetic tests cover structural negatives. Independent reviewer must assess whether this specific function needs splitting."
+    },
+    {
+      "kind": "complexity",
+      "sym": "valid_row",
+      "was": 0,
+      "now": 29,
+      "p": "rwsp/rocm_go_buildinfo.py:146",
+      "origin": "new-symbol",
+      "id": "Q003",
+      "author_disposition": "Retain bounded strict decoder/schema branching: every format/range/duplicate/privacy refusal is explicit, no general parser/evaluation. Synthetic tests cover structural negatives. Independent reviewer must assess whether this specific function needs splitting."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "rwsp/rocm_go_metadata_admission.py::_Publisher::__init__",
+      "p": "rwsp/rocm_go_metadata_admission.py:182",
+      "origin": "new-symbol",
+      "id": "Q004",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "rwsp/rocm_go_metadata_capture.py::_Clients::_Clients",
+      "p": "rwsp/rocm_go_metadata_capture.py:6",
+      "origin": "new-symbol",
+      "id": "Q005",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "rwsp/rocm_go_metadata_capture.py::_Clients::_read",
+      "p": "rwsp/rocm_go_metadata_capture.py:7",
+      "origin": "new-symbol",
+      "id": "Q006",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "rwsp/rocm_go_metadata_target.py::_Target::_file",
+      "p": "rwsp/rocm_go_metadata_target.py:50",
+      "origin": "new-symbol",
+      "id": "Q007",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserBoundaryTests::ParserBoundaryTests",
+      "p": "tests/test_rocm_go_buildinfo.py:174",
+      "origin": "new-symbol",
+      "id": "Q008",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserBoundaryTests::test_ambiguous_section_and_program_overlap",
+      "p": "tests/test_rocm_go_buildinfo.py:189",
+      "origin": "new-symbol",
+      "id": "Q009",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserBoundaryTests::test_checksum_and_revision_privacy",
+      "p": "tests/test_rocm_go_buildinfo.py:199",
+      "origin": "new-symbol",
+      "id": "Q010",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserBoundaryTests::test_section_count_limit_and_long_names",
+      "p": "tests/test_rocm_go_buildinfo.py:175",
+      "origin": "new-symbol",
+      "id": "Q011",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::ParserTests",
+      "p": "tests/test_rocm_go_buildinfo.py:48",
+      "origin": "new-symbol",
+      "id": "Q012",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_absent_unsupported_malformed_and_framing",
+      "p": "tests/test_rocm_go_buildinfo.py:118",
+      "origin": "new-symbol",
+      "id": "Q013",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_field_negatives",
+      "p": "tests/test_rocm_go_buildinfo.py:71",
+      "origin": "new-symbol",
+      "id": "Q014",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_parser_imports_no_io_and_calls_no_io",
+      "p": "tests/test_rocm_go_buildinfo.py:163",
+      "origin": "new-symbol",
+      "id": "Q015",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_path_does_not_assign_main_role",
+      "p": "tests/test_rocm_go_buildinfo.py:67",
+      "origin": "new-symbol",
+      "id": "Q016",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_replacement_and_devel",
+      "p": "tests/test_rocm_go_buildinfo.py:78",
+      "origin": "new-symbol",
+      "id": "Q017",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_schema_rejects_private_and_invalid",
+      "p": "tests/test_rocm_go_buildinfo.py:153",
+      "origin": "new-symbol",
+      "id": "Q018",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_section_ranges_names_and_counts",
+      "p": "tests/test_rocm_go_buildinfo.py:140",
+      "origin": "new-symbol",
+      "id": "Q019",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_strict_record_grammar_discards_partial",
+      "p": "tests/test_rocm_go_buildinfo.py:86",
+      "origin": "new-symbol",
+      "id": "Q020",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_utf8_lines_and_caps",
+      "p": "tests/test_rocm_go_buildinfo.py:99",
+      "origin": "new-symbol",
+      "id": "Q021",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_valid_selection_and_private_redaction",
+      "p": "tests/test_rocm_go_buildinfo.py:49",
+      "origin": "new-symbol",
+      "id": "Q022",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_value_grammar_and_canonical_checksum",
+      "p": "tests/test_rocm_go_buildinfo.py:108",
+      "origin": "new-symbol",
+      "id": "Q023",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::test_varints",
+      "p": "tests/test_rocm_go_buildinfo.py:128",
+      "origin": "new-symbol",
+      "id": "Q024",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::CaptureTests::CaptureTests",
+      "p": "tests/test_rocm_go_metadata.py:223",
+      "origin": "new-symbol",
+      "id": "Q025",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::CaptureTests::test_cleanup_failure_is_not_complete_and_first_error_retained",
+      "p": "tests/test_rocm_go_metadata.py:244",
+      "origin": "new-symbol",
+      "id": "Q026",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::CaptureTests::test_stream_caps_eof_and_error",
+      "p": "tests/test_rocm_go_metadata.py:224",
+      "origin": "new-symbol",
+      "id": "Q027",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::ControllerTests::ControllerTests",
+      "p": "tests/test_rocm_go_metadata.py:144",
+      "origin": "new-symbol",
+      "id": "Q028",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::ControllerTests::test_capture_identity_cleanup_and_schema_refusals",
+      "p": "tests/test_rocm_go_metadata.py:173",
+      "origin": "new-symbol",
+      "id": "Q029",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::ControllerTests::test_contract_bootstrap_and_no_runtime_grant",
+      "p": "tests/test_rocm_go_metadata.py:145",
+      "origin": "new-symbol",
+      "id": "Q030",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::ControllerTests::test_exact_inherited_credentials_refuse_without_migration",
+      "p": "tests/test_rocm_go_metadata.py:155",
+      "origin": "new-symbol",
+      "id": "Q031",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::ControllerTests::test_postcheck_refusal_clears_selected_rows",
+      "p": "tests/test_rocm_go_metadata.py:196",
+      "origin": "new-symbol",
+      "id": "Q032",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::ControllerTests::test_worker_release_shrink_only",
+      "p": "tests/test_rocm_go_metadata.py:164",
+      "origin": "new-symbol",
+      "id": "Q033",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::GoTargetTests::test_cleanup_preserves_first_refusal",
+      "p": "tests/test_rocm_go_metadata.py:107",
+      "origin": "new-symbol",
+      "id": "Q034",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::GoTargetTests::test_deadline_and_caps_before_syscalls",
+      "p": "tests/test_rocm_go_metadata.py:130",
+      "origin": "new-symbol",
+      "id": "Q035",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::GoTargetTests::test_exact_success_counts_and_two_scoped_rows",
+      "p": "tests/test_rocm_go_metadata.py:38",
+      "origin": "new-symbol",
+      "id": "Q036",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::GoTargetTests::test_same_hashed_buffer_only_after_stability",
+      "p": "tests/test_rocm_go_metadata.py:54",
+      "origin": "new-symbol",
+      "id": "Q037",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::GoTargetTests::test_short_reads_eintr_and_chunk_cap",
+      "p": "tests/test_rocm_go_metadata.py:73",
+      "origin": "new-symbol",
+      "id": "Q038",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::GoTargetTests::test_size_ownership_type_and_truncation",
+      "p": "tests/test_rocm_go_metadata.py:79",
+      "origin": "new-symbol",
+      "id": "Q039",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "tests/test_rocm_go_metadata.py::GoTargetTests::test_stability_and_partial_row_rejection",
+      "p": "tests/test_rocm_go_metadata.py:91",
+      "origin": "new-symbol",
+      "id": "Q040",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "_checksum",
+      "p": "rwsp/rocm_go_records.py:45",
+      "gating": true,
+      "id": "Q041",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "valid_row",
+      "p": "rwsp/rocm_go_records.py:155",
+      "origin": "new-symbol",
+      "id": "Q042",
+      "author_disposition": "Retain: unittest discovery, callback or cross-module/name-only reachability is checked by synthetic tests and explicit imports; static call graph is not runtime reachability."
+    },
+    {
+      "kind": "duplication",
+      "members": "rwsp/rocm_go_metadata_admission.py::_Publisher::__init__ | rwsp/rocm_image_identity_admission.py::_Publisher::__init__ | rwsp/rocm_input_provenance.py::_Publisher::__init__",
+      "tokens": 22,
+      "p": "rwsp/rocm_go_metadata_admission.py:182",
+      "gating": true,
+      "id": "Q043",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "rwsp/rocm_go_metadata_admission.py::_Publisher::write | rwsp/rocm_image_identity_admission.py::_Publisher::write",
+      "tokens": 170,
+      "p": "rwsp/rocm_go_metadata_admission.py:187",
+      "gating": true,
+      "id": "Q044",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "rwsp/rocm_go_metadata_admission.py::_Publisher::write | rwsp/rocm_input_provenance.py::_Publisher::write",
+      "tokens": 170,
+      "p": "rwsp/rocm_go_metadata_admission.py:187",
+      "gating": true,
+      "id": "Q045",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "rwsp/rocm_go_metadata_target.py::_Target::_read | rwsp/rocm_image_identity_target.py::_Target::_read",
+      "tokens": 63,
+      "p": "rwsp/rocm_go_metadata_target.py:15",
+      "gating": true,
+      "id": "Q046",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "tests/test_rocm_go_metadata.py::ControllerTests::test_exact_inherited_credentials_refuse_without_migration | tests/test_rocm_image_identity.py::IdentityAdmissionTests::test_group_mismatch_refuses_without_mutation",
+      "tokens": 111,
+      "p": "tests/test_rocm_go_metadata.py:155",
+      "gating": true,
+      "id": "Q047",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "tests/test_rocm_go_metadata.py::ControllerTests::test_exact_inherited_credentials_refuse_without_migration | tests/test_rocm_input_diagnostic.py::CredentialTests::test_inherited_groups_refuse_without_mutation",
+      "tokens": 111,
+      "p": "tests/test_rocm_go_metadata.py:155",
+      "gating": true,
+      "id": "Q048",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_admission | _admission",
+      "tokens": 269,
+      "p": "rwsp/rocm_go_metadata_admission.py:149",
+      "gating": true,
+      "id": "Q049",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_bootstrap_check | _bootstrap_check",
+      "tokens": 144,
+      "p": "rwsp/rocm_go_metadata_admission.py:102",
+      "gating": true,
+      "id": "Q050",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_credentials | _credentials",
+      "tokens": 272,
+      "p": "rwsp/rocm_go_metadata_admission.py:20",
+      "gating": true,
+      "id": "Q051",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_encode_report | _encode_report",
+      "tokens": 25,
+      "p": "rwsp/rocm_go_metadata_worker.py:26",
+      "gating": true,
+      "id": "Q052",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_external_admission | _external_admission",
+      "tokens": 133,
+      "p": "rwsp/rocm_go_metadata_admission.py:137",
+      "gating": true,
+      "id": "Q053",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_observe | _observe",
+      "tokens": 115,
+      "p": "rwsp/rocm_go_metadata_admission.py:47",
+      "gating": true,
+      "id": "Q054",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_private_directory | _private_directory | _private_directory",
+      "tokens": 79,
+      "p": "rwsp/rocm_go_metadata_admission.py:173",
+      "gating": true,
+      "id": "Q055",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_released_deadline | _released_deadline",
+      "tokens": 129,
+      "p": "rwsp/rocm_go_metadata_worker.py:33",
+      "gating": true,
+      "id": "Q056",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_report_valid | _report_valid",
+      "tokens": 408,
+      "p": "rwsp/rocm_go_metadata.py:18",
+      "gating": true,
+      "id": "Q057",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_review | _review | _review",
+      "tokens": 41,
+      "p": "rwsp/rocm_go_metadata_admission.py:95",
+      "gating": true,
+      "id": "Q058",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_review_admission | _review_admission",
+      "tokens": 335,
+      "p": "rwsp/rocm_go_metadata_admission.py:115",
+      "gating": true,
+      "id": "Q059",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_self_credentials | _self_credentials",
+      "tokens": 74,
+      "p": "rwsp/rocm_go_metadata_admission.py:40",
+      "gating": true,
+      "id": "Q060",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "_source_files | _source_files",
+      "tokens": 495,
+      "p": "rwsp/rocm_go_metadata_admission.py:55",
+      "gating": true,
+      "id": "Q061",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "duplication",
+      "members": "bootstrap | bootstrap",
+      "tokens": 232,
+      "p": "rwsp/rocm_go_metadata_contract.py:48",
+      "gating": true,
+      "id": "Q062",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "new-clone-of-reused-helper",
+      "sym": "rwsp/rocm_go_metadata_admission.py::_Publisher::write | rwsp/rocm_image_identity_admission.py::_Publisher::write",
+      "was": 0,
+      "now": 43,
+      "p": "rwsp/rocm_go_metadata_admission.py:187",
+      "gating": true,
+      "id": "Q063",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "new-clone-of-reused-helper",
+      "sym": "rwsp/rocm_go_metadata_admission.py::_Publisher::write | rwsp/rocm_input_provenance.py::_Publisher::write",
+      "was": 0,
+      "now": 43,
+      "p": "rwsp/rocm_go_metadata_admission.py:187",
+      "gating": true,
+      "id": "Q064",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "new-clone-of-reused-helper",
+      "sym": "_admission | _admission",
+      "was": 0,
+      "now": 4,
+      "p": "rwsp/rocm_go_metadata_admission.py:149",
+      "gating": true,
+      "id": "Q065",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "new-clone-of-reused-helper",
+      "sym": "_credentials | _credentials",
+      "was": 0,
+      "now": 3,
+      "p": "rwsp/rocm_go_metadata_admission.py:20",
+      "gating": true,
+      "id": "Q066",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "new-clone-of-reused-helper",
+      "sym": "_private_directory | _private_directory | _private_directory",
+      "was": 0,
+      "now": 3,
+      "p": "rwsp/rocm_go_metadata_admission.py:173",
+      "gating": true,
+      "id": "Q067",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "new-clone-of-reused-helper",
+      "sym": "_self_credentials | _self_credentials",
+      "was": 0,
+      "now": 5,
+      "p": "rwsp/rocm_go_metadata_admission.py:40",
+      "gating": true,
+      "id": "Q068",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "new-clone-of-reused-helper",
+      "sym": "bootstrap | bootstrap",
+      "was": 0,
+      "now": 5,
+      "p": "rwsp/rocm_go_metadata_contract.py:48",
+      "gating": true,
+      "id": "Q069",
+      "author_disposition": "Retain experiment-specific fixed module: preserve consumed source/public contracts and distinct root/review/cap admission. Pure controller helpers and ancestry logic are directly reused; a broader old-interface refactor is outside approved scope. Independent review must assess this exact occurrence."
+    },
+    {
+      "kind": "params",
+      "sym": "rwsp/rocm_go_metadata_capture.py::_Clients::_read",
+      "was": 0,
+      "now": 6,
+      "p": "rwsp/rocm_go_metadata_capture.py:7",
+      "origin": "new-symbol",
+      "id": "Q070",
+      "author_disposition": "Retain bounded focused adapter/test/decoder unit; length comes from explicit refusal checks and synthetic scenarios rather than generalization. Independent assessment required for this exact symbol."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "rwsp/rocm_go_metadata_target.py::_Target::_Target",
+      "was": 0,
+      "now": 62,
+      "p": "rwsp/rocm_go_metadata_target.py:13",
+      "origin": "new-symbol",
+      "id": "Q071",
+      "author_disposition": "Retain bounded focused adapter/test/decoder unit; length comes from explicit refusal checks and synthetic scenarios rather than generalization. Independent assessment required for this exact symbol."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "tests/test_rocm_go_buildinfo.py::ParserTests::ParserTests",
+      "was": 0,
+      "now": 124,
+      "p": "tests/test_rocm_go_buildinfo.py:48",
+      "origin": "new-symbol",
+      "id": "Q072",
+      "author_disposition": "Retain bounded focused adapter/test/decoder unit; length comes from explicit refusal checks and synthetic scenarios rather than generalization. Independent assessment required for this exact symbol."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "tests/test_rocm_go_metadata.py::ControllerTests::ControllerTests",
+      "was": 0,
+      "now": 77,
+      "p": "tests/test_rocm_go_metadata.py:144",
+      "origin": "new-symbol",
+      "id": "Q073",
+      "author_disposition": "Retain bounded focused adapter/test/decoder unit; length comes from explicit refusal checks and synthetic scenarios rather than generalization. Independent assessment required for this exact symbol."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "tests/test_rocm_go_metadata.py::GoTargetTests::GoTargetTests",
+      "was": 0,
+      "now": 121,
+      "p": "tests/test_rocm_go_metadata.py:21",
+      "origin": "new-symbol",
+      "id": "Q074",
+      "author_disposition": "Retain bounded focused adapter/test/decoder unit; length comes from explicit refusal checks and synthetic scenarios rather than generalization. Independent assessment required for this exact symbol."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "_section",
+      "was": 0,
+      "now": 72,
+      "p": "rwsp/rocm_go_buildinfo.py:27",
+      "origin": "new-symbol",
+      "id": "Q075",
+      "author_disposition": "Retain bounded focused adapter/test/decoder unit; length comes from explicit refusal checks and synthetic scenarios rather than generalization. Independent assessment required for this exact symbol."
+    }
+  ],
+  "status": "NONZERO_PENDING_INDEPENDENT_DISPOSITION",
+  "baseline_commit": "4edd69c0f53e104a924fa440d4967b4199e7d05b",
+  "command": "ripwire . --quality-delta --json",
+  "exit_code": 2,
+  "blanket_pass": false
+}
