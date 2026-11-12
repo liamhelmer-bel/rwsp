@@ -5991,3 +5991,17 @@ object = "finding-rocm-closure-reason-code-go-20261112"
 subject = "exp-rocm-context-closure-preparation-v5"
 predicate = "depends_on"
 object = "finding-rocm-closure-reason-quality-go-20261112"
+
+[[nodes]]
+id = "finding-rocm-closure-v5-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude approves frozen v5 protocol and independent guards"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO final PROTOCOL/driver GO no blockers at immutable9abc3f597d90570c9e12e6defae0dd0d720012b8, exit0 wrapper73.088053s raw191804bytes SHA0981f77393db3bbd50f104505909fe5535ebd5309eebc77b0b69c9fb468ca772. Independently3guard+8fullTOML admission tests PASS, ontology362/494valid,192sourceSHA/set and48historical protocols exact,6shared boundary functions ASTequal, stdlib postcheck and pinned parentharness solelaunch/immediatepostcheck reviewed sourceonly. All52indexed qualityrows incl27gating individually accepted; delta remains exit2/nonclean, no suppression/baseline change. Full853PASS68.711s is author evidence only. Reviewer limits: full author rationales truncated, tests executed without line-by-line source review; root separately read both tests and independently checked192size/SHA/blob/mode,15metadata inventorypins,48protocols,omissions and17bounds. Nonblocking caveats retained with author corrections: actual --released-head flag required and parent must matchrelease; plain controller-final JSON does affect success, not evidence-only; hashpinned manifest and rawancestor boundary retained; raw stays untracked; correctauthorlog pinned. This seal/Finding/dispositions postreview author metadata, frozen artifacts unchanged. Separate exactcleanHEAD root release still mandatory; no target invoked or runtime authority, no retry/reset/delete/reuse, Qwen untouched, no privatepayload/host/service/proc/engine/network/model/GPU/paid probe, cause/science/ABI/B1-B10/readiness closure."
+sources = ["docs/phase4/rocm-closure-v5-protocol-review.json", "docs/phase4/rocm-closure-v5-protocol-quality.json", "experiments/20261112-rocm-context-closure-preparation-v5/protocol.toml"]
+
+[[edges]]
+subject = "finding-rocm-closure-v5-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-closure-preparation-v5"
