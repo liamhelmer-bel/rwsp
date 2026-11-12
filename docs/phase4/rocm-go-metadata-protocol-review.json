@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "scope": "PROTOCOL and exact external driver/postcheck preparation candidate only; separate rootrelease required; no target/runtime/engine/scientific/readiness GO",
+  "reviewed_commit": "2680d51b01727f6b101f08115941ca198945a203",
+  "protocol_freeze_commit": "2680d51b01727f6b101f08115941ca198945a203",
+  "reviewed_base": "c9491ce1a17f8d3dbccbedc9ef9e9fd6a7a2a2bf",
+  "protocol_sha256": "ea8706ddd03cfb19b9f9917063a320f71e7953497137cd912fdad62ff1a1e091",
+  "protocol_size_bytes": 35955,
+  "source_map_sha256": "9079e1a7c1960858fef2ce20b0006dcef75a6cb52324efb4d345ffa80a73b12f",
+  "reviewer": "claude-opus-5-5",
+  "author": "Codex GPT-6",
+  "mode": "cross-model",
+  "permission_mode": "auto",
+  "tools": [
+    "Read",
+    "Bash"
+  ],
+  "hooks_disabled": true,
+  "mcp_servers": {},
+  "hard_process_group_kill_seconds": 300,
+  "requested_final_before_seconds": 150,
+  "raw_path": "runs/reviews/phase4-rocm-go-metadata-protocol-v1.jsonl",
+  "raw_size_bytes": 177017,
+  "raw_sha256": "18fdcc0599c6473776bb708b94ca4f7c3ab7bbd631bd1ad318216125657db1f5",
+  "wrapper_wall_seconds": 97.23140092898393,
+  "exit_code": 0,
+  "reviewed_files": {
+    "external-driver.py": {
+      "sha256": "c024ccf0539c995fd3ec055fcc434354979ad55affc7f9a2f36c1a39035e8296",
+      "size_bytes": 12759
+    },
+    "external-postcheck.py": {
+      "sha256": "bc52618f0a2305138a167aac2c7b7ab3d2137c49fb34718557c615e44558b9cc",
+      "size_bytes": 8140
+    },
+    "recipe.md": {
+      "sha256": "3962dd922029942acb8470f31b178c71b8d03b2ea8b3cdca7361498c691dc6b9",
+      "size_bytes": 6979
+    }
+  },
+  "final_result": "**Verdict: GO.** I reviewed HEAD `2680d51b01727f6b101f08115941ca198945a203`. The tree was clean before and after the review, with zero porcelain lines.\n\nThis GO covers the preparation and execution candidate only. It does not mean anything has been admitted or executed. Full production admission can't pass until three things exist:\n- the actual PROTOCOL seal and raw file (intentionally absent before this review);\n- the root release `runs/reviews/go-metadata-root-release.json`, which root alone must create;\n- the real exclusive external receipt.\n\nRoot release is still mandatory. I did no target or target-ancestor I/O and ran neither script nor the controller/worker. I didn't run the 727 tests either; existing evidence is reused because source is unchanged.\n\n## What I ran and what it showed\nAll Python used the pinned interpreter (`-I -B -S`, ROOT inserted explicitly for the imports):\n- **Protocol file:** `protocol.toml` SHA is `ea8706dd\u2026e091` (35955 bytes), matching the driver's `PROTO`.\n- **Top-level keys:** exactly `identity`, `sources`, `reviews`. `reviews` has exactly `code`, `design`, `code_raw_sha256`, `code_raw_size_bytes`.\n- **Identity:** equal to `c.fixed_protocol()` as a dict and as canonical JSON, and every value has the same type (booleans, ints, lists).\n- **Sources:** I called the real `a._source_files` on the TOML sources. It passed with 166 entries and source-map SHA `9079e1a7c1960858fef2ce20b0006dcef75a6cb52324efb4d345ffa80a73b12f`.\n- **Code seal:** SHA matches, status is GO, and its `source_sha256` equals the TOML sources exactly.\n- **Code raw:** 109388 bytes, SHA `cf638da2\u20269b32`, matching the TOML pins. The design seal SHA matches too.\n- **Unchanged code:** `git diff --quiet c9491ce HEAD -- rwsp tests` succeeded. All 43 older `protocol.toml` files are unchanged.\n- **Ignore rules:** the root-release, external-attempt and postcheck receipts are ignored via `/runs/`. Both raw review files are ignored.\n- **Ontology:** `ontology.validate` reports 319 typed nodes and 440 edges. The `knowledge.toml` diff has no removed lines, so the old 318 nodes and 439 edges are intact. `tests.test_ontology` ran 10 tests, all OK. (My first attempt used a wrong module path, `ontology.test_ontology`, and errored; that was my mistake, not a repo fault.)\n\n**Pins root should use in the release** (checked at this HEAD):\n\n| File | SHA256 | Bytes |\n|---|---|---|\n| `external-driver.py` | `c024ccf0539c995fd3ec055fcc434354979ad55affc7f9a2f36c1a39035e8296` | 12759 |\n| `external-postcheck.py` | `bc52618f0a2305138a167aac2c7b7ab3d2137c49fb34718557c615e44558b9cc` | 8140 |\n| `recipe.md` | `3962dd922029942acb8470f31b178c71b8d03b2ea8b3cdca7361498c691dc6b9` | 6979 |\n\n## Driver and postcheck: what holds\n- **Release schema:** exactly 7 keys, `released is True`, hex pins with exact lengths, and exactly three file pins checked for SHA and size.\n- **Pinned inputs:** exact interpreter (21609352 bytes plus SHA), exact argv/flags (`-I -B -S`, no optimize) and exact inherited credentials, with no migration.\n- **Git:** sanitized environment with system and global config disabled. Every call has a timeout and must produce no stderr and less than 1 MiB of output.\n- **HEAD:** the clean `execution_head` is checked before and after verification.\n- **Protocol binding:** the protocol bytes must equal the blob at `freeze_commit`. The protocol review's `reviewed_commit` must equal the freeze commit and its `protocol_sha256` must equal `PROTO`, which keeps the execution HEAD acyclic.\n- **Raw files:** code and protocol raw files are pinned by their seals.\n- **Source walk:** both trees are walked without following links. It refuses symlinks, caps at 1024 entries, 1 MiB per file and 32 MiB total, and checks exact coverage, SHA, size, Git blob and mode, nlink and mode. All 43 old protocols are compared byte for byte.\n- **Imports:** all of this happens before any `rwsp` import. After import, every `rwsp.*` module path must lie under ROOT. Production `_self_credentials`, `_source_files`, `_review_admission` and `_external_admission` then re-run independently.\n- **Exclusive admission:** the latch is checked with `lexists` and written exclusively (0600). It is never removed or retried.\n- **Launch and cleanup:** the accepted `Clients` subclass gets 15 s for the controller then 5 s for cleanup, with per-stream 64 KiB and aggregate 128 KiB capture. Production limits stay at 10 s main plus 5 s cleanup.\n- **Acceptance:** EOF on both streams and `confirmed_absent` are required. `controller_returned` stays non-acceptance (`postcheck_required: True`, `outcome_inferred_from_exit: False`).\n- **Failure recording:** the first failure is recorded separately from cleanup, absence and close failures. CPU stays `None`, unsummed. The receipt is capped at 256 KiB and written exclusively, with no tracked writes.\n- **Postcheck:** its 30 s deadline starts at module top, before any reread. It imports nothing from the repo, writes its receipt exclusively, and exits non-zero unless PASS.\n- **Recipe:** honestly excludes startup, initial stdlib, the tail and kernel I/O, and makes no total-host claim. It keeps missing versions and scoped negatives honest and claims nothing for B1\u2013B10 or readiness.\n\n## Blockers\nNone found.\n\n## Non-blocking limits\n1. **No ancestry check.** Neither script checks that `freeze_commit` is an ancestor of `execution_head`. Root's release binding plus the byte-equal freeze-blob check cover this. Root should confirm ancestry by hand when writing the release.\n2. **Driver-side `observe` is weaker than production `_observe`.** It allows 2 or fewer descendants and only checks the controller's start time. The production controller still runs its own strict worker observation.\n3. **Generic failure receipts.** The prelaunch and launch receipts record a generic `first_failure` with no exception class, so a refusal will be honest but hard to diagnose.\n4. **Unbounded protocol reread after import.** `c.PROTOCOL.read_bytes()` is uncapped, but the same bytes were already capped and pinned in `verify()`.\n5. **Latch outlives a failed admission.** If `_external_admission` fails after the latch write, the attempt is consumed. That is the intended no-retry behaviour.\n6. **Directory modes unproven.** `runs/` and `runs/reviews/` are mode 755. Whether `write_exclusive`'s parent validation accepts them can only be proven by execution, which is forbidden here.\n7. **Missing-receipt edge cases.** If the receipt already exists, the failure path's `open('xb')` raises without writing anything. It doesn't overwrite. Similarly, if the final exclusive receipt write fails, there is no receipt and the run fails closed.\n\n## The 11 quality findings\n1. **verify complexity, 6\u219275 (gating):** justified. It is a flat chain of independent fail-closed admission checks that can't be consolidated without importing repo code.\n2. **verify verbosity, 17\u219269 (gating):** justified for the same reason.\n3. **verify|verify duplication, 1597 tokens (gating):** justified. Both scripts deliberately stay stdlib-only so nothing is imported before admission, and the postcheck needs an independent reread.\n4. **read|read duplication, 84 tokens (gating):** justified for the same reason.\n5. **pairs|unique duplication, 33 tokens (gating):** justified. It duplicates production strict JSON, which can't be imported before validation.\n6. **git|git duplication, 92 tokens:** justified (two separate stdlib-only scripts).\n7. **strict|strict duplication, 72 tokens:** justified (same reason).\n8. **pairs|pairs duplication, 31 tokens:** justified (same reason).\n9. **driver `observe` dead-code:** false positive; it is passed as a callback to `clients.run`.\n10. **driver `pairs` dead-code:** false positive; it is the `object_pairs_hook` callback.\n11. **postcheck `pairs` dead-code:** false positive, same as 10.\n\nNone of these is a blocking quality defect. This is a per-finding disposition, not a blanket quality PASS, and the scan itself is a pre-commit draft (`c9491ce+dirty`).\n\nAny protocol change would need a new Experiment. A driver fix could be reviewed as a new candidate under the same frozen protocol.",
+  "independent_validation": {
+    "source_pins": 166,
+    "older_protocols_unchanged": 43,
+    "ontology_nodes": 319,
+    "ontology_edges": 440,
+    "ontology_tests": 10,
+    "real_source_admission": true,
+    "exact_TOML_types_and_canonical_contract": true,
+    "clean_before_after": true,
+    "full_727_suite": "accepted code evidence reused; not rerun; source unchanged"
+  },
+  "quality": {
+    "path": "docs/phase4/rocm-go-metadata-protocol-quality.json",
+    "findings": 11,
+    "gating": 5,
+    "scan_exit_code": 2,
+    "scan_scope": "draft precommit scan; exact scripts separately reviewed",
+    "blanket_pass": false,
+    "disposition": "Actual reviewer individually accepted all11 complexity/verbosity/stdlib-only duplication/callback-discovery findings; see final_result."
+  },
+  "root_release_required": true,
+  "target_access_performed": false,
+  "engine_authorized": false,
+  "review_limits": "No script/controller/worker execution or target/ancestor I/O. Full production admission deferred until actualraw/seal/rootrelease/exclusiveexternalreceipt. Reviewer initial wrong ontology testmodule failed, corrected real tests10PASS. All reviewer Python pinned. Nonblocking ancestry confirmed by root atrelease; genericfailures; weakerouterobserver compensated strictproductionworker; post-import pinnedprotocol reread uncapped; directorymode execution proofpending; exclusive/missingreceipt failsclosed. Startup/stdimport/tail/kernelIO exclusions remain explicit."
+}

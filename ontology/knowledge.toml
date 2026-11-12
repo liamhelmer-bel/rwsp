@@ -5298,3 +5298,17 @@ sources = ["experiments/20261112-rocm-image-go-buildinfo-v1/protocol.toml", "exp
 subject = "exp-rocm-image-go-buildinfo-v1"
 predicate = "derived_from"
 object = "finding-rocm-go-metadata-code-go-20261112"
+
+[[nodes]]
+id = "finding-rocm-go-metadata-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts frozen passive Go metadata protocol and external drivers"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO PROTOCOL/externaldriver GO2680d51b01727f6b101f08115941ca198945a203 no blockers; wrapper97.23140092898393seconds exit0 raw177017bytes SHA18fdcc0599c6473776bb708b94ca4f7c3ab7bbd631bd1ad318216125657db1f5. Independently exactactualTOMLcontract/types, real166sourceadmission/mapSHA9079e1a7c1960858fef2ce20b0006dcef75a6cb52324efb4d345ffa80a73b12f,43olderprotocols unchanged,319nodes440edgesvalid+10ontologytestsPASS; sourceunchanged accepted727tests reused. Each11qualityfinding including5gating dispositioned explicitly; not blanketPASS. Exacttrackeddriver/postcheck/recipe hashpins in seal; stdlib source-beforeimports, exactinheritedcredentials, source/review/raw/interpreter/HEAD/Git checks, exclusiveexternalreceipt, separate45prelaunch20launchcleanup30postcheck with startup/tail/kernel caveats. Rootrelease remains mandatory and absent; no target/ancestor I/O or any controller/worker/script execution occurred. Fullproductionadmission still awaitsrootrelease/externalreceipt. Nonblocking ancestry/rootconfirmation,genericfailures,weakerouterobserver,uncappedpostimportsamepinnedprotocolread,directorymodeexecutionproofpending,missingexclusive receiptfailclosed disclosed. Reviewer wronginitialontologymodule invocation corrected with10realtests; allreviewPython pinned."
+sources = ["docs/phase4/rocm-go-metadata-protocol-review.json", "experiments/20261112-rocm-image-go-buildinfo-v1/recipe.md"]
+
+[[edges]]
+subject = "finding-rocm-go-metadata-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-image-go-buildinfo-v1"
