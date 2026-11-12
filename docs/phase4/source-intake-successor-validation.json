@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "base_commit": "bf4ef6c90a8cf8740b3c4bb95966c2ae0a45a0d1",
+  "scope": "Source-only synthetic design assessment; no entry main, target metadata, consumed checkout, network or service query",
+  "synthetic_methods": 4,
+  "synthetic_seconds": 0.046,
+  "synthetic_status": "PASS",
+  "ontology_nodes": 371,
+  "ontology_edges": 505,
+  "ontology_status": "valid",
+  "pins": [
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-source-intake-successor-design/runs/reviews/source-intake-successor-synthetic.py",
+      "size_bytes": 4087,
+      "sha256": "bcb653e8c8fc008ac3136e843501e654fd861263167de4935805360f1ac6fe43"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-source-intake-successor-design/runs/reviews/source-intake-successor-synthetic.log",
+      "size_bytes": 620,
+      "sha256": "4c27d8033633f7b6294ffa9cc394c08bf3cd0d9e6515143afa32af844bf813aa"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-source-intake-successor-design/runs/reviews/source-intake-successor-ontology-tests.log",
+      "size_bytes": 109,
+      "sha256": "8f9277f241928ac92abf55a191079a8297ad5df43375ae500adbde5a6753db07"
+    }
+  ],
+  "limitations": [
+    "Synthetic stat objects only; no installed-filesystem measurement or v1 cause attribution",
+    "No implementation, new protocol, actual approval or runtime release"
+  ]
+}
