@@ -5643,3 +5643,17 @@ sources = ["experiments/20261112-rocm-context-narrow-preparation-v3/protocol.tom
 subject = "exp-rocm-context-narrow-preparation-v3"
 predicate = "derived_from"
 object = "finding-rocm-diagnostic-v3-binding-code-go-20261112"
+
+[[nodes]]
+id = "finding-rocm-diagnostic-v3-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude approves frozen v3 protocol and independent external guards"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto PROTOCOL/driver GO no blockers at immutable394b4f1110466ab20c3754938349b10246cce5e2; raw445306bytes SHAd9d24b306f47baefe2b1d03f024ca49b594c48990391bfa09a312f5a184fac8e wrapper192.01125816302374seconds exit0. Full real TOML exact fixedv3 admission source171 PASS with both unknown descendant sentinels decodedNone,154pin/fourlock existingrecords preflight zero intersections,45historicalprotocols/source/tests unchanged. Reviewer independently3syntheticguardtests and10ontologytests PASS340nodes466edges valid. All23qualityfindings including12gating individually accepted for frozenv2/independent stdlib guards or tested mocks; no blanket quality PASS. Root independent read no concreteblocker. External45prelaunch excludesinitialstdlib; controller600main+10cleanup clipped610; external615clientguard10cleanup plus30postadmission and independent30postcheck have distinct scopes/tails, no wholehost CPU/time guarantee. Firstinvocation consumes authorization evenprelatchfailure; immediate independentpostcheck required beforetrackedwrites evenfailure. Committed seal/Finding metadata appended afterreview. No script/controller/service/target experiment executed and no engine/model/GPU/network/paid action. Separate rootrelease still required; priorv2 failedcauseunknown."
+sources = ["docs/phase4/rocm-diagnostic-v3-protocol-review.json", "experiments/20261112-rocm-context-narrow-preparation-v3/protocol.toml"]
+
+[[edges]]
+subject = "finding-rocm-diagnostic-v3-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-narrow-preparation-v3"
