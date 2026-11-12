@@ -178,10 +178,10 @@ The unchanged Clients return tuple cannot distinguish trailing BlockingIOError
 from EOF or expose the actual worker PID soon enough for independent credentials.
 A narrowly additive backward-compatible API is therefore required: optional
 keyword observe=None on run, with no behavioral change for existing callers.
-Record actual Popen PID/start identity and stream terminal states in its existing
-run record. Invoke the fixed observer immediately after spawn/identity capture,
+Record actual Popen PID/start identity and stream terminal states only in the
+opted-in run record; legacy records must retain their exact existing schema. Invoke the fixed observer immediately after spawn/identity capture,
 on captured poll snapshots, and immediately before wait4 while WNOWAIT retains
-exit identity. Callback gets actual PID/start and current captured descendants;
+exit identity. Callback gets actual PID/start and a copy of current captured descendants;
 it reads bounded proc status/groups, checks UID/GID/groups and verifies identity
 before/after reads. Missing or drifting identity refuses; no post-reap credential
 inference. Callback failures enter the same cleanup path. Controller requires
@@ -192,8 +192,8 @@ Add evidence to existing stream-drain operations distinguishing read0 EOF from
 BlockingIOError and preserving true EOF already observed. At terminal draining,
 any still-open stream ending in would_block is a failure even if child exit0;
 record it as held_or_not_closed, not EOF. Do not introduce an unbounded drain or
-wait for EOF past the same deadline. Existing read return/control semantics may
-remain unchanged for legacy calls, but evidence must capture what occurred.
+wait for EOF past the same deadline. Existing read return/control semantics must
+remain unchanged for legacy calls, but opted-in evidence must capture what occurred.
 Synthetic tests exercise observer timing on an immediate-exit worker, UID/group
 mismatch, descendants reparenting, PID reuse, one/two held pipes and true EOF.
 Both opt-in and legacy Clients callers require regression/code review; the new
@@ -262,3 +262,47 @@ allow or exclusion semantics. A secret-like name alone proves neither secret
 content nor harmlessness; this diagnostic cannot establish either. Never copy
 secrets or adopt blanket suffix/name bypasses. Any preparation successor needs
 new code/protocol review and a new consumed attempt, leaving v1 immutable.
+
+## Binding implementation acceptance criteria from targeted review
+
+Actual Claude Opus5.5 auto reviewed e79e8023f5d86306df214e033dfb8010f2869064:
+GO_WITH_CONDITIONS authorizing a fresh builder to implement this design only.
+It does not authorize diagnostic execution. Raw160685bytes SHA256
+e42295168c4a8a2af61bb5238730b452d05f45560ce67e0238435f4768cbae17,
+wrapper62.024043096986134s; Git/docs/source-only review, no runtime activity or
+ontology validation by that reviewer. Exact verdict is preserved in
+rocm-input-diagnostic-design-review-v2.json. These six code conditions bind the
+implementation and later actual Claude code review:
+
+1. Post-spawn identity capture and the first observer call go inside the existing
+   cleanup-protected try, never in the unprotected Popen-to-try gap. Every observer
+   BaseException enters cleanup and raises ClientError with its record attached.
+2. With observe=None, legacy control flow, return tuple, exceptions, timing and
+   records schema must remain byte-for-byte equivalent. New PID/stream evidence
+   fields exist only on opt-in records. Clients must not newly reject held pipes
+   for legacy calls; that decision belongs to the diagnostic controller.
+3. One fixed controller observer receives a copy of the descendant snapshot and
+   must not mutate known, kill, wait or spawn. All reads are bounded against
+   work_end, with an identity check before and after reading status/groups.
+   It is not a public parameter of the diagnostic entry point. No root, budget
+   or command overrides or second supervisor.
+4. Each opted-in stream has exactly one terminal state: eof, would_block (held
+   or not closed), cap, or error. Preserve an EOF already observed; add no
+   blocking operation or unbounded drain. Any non-eof state refuses diagnostic
+   success, without changing legacy behavior.
+5. Editing Clients intentionally makes old preparation admission fail at new
+   commits: rocm_prepare_contract.ADDITIONS includes its source, and the frozen
+   v1 protocol pins its old SHA256. Never refresh those legacy pins or rewrite
+   sealed evidence. Legacy evidence remains bound to the original source/blob;
+   new diagnostic source acceptance needs a separate reviewed map.
+6. All existing ClientProcessTests and preparation-controller tests pass
+   unchanged. Add legacy record keys/values regression coverage. At each of the
+   three observer call points, observer failure must produce ClientError with
+   attached record and confirmed cleanup. A failure immediately after spawn of
+   a long-sleeping worker must not leak it. An immediate-exit worker must have
+   credentials observed before reap. Include the earlier synthetic policy,
+   bounds, stream-state, identity and cleanup cases without installed-root reads.
+
+The check-then-kill race remains non-atomic without pidfd. Trusted worker nofork
+is a source guarantee, not kernel enforcement. No new file-content, runtime,
+GPU/network/model/data or experiment authority is added by this review seal.

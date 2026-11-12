@@ -3904,3 +3904,17 @@ sources = ["docs/phase4/rocm-input-diagnostic-design-review-v1.json", "docs/phas
 subject = "finding-rocm-input-diagnostic-design-conditional-20261112"
 predicate = "evaluates"
 object = "decision-rocm-input-diagnostic-design-20261112"
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-design-code-conditions-20261112"
+type = "Finding"
+label = "Actual Claude authorizes fresh diagnostic implementation with six code conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO_WITH_CONDITIONS source-bound e79e8023f5d86306df214e033dfb8010f2869064, confirms all seven earlier amendments. Fresh implementation authorized only. Six binding code conditions: spawn identity/first observer inside cleanup try; observeNone preserves legacy flow/tuple/exceptions/timing/record schema; fixed copy-only bounded observer with identity sandwich; opted-in stream terminal states eof/would_block/cap/error; new Clients source intentionally fails frozen legacy admission while old evidence stays bound; unchanged legacy tests plus observer failure at three points/immediate-exit/record regressions. Raw160685bytes SHA256e42295168c4a8a2af61bb5238730b452d05f45560ce67e0238435f4768cbae17 wrapper62.024043096986134s. Source/docs/Git-only reviewer, no runtime or ontology validation. All six recorded as binding design acceptance criteria. Code GO and new frozen-protocol GO remain necessary before diagnostic execution; no measured diagnostic result or unconditional code approval."
+sources = ["docs/phase4/rocm-input-diagnostic-design-review-v2.json", "docs/phase4/rocm-input-diagnostic-design.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-design-code-conditions-20261112"
+predicate = "evaluates"
+object = "decision-rocm-input-diagnostic-design-20261112"
