@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 import stat
 
-from .targets import canonical_json, read_regular, require_hash
+from .targets import canonical_json, read_regular, require_hash, strict_json
 
 BASE_IMAGE = 'localhost/heterodyne-agent@sha256:8d75b6c8177bf4ac840f5a9fefa6010f2527ae981922722c2b45517462405dc1'
 _MAX_FILE = 1024 * 1024 * 1024
@@ -218,15 +218,17 @@ def build_argv(context, image_name):
             '--tag', f'localhost/{image_name}', '--file', str(context / 'Containerfile'), str(context)]
 
 
-def run_argv(image_id, source, output, host_ledger, followup_accounting=False):
+def run_argv(image_id, source, output, host_ledger, selection='original'):
     """A distinct replay after host success; input ledger and image identities are mandatory."""
     if not isinstance(image_id, str) or not image_id.startswith('sha256:'):
         raise ValueError('container requires immutable locally inspected image ID')
     require_hash(image_id[7:])
+    from .training_smoke import _selected
+    _selected(selection)
     host_ledger = Path(host_ledger).resolve(strict=True)
     host_payload = read_regular(host_ledger, 1048576)
-    host_result = json.loads(host_payload)
-    if (host_result.get('status') != 'ok' or host_result.get('accounting_complete') is not True
+    host_result = strict_json(host_payload)
+    if (not isinstance(host_result, dict) or host_result.get('status') != 'ok' or host_result.get('accounting_complete') is not True
             or host_result.get('backend') != 'cpu'):
         raise ValueError('container replay requires successful complete host ledger')
     source = Path(source).resolve(strict=True)
@@ -235,12 +237,12 @@ def run_argv(image_id, source, output, host_ledger, followup_accounting=False):
         raise ValueError('container requires distinct empty output directory')
     read_regular(source / 'sourcebundle.json', 8 * 1024 * 1024)
     followup_args = []
-    if followup_accounting:
+    if selection != 'original':
         import tomllib
-        from .training_smoke import FOLLOWUP_PROTOCOL, source_identity, require_followup_host
-        identity = source_identity(source, source / 'sourcebundle.json', followup_accounting=True)
-        protocol = read_regular(source / FOLLOWUP_PROTOCOL, 65536)
-        require_followup_host(host_result, identity, protocol)
+        from .training_smoke import _protocol_path, source_identity, require_followup_host
+        identity = source_identity(source, source / 'sourcebundle.json', selection=selection)
+        protocol = read_regular(source / _protocol_path(selection), 65536)
+        require_followup_host(host_result, identity, protocol, selection)
         if tomllib.loads(protocol.decode())['followup']['image_id'] != image_id:
             raise ValueError('follow-up image identity mismatch')
         followup_args = ['--cidfile', str(output / 'container.cid'),
@@ -261,10 +263,13 @@ def run_argv(image_id, source, output, host_ledger, followup_accounting=False):
             image_id, '-m', 'rwsp.training_smoke', 'run', '--output', '/workspace/runs/phase4-container-v1',
             '--source-manifest', '/workspace/sourcebundle.json',
             '--host-ledger', '/inputs/host-ledger.json']
-    if followup_accounting:
+    if selection == 'devpts':
+        followup_args += ['--mount', 'type=devpts,destination=/dev/pts,uid=65534,gid=65534,mode=0600,max=16',
+                          '--http-proxy=false']
+    if selection != 'original':
         argv[4:4] = followup_args
-        argv[argv.index('--output') + 1] = '/workspace/runs/phase4-container-accounting-v1'
-        argv.append('--followup-accounting')
+        argv[argv.index('--output') + 1] = '/workspace/runs/phase4-container-' + selection + '-v1'
+        argv.append('--followup-' + selection)
     return argv
 
 
@@ -289,7 +294,8 @@ def main():
     run.add_argument('--source', type=Path, required=True)
     run.add_argument('--output', type=Path, required=True)
     run.add_argument('--host-ledger', type=Path, required=True)
-    run.add_argument('--followup-accounting', action='store_true')
+    from .training_smoke import add_selection_arguments
+    add_selection_arguments(run)
     args = parser.parse_args()
     if args.command == 'prepare-runtime':
         result = prepare_runtime(args.python_prefix, args.venv, args.lock, args.lock_sha256, args.destination)
@@ -298,7 +304,7 @@ def main():
     elif args.command == 'build-plan':
         result = {'mode': 'dry_run_only', 'argv': build_argv(args.context, args.image_name)}
     else:
-        result = {'mode': 'dry_run_only', 'argv': run_argv(args.image_id, args.source, args.output, args.host_ledger, args.followup_accounting)}
+        result = {'mode': 'dry_run_only', 'argv': run_argv(args.image_id, args.source, args.output, args.host_ledger, args.selection)}
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
 
 

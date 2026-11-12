@@ -1,0 +1,22 @@
+{
+  "estimate": {
+    "billing_bound_verified": false,
+    "conditional_compute_usd": null,
+    "exclusions": [
+      "storage",
+      "network",
+      "tax",
+      "provider billing after process exit"
+    ],
+    "hard_cap_usd": null,
+    "requested_device_hours": 0.16666666666666666,
+    "throughput_measured": false,
+    "usd_per_hour": null
+  },
+  "human_approval_matches": false,
+  "launch_allowed": false,
+  "missing": [
+    "reviewed concrete remote execution adapter"
+  ],
+  "spec_sha256": "c17cf7c2dec03eedf675bf7fa302bb244c6556784eb91eceb4379eff3a8e0ea2"
+}

@@ -3196,6 +3196,110 @@ subject = "exp-surgeon-accounting-smoke-v1"
 predicate = "supersedes"
 object = "exp-container-mapped-gid-v1"
 
+
+[[nodes]]
+id = "artifact-phase4-rocm-runtime-inventory-20261112"
+type = "Artifact"
+label = "Static local ROCm runtime and cached wheel inventory"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "Existing phase3 ROCm Python3.11.15 environment, lock and independently rehashed torch/triton wheels available without downloads. Distribution torch2.10.0+rocm7.2.4.lw.git3d3aa833 differs from static runtime version without .lw. libtorch_hip dependencies resolve through venv,/opt/rocm-7.2.4,/opt/amdgpu and system libraries; no torch import/GPU initialization or new kernel measurement. Device access and unchanged running Qwen service observed. Full ROCm venv and libmagma exceed CPU bundle ingress bounds; no ROCm image or portability claim."
+sources = ["docs/phase4/rocm-runtime-observation.json"]
+
+[[nodes]]
+id = "decision-surgeon-rocm-host-20261112"
+type = "Decision"
+label = "Prepare separate bounded host ROCm surgeon attempt using existing runtime"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Use standing local authorization for host-only engineering after accepted CPU accounting correction and actual Claude design/code GO. Genuine GPU native ATen GRU forward/backward/Adam with cudnn disabled before execution; CPU probability sampling and fixed pinned CPU-interpreter relay calling unchanged verifier/caps. Exact snapshot bits and same-backend greedy restore; no cross-backend numeric equality. Existing systemd mechanism with fixed unit, bounded private scratch, cgroup/allocator limits, complete non-overlapping outer and unit CPU accounting and confirmed cleanup. Preserve running model service and all old protocols. No new dependencies, GPU container, paid work or scientific claim."
+sources = ["docs/phase4/surgeon-rocm-design.md"]
+
+[[nodes]]
+id = "exp-surgeon-rocm-smoke-v1"
+type = "Experiment"
+label = "Separate offline host ROCm surgeon engineering smoke"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "Freeze original523FP32parameter initialization, reward-only split hashes,seeds0/11,one SFT/one GRPO,16 CPU-verifier calls and exact restore checks with HIP device placement and fixed CPU relay. Existing ROCm lock/wheel/version identities pinned; accepted clean implementation and CPU predecessor ledger sealed before import. One attempt,650outerwall/1200chargedCPU,600servicewall,16GiBcgroup/noSwap,8GiBallocator,1GiBprivate scratch,32GiBavailableRAM floor. Native ATen GRU path fixed, no adaptive fallback. Final source/result/cleanup before accounting snapshots. Failure consumes attempt. Host ROCm engineering only; shared-memory driver isolation, portable container,CUDA,rental and scientific claims remain unmet."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v1/protocol.toml", "docs/phase4/surgeon-rocm-design.md", "docs/phase4/rocm-runtime-observation.json"]
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "depends_on"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "uses"
+object = "artifact-phase4-rocm-runtime-inventory-20261112"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "constrained_by"
+object = "decision-surgeon-rocm-host-20261112"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v1"
+predicate = "constrained_by"
+object = "decision-phase4-engineering-waiver-20261111"
+
+
+[[nodes]]
+id = "finding-surgeon-rocm-design-nogo-20261112"
+type = "Finding"
+label = "Actual Claude rejects v1 transient unit accounting lifecycle"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto design NO GO at d36db3e2: post-stop transient-unit CPUUsageNSec/MemoryPeak may be garbage-collected; RemainAfterExit with wait hangs. Raw178953bytes SHA2569fe613656e0f14fafac2bdd1f9feefb9400adfdb642389422267334c1b50acd0,wrapper117.494849987seconds. Eight required implementation conditions cover allocator, native GRU, escaped inner verifier cgroup containment, runtime sealing, relay environment, bounded tmpfs, inside-service gates and accepted CPU predecessor. No experiment was executed."
+sources = ["docs/phase4/rocm-design-v1-review.json", "runs/reviews/phase4-rocm-design-v1.jsonl", "runs/reviews/phase4-rocm-design-v1-summary.json"]
+
+[[nodes]]
+id = "exp-surgeon-rocm-smoke-v2"
+type = "Experiment"
+label = "Revised offline host ROCm surgeon with inspect-before-stop accounting"
+evidence = "planned"
+status = "complete"
+recorded = "2026-11-12"
+detail = "Supersedes unexecuted v1 after actual Claude design NO GO, preserving its frozen protocol and no invented Run/Result. RemainAfterExit yes without wait/pipe/collect; poll exited/failed, require cached CPUUsageNSec/MemoryPeak/Result/TasksCurrent0 and empty cgroup or bounded proof of absent membership BEFORE stop/reset/not-found. Missing cached stats or cleanup is incomplete. All eight Claude conditions frozen, same numerical fixture and bounded host-only GPU engineering scope. Accepted CPU implementation required before code review and accepted corrected host evidence before execution. Actual Claude design and corrected code GO preceded the sole attempt; it failed with LLVM File too large and incomplete accounting. No retry or readiness claim."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v2/protocol.toml", "docs/phase4/surgeon-rocm-design-v2.md", "docs/phase4/rocm-design-v1-review.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-design-nogo-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-rocm-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "supersedes"
+object = "exp-surgeon-rocm-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "depends_on"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "uses"
+object = "artifact-phase4-rocm-runtime-inventory-20261112"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "constrained_by"
+object = "decision-surgeon-rocm-host-20261112"
+
 [[nodes]]
 id = "finding-surgeon-accounting-design-review-20261112"
 type = "Finding"
@@ -3299,6 +3403,49 @@ subject = "result-surgeon-accounting-v1-host"
 predicate = "derived_from"
 object = "exp-surgeon-accounting-smoke-v1"
 
+
+[[nodes]]
+id = "artifact-private-devpts-static-observation-20261112"
+type = "Artifact"
+label = "Saved one-ID mapping and local private-devpts option documentation"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "Read-only static inspection of saved prior container metadata reports UID/GID maps65534:0:1 and devpts mount failure before Python. Saved inspect18902B SHA256b02594611d9184653ca25a76bb70b9e942f8a37c9e4912ef7daf7648a22c0722. Installed podman-run manual35713B SHA2564e909edb66981770629b86452b2a46ad472b676ccd7b328a0e5817e817e6ab59 documents private devpts mount ownership/mode/max options. Neither observation proves root cause or a working fix. No new engine/container/model/verifier/service/GPU/network experiment."
+sources = ["docs/phase4/private-devpts-design.md", "experiments/20261112-surgeon-accounting-smoke-v1/manifest.json"]
+
+[[nodes]]
+id = "decision-private-devpts-followup-20261112"
+type = "Decision"
+label = "Preserve failed launches and freeze a distinct private-devpts hypothesis"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Standing local engineering authorization permits a separately frozen same-fixture host/container study after the prior devpts failure is recorded. Choose one private devpts mount owned by mapped65534:65534,mode0600,max16 plus successor-only http-proxy=false; retain mapped ping sysctl and all isolation/resource/accounting limits. No host device passthrough, privileged mode, host namespace/configuration change or runtime fallback. Actual Claude design/code GO and exact operational-supervisor review precede root sole new host then eligible sole container. Only the failed accounting-container branch is superseded as the next engineering direction. The accepted corrected accounting host remains accepted, and all prior protocols/results remain unchanged."
+sources = ["docs/phase4/private-devpts-design.md", "experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml"]
+
+[[nodes]]
+id = "exp-surgeon-devpts-smoke-v1"
+type = "Experiment"
+label = "Separate tiny CPU host/container study with private mapped-owner devpts"
+evidence = "measured_local"
+status = "complete"
+recorded = "2026-11-12"
+detail = "Freeze original data/model/target/training/runtime/decision sections byte-equivalent in parsed values to accounting protocolc2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65. Fixed --followup-devpts selects new protocol/latches/source pins, one new host then matching-source/protocol container only after host complete accounting and retained corrected-host parameter/greedy consistency. Reuse immutable offline CPU image f7311c49; explicit private devpts uid/gid65534 mode0600 max16 and http-proxy=false are launch hypotheses. 523FP32 parameters,oneSFT/oneGRPO,16freshverifiers,seeds0/11,600wall1200CPU,noheldout/final/network/tools/GPU/paid work. First failure stops,no adaptive retry. Sole host and sole CPU container completed at acceptedbe6f2ed; results below. No Phase4/scientific readiness claim."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml", "docs/phase4/private-devpts-design.md"]
+
+[[edges]]
+subject = "decision-private-devpts-followup-20261112"
+predicate = "derived_from"
+object = "result-surgeon-accounting-v1-container-stop"
+
+[[edges]]
+subject = "decision-private-devpts-followup-20261112"
+predicate = "uses"
+object = "artifact-private-devpts-static-observation-20261112"
+
+[[edges]]
+subject = "exp-surgeon-devpts-smoke-v1"
+predicate = "constrained_by"
+object = "decision-private-devpts-followup-20261112"
 [[nodes]]
 id = "finding-surgeon-accounting-evidence-review-20261112"
 type = "Finding"
@@ -3312,3 +3459,228 @@ sources = ["docs/phase4/accounting-evidence-review.json", "experiments/20261112-
 subject = "finding-surgeon-accounting-evidence-review-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-accounting-smoke-v1"
+
+[[nodes]]
+id = "finding-private-devpts-design-review-20261112"
+type = "Finding"
+label = "Actual Claude approves private-devpts design with eight code conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto design GO at ffe8725 requires fixed three-way mutually exclusive selection, exact matching CPU host at both gates, strict JSON, exact successor mount/proxy argv and unchanged legacy argv, distinct latches/outputs, saved owned-CID cleanup despite corruption/reap errors, and absolute pinned prior evidence. Correct manual attribution: distro4.9.3 documentation differs from selected5.x binary; syntax remains an untested hypothesis. Raw review207902B SHA2566b9dcd30972a0abefff2f1dedd9fd69105dd5656d176c89500441dc9007bbca6,wrapper87.340863719s. Implementation and exact supervisor still require code review before any successor run."
+sources = ["docs/phase4/devpts-review.md", "docs/phase4/private-devpts-design.md"]
+
+[[edges]]
+subject = "finding-private-devpts-design-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves ROCm v2 design with required code conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto returned GO without blockers at117752a73991bbf28dd095b514c7a56b1370b177. Raw196698bytes SHA256c8b758fb05223504b25ca62f5a1db444a98c51eb75df9e09a778b6e72a09e6b4,wrapper85.520705972seconds. All eight prior conditions plus six deadline/state-specific cleanup/strictstats/canonicaltmpfs/boundedpoll/mocktest conditions remain mandatory. Design review is not a GPU measurement or code/execution GO."
+sources = ["docs/phase4/rocm-design-v2-review.json", "runs/reviews/phase4-rocm-design-v2.jsonl", "runs/reviews/phase4-rocm-design-v2-summary.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-design-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-code-no-go-20261112"
+type = "Finding"
+label = "Actual Claude rejects incomplete preimport Torch library seal"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto code review at b6b68b4ca9fedfd5553b9fe71c1db034b3e06763 returned NO GO: both venv Torch import extensions and some torch/lib roots, including libtorch_python.so, were omitted from runtime sealing. Raw249075bytes SHA2567d0943ae10d2c578b691b399f8a54f4ef8647e566ec696a9f94eb748f97bfabb, wrapper138.697561843seconds. Other reviewed conditions confirmed;343CPUtests and ontology209/284 passed. Fix requires all regular Torch extension/library roots and mocked inclusion coverage, then fresh code review. No workload or attempt was executed; no GPU result is inferred."
+sources = ["docs/phase4/rocm-code-v1-review.json", "runs/reviews/phase4-rocm-code-v1.jsonl", "runs/reviews/phase4-rocm-code-v1-summary.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-code-no-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "finding-private-devpts-code-review-20261112"
+type = "Finding"
+label = "Actual Claude host GO and rejected initial supervisor"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude at be6f2ed passed316tests,ontology207/277; hostGO, original privateglue762d3e6f NOGO before container. Startup empty/partialCID race, absentpackagingpreflight and privatefile/cachemodes required correction. Raw202746B SHA9b340514d4f459bb419d64724d7372d40e682c9b9ddfa4dbca3dcc2672e14e11 wrapper112.136866918s. Rejected bytes preserved; no rejected supervisor execution."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "finding-private-devpts-glue-review-20261112"
+type = "Finding"
+label = "Actual Claude corrected private supervisor GO"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Exact corrected supervisora6f5e44994530a475483e5604755669978419a1ddd6161bff6291ae005f2627f and tests210ca959267da38a2c3d2b1737a1b2cd7adad1195ddff58f95084fe91e18ed71 approved;8fake tests pass. StartupCIDpending, ownedCIDcleanup, private0700/0600 and -P -B checks; storemustbeemptybeforelaunch. Raw218245B SHAd50334bf5ff3720114ce385d47d0d1a6f16c0788b1294f3c15725ba8beeaa66f wrapper129.313087374s. Review is separatefrom training evidence."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-devpts-v1-host"
+type = "Run"
+label = "Sole new matching-source CPU host passes"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Executedbe6f2ed13da4cd529162de2cc95fe1017084a941 protocol a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e. Ledger506f32acc20f1e830960e11563c77cb93fb929c69cf11442db0fc6649f56aece. Wall14.709984337969217 CPU21.918509999999998,completecorrectedaccounting,no descendants,16freshverifiers. Final validation included before snapshots; explicit finalserialization/newledgerhash/CLI exclusion. No rerun."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "result-surgeon-devpts-v1-host"
+type = "Result"
+label = "New host matches prior corrected-host numerical fixture"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "17savedartifacts85438bytes checked;16rewardrows16distinctverifierPIDs,rewards=-savedKL,safetensorsparameterbytes matchledger. SFT/GRPO sevenparameter maps and greedy[2,2,2,2] matchpriorcorrectedhost. Model/patch/base restores true. Stalestage15/pending retained;completed16callfilescanonical. Unpretrained523parameter engineering only,no policyqualityclaim."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-devpts-v1-container"
+type = "Run"
+label = "Sole private-devpts CPU container completes and cleans up"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Acceptedbe6f2ed and reviewedsupervisora6f5e449; cachedimmutableimagef7311c49; one launch08:00:48.878854Z,exit0. Outerwall38.06231937103439,selfCPU0.14256799999999997,allreapedengineclientsCPU0.20771699999999998,engineServiceCPUunknown. Innerwall37.14034703996731 chargedCPU36.873268 completewithsameexclusion,no descendants. SavedCID3f1305ec029a07fd8dd15e1dd168771eee8d01a83c969b88a0a316642fc3fc21 inspected/removed,cleanupconfirmedtrue. No retry."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "result-surgeon-devpts-v1-container"
+type = "Result"
+label = "Tiny offline CPU container consistency passes without broader readiness claim"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Innerledger0c9d074fc8d46cf173dbb7f087d66c95ac83e0583b91c59dbd7220fd5aea57c0.17artifacts85336bytes checked;16freshverifiers16distinctPIDs,rewards=-savedKL,exact model/patch/base restores,SFT/GRPO hashes and greedy[2,2,2,2] equalnewhost. Savedinspect /dev/pts Source=devpts options65534owners,mode0600,max16;Type=bind is producerlabel,not hostdevicepassthrough. Allrewardonly, noheldout/finalrows/network/tools/paid/GPU/remote. Earliernegativeevidencepreserved;no scientific,WSPadvantage,LoRA,pretrainedsurgeon,ROCm/CUDA/rental-readinessclaim."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[edges]]
+subject = "finding-private-devpts-code-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "finding-private-devpts-glue-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "run-20261112-surgeon-devpts-v1-host"
+predicate = "part_of"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "result-surgeon-devpts-v1-host"
+predicate = "derived_from"
+object = "run-20261112-surgeon-devpts-v1-host"
+
+[[edges]]
+subject = "run-20261112-surgeon-devpts-v1-container"
+predicate = "part_of"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "result-surgeon-devpts-v1-container"
+predicate = "derived_from"
+object = "run-20261112-surgeon-devpts-v1-container"
+
+[[edges]]
+subject = "result-surgeon-devpts-v1-container"
+predicate = "derived_from"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[nodes]]
+id = "finding-private-devpts-evidence-review-20261112"
+type = "Finding"
+label = "Actual Claude accepts sole CPU host and container evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto evidence GO at clean 0024c5730c758858879e1e14602abaa9cb2f4bc2. All 68 current manifest files and the original 40/40 and accounting 42/42 preserved files verified; saved parameter bytes, 16 rewards and distinct verifier PIDs per run, latches, source bundle and approval identities matched. Pinned CPU 316 tests passed in 21.139 seconds; ontology 213 nodes/284 edges before this seal. Raw 444329 bytes SHA256 d73ecea3d35874312f51b6d04d2a6855bf35b654bb72ad9ce6dff3b668e7e65d, wrapper 254.352843976 seconds. Nonblocking seal refinements change completed experiment evidence to measured_local, remove broad experiment supersedes edge while explicitly preserving accepted prior host, and replace pending review text. No workload rerun or readiness/scientific claim."
+sources = ["docs/phase4/devpts-evidence-review.json", "experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-private-devpts-evidence-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts corrected Torch library seal for sole host attempt"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude code-v2 GO at ef259e8bfee868afd77e1f26fc3116e7ead83a6e; raw163864bytes SHA25626bf2f5377d6bacc139a17538b010b8c118b361d3dd32696bdb2a4842a4b87af,wrapper126.170820343seconds. Both venv import extensions/all Torch library roots and resolved dependencies sealed. Review approved source correctness only; subsequent sole execution failed."
+sources = ["docs/phase4/rocm-code-v2-review.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-rocm-v2-host"
+type = "Run"
+label = "Sole ROCm host attempt fails after SFT and 16 verifier calls"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Source ef259e8,tracked30bc407d3a86caf14ba1ccc24d04e7bbffb23a32c01b55086cd28ff50510130a. Ledger41a50c6759d819d10630ac59104bb33e2d6b395bad46002327b4de9e9e23fc8b,error/incomplete51.99311459902674wall,612.079036chargedCPU=12.079036outer+600conservativeunknownunit. Admission gfx1151/HIP7.2.53211,allocatorfraction0.0625. Saved SFT2612bytes,16okverifier/trajectorypairs anddistinctPIDs; noGRPOcheckpoint/workerresult/restore/allocatorpeaks. LLVM File too large exit1. No retry."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v2/REPORT.md", "experiments/20261112-surgeon-rocm-smoke-v2/manifest.json"]
+
+[[nodes]]
+id = "result-surgeon-rocm-v2-host-stop"
+type = "Result"
+label = "GPU engineering and complete accounting remain unpassed"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Raw terminalCPU34807904000ns,MemoryPeak1688866816bytes,TasksCurrent[not set]; coupled validator leaves unitCPUunknown,terminalstatsnull,accountingincomplete. Originalcleanupfalse despite absentcgroup+955PID41527byteproof; separate root exactownedfailedunit reset yieldsnotfound and doesnotretroactivelyrepairledger.14originalartifactidentities verified;27filesmanifested. Missing GRPO/restore/endtoend pass,container/CUDA/rental/scientificreadiness. No protectedrows or new model computation in evidenceaudit."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v2/REPORT.md", "experiments/20261112-surgeon-rocm-smoke-v2/manifest.json"]
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-static-failure-hypothesis-20261112"
+type = "Finding"
+label = "Worker file limit is a plausible LLVM failure cause, not established"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Static source sets GPUworker hard/soft RLIMIT_FSIZE16MiB before imports; bridge doesnotalterparentlimit and relay/verifier are separateprocesses. Journal File too large is consistent with compiler/runtime regularoutput exceedinglimit aftersavedrollouts,beforeGRPOcompletion. No filename,stack,compilerinvocation or scratchartifact identifies exactcause; no fulltmpfs/specificcache/bridgeinheritance claim. No fix executed."
+sources = ["rwsp/surgeon_rocm.py", "rwsp/surgeon_training.py", "rwsp/surgeon_rocm_runtime.py", "experiments/20261112-surgeon-rocm-smoke-v2/REPORT.md"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-code-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[edges]]
+subject = "run-20261112-surgeon-rocm-v2-host"
+predicate = "part_of"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[edges]]
+subject = "result-surgeon-rocm-v2-host-stop"
+predicate = "derived_from"
+object = "run-20261112-surgeon-rocm-v2-host"
+
+[[edges]]
+subject = "result-surgeon-rocm-v2-host-stop"
+predicate = "derived_from"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-static-failure-hypothesis-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "finding-phase4-integration-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts combined Phase 4 engineering milestone"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO at clean 5ee1ac94c162cc647ba1840786e54ee35e3854d8. Raw 364787 bytes SHA256 415ead7d7e2513348040b2ff9c2d518e35c4ffae0b128702c151e46be9c99fc4, wrapper 192.70748447999358 seconds. All 348 pinned CPU tests passed in 21.08 seconds, ontology 225/302 valid; accepted branch protocols, ontology union, selection API and reference spec verified. No blockers. Nonblocking findings retained: 21 inherited ripwire findings; later ROCm evidence metadata/status seal; reviewed hook adds inner_verifier_launcher_threads and rewords OpenBLAS note in CPU accounting records without numerical changes. Accepted be6 evidence remains source-bound; any new experiment requires its own frozen protocol and exact source. GO covers milestone merge only, not full Phase4, GPU, rental or scientific readiness. No experiments or protected rows accessed."
+sources = ["docs/phase4/integration-review.json", "docs/phase4/integration.md", "docs/phase4/readiness-handoff.md"]
+
+[[edges]]
+subject = "finding-phase4-integration-go-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "finding-phase4-integration-go-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-rocm-smoke-v2"
