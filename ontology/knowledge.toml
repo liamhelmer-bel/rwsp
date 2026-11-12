@@ -4782,3 +4782,18 @@ object = "run-20261112-rocm-image-path-identity-v1"
 subject = "result-rocm-image-path-identity-v1-20261112"
 predicate = "derived_from"
 object = "exp-20261112-rocm-image-path-identity-v1"
+
+
+[[nodes]]
+id = "finding-rocm-image-passive-identity-evidence-go-20261112"
+type = "Finding"
+label = "Actual independent Claude accepts sole passive byte identity evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual evidence GO at8f55c153db10452741db48e35aa58fa5e0086a68, no blockers, wrapper63.27993003401207seconds exit0, raw211640bytes SHA2561566906c0c9e0065c6c0c29288d1d9ce2ad48c77a25801bf3a0a04aae2ef4149. Independently checked18artifact pins plus validation/script, receipt rows/counters/metadata stability, postadmission publication, EOF/PIDstart/owned absence, immediate postcheck, accepted147source and old285nodes391edges. No tests rerun or target access; relied on accepted code/reviews and author609CPUtests39.711s. Historical nested pending fields preserved with explicit final root-release disposition; Experiment report/manifest provenance is through typed Run/Result sources. Pre-postadmission observation source_post_verified false preserved, final report published only after actual check. Root independently verified artifact/source/soleattempt evidence and accepted audit pending seal. Each14quality tradeoff individually accepted, no globalpass. Observed byte identity only, no engine/version/provenance/ABI/compatibility/B1-B10/sandbox/atomic/writer immunity or phase/scientific claim. Main source-union integration remains pending."
+sources = ["docs/phase4/rocm-image-identity-evidence-review.json", "docs/phase4/rocm-image-identity-run-manifest.json", "experiments/20261112-rocm-image-path-identity-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-rocm-image-passive-identity-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-image-path-identity-v1-20261112"

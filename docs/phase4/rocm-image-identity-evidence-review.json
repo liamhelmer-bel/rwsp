@@ -1,0 +1,39 @@
+{
+  "status": "GO",
+  "reviewed_commit": "8f55c153db10452741db48e35aa58fa5e0086a68",
+  "scope": "Actual independent evidence audit; metadata/source only, no target access or production execution",
+  "raw_path": "runs/reviews/rocm-image-identity-evidence-v1.jsonl",
+  "raw_size_bytes": 211640,
+  "raw_sha256": "1566906c0c9e0065c6c0c29288d1d9ce2ad48c77a25801bf3a0a04aae2ef4149",
+  "wrapper_wall_seconds": 63.27993003401207,
+  "exit_code": 0,
+  "final_result": "**Verdict: GO** for commit `8f55c153db10452741db48e35aa58fa5e0086a68`.\n\n**Blockers:** none.\n\n**Checks I performed** (I only read source and metadata, used the pinned CPU interpreter with `-I -B` for hashing and parsing, and modified nothing)\n- **Source and history:** HEAD is the candidate. `git diff 69a9679 -- rwsp tests` is empty and `git ls-files` lists 147 files. Since `87c2132`, only docs/phase4 metadata, the new experiment's directory and `ontology/knowledge.toml` changed. Since execution HEAD `9e5413c`, only 4 files changed (manifest, evidence-validation, REPORT.md, ontology); `protocol.toml` did not change. There are 43 experiment directories, which is the 42 old ones plus the new one.\n- **Protocol:** `protocol.toml` is 31524 B, SHA `e9028db8\u2026c11c`, matching the manifest, the admission receipt and the source-admission receipt.\n- **Ontology:** 289 nodes and 397 edges. All 285 nodes and 391 edges from `87c2132` are present, and the nodes are byte-for-byte unchanged. The new Experiment goes from planned to complete/measured_local, alongside a new Run, a Result, and the edges Run `part_of` Experiment, Result `derived_from` Run, and Result `derived_from` Experiment. `evidence-validation.json` records the earlier refusal over the missing direct edge, with no source, protocol or run change.\n- **Reviews:** both say GO. Protocol raw is 134253 B, `1a984d5e\u2026`, and it matches the file on disk. Code raw is 171732 B, `888cad0f\u2026`; I checked this against the metadata only. The code-review JSON is unchanged since `87c2132`. The two external reviews have `final_result` GO, and their raw files (`0870ec97\u2026`/133559 and `3ff1c8fb\u2026`/97733) match on disk.\n- **Artifacts:** all 18 manifest artifacts, plus the postcheck script and the post-run validation artifact (`ca705f74\u2026`), match their recorded size and SHA. That includes the driver snapshot `bea6a933\u2026`/10208, the postcheck `fa5ea570\u2026`/5289, `consumed`, the admission receipt (`a80d4913\u2026`, the same as `external_sha256` in source-admission), and the stdout/stderr files, where stderr is 0 B.\n- **Receipt contents, not exit codes:**\n  - `report.json` has `post_admission: true`, status complete, and exactly 2 rows: podman 46220176 B `89825bd6\u2026`, crun 4032416 B `470318b2\u2026`. They add up to 50252592 bytes, with 6 opens, 24 stats (24 observed, not the 32 cap) and 2 sentinels.\n  - The observations are identical across report, controller-final and target-observations. Before and after stats match on dev, ino, mode, size, mtime and ctime. Everything is owned by uid/gid 0 with no group or other write bits, and the ancestor and name chains are stable.\n  - First failure is null, and the subsequent, target-cleanup and process-cleanup lists are empty.\n  - Controller and external cleanup both report `confirmed_absent`, the streams reached EOF, and PID/start-time identities are recorded.\n  - Postcheck passed with stable HEAD, a clean tree, the 147-file map `bdce0d2c\u2026`, and unchanged protocol and reviews.\n  - The `\"Z\"` states in `known_owned_identities` are historical snapshots taken before the absence check. They are not a claim that processes were left over.\n- **`source_post_verified: false` in target-observations.json is expected.** It is a constant written before the controller's post-admission check (`rwsp/rocm_image_identity.py:200-209`). `report.json` is only published after that check passes, and it exists.\n- **Accounting and limits:** the timing values match the receipts and the scopes are kept separate. Aggregate CPU is null, there is no total-host-15s claim, models/data/seeds/baseline are null with a reason, and the limits are stated as the brief requires.\n\n**Minor, non-blocking**\n1. The manifest's `external_reviews` still has the stale fields `root_minor_disposition: \"pending\"` (v1) and `root_release: \"pending\"` (v2). The top-level `root_release` does record the release.\n2. The Experiment node's `sources` doesn't list REPORT.md or the run manifest. The Run and Result nodes do.\n\n**Limits**\n- I relied on the accepted source, the prior reviews, the synthetic tests and the author's run of 609 passing tests. I did not rerun any tests.\n- I did not access `/opt`, the binaries, the driver, the postcheck or any production code, so the digests are attested by the receipts only, with no repeat target access.\n- I did not read raw review transcripts.\n- I did not check the code review's raw file on disk, only its metadata.\n- The 14 accepted quality tradeoffs are individual acceptances, not a global pass, and the main union review is still pending.",
+  "root_acceptance": "Root independently verified18artifact hashes/sizes, source147 unchanged, sole attempt/retryfalse; accepted evidence GO pending this final seal",
+  "minor_dispositions": [
+    {
+      "finding": "Nested historical external review v1 root_minor_disposition pending and v2 root_release pending",
+      "disposition": "Preserved immutable pre-release review metadata. Actual final combined GO and root release preceded sole launch, as top-level manifest root_release and this acceptance record state. No unresolved runtime gate."
+    },
+    {
+      "finding": "Experiment sources omit report/manifest",
+      "disposition": "Preserved reviewed lifecycle node; typed Run/Result sources explicitly link report and manifest. Audit found no evidence ambiguity; no claim or source change required."
+    }
+  ],
+  "observation_receipt_disposition": "target-observations source_post_verified false is the pre-postadmission constant. Controller publishes report only after actual postadmission success; complete report exists and was independently checked. Preserved exact receipt.",
+  "validation": {
+    "pinned_cpu_tests": 609,
+    "seconds": 39.711,
+    "ontology_nodes_before_seal": 289,
+    "ontology_edges_before_seal": 397,
+    "independent_audit_tests": "not rerun; relies on accepted code reviews and author pinned suite"
+  },
+  "preserved": {
+    "old_ontology_nodes": 285,
+    "old_ontology_edges": 391,
+    "old_protocols": 42,
+    "accepted_source_files": 147,
+    "code_review_raw_and_protocol_review_raw": "exact immutable ignored fixed paths; no recopy"
+  },
+  "remaining": "Main source-union integration independent review pending; Bead left open for root acceptance. No retry, further target access or automatic successor.",
+  "evidence_boundary": "Observed byte hashes only, not version/provenance/ABI/engine compatibility/B1-B10/sandbox/atomic snapshot/writer immunity; atime may change. No phase/scientific pass."
+}
