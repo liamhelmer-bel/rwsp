@@ -4978,3 +4978,17 @@ object = "decision-rocm-omission-toml-repair-design-20261112"
 subject = "finding-rocm-omission-toml-design-final-go-20261112"
 predicate = "derived_from"
 object = "finding-rocm-omission-toml-design-conditional-20261112"
+
+[[nodes]]
+id = "finding-rocm-omission-toml-repair-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts TOML sentinel admission repair with real boundary regressions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 GO CODE ONLY exact70677fca0753f1c554c0da39e90b2d5628f8d4de; raw138774bytes SHA256fbeffd9705c4c0a35f7a9e86cdae341cf49850f0aa13de62f571bfb05a0d3b40 wrapper82.669175522984seconds exit0. Strict two TOML unknown sentinels decode to copied null omissions only after existing admission source/review checks. Runtime omission validator/schema2 JSON nulls unchanged. Complete realTOML tree equality, actual admission/controller valid-only latch, invalid sentinel/schema/selectors/stat and JSON completion mutations pass; no critical parser/validator mocks. Independent659pinnedCPUtestsPASS45.4seconds,ontology300nodes418edgesPASS,full150source SHA/size/blob/mode exact. Author final659PASS46.022seconds. Quality remainsFAIL6structuralgates; reviewer/root explicitly accept narrow5churn/testclass90to204 tradeoffs and5discovered unittest deadcode flags, no globalwaiver/baselinechange. Low nonblocking duplicate schema keyset and grouped negative refusal categories retained. New raw fixed beforecandidate; prior raws preserved; old inventory/receipt bound to named41585e079f8336d5b7365f40729cb4cbe39c81a6. Metadata-only successor receipts acyclic, source unchangedafterGO. All42protocols/consumedv1 unchanged; v2UNCONSUMED neverfrozen. No experiment/report/hostinventory/runtime/service/model/GPU/network; separateprotocol/runtime gates remain. Sealwording not independentlyrereviewed."
+sources = ["docs/phase4/rocm-omission-toml-repair-code-review.json", "docs/phase4/rocm-omission-toml-repair-code-validation.json", "docs/phase4/rocm-successor-preparation-code-review.json"]
+
+[[edges]]
+subject = "finding-rocm-omission-toml-repair-code-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-omission-toml-repair-design-20261112"

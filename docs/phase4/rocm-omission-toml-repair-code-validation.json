@@ -75,5 +75,18 @@
       "sha256": "3f07ad3db48f196b8a7ffac8a466f33599d1e585f8c737048bbe0d993c9ced36",
       "size_bytes": 2621
     }
-  }
+  },
+  "author_final_tests": {
+    "count": 659,
+    "status": "PASS",
+    "wall_seconds": 46.022,
+    "log": {
+      "path": "/tmp/rwsp-omission-code-final-tests.log",
+      "sha256": "733904fbcfd5d98e5f988c09b7a6ae2411dee78855665003d3457f5efc927c16",
+      "size_bytes": 814
+    }
+  },
+  "source_commit": "70677fca0753f1c554c0da39e90b2d5628f8d4de",
+  "frozen_protocols_unchanged": 42,
+  "root_tradeoff_acceptance": "Root inspected exact70677fca and accepts narrow listed test-class size/churn regressions conditional on actual Claude GO; not qualityPASS or global waiver."
 }

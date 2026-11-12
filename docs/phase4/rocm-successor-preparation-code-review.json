@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "status": "GO",
-  "scope": "whole CODE composition only; no protocol/runtime/scientific GO",
-  "reviewed_commit": "4bfb2ba7191e60739caf668cf54472fbeefd863d",
+  "scope": "TOML omission admission repair CODE ONLY; no protocol/runtime/scientific GO",
+  "reviewed_commit": "70677fca0753f1c554c0da39e90b2d5628f8d4de",
   "reviewer": "claude-opus-5-5",
   "source_files": {
     "rwsp/__init__.py": {
@@ -360,9 +360,9 @@
       "git_mode": "100644"
     },
     "rwsp/rocm_prepare_completion.py": {
-      "sha256": "cb8b316cc28f4915a9602c28807bdca5ec78302f05507ad4c5cec4c2fec1e503",
-      "git_blob": "0a4368206baf5127800914e015e13a8619fa7c1e",
-      "size_bytes": 2825,
+      "sha256": "105b2f9944da5e8708070344772be8413d3bf45183d57bf14668095bb12e8c0b",
+      "git_blob": "633dcf5c90d9b473d252696fa0b61a1f14fde5a0",
+      "size_bytes": 3607,
       "git_mode": "100644"
     },
     "rwsp/rocm_prepare_contract.py": {
@@ -384,15 +384,15 @@
       "git_mode": "100644"
     },
     "rwsp/rocm_prepare_narrow_contract.py": {
-      "sha256": "b87c850a960a2d50e7093094166fa8ca6be8680f46df2100f286c8643aa707fc",
-      "git_blob": "d8cc5739109554a79e091257a985f3c19eaa4dd5",
-      "size_bytes": 5024,
+      "sha256": "3445adcc7a57afe6f580b5613bbfa9e03d50252f9400c8cd48bb7db0fe1e3c70",
+      "git_blob": "b6973c79f0ab4029b8e7017bf489327d2255e980",
+      "size_bytes": 5022,
       "git_mode": "100644"
     },
     "rwsp/rocm_prepare_provenance.py": {
-      "sha256": "ea786ef6e3b25c4c76a9c81a4e42d00fafd675839f4228e04b59c82dbc181473",
-      "git_blob": "85603d5e3130317059e08376248673ef71d1733d",
-      "size_bytes": 8950,
+      "sha256": "20aa482f85a8052157aa4df0e42e2dbc36762a23873b7a4267b61e8c81d35fd6",
+      "git_blob": "2b90d255cf983651d2db07a30add126d846d00ab",
+      "size_bytes": 8952,
       "git_mode": "100644"
     },
     "rwsp/rocm_prepare_service.py": {
@@ -792,9 +792,9 @@
       "git_mode": "100644"
     },
     "tests/test_rocm_prepare_successor.py": {
-      "sha256": "2fa2778b98791e586eeed77d0f38e081b511f691ce4dc14ade8dc3dd3b5b2c98",
-      "git_blob": "2310ee4df08d68b9aee72ddff7240e47c7beb7d3",
-      "size_bytes": 24892,
+      "sha256": "f450d4a7c099e6297ceeef5648662b11184fd16a4f0b273ec80428b47ce8b94e",
+      "git_blob": "f65e784ddedde8adf7ca35842ee761ae21e7c983",
+      "size_bytes": 31945,
       "git_mode": "100644"
     },
     "tests/test_sandbox.py": {
@@ -908,47 +908,69 @@
   },
   "source_manifest": {
     "path": "docs/phase4/rocm-narrow-preparation-accepted-source-manifest.json",
-    "sha256": "33bd1160c12344dd5763cdc93113b7305f09a6e5f3b5d5b3de8b8e45721264f3",
+    "sha256": "4be0bfe616532fe2b76f8afa43fc7c86494b82ef80c2583b8d2bc6ba4336965f",
     "size_bytes": 30224,
     "file_count": 150
   },
-  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-builder/runs/reviews/rocm-successor-preparation-code-accepted.jsonl",
-  "raw_size_bytes": 142260,
-  "raw_sha256": "780a1484109bf12742437c29053a5718b63fcd6f7af198df6d297ca5512b5e96",
-  "original_raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-builder/runs/reviews/rocm-successor-preparation-code-final-v2.jsonl",
-  "original_raw_preserved": true,
-  "accepted_raw_exact_copy": true,
-  "wrapper_wall_seconds": 92.93170519999694,
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-omission-toml-repair-builder/runs/reviews/rocm-omission-toml-repair-code-accepted.jsonl",
+  "raw_sha256": "fbeffd9705c4c0a35f7a9e86cdae341cf49850f0aa13de62f571bfb05a0d3b40",
+  "raw_size_bytes": 138774,
+  "wrapper_wall_seconds": 82.669175522984,
   "wrapper_exit_code": 0,
   "independent_full_tests": {
-    "count": 654,
+    "count": 659,
     "status": "PASS",
-    "wall_seconds_reported": 44.5
+    "wall_seconds_reported": 45.4
   },
-  "ontology_and_diffcheck": "author validated; not independently rerun by final reviewer",
-  "scoped_predecessor_commit": "0182e14530a4f5b7c51a9cf12ea573371d3eea42",
-  "scoped_reviews_receipt": "docs/phase4/rocm-successor-preparation-code-reviews-scoped.json",
-  "closed_scoped_review_gaps": [
-    "client.records retain fixed argv/process identities and stream byte counts; raw streams only returned internally",
-    "accepted unchanged packager incomplete.json fixed trusted category/reason and suppressed original traceback",
-    "A review keysets and non-object metadata schema fixes compose with B lifecycle admission",
-    "quality findings assessed as explicit bounded structural tradeoffs"
-  ],
+  "ontology_and_diffcheck": "independently PASS300nodes418edges and exact base-to-candidate diffcheck",
+  "prior_accepted_artifacts": {
+    "named_commit": "41585e079f8336d5b7365f40729cb4cbe39c81a6",
+    "artifacts": {
+      "docs/phase4/rocm-narrow-preparation-accepted-source-manifest.json": {
+        "sha256": "33bd1160c12344dd5763cdc93113b7305f09a6e5f3b5d5b3de8b8e45721264f3",
+        "size_bytes": 30224
+      },
+      "docs/phase4/rocm-successor-preparation-code-review.json": {
+        "sha256": "96e76376b2b79f7832d8e0a396944e05ad830fcf378de4c306de1974362550f6",
+        "size_bytes": 39263
+      }
+    }
+  },
+  "preserved_raw_reviews": {
+    "packager": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-narrow-packaging-builder/runs/reviews/rocm-narrow-packaging-code-v3.jsonl",
+      "sha256": "979bad475236f17bf82253afd2ef598c2a9528962b242412b0304f0556e40fcb",
+      "size_bytes": 299474
+    },
+    "diagnostic": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-protocol/runs/reviews/rocm-input-diagnostic-evidence-v2.jsonl",
+      "sha256": "3643047f2549da6fa1c3929093f6e256ec68b594e11535f6174897df91d2ab26",
+      "size_bytes": 90637
+    },
+    "design": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-design/runs/reviews/rocm-successor-preparation-design-v2.jsonl",
+      "sha256": "c1cb44c902cd340bf693e1d87a203380ac02aec2d81be94076f6d0d805cc9c15",
+      "size_bytes": 167112
+    },
+    "old_supervisor": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-builder/runs/reviews/rocm-successor-preparation-code-accepted.jsonl",
+      "sha256": "780a1484109bf12742437c29053a5718b63fcd6f7af198df6d297ca5512b5e96",
+      "size_bytes": 142260
+    }
+  },
   "quality": {
-    "status": "FAIL; explicit structural tradeoff acceptance, no global quality pass",
-    "initial_root_gates": 67,
-    "initial_source_gates": 4,
-    "initial_test_gates": 2,
-    "final_delta_gates": 2,
-    "root_acceptance": "Root accepts exact listed fixed literals, two role wrappers, lifecycle fixtures and mandatory API/review churn subject to actual whole CODE GO; final actual review accepts same plus docstring churn and admission-test length. No baseline/ack changes.",
-    "retained_rows": "docs/phase4/rocm-successor-preparation-code-validation.json"
+    "status": "FAIL; explicit scoped structural tradeoffs accepted by root and actual reviewer, no blanketpass",
+    "gates": 6,
+    "accepted": "Five required churn rows; AdmissionTests90to204; five unittest-discovered methods marked dead-code. Serializer reduced below complexity bar; no baseline/ack changes."
   },
+  "nonblocking_findings": [
+    "Decoder repeats runtime keyset; runtime validator rechecks.",
+    "Negative latch helper groups ValueError/KeyError/RuntimeError refusals; latch-count distinguishes admission success.",
+    "Test-only serializer intentionally covers fixed tree, with complete parsed-tree equality."
+  ],
   "limitations": [
-    "Source reads and later lstat are not an atomic snapshot; repeated admission/clean source do not prove atomicity",
-    "Python frozen object is not a hostile in-process security boundary",
-    "Final reviewer composes scoped source audits and exact reviewed delta; unchanged implementation not fully re-audited",
-    "No runtime/report/inventory/engine/service/GPU/model/data/experiment action",
-    "Final ROOT154pin/fourlock counts-only normalization/omission-conflict preflight still pending before future protocol",
-    "External frozen protocol review and one-attempt runtime evidence remain separate gates"
+    "Review CODE ONLY; later full protocol serialization/review/freeze and counts-only preflight remain separate.",
+    "No service/runtime/report/inventory/host/GPU/model/data/network action or attempt consumption.",
+    "Prior full implementation limitations remain as recorded in old receipt at named41585e079f8336d5b7365f40729cb4cbe39c81a6."
   ]
 }
