@@ -3706,10 +3706,10 @@ object = "phase-4-rental-ready"
 [[nodes]]
 id = "comp-rocm-offline-context"
 type = "Component"
-label = "Separate fixed offline ROCm context preparation candidate"
+label = "Reviewed separate fixed offline ROCm context preparation"
 evidence = "design_decision"
 recorded = "2026-11-12"
-detail = "Candidate implements conditional design e0e8fc5 with descriptor inventories/independent streaming copies, bounded every-ELF static inspection, private external closure, source/output verification and durable exclusive receipts. Source modes and normalized output modes remain separate. Full manifest pins source identities/bytes/aliases/locks/recipe/base/source commit. Unsupported inputs refuse; unresolved static closure, base ABI and dynamic completeness keep dry plan non-executable and image ID null. Actual Claude code GO and separately frozen committed preparation protocol remain required; no installed runtime copy, build, GPU or training executed. CPU/remote/artifact caps unchanged."
+detail = "Implements conditional design e0e8fc5 with descriptor inventories/independent streaming copies, bounded every-ELF static inspection, private external closure, source/output verification and durable exclusive receipts. Source modes and normalized output modes remain separate. Full manifest pins source identities/bytes/aliases/locks/recipe/base/source commit. Actual Claude accepts exact code42a9a42 and one later preparation-only attempt after separately frozen committed protocol. Unsupported inputs refuse; unresolved static closure, base ABI, dynamic completeness and alias COPY ancestor metadata keep dry plan non-executable and image ID null. No installed runtime copy, build, GPU or training executed. CPU/remote/artifact caps unchanged."
 sources = ["docs/phase4/rocm-container-implementation.md", "rwsp/rocm_container_bundle.py", "tests/test_rocm_context.py"]
 
 [[edges]]
@@ -3719,5 +3719,24 @@ object = "decision-rocm-container-preparation-20261112"
 
 [[edges]]
 subject = "comp-rocm-offline-context"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "finding-rocm-context-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts offline packager code and a later frozen preparation only"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO at clean42a9a426ea9578f910b3bf3803dcf4a7b1dc498c for code acceptance and one later preparation attempt after separate protocol frozen and committed; not a build. Raw215894bytes SHA2563489e49fa60d19645c359bf523925ab512ea23cc92ed1e8b08e047b33bbb5605, wrapper137.8227628269815seconds. Reviewer independently passed393 CPU unittest tests30.7s after pytest unavailable; no new adversarial tests and individual test assertions, full version-parser edge cases and packed-ref behavior not audited in depth. Real-scale115GB IO/600s,32MiB manifest, unsupported ELF32/other-machine/ambiguous ELF and dangling aliases may refuse. 2GiB AS starts after admission; independent hard OS supervisor remains separate. Alias COPY may change existing base ancestor ownership/modes and remains unresolved future build gate alongside ABI/UID/dynamic/kernel/driver/etc. Conditional design review unchanged. No runtime walk/copy/inventory/preparation, GPU, engine, network, protected rows or science evidence."
+sources = ["docs/phase4/rocm-context-code-review.json", "docs/phase4/rocm-container-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-context-code-go-20261112"
+predicate = "evaluates"
+object = "comp-rocm-offline-context"
+
+[[edges]]
+subject = "finding-rocm-context-code-go-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"

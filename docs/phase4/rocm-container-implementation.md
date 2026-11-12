@@ -1,7 +1,15 @@
-# Offline ROCm context preparation candidate
+# Reviewed offline ROCm context preparation
 
 This implements the conditional design at `e0e8fc511d74d196452380c5cfd9b01af7ccfa81`.
-Actual Claude code review is still required. No installed runtime was copied,
+Actual Claude auto accepted code commit
+`42a9a426ea9578f910b3bf3803dcf4a7b1dc498c`: **GO for code acceptance and one
+later frozen preparation attempt**, after a separate preparation protocol is
+frozen and committed. The [code review seal](rocm-context-code-review.json)
+preserves the exact verdict, verified raw review identity (215894 bytes, SHA256
+`3489e49fa60d19645c359bf523925ab512ea23cc92ed1e8b08e047b33bbb5605`) and
+137.8227628269815-second wrapper wall time. This is preparation-only acceptance,
+not build approval. The design's original conditional verdict remains unchanged.
+No installed runtime was copied,
 image built, GPU imported, device opened, service changed, or experiment run
 while implementing this candidate.
 
@@ -72,8 +80,28 @@ none copy installed runtime files. Existing CPU, remote and artifact caps are
 unchanged. The initial full pinned CPU suite passed 393 tests (365 inherited and
 28 new); this is software validation, not an experiment result.
 
+The reviewer independently ran the pinned CPU unittest suite: 393 tests passed
+in 30.7 seconds after finding pytest unavailable. They did not add new adversarial
+tests or audit each of the 28 new tests' assertions individually. Full `_versions`
+edge-case coverage and packed-ref behavior of `source_commit` were not examined
+in depth. No actual-runtime walk, copy, inventory or preparation occurred during
+review, and no GPU, engine, network or protected rows were touched.
+
 The real 28.6 GB runtime, complete ELF population, 600-second I/O cap and manifest
-size have not been tried. They may refuse. Unsupported input must be recorded as
+size have not been tried. The copy, two output rehashes, 154 seal pins and ELF
+reads total roughly 115 GB of I/O inside that deadline. The 32 MiB manifest may
+overflow. ELF32, big-endian, other-machine, ambiguous PT_LOAD inputs, dangling
+aliases and absolute `/opt/rocm/...` targets may cause refusal. The 2 GiB address
+space cap applies after admission; real-scale memory behavior remains untested,
+and an independent hard OS supervisor is a separate preparation gate being
+designed outside this code acceptance. These limits may refuse. Unsupported input must be recorded as
 a failed preparation before any new design is chosen. An actual image requires
 the later reviewed build ownership/cleanup and ABI validation protocol; container
 execution and GPU training remain further gates.
+
+The alias-tree `COPY --chown=1001:1004 runtime/aliases/ /` may alter ownership or
+modes of existing base ancestor directories such as `/opt`, `/home` and
+`/home/openclaw`. This remains an unresolved future build gate, not silently
+approved recipe behavior. Base GLIBC/GLIBCXX compatibility, UID/GID, dynamic
+loading, kernel, driver and `/etc` also remain unverified. The build proposal
+remains non-executable and image ID remains null.
