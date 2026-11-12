@@ -1,0 +1,872 @@
+{
+  "review_kind": "DESIGN",
+  "verdict": "GO",
+  "reviewed_candidate": "768fa7829d629f3a2334473586d4e36bc3ee7d34",
+  "base": "eb7a256d1f0e71f8e69f8565bf05427434c48bb6",
+  "reviewer": "claude-opus-5-5",
+  "author": "GPT-6 Codex",
+  "mode": "cross-model",
+  "invocation": "RWSP_REVIEW_ROOT=/home/openclaw/repos/rwsp-phase4-rocm-preparation-failure-diagnostic-design python3 /tmp/rwsp-diagnostic-review.py prep-static-design-r2-768fa78 /tmp/rwsp-prep-static-design-review-r2.txt",
+  "settings": {
+    "permission_mode": "auto",
+    "tools": [
+      "Read",
+      "Bash"
+    ],
+    "hooks_disabled": true,
+    "mcp_servers": {},
+    "safe_mode": true,
+    "hard_timeout_seconds": 300
+  },
+  "exit_code": 0,
+  "wrapper_wall_seconds": 45.81416991498554,
+  "raw": {
+    "path": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-failure-diagnostic-design/runs/reviews/prep-static-design-r2-768fa78.jsonl",
+    "size_bytes": 129321,
+    "sha256": "67d721b310357548ce84edccc129c1a37d45f1e221380f937e0cf5987d06b933"
+  },
+  "final_result": "**Verdict: GO, for the design only.** The amended design at `768fa78` fixes all three prior blockers (B1\u2013B3) and all three non-blocking items (N1\u2013N3). I found no new blocker.\n\n**Reviewer:** Claude Opus 5.5 (`claude-opus-5-5`), auto mode. This is an independent design re-review of candidate `768fa78` against base `eb7a256`.\n\n## Preservation (metadata only)\n- **Diff:** `eb7a256..768fa78` touches three files: the design `.md`, the review-v1 `.json` and `ontology/knowledge.toml`. No source, test or protocol file changed.\n- **Python files:** 156 tracked Python files under `rwsp/` and `tests/`, matching your count.\n- **Protocols:** 43 `experiments/**/protocol.toml` files, matching your count.\n- **Ontology:** the base has 313 nodes and 434 edges. The candidate only appends to it: 2 Decision/Finding nodes and 2 edges. `validate.py` (phase3-cpu venv, `-B`) passes with \"315 typed nodes, 436 edges\".\n- **Worktree:** still clean, with no changes to files or the index.\n\n## Prior findings\n- **B1 (deadlines and order): resolved.**\n  - The failure-reporting time limit is now explicit: `min(started+_SECONDS+_CLEANUP_SECONDS, now+_CLEANUP_SECONDS)`. That caps it at 610 s after the API starts, with no further extension.\n  - It replaces the current uncapped `fs.Budget(time.monotonic()+_CLEANUP_SECONDS)` at `rwsp/rocm_container_bundle.py:351`.\n  - The failure-path order is fixed: freeze the stage and category, restore the AS limit if it was changed, then publish `incomplete.json`.\n  - On success, the AS limit is restored before the accounting sample and the `complete.json` write. That inclusion must be declared in the receipt scope text.\n  - A first restoration failure is labelled `restore-limits`. A later restoration failure keeps the earlier stage and category.\n- **B2 (leaving the omission context): resolved.** The table now resets the stage to `omission` as the last statement inside the `with`.\n- **B3 (`_verify_sources`): resolved.** The cursor is passed only through `_prepare` and `_copy_context`; call sites set the stage.\n- **N1 (receipt owner): resolved.** The expected owner is `c.UID` 1001 with mode 0600. This matches `p.private` (`rwsp/rocm_prepare_provenance.py:51`) and `_UID = 1001`. Test 5 uses a fixture with that owner and mode.\n- **N2 (controller read timing): resolved.** The read happens after `service.cleanup` (`rwsp/rocm_context_prepare.py:205`) and before `_evidence_size`/final cap. Its time limit only shrinks: `min(outer_end-.5, now+.25)`. Any exception sets `unknown`.\n- **N3 (category source): resolved.** Categories come only from literals or `kind.__name__` of the trusted classes. `type(redacted).__name__` is justified explicitly, and `type(error)`, its text, args and errno are excluded.\n\n## Whole-design check\n- **Minimal:**\n  - The public `prepare_runtime_context(attempt_id)` and its return/raise semantics are unchanged.\n  - The only change is one nested `diagnostic` object in `incomplete.json`.\n  - There is no new traversal, logging, global or thread-local state, or new argument.\n  - `_admit` stays outside the boundary.\n- **Exact receipt API:**\n  - The diagnostic has exactly three keys. `version` is the integer 1, with bool rejected.\n  - Stages come from a 20-label enum, with a bounded fallback to `unknown`.\n  - Categories come from an 11-name enum and must equal `error_type`.\n  - The controller field has exactly two forms (available or unknown).\n  - The controller validates the whole receipt before reporting it as available.\n- **Bounds:** the 8192-byte receipt cap is unchanged, the main and cleanup limits are unchanged, and there is one bounded nofollow read with no directory walk or manifest read.\n- **First-failure semantics:** the first stage, category and redacted replacement are frozen before restoration or publication. A failed publication cannot replace them. `raise \u2026 from None` stays outside the handler.\n- **Tests:**\n  - They use the real `prepare_runtime_context` \u2192 `_prepare` \u2192 `_copy_context` path with failures injected at the actual `fs.inventory`/`resolver.closure` calls. Patching `_prepare` is explicitly ruled out.\n  - Every stage is covered, including repeated `_verify_sources` calls.\n  - Malicious exception sentinels, lifecycle and restoration cases, and the real controller `_run` with mocked process boundaries are all included.\n  - Legacy tests stay unchanged. This is sufficient for a design.\n\n## Non-blocking notes for the builder\n1. If restoration fails on the success path, the failure handler must not try to restore a second time. \"Restore only if changed\" should mean restore at most once.\n2. Containing a `BaseException` during the controller read should not turn a process signal into \"available\". Those cases should stay `unknown`, which the design already implies.\n3. The current `incomplete.json` write catches only `OSError`, `ValueError`, `TimeoutError` and `MemoryError`. The fresh builder should make sure a `KeyboardInterrupt` during publication still re-raises the first redacted failure.\n\n## Scope and limits\n- **Read:** the design doc, the review-v1 JSON, the ontology diff, `rocm_container_bundle.py` lines 215\u2013362, an outline of `_run` in `rocm_context_prepare.py`, `p.private`, and grep checks of the UID constants.\n- **Not read:** the internals of `identity`, `fs`, `resolver` and `omission`.\n- **Run:** only git metadata commands and ontology validation. I ran no source, API, service, target or runtime commands and no test suite. I read no installed inputs or private reports and used no network.\n- **What this GO does not cover:** it does not approve root acceptance, the fresh builder, code review, a protocol or admission, and it does not authorise a retry. The v2 failure cause remains unknown.",
+  "prior_no_go": "docs/phase4/rocm-preparation-failure-diagnostic-design-review-v1.json",
+  "design": {
+    "path": "docs/phase4/rocm-preparation-failure-diagnostic-design.md",
+    "size_bytes": 15738,
+    "sha256": "61161c7d0d9775e3a27a6c9f5449115737da5db9fc46985c85848528134fb311"
+  },
+  "binding_builder_notes": [
+    "Attempt AS restoration at most once; first restoration failure must not retry restoration.",
+    "Any controller receipt-read BaseException stays unknown and never upgrades process/service success.",
+    "KeyboardInterrupt or any BaseException during incomplete publication must preserve and re-raise the frozen first redacted failure."
+  ],
+  "preservation": {
+    "source_count": 156,
+    "protocol_count": 43,
+    "old_nodes": 313,
+    "old_edges": 434,
+    "old_nodes_unchanged": true,
+    "old_edges_unchanged": true,
+    "source_sha256": {
+      "rwsp/__init__.py": {
+        "size_bytes": 42,
+        "sha256": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d"
+      },
+      "rwsp/__main__.py": {
+        "size_bytes": 2551,
+        "sha256": "b0ea1f808afaeb7f03656d43faa30ca42b275cc277ccc455066243ecd5913b1c"
+      },
+      "rwsp/adversarial_run.py": {
+        "size_bytes": 10665,
+        "sha256": "7098a22d1047ca6ab67215ec9fbd84d2fa9d06fec5486988fae4a352f6d4fec5"
+      },
+      "rwsp/compositional_data.py": {
+        "size_bytes": 6910,
+        "sha256": "bc4a77f9a5dbb2a246e07d8afbc2890dba18a4f28b3d96aa98a26c623a92a196"
+      },
+      "rwsp/compositional_readiness.py": {
+        "size_bytes": 13043,
+        "sha256": "0644c0c0e543b797e211e05e6c1d691f1182ab013bb973cafb8861616671333b"
+      },
+      "rwsp/container_bundle.py": {
+        "size_bytes": 16165,
+        "sha256": "3d76c030aa45509836668f43819f28e55e2d0b9c25bab0b6168dc547e9688eb7"
+      },
+      "rwsp/doctor.py": {
+        "size_bytes": 8474,
+        "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427"
+      },
+      "rwsp/fla_probe.py": {
+        "size_bytes": 10555,
+        "sha256": "9a231076b3fb8ccb182fbfb99e314395d73865ee3b0b2bd3daeb9467aea5bdaf"
+      },
+      "rwsp/identification.py": {
+        "size_bytes": 9003,
+        "sha256": "44c55c61ffbd3cad50d7eacd8b93364936da7360d1a94048a1ed6783c5388d40"
+      },
+      "rwsp/identification_prepare.py": {
+        "size_bytes": 4109,
+        "sha256": "2d9d0afb5c08d886b8cad972fd4222d149109fed0cd8a41bcfe79faa0455070a"
+      },
+      "rwsp/ingest.py": {
+        "size_bytes": 6305,
+        "sha256": "e1aff29236f595ac0a0ec5fc047d53de383a4cdfa39aa678bf0a5db78349a070"
+      },
+      "rwsp/integration.py": {
+        "size_bytes": 16134,
+        "sha256": "ffc2c52b68312e35b572b90a7bf714119e9ad74c6530aa91b5fbc58b9ef152f1"
+      },
+      "rwsp/math_grading.py": {
+        "size_bytes": 2765,
+        "sha256": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03"
+      },
+      "rwsp/operational.py": {
+        "size_bytes": 10172,
+        "sha256": "3f0b2d0f3987cb65482238e15f000ea33df124966d70e4cd12a054ffd3dba3fa"
+      },
+      "rwsp/phase4.py": {
+        "size_bytes": 3303,
+        "sha256": "16155bc33fd300c25e40686ceb04de2839ab49cba8885da272a059c3947757d3"
+      },
+      "rwsp/prefix.py": {
+        "size_bytes": 8386,
+        "sha256": "25d5c3829beea89b33a76aa95117f40c4dab33a7a28ffd08bcd6299c1137b6e9"
+      },
+      "rwsp/provenance.py": {
+        "size_bytes": 4970,
+        "sha256": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079"
+      },
+      "rwsp/readiness_lifecycle.py": {
+        "size_bytes": 11143,
+        "sha256": "f51f9d0a63dc77fdb8d384a78fc8caf3b928b8c86326c714641090b18727b3c8"
+      },
+      "rwsp/reasoning_data.py": {
+        "size_bytes": 1769,
+        "sha256": "b0c0b44ea107bfba755f3c0e957631a261569f1d6c61f2a66ded51509466ceeb"
+      },
+      "rwsp/reasoning_readiness.py": {
+        "size_bytes": 11744,
+        "sha256": "aaa39a99ed6596a2955ee72ffd3ea95a7669c87e09f76838eeb3eb5738f418a6"
+      },
+      "rwsp/reasoning_worker.py": {
+        "size_bytes": 8504,
+        "sha256": "0033041264862f4b9e88e51c826d1ddcd0d605a6003378a335642487cba788fb"
+      },
+      "rwsp/registry.py": {
+        "size_bytes": 7626,
+        "sha256": "72ad9ec9478c5e3bd9bc2adfc86021afc371746df23f1580ca951bed2fe5d384"
+      },
+      "rwsp/remote.py": {
+        "size_bytes": 13756,
+        "sha256": "e476d984db56bf917fe57d511e106538980fe24259ef757882c5aaf874d0b786"
+      },
+      "rwsp/remote_files.py": {
+        "size_bytes": 7980,
+        "sha256": "0ceff4c6b843b78ca237d0943623e718adebb7bc2fbb691b1dbaf6afdd907f5a"
+      },
+      "rwsp/remote_receiver.py": {
+        "size_bytes": 7940,
+        "sha256": "f9a8eda45612c14b0db43e1eab5d2d263f3ed9a8d262a6c67215dea326ead8ac"
+      },
+      "rwsp/remote_transport.py": {
+        "size_bytes": 20881,
+        "sha256": "f213f1d2487894cb39a7098f1fc04f54795cce63444267585a32e72e34cc03ac"
+      },
+      "rwsp/remote_wire.py": {
+        "size_bytes": 6942,
+        "sha256": "7d4435472c1730f8ebdbbf3e26fed7b7fbd6ad967f7714d98378cfc1511961d5"
+      },
+      "rwsp/replay.py": {
+        "size_bytes": 10479,
+        "sha256": "0aeb97e15cef4024626565288920b84f53629ca99df92214a31f1c1a6fdb1e6a"
+      },
+      "rwsp/replay_patch.py": {
+        "size_bytes": 4316,
+        "sha256": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700"
+      },
+      "rwsp/replay_stats.py": {
+        "size_bytes": 2275,
+        "sha256": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b"
+      },
+      "rwsp/retrieval_data.py": {
+        "size_bytes": 3543,
+        "sha256": "b084aa560022301d99b369f93b13b9506763e450a19127a45cbeba67245acfcf"
+      },
+      "rwsp/retrieval_readiness.py": {
+        "size_bytes": 17228,
+        "sha256": "146f598b6602424b64b793c8a2d4cdf47dc72b0042f771c6e64fda7929944041"
+      },
+      "rwsp/retrieval_reward.py": {
+        "size_bytes": 3978,
+        "sha256": "e683dd1581eea3c9375eef6ee86e99f2153aeece7b4cd7be6a7025b666a7ed96"
+      },
+      "rwsp/reward_diagnostic.py": {
+        "size_bytes": 15092,
+        "sha256": "e1b4b1dba40f803b8b3461595ef804b331b7dd102432cf3330bf89f08cc9f9f3"
+      },
+      "rwsp/reward_diagnostic_worker.py": {
+        "size_bytes": 9177,
+        "sha256": "18fe87ba217f17c5e03b189d07f4447971aa6913015ea0a2ecb3a6583b48f96b"
+      },
+      "rwsp/rocm.py": {
+        "size_bytes": 18361,
+        "sha256": "647e7afc407573f16e83e50feb163fc469f7a359469bda6ad7296d74eac94ace"
+      },
+      "rwsp/rocm_container_bundle.py": {
+        "size_bytes": 21657,
+        "sha256": "f7d51f56db160301177b1fcfc9ce7b4cbbdd462e9ee33611b3a12df376f1ef64"
+      },
+      "rwsp/rocm_context_elf.py": {
+        "size_bytes": 6410,
+        "sha256": "82e30e4942320cf2b881744638b7c7f305a5354ab2a6956e018dcb8c4780a807"
+      },
+      "rwsp/rocm_context_fs.py": {
+        "size_bytes": 15988,
+        "sha256": "5ab652213dd2fa73d9716a1cd1ac1b62ea714a3f4ab7d5c9268a088feeb17e50"
+      },
+      "rwsp/rocm_context_identity.py": {
+        "size_bytes": 3698,
+        "sha256": "bb8c7a9b2bb806617d79c54a4ee562889b83408805af28f26b4741be0a074180"
+      },
+      "rwsp/rocm_context_omission.py": {
+        "size_bytes": 12735,
+        "sha256": "adfd874ba025778561e8dd41323e871de502d249b57e2d05d7d91866c3e1c8bc"
+      },
+      "rwsp/rocm_context_prepare.py": {
+        "size_bytes": 11134,
+        "sha256": "a97bd808c1d559f6db575cc5415d93891cbdb2b23d537e348a285068d30fa3d0"
+      },
+      "rwsp/rocm_context_prepare_child.py": {
+        "size_bytes": 4635,
+        "sha256": "76fc2aa20022486e30206565dc07957fc3efb83eae4f7de896b419900ad62ec5"
+      },
+      "rwsp/rocm_context_prepare_narrow.py": {
+        "size_bytes": 495,
+        "sha256": "36b8ced3c8bc3791192742e4138b4c913cfa8e67e923caff4a0ba7fb91d8e5cd"
+      },
+      "rwsp/rocm_context_prepare_narrow_child.py": {
+        "size_bytes": 502,
+        "sha256": "1d3253df6cbef78dacf6c3f38fc69268863946abb7d7257d050a3b691f898eac"
+      },
+      "rwsp/rocm_context_resolve.py": {
+        "size_bytes": 10653,
+        "sha256": "77dd9f9cd466555a483caab43aaaaff75efe371e8569e0c86ba7d22aa750e302"
+      },
+      "rwsp/rocm_image_alias.py": {
+        "size_bytes": 2347,
+        "sha256": "d3bb40c4d56968dbf4058a37bb83318f882815537763896a16935b78c2ab37e8"
+      },
+      "rwsp/rocm_image_export.py": {
+        "size_bytes": 10071,
+        "sha256": "86a829578a188762d7caffb2ddb70a1d9cefd92fea2d0f2d0a67fc552ffd58e5"
+      },
+      "rwsp/rocm_image_fixture.py": {
+        "size_bytes": 4128,
+        "sha256": "97ed185b2410ac0efadc08457ad4640386bc11c8867d8bf2ed1ec2672a7792c8"
+      },
+      "rwsp/rocm_image_identity.py": {
+        "size_bytes": 12936,
+        "sha256": "b0ce1fc1bb7f08a8f6d408a92a6c6e8e715e5c2bf6fdc2866daf69042b4ca9b1"
+      },
+      "rwsp/rocm_image_identity_admission.py": {
+        "size_bytes": 8043,
+        "sha256": "a646b67ac2a785ed01c1e04495d1ecf7633f2830486ee7b878257383dbfd1b6b"
+      },
+      "rwsp/rocm_image_identity_contract.py": {
+        "size_bytes": 3220,
+        "sha256": "9e7b95255a5efa967f41743aae2be08e1becbd459602ed12e7d6982f4810adbc"
+      },
+      "rwsp/rocm_image_identity_target.py": {
+        "size_bytes": 7709,
+        "sha256": "2e7e98de41aa73a6b299814317f0eefd78498fbeaccb9c671a61be12c794e4f4"
+      },
+      "rwsp/rocm_image_identity_worker.py": {
+        "size_bytes": 3554,
+        "sha256": "0dbe475f2cdefb00ffd0def78e08feaeb734dfa5dd2a83184a683fbb4b13d896"
+      },
+      "rwsp/rocm_image_plan.py": {
+        "size_bytes": 2472,
+        "sha256": "0fee35b605952098c1ba8d0d51143f7fc430b6483f043576a26ca9579423b55d"
+      },
+      "rwsp/rocm_image_state.py": {
+        "size_bytes": 6698,
+        "sha256": "5732c52397dfb966b4e2ec37a23cc6d5c2b09460f23ae57c5e2e20d4eb9e0db2"
+      },
+      "rwsp/rocm_image_tar.py": {
+        "size_bytes": 4539,
+        "sha256": "37e6b00577d47efa53c5f886b117f6a872dc9ed3dcc18d1ae5736624b8e9cbb3"
+      },
+      "rwsp/rocm_input_contract.py": {
+        "size_bytes": 3120,
+        "sha256": "c45306ded596a0466d6750c5659f1b4eb26c23dc6b3c5156b73b6cade2f6153e"
+      },
+      "rwsp/rocm_input_diagnostic.py": {
+        "size_bytes": 6105,
+        "sha256": "4b5d4ba0a291ac3317f31f625fdb6857fe28682f779bd3a08fff49b3f5f63059"
+      },
+      "rwsp/rocm_input_inventory.py": {
+        "size_bytes": 6964,
+        "sha256": "720a789aab6f6eac24b92d9ee173bdb1c53b445b222dd6f61794c6fc442a6b25"
+      },
+      "rwsp/rocm_input_provenance.py": {
+        "size_bytes": 8006,
+        "sha256": "53855fa62a887fda449607de70869cfb613efc50e047e6cfac8408cebb87ae5f"
+      },
+      "rwsp/rocm_input_worker.py": {
+        "size_bytes": 2529,
+        "sha256": "5ea48215d4fd8ed5f1411f7379654e7e28e213f926931b762bfcc2697cd9fd01"
+      },
+      "rwsp/rocm_prepare_binding.py": {
+        "size_bytes": 1367,
+        "sha256": "6fd3d70e55a4d0c91cd35a0a15d856bf68810d99d9905c6c948979f01a7d7d62"
+      },
+      "rwsp/rocm_prepare_clients.py": {
+        "size_bytes": 9576,
+        "sha256": "b412d9c14e8347acbe4fc2a1d98f484e3c5ade0dc8b47acd400ffbd5c6b0c9f6"
+      },
+      "rwsp/rocm_prepare_completion.py": {
+        "size_bytes": 3607,
+        "sha256": "105b2f9944da5e8708070344772be8413d3bf45183d57bf14668095bb12e8c0b"
+      },
+      "rwsp/rocm_prepare_contract.py": {
+        "size_bytes": 4299,
+        "sha256": "8c26c55e19652acd41ea3303ac4e2e01bc553e784fb067cdeffd748e9ae916e3"
+      },
+      "rwsp/rocm_prepare_environment.py": {
+        "size_bytes": 416,
+        "sha256": "dda83bc626da942e65f7d4dc5330cb2a112bebb91221d5f0cf40ff286694df42"
+      },
+      "rwsp/rocm_prepare_ipc.py": {
+        "size_bytes": 6202,
+        "sha256": "a1b9a09528a103da4337f16414e2ba9b4194beb600a8145bcf8377ee1af4dbf9"
+      },
+      "rwsp/rocm_prepare_narrow_contract.py": {
+        "size_bytes": 5022,
+        "sha256": "3445adcc7a57afe6f580b5613bbfa9e03d50252f9400c8cd48bb7db0fe1e3c70"
+      },
+      "rwsp/rocm_prepare_provenance.py": {
+        "size_bytes": 8952,
+        "sha256": "20aa482f85a8052157aa4df0e42e2dbc36762a23873b7a4267b61e8c81d35fd6"
+      },
+      "rwsp/rocm_prepare_service.py": {
+        "size_bytes": 11695,
+        "sha256": "534492ccff7a1d6620600fe0d3515b13a3cfeb02d0d53185770c6006c2055080"
+      },
+      "rwsp/run_spec.py": {
+        "size_bytes": 7312,
+        "sha256": "10fe5dd8dfc2e5a0d78dce472a701dd0e112925dfa7a568896440868501897f9"
+      },
+      "rwsp/sandbox.py": {
+        "size_bytes": 29995,
+        "sha256": "ee25916050eed8b9a1652436ba4de6c4f429bdea21a4441d9a6a9415c555a290"
+      },
+      "rwsp/sandbox_adversarial.py": {
+        "size_bytes": 4324,
+        "sha256": "e481553b882c4389f7cc790b522da808d266aa322de4ac05bf1cd51188053c3f"
+      },
+      "rwsp/sandbox_fixtures.py": {
+        "size_bytes": 4480,
+        "sha256": "992d460f6e06283e9971957c8b9ca69d2523b7653948307169f477b87956d78c"
+      },
+      "rwsp/sandbox_monitor.py": {
+        "size_bytes": 10900,
+        "sha256": "1ea40e64b0c0b53d8e071f6c835adf8a0ed9145cf43500a3cbf1a9f8cadcebcd"
+      },
+      "rwsp/search.py": {
+        "size_bytes": 1907,
+        "sha256": "322eace467cb277939c06cac8cc415d172dc2b5c56d4e8368200484e938771e7"
+      },
+      "rwsp/search_commit.py": {
+        "size_bytes": 2483,
+        "sha256": "e5503bf7632e66489d3be7bd8725062c6401744b2ab395fe90a49f40b3cbe3b0"
+      },
+      "rwsp/search_controller.py": {
+        "size_bytes": 22270,
+        "sha256": "f7cfddc713a8ccb49710876dd9840c02f3f7f09609cd382c16e9ac9df3cf93c3"
+      },
+      "rwsp/search_data.py": {
+        "size_bytes": 8441,
+        "sha256": "39bf83875c75ec22a6e8cf396aa863f9c85a375bd8712961d535133def7989c9"
+      },
+      "rwsp/search_endpoint.py": {
+        "size_bytes": 3218,
+        "sha256": "0797b949960b9ea9d0303d97d43df7f280d51b8690671c1e818a9041de0372e4"
+      },
+      "rwsp/search_ledger.py": {
+        "size_bytes": 4218,
+        "sha256": "40065058af5867293ee620a1212673ea8ed78ae49bf6c123f484ce96c2ed9409"
+      },
+      "rwsp/search_messages.py": {
+        "size_bytes": 5441,
+        "sha256": "09ddeb60fe555bfead9ea2a9aae3ce3f2599e1dfb8afec82b7d8f631eccb232d"
+      },
+      "rwsp/search_protocol.py": {
+        "size_bytes": 6132,
+        "sha256": "b867637b67d659fe962ccdba5b4e3ab6c5de4309abd758d91503b6cecbe3c308"
+      },
+      "rwsp/search_smoke.py": {
+        "size_bytes": 5445,
+        "sha256": "2f5b0b8607bbdcb0be2948924458ab3ca1d63d2483fc67c0f9161fd511fd09f7"
+      },
+      "rwsp/search_state.py": {
+        "size_bytes": 3193,
+        "sha256": "7369f94772020ca9fd46ea553a4079eaaa65cd2580c1b9d87c5d1ee8192cf85a"
+      },
+      "rwsp/search_stats.py": {
+        "size_bytes": 6437,
+        "sha256": "826b8d7aa4d0c97d2becdea02cc1f4bbee5dd0541f459e97c3bf22a2621f9f8e"
+      },
+      "rwsp/search_target.py": {
+        "size_bytes": 25867,
+        "sha256": "c30a4ca2db03ab48dbdf1bfe3e1776668b25ae63d1ca49851830c232277d6d77"
+      },
+      "rwsp/search_worker.py": {
+        "size_bytes": 8421,
+        "sha256": "4b67b8aedf255c2c163e4d361af7f9c27f6d73db68797c080f87536ee48be031"
+      },
+      "rwsp/service_credentials.py": {
+        "size_bytes": 7303,
+        "sha256": "1181a372c83ba254166ffeba38511e965fd544c7a7eb2702ade24c7ee71f27da"
+      },
+      "rwsp/splits.py": {
+        "size_bytes": 2562,
+        "sha256": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0"
+      },
+      "rwsp/surgeon_rocm.py": {
+        "size_bytes": 14566,
+        "sha256": "98b6ad8a2e46fee8db85274ef012ab87397c30b9cc75e5c4276b69e147ecac7b"
+      },
+      "rwsp/surgeon_rocm_lifecycle.py": {
+        "size_bytes": 19975,
+        "sha256": "849bdff764a216a2b1167024981ca4113a7cfeb349e785866835435294362f3c"
+      },
+      "rwsp/surgeon_rocm_runtime.py": {
+        "size_bytes": 14777,
+        "sha256": "4a0afea5267176528422d7cbf4fe056068a001cc8ffcc2d42c12251b51dd8376"
+      },
+      "rwsp/surgeon_training.py": {
+        "size_bytes": 6237,
+        "sha256": "78f993b48bc87bcebf9cb4d3f9fdde6b90ea785752e697515a5f17fb6806e6a8"
+      },
+      "rwsp/targets.py": {
+        "size_bytes": 10107,
+        "sha256": "2f037de52cd11347505436dce2f736c1f7bca7974712eee4edf3801efef98116"
+      },
+      "rwsp/task_readiness.py": {
+        "size_bytes": 12975,
+        "sha256": "675766fc2846029f238f1244c21ffa5b73c6a29b05be36c35f77b01d342caa64"
+      },
+      "rwsp/task_readiness_worker.py": {
+        "size_bytes": 4910,
+        "sha256": "0e035f71edac616b9d04ee4dc979d1e87b45e0a4c9a5d6e64db80083985316a2"
+      },
+      "rwsp/throughput.py": {
+        "size_bytes": 3063,
+        "sha256": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74"
+      },
+      "rwsp/training_smoke.py": {
+        "size_bytes": 32175,
+        "sha256": "e7f6e05ec4726de0a37e979193e033dfff6cbaeaa3fbf3005bc392eb27d0a24d"
+      },
+      "rwsp/trajectories.py": {
+        "size_bytes": 2631,
+        "sha256": "bf1a1e0fc23bfdeeaaab96e8e1692886368f167226d5a4c412b6d05409a12593"
+      },
+      "rwsp/verifier.py": {
+        "size_bytes": 8432,
+        "sha256": "b6e1be98a0707988f4dafd3c48b4c626f34979cf2afa096281b9b0d8b7ee9cbf"
+      },
+      "tests/test_adversarial_run.py": {
+        "size_bytes": 14428,
+        "sha256": "9331b0f91c8d0475b3b443433e32550190d6bd0078b9127e6771ca6f474c6626"
+      },
+      "tests/test_compositional_data.py": {
+        "size_bytes": 5526,
+        "sha256": "18bc7c376ec355a1c6f2d17ac331e2702320727d0ce2e4a051d4e1981d3748cf"
+      },
+      "tests/test_compositional_readiness.py": {
+        "size_bytes": 15454,
+        "sha256": "23d35c4152ce5995f7dd0276f9bb6696ba51d47954ef384d9ee8665baace6d13"
+      },
+      "tests/test_doctor.py": {
+        "size_bytes": 9497,
+        "sha256": "b0854281eeb2d37048ef01d52d3792cc5035e643a8d5b86b429d1556b5185d62"
+      },
+      "tests/test_fla_probe.py": {
+        "size_bytes": 6922,
+        "sha256": "fe6d8e8368f71268ab5c15520f62243b4270228e103e172dc6f5ef9fca5cd253"
+      },
+      "tests/test_identification_prepare.py": {
+        "size_bytes": 3775,
+        "sha256": "50b2d616fbb87fb189641142fdbe535e7d868b63562ebfc42e869adea5d3c847"
+      },
+      "tests/test_ingest.py": {
+        "size_bytes": 3914,
+        "sha256": "a1ee33752102022516c387d104390d9f8c78edca4ba91e543e744a71656d8d22"
+      },
+      "tests/test_integration.py": {
+        "size_bytes": 9651,
+        "sha256": "afdd64a25ce6a80a5b7175f5408b54368aa6dbb1bba9a9566f82a22f5841c1e9"
+      },
+      "tests/test_integration_control.py": {
+        "size_bytes": 3932,
+        "sha256": "ddb216731d51cf32bfec6040ebd031e3f64fa0f28e271196c3f8e6eae25ba9ab"
+      },
+      "tests/test_math_grading.py": {
+        "size_bytes": 1082,
+        "sha256": "44c067fc87ed4084b11ca409af14cde10e50e0dd9469116e82809c7909a66a40"
+      },
+      "tests/test_ontology.py": {
+        "size_bytes": 3037,
+        "sha256": "e4f394296f7f6af2d2db5e7a6e486afd48d9ae2caea3eccb31ab8a3732f4257e"
+      },
+      "tests/test_operational.py": {
+        "size_bytes": 3603,
+        "sha256": "74eae2e65dd2ff791444c999c58c5d3adb2166ea9b2c305c0a19cde6b75df158"
+      },
+      "tests/test_phase1_controls.py": {
+        "size_bytes": 11285,
+        "sha256": "69386f3bb7e44c2d79e880f76756b68921c8dea8ffeab9c29500b6ed4c037043"
+      },
+      "tests/test_phase4_accounting.py": {
+        "size_bytes": 15040,
+        "sha256": "a04830c9cec218c5c133daa7d4807af8611b84e3bf3e364152c430822b77cda3"
+      },
+      "tests/test_phase4_devpts.py": {
+        "size_bytes": 6343,
+        "sha256": "2187d6bd77e0efc52100e18a9cb0850dc44de3294965e1c9631fe8f3785915b2"
+      },
+      "tests/test_phase4_packaging.py": {
+        "size_bytes": 9510,
+        "sha256": "d0696b5885541aaa5db59a4d32d0d8c711d761c47691ee0de10c8c9d92dc9e9e"
+      },
+      "tests/test_phase4_training.py": {
+        "size_bytes": 9586,
+        "sha256": "29a83d9be4ccdc13d993ecca1db6c743ce1976eee57c349041a8e4f2945fe4d7"
+      },
+      "tests/test_prefix.py": {
+        "size_bytes": 7899,
+        "sha256": "0edf8b450ae377e19271654346a030e3e78f22ad528be7846032f9c87b2da035"
+      },
+      "tests/test_reasoning_data.py": {
+        "size_bytes": 2297,
+        "sha256": "4b19b5bb9ed3996ce27dc63f9c4c2f2d0667376f33a61306fe971ceb96ebd80b"
+      },
+      "tests/test_reasoning_readiness.py": {
+        "size_bytes": 19999,
+        "sha256": "d4948ca7ecd7d991e124cfd34cb471d1aa2ecb362702ffca4ca7069b96b30b70"
+      },
+      "tests/test_registry.py": {
+        "size_bytes": 5494,
+        "sha256": "d21131646391e4d5af9fc6f996fbb9646d614f7b35a3f159422822dee890fcee"
+      },
+      "tests/test_remote.py": {
+        "size_bytes": 5686,
+        "sha256": "2aad3b0439fbd87186dd6e61ca6975e1c8a5e03f0e0830c37e282c40e8ecea50"
+      },
+      "tests/test_remote_transfer.py": {
+        "size_bytes": 32941,
+        "sha256": "72e75f99c92381597c6c0d9f74afa4cbdde1bc37450a1eb9c64ac5a028b9993d"
+      },
+      "tests/test_remote_transport_process.py": {
+        "size_bytes": 17914,
+        "sha256": "4806a3317808638847572fb9ebf4dec6d4f096f9708be8bf99a0ff6397d68012"
+      },
+      "tests/test_replay_patch.py": {
+        "size_bytes": 2946,
+        "sha256": "df39e6b244ad17b59eada7b6f93c2977b1db254ead63fab563f026752c474cad"
+      },
+      "tests/test_retrieval_data.py": {
+        "size_bytes": 2773,
+        "sha256": "3fb7b4c237a35963c6561712c4d026e761da12309e3a208b1d0bbc69eb2d1c49"
+      },
+      "tests/test_retrieval_readiness.py": {
+        "size_bytes": 17799,
+        "sha256": "cc4c151832313c344c759fc33146985a1c140ef88eb010c6215fd650324a53e8"
+      },
+      "tests/test_reward_diagnostic.py": {
+        "size_bytes": 10209,
+        "sha256": "bc01d75008b6ea315cbe027417082d37653179fa97ca552f0eaa73c9eefcdaa4"
+      },
+      "tests/test_rocm_context.py": {
+        "size_bytes": 22532,
+        "sha256": "88d9c7d1eabd0bf21a0ca79e3d1967ca6f694fb1aa0663ea2d911b15aca7f5a7"
+      },
+      "tests/test_rocm_controls.py": {
+        "size_bytes": 8936,
+        "sha256": "ee23b340125755d09fe37fb6f913643a35e0dc7e8c28ac48f98f899de434f83d"
+      },
+      "tests/test_rocm_image_identity.py": {
+        "size_bytes": 34682,
+        "sha256": "4b483c5d338ae919fba0fc58cc6fd0c82eafd75b77d808afe12e514a5e49f012"
+      },
+      "tests/test_rocm_image_planner.py": {
+        "size_bytes": 21063,
+        "sha256": "1c3ae2da7cbb30d9d3b07a08d1863944001038e74649e5f66113fd30d43d27a4"
+      },
+      "tests/test_rocm_input_diagnostic.py": {
+        "size_bytes": 29881,
+        "sha256": "f5ca23b2282c23337554a4c8e5c889669727da52dbcfacc886a31c612ec1357f"
+      },
+      "tests/test_rocm_omission.py": {
+        "size_bytes": 28821,
+        "sha256": "c74960a40440d0901c41fea5cdfa75aac06dcbb2db0b2c6c4045fd571cbcca1c"
+      },
+      "tests/test_rocm_prepare.py": {
+        "size_bytes": 33773,
+        "sha256": "c4d1122457a11eeb0c58487fc30df4f64f77f977505a7ea097393e2d91f2e3c0"
+      },
+      "tests/test_rocm_prepare_successor.py": {
+        "size_bytes": 31945,
+        "sha256": "f450d4a7c099e6297ceeef5648662b11184fd16a4f0b273ec80428b47ce8b94e"
+      },
+      "tests/test_sandbox.py": {
+        "size_bytes": 22688,
+        "sha256": "92e3eb18760bc4cf719202e51df3615984ebc04541a59df9fda66297c522aeef"
+      },
+      "tests/test_sandbox_adversarial.py": {
+        "size_bytes": 4047,
+        "sha256": "c913e028f66d5db66b6302360ef10d03c7c00205544953e618346823e7c62191"
+      },
+      "tests/test_sandbox_fixtures.py": {
+        "size_bytes": 703,
+        "sha256": "a66e77d09f60434cc67e011914d0a879ef223ba0608a500b2761fadb40c7456a"
+      },
+      "tests/test_sandbox_monitor.py": {
+        "size_bytes": 8733,
+        "sha256": "42297b3a52da68c5d7433e804b090aca11a0d7ff01c20539018dce336d84a9be"
+      },
+      "tests/test_search_control.py": {
+        "size_bytes": 6842,
+        "sha256": "90d258ad10577e35b30fb943273396705cc2b153e9e4f6f3554d75a6c6b6c991"
+      },
+      "tests/test_search_data.py": {
+        "size_bytes": 7135,
+        "sha256": "3a82a1ddcc60744bd418cbe7bbaa7e895af016fb9118a00c5c22a5318befd47d"
+      },
+      "tests/test_search_lifecycle.py": {
+        "size_bytes": 18453,
+        "sha256": "bb1c981eee7f077de3f57b91ef2050df853f4b4da549182a5da17aa3401492f3"
+      },
+      "tests/test_search_stats.py": {
+        "size_bytes": 6947,
+        "sha256": "a276e4af3792c3e3dfe21a49a85293f372b5d09412386d1ff28f3f6bfa6f6578"
+      },
+      "tests/test_search_target.py": {
+        "size_bytes": 7262,
+        "sha256": "32383fa01e9acb09c6740b39a6844ce645a04bf3cfcfb1ffe8aea7f3d937676a"
+      },
+      "tests/test_search_worker.py": {
+        "size_bytes": 4569,
+        "sha256": "f92dde2a544b98df8069fa1b8b7c6a8250313a1ca348efbdf905b93714a841ad"
+      },
+      "tests/test_service_credentials.py": {
+        "size_bytes": 4265,
+        "sha256": "367f83163220cc4e3925897f92aa69162bebff3eb79912273db5e3792410f52b"
+      },
+      "tests/test_splits.py": {
+        "size_bytes": 3623,
+        "sha256": "7dcd2ec29280208a16ab232abd19fcb779e5ba16bb132bc0b9ac3637446efad2"
+      },
+      "tests/test_surgeon_rocm_lifecycle.py": {
+        "size_bytes": 24016,
+        "sha256": "17d62c278ae1049fe6fd60ba6e2bc769d174161a5cdafd03044a037456d22d6a"
+      },
+      "tests/test_surgeon_rocm_runtime.py": {
+        "size_bytes": 19407,
+        "sha256": "efd57a20aca425dc27a5a1577d207d3286484f0b0a16bbf767814543b18667c9"
+      },
+      "tests/test_surgeon_rocm_v3.py": {
+        "size_bytes": 8289,
+        "sha256": "9188af73f0db20252bcec217b8a6148c19d36637d192fe2742810a81681ec042"
+      },
+      "tests/test_targets.py": {
+        "size_bytes": 6291,
+        "sha256": "809dfeda2850876ef8579cfd1292a0e92d79276b6a8bf3624a3391e3d27dbc27"
+      },
+      "tests/test_task_readiness.py": {
+        "size_bytes": 12066,
+        "sha256": "61e56bf2bd37347ec56ef4fad7e7cb437af5c72f309a6c4406c97a1858c84194"
+      },
+      "tests/test_verifier.py": {
+        "size_bytes": 3699,
+        "sha256": "c84d2885a9cd083755c13dd72db19b4ca16c1523adcd9d0190ddc370563bb396"
+      }
+    },
+    "protocol_sha256": {
+      "experiments/20261108-cpu-consistency-reference/protocol.toml": {
+        "size_bytes": 4945,
+        "sha256": "7643b61783e7054049536611a101fb7762f2ba68c431df0fc91b451e0f5d7748"
+      },
+      "experiments/20261108-identification-diagnostic-r2/protocol.toml": {
+        "size_bytes": 2893,
+        "sha256": "36bbe03d44931c935942b129a231691fad14182255764bdefe6820a6958e9be5"
+      },
+      "experiments/20261108-identification-diagnostic/protocol.toml": {
+        "size_bytes": 1912,
+        "sha256": "da4a9b084873bb873ddf8214f012555fac454a6cfea2af90d230c66102fdddaf"
+      },
+      "experiments/20261108-p50c-greedy-pilot/protocol.toml": {
+        "size_bytes": 2370,
+        "sha256": "269a396524dfa40de5a62186c8ee403d3c9ea19889d64b9840eb4e515433eff7"
+      },
+      "experiments/20261108-p50c-sampled-pilot/protocol.toml": {
+        "size_bytes": 2372,
+        "sha256": "14ecde8033ad2b0312ab17223521eee9c5ecb8e188f276152f01694f5e127a5e"
+      },
+      "experiments/20261108-rocm-fla-operational/protocol.toml": {
+        "size_bytes": 4888,
+        "sha256": "e58e30ab580fe23ef4cda141eb6dc78de24c31e785372de848c23b32a5c7b550"
+      },
+      "experiments/20261108-rocm-fla-throughput/protocol.toml": {
+        "size_bytes": 5824,
+        "sha256": "a6bb933f7872273c88d638062f43227bfe283429d23663c3a684afec4b335806"
+      },
+      "experiments/20261108-rocm-operational-r2/protocol.toml": {
+        "size_bytes": 2051,
+        "sha256": "d2215df71dd30b8d64733bd5631153d04f34b91b3ff28b404599bcf140f1f422"
+      },
+      "experiments/20261108-rocm-operational-r3/protocol.toml": {
+        "size_bytes": 2617,
+        "sha256": "4ade40617d07a5a112fe180e0f45ac812094e0bd4ef775b5667bc4fb23313dd3"
+      },
+      "experiments/20261108-rocm-operational/protocol.toml": {
+        "size_bytes": 2048,
+        "sha256": "0b3cb07d147420f572bc7b4be92a5b7e2970984606220cdd384691383400ed52"
+      },
+      "experiments/20261108-rocm-throughput-r2/protocol.toml": {
+        "size_bytes": 2786,
+        "sha256": "9e26accd0526ad929b5f2a772da5ce1d3c504d8065acb1c7f0eaf2257cc1fbfa"
+      },
+      "experiments/20261108-rocm-throughput-r3/protocol.toml": {
+        "size_bytes": 3352,
+        "sha256": "595d1c2e937f42e87e72a4201ce35571bb4f0d0123a306df76345a74e6fcd396"
+      },
+      "experiments/20261108-rocm-throughput/protocol.toml": {
+        "size_bytes": 2777,
+        "sha256": "6edca7f26d38e43362a7a0636473a825ef1043b0d52096873b12adb2f4343c5a"
+      },
+      "experiments/20261108-target-operational/protocol.toml": {
+        "size_bytes": 1124,
+        "sha256": "4454234d82e23d0e673d75aaff346393df80d27f4f44d499c522ec7b60e9d250"
+      },
+      "experiments/20261108-target-throughput/protocol.toml": {
+        "size_bytes": 1739,
+        "sha256": "6441596c560fd58debbea7beb22acafac77c244b74ddf7b7c6311febacef8689"
+      },
+      "experiments/20261109-cpu-prefix-reference/protocol.toml": {
+        "size_bytes": 4397,
+        "sha256": "03df02d69f193c3c464323025b9321e7fcd4109edee8f77b50355d96a872e61d"
+      },
+      "experiments/20261109-phase3-comparison-v1/protocol.toml": {
+        "size_bytes": 3293,
+        "sha256": "29bda5ba302e4d00b8a900130aac50c41ce158f1e113114c830a145bea35211a"
+      },
+      "experiments/20261109-phase3-cpu-lora-smoke/protocol.toml": {
+        "size_bytes": 658,
+        "sha256": "cefd33517e64b399950c5b53ff9f463ea16b3df747c99b531fc89af894e3cf52"
+      },
+      "experiments/20261109-phase3-rocm-lora-smoke/protocol.toml": {
+        "size_bytes": 661,
+        "sha256": "523ca40bd7f9e120c9154532d709f286fea5c972fb581fd5b734f4b43ec808cd"
+      },
+      "experiments/20261109-registered-prefix-integration/protocol.toml": {
+        "size_bytes": 6379,
+        "sha256": "58d5e5c3f74dbfeeefa0829b2b0ee64ecf0c5f73c2ade0f20ad1bf6afda1686c"
+      },
+      "experiments/20261109-retrieval-readiness-v1/protocol.toml": {
+        "size_bytes": 4341,
+        "sha256": "18f59d63788bda0ae4db1967281569a11d77a91fc2d507804175f9d56d985d86"
+      },
+      "experiments/20261109-reward-label-diagnostic-v1/protocol.toml": {
+        "size_bytes": 4061,
+        "sha256": "c25e1dfd9cc126a36dcaaf48492b2dcf38ee7417dc468f1faa36e5515fa57440"
+      },
+      "experiments/20261109-sandbox-adversarial-v2/protocol.toml": {
+        "size_bytes": 7559,
+        "sha256": "cc05d8c423e35bb395acd4e097e1f7f28a865a939d779dcf7b0113b37c20e6b2"
+      },
+      "experiments/20261109-sandbox-adversarial/protocol.toml": {
+        "size_bytes": 2428,
+        "sha256": "a3c4ea1e9900aaa1a6d562afa34f6d1d82218fb9126f3b0c17f0bcb765d283ad"
+      },
+      "experiments/20261109-sandbox-preflight-v2/protocol.toml": {
+        "size_bytes": 2129,
+        "sha256": "8a6df8ec75edba3ac02e9988bdb268c34821048320f6f940c7372884342adc70"
+      },
+      "experiments/20261109-sandbox-preflight-v3/protocol.toml": {
+        "size_bytes": 2939,
+        "sha256": "b116f2b933197d598a6fe26f0d8d128cde0ae9f40b560779e82bb2b1c7ab9c11"
+      },
+      "experiments/20261109-sandbox-preflight-v4/protocol.toml": {
+        "size_bytes": 3467,
+        "sha256": "074c424063e7746e2d46f9b7b59869be8a9b3013af2381c249476a59d10bc5aa"
+      },
+      "experiments/20261109-sandbox-preflight-v5/protocol.toml": {
+        "size_bytes": 4287,
+        "sha256": "7530e8c69167751951c3754418007cda70cced43fe4cff035aa72720d314e561"
+      },
+      "experiments/20261109-sandbox-preflight/protocol.toml": {
+        "size_bytes": 2121,
+        "sha256": "9f3d537d6d31adc2eac0071594b619d6539becb2a9465eea68bdc9303693d06e"
+      },
+      "experiments/20261109-service-credential-diagnostic/protocol.toml": {
+        "size_bytes": 1277,
+        "sha256": "ac03436d65cbed3fe23ea382441ff135d70ae14cb0dfc235f40a4bf6432f22ad"
+      },
+      "experiments/20261109-task-readiness-v1/protocol.toml": {
+        "size_bytes": 5083,
+        "sha256": "47b117a3d604b5fd639784265fad51ac4982944e2c1a13f9c673fe277af92a22"
+      },
+      "experiments/20261110-compositional-readiness-v1/protocol.toml": {
+        "size_bytes": 4564,
+        "sha256": "69ffa87472a9e78498afc530d7f76405b41485605b78a2cf031dc801de2fda4e"
+      },
+      "experiments/20261111-reasoning-readiness-v1/protocol.toml": {
+        "size_bytes": 5919,
+        "sha256": "8f3b195244179eeb06069ae65878d758700f714cef54b68b498c11e99e1a9f47"
+      },
+      "experiments/20261111-surgeon-training-smoke-v1/protocol.toml": {
+        "size_bytes": 6613,
+        "sha256": "72aa562d47294a0c1ba5358172a603e1836444bf7531fcfb30bc39aaec0c7c74"
+      },
+      "experiments/20261112-container-mapped-gid-v1/protocol.toml": {
+        "size_bytes": 6611,
+        "sha256": "a16ee1da1019aeb54211ee9a8ebc8e3593ca4762df8cf9a306a7a1ea4fea7bdc"
+      },
+      "experiments/20261112-rocm-context-preparation-v1/protocol.toml": {
+        "size_bytes": 9058,
+        "sha256": "8d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d"
+      },
+      "experiments/20261112-rocm-image-path-identity-v1/protocol.toml": {
+        "size_bytes": 31524,
+        "sha256": "e9028db890d48b9258c1fb7922ea1a6dde13413b6583661a506318b3fd89c11c"
+      },
+      "experiments/20261112-rocm-input-diagnostic-v1/protocol.toml": {
+        "size_bytes": 30820,
+        "sha256": "4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8"
+      },
+      "experiments/20261112-surgeon-accounting-smoke-v1/protocol.toml": {
+        "size_bytes": 10339,
+        "sha256": "c2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65"
+      },
+      "experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml": {
+        "size_bytes": 12039,
+        "sha256": "a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e"
+      },
+      "experiments/20261112-surgeon-rocm-smoke-v1/protocol.toml": {
+        "size_bytes": 9329,
+        "sha256": "4c9e593f11123318cb2c0e8fdb8bd8ae07ee6b1821512ed6d24874e504f5d7a5"
+      },
+      "experiments/20261112-surgeon-rocm-smoke-v2/protocol.toml": {
+        "size_bytes": 13114,
+        "sha256": "20d0cd9af3e52d886364030f91e6ccf9c30360fdab7969f76f31a7aaa85ce369"
+      },
+      "experiments/20261112-surgeon-rocm-smoke-v3/protocol.toml": {
+        "size_bytes": 16379,
+        "sha256": "b0949649f1ea367dfecb99bd962f49478fa8fedd0285bf30ea98155f18aea7b6"
+      }
+    }
+  },
+  "validation": {
+    "pinned_interpreter": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -B",
+    "ontology_candidate": "315nodes436edges valid",
+    "ontology_tests": "10pass0.259seconds",
+    "wrong_interpreter_full_suite": {
+      "command": "python3 -m unittest discover -s tests",
+      "interpreter": "system Python3.12; unsuitable ML environment",
+      "result": "FAILED:672tests39.257seconds,4failures20errors30skipped",
+      "causes": "torch/transformers absent; AF_UNIX fixture path exceeds limit in long isolated worktree",
+      "log_path": "/tmp/rwsp-prep-static-design-tests.log",
+      "log_size_bytes": 17573,
+      "log_sha256": "a69dc5c94e1a0c88c5b059aef443f6567c4f0287fa6b2b18bdca1c75b782c48a",
+      "retained": true
+    },
+    "quality": "No production/test edits; no code-quality blanket pass asserted. Full suite not repeated because design-only; pinned ontology10 sufficient per root."
+  },
+  "scope_limits": [
+    "Design only; root acceptance pending.",
+    "No installed target/private payload reads, runtime/service actions or experiment.",
+    "No consumed-worktree change or retry/reset.",
+    "No protocol, new run, code approval, package/scientific/phase success.",
+    "v2 failure substage/causal input remains unknown.",
+    "Reviewer did not run full suite or inspect identity/fs/resolver/omission internals."
+  ]
+}

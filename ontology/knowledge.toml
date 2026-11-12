@@ -5255,3 +5255,49 @@ sources = ["docs/phase4/rocm-next-identity-design-review.json", "docs/phase4/roc
 subject = "finding-rocm-next-identity-design-conditional-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-next-identity-go-buildinfo-20261112"
+
+
+
+[[nodes]]
+id = "decision-rocm-preparation-static-failure-diagnostics-20261112"
+type = "Decision"
+label = "Design static stage diagnostics for a future preparation boundary"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only smallest extension of existing bounded incomplete receipt with fixed stage/category and post-cleanup controller validation, preserving static redaction, first failure, missing evidence and consumed attempt immutability. Synthetic real API/helper/controller integration regressions are required before code acceptance. No source/test/protocol changes, target input or private evidence reads, service action or experiment; controller-reported v2 cause remains unknown and separate evidence seal is pending. Independent actual design GO and root acceptance remain required; no implementation, new run, retry, package or phase success authority."
+sources = ["docs/phase4/rocm-preparation-failure-diagnostic-design.md"]
+
+[[edges]]
+subject = "decision-rocm-preparation-static-failure-diagnostics-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[nodes]]
+id = "finding-rocm-preparation-static-diagnostic-design-no-go-20261112"
+type = "Finding"
+label = "Actual Claude requires explicit deadline and lifecycle design corrections"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto DESIGN NO_GO atf7ca0fb, exit0 wrapper93.54022989101941seconds, raw145634bytes SHA2567db8856330ed6a8cea12905ccf9d6fb41f9fd910ac1887a640264bf7917f2c33. Required explicit capped failure reporting deadline and restore-before-report ordering, omission deactivation stage reset, and removing cursor threading from verify_sources; owner, controller read reserve and trusted category clarifications also incorporated. Reviewer source/docs/ontology-only; no target/private/service/runtime operation. No approval or failure diagnosis follows. Exact preservation definition subsequently supplied; negative review retained pending independent amended design review."
+sources = ["docs/phase4/rocm-preparation-failure-diagnostic-design-review-v1.json", "docs/phase4/rocm-preparation-failure-diagnostic-design.md"]
+
+[[edges]]
+subject = "finding-rocm-preparation-static-diagnostic-design-no-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-preparation-static-failure-diagnostics-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-preparation-static-diagnostic-design-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts amended static failure diagnostic design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual independent Claude Opus5.5 auto DESIGN GO at768fa78, exit0 wrapper45.81416991498554seconds, raw129321bytes SHA25667d721b310357548ce84edccc129c1a37d45f1e221380f937e0cf5987d06b933. All prior B1-B3/N1-N3 resolved; first NO_GO retained. Builder must restore AS at most once, keep controller receipt signals unknown, preserve first redacted failure across every incomplete-publication BaseException. Reviewer confirms156source43protocols and old313nodes434edges unchanged and candidate315/436valid; no suite/runtime/installed/private input reads. Author pinned CPU ontology10pass; wrong-system-Python fullsuite672tests4failures20errors30skipped retained, no global test/quality pass. Design only; root acceptance, fresh builder, exact code review and any future protocol/admission remain separate. No source/test/protocol changes, runtime/service action, consumed-attempt retry, failure diagnosis, package or scientific/phase success."
+sources = ["docs/phase4/rocm-preparation-failure-diagnostic-design-review.json", "docs/phase4/rocm-preparation-failure-diagnostic-design.md"]
+
+[[edges]]
+subject = "finding-rocm-preparation-static-diagnostic-design-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-preparation-static-failure-diagnostics-20261112"
