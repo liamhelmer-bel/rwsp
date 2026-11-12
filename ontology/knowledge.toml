@@ -3195,3 +3195,17 @@ object = "exp-surgeon-training-smoke-v1"
 subject = "exp-surgeon-accounting-smoke-v1"
 predicate = "supersedes"
 object = "exp-container-mapped-gid-v1"
+
+[[nodes]]
+id = "finding-surgeon-accounting-design-review-20261112"
+type = "Finding"
+label = "Actual Claude approves separate accounting-corrected host/container design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto reviewed0e67c4796a5ae07fcccb244f0170cfee1caa0988: GO implementation,no blockers. Raw179152bytes SHA256467c4de8d085463ec83ac2a664ee7cad45922b0dac8f02086b92ed5a54961c10;summary7055bytes SHA2568fd5910494946eacbaabc7caf16d6e684ac9e7fab52c415143006ded993cf0b4;wrapper80.554838915seconds. Requires exact host protocol/source ledger identity in both container gates,fixed selector reach,strict finite nonboolean worker CPU validation,exact old/new launcher argv and precise final metadata exclusion. Inspection verifies unchanged numerical sections and original accounting/exception gap; mapped-GID launch correction remains a hypothesis. No model/optimizer/verifier/container/network,latch or actual held_out/final row access. Actual code GO and separate frozen execution remain pending."
+sources = ["docs/phase4/accounting-review.md", "runs/reviews/phase4-accounting-design-v1.jsonl", "runs/reviews/phase4-accounting-design-v1-summary.json"]
+
+[[edges]]
+subject = "finding-surgeon-accounting-design-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-accounting-smoke-v1"

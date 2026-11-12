@@ -218,7 +218,7 @@ def build_argv(context, image_name):
             '--tag', f'localhost/{image_name}', '--file', str(context / 'Containerfile'), str(context)]
 
 
-def run_argv(image_id, source, output, host_ledger):
+def run_argv(image_id, source, output, host_ledger, followup_accounting=False):
     """A distinct replay after host success; input ledger and image identities are mandatory."""
     if not isinstance(image_id, str) or not image_id.startswith('sha256:'):
         raise ValueError('container requires immutable locally inspected image ID')
@@ -234,7 +234,18 @@ def run_argv(image_id, source, output, host_ledger):
     if not output.is_dir() or any(output.iterdir()) or source == output:
         raise ValueError('container requires distinct empty output directory')
     read_regular(source / 'sourcebundle.json', 8 * 1024 * 1024)
-    return ['/opt/podman5/bin/podman', '--runtime', '/opt/podman5/bin/crun',
+    followup_args = []
+    if followup_accounting:
+        import tomllib
+        from .training_smoke import FOLLOWUP_PROTOCOL, source_identity, require_followup_host
+        identity = source_identity(source, source / 'sourcebundle.json', followup_accounting=True)
+        protocol = read_regular(source / FOLLOWUP_PROTOCOL, 65536)
+        require_followup_host(host_result, identity, protocol)
+        if tomllib.loads(protocol.decode())['followup']['image_id'] != image_id:
+            raise ValueError('follow-up image identity mismatch')
+        followup_args = ['--cidfile', str(output / 'container.cid'),
+                         '--sysctl=net.ipv4.ping_group_range=65534 65534']
+    argv = ['/opt/podman5/bin/podman', '--runtime', '/opt/podman5/bin/crun',
             'run', '--rm', '--pull=never', '--network=none', '--read-only',
             '--cap-drop=ALL', '--security-opt=no-new-privileges',
             '--userns=keep-id:uid=65534,gid=65534', '--user=65534:65534',
@@ -250,6 +261,11 @@ def run_argv(image_id, source, output, host_ledger):
             image_id, '-m', 'rwsp.training_smoke', 'run', '--output', '/workspace/runs/phase4-container-v1',
             '--source-manifest', '/workspace/sourcebundle.json',
             '--host-ledger', '/inputs/host-ledger.json']
+    if followup_accounting:
+        argv[4:4] = followup_args
+        argv[argv.index('--output') + 1] = '/workspace/runs/phase4-container-accounting-v1'
+        argv.append('--followup-accounting')
+    return argv
 
 
 def main():
@@ -273,6 +289,7 @@ def main():
     run.add_argument('--source', type=Path, required=True)
     run.add_argument('--output', type=Path, required=True)
     run.add_argument('--host-ledger', type=Path, required=True)
+    run.add_argument('--followup-accounting', action='store_true')
     args = parser.parse_args()
     if args.command == 'prepare-runtime':
         result = prepare_runtime(args.python_prefix, args.venv, args.lock, args.lock_sha256, args.destination)
@@ -281,7 +298,7 @@ def main():
     elif args.command == 'build-plan':
         result = {'mode': 'dry_run_only', 'argv': build_argv(args.context, args.image_name)}
     else:
-        result = {'mode': 'dry_run_only', 'argv': run_argv(args.image_id, args.source, args.output, args.host_ledger)}
+        result = {'mode': 'dry_run_only', 'argv': run_argv(args.image_id, args.source, args.output, args.host_ledger, args.followup_accounting)}
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
 
 
