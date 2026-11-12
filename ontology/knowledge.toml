@@ -3691,7 +3691,7 @@ type = "Decision"
 label = "Propose bounded provider-independent transport before remote training enablement"
 evidence = "design_decision"
 recorded = "2026-11-12"
-detail = "Proposed design pending actual Claude review: reuse strict source/artifact validators for bounded SSH framing and fixed independently installed nonroot receiver stage/collect operations, tested only through local fake executables and synthetic fixtures. No execution opcode, actual endpoint, training, provider API or paid enablement. Public execute_remote stays denied. Consumed CPU reference and frozen protocols remain unchanged; a later unique reviewed CPU successor and separate GPU/provider termination contracts are still required. Transport integrity is distinct from source provenance, remote cleanup and billing enforcement."
+detail = "Revised proposal after actual Claude NO GO at 5ed2d66; rereview pending. Pure manifest validators get public interfaces; receiver uses new dirfd no-follow opens, canonical manifest and whole control each <=64KiB, canonical spec precedes bodies, controller checks protocol semantics and per-path git blob claims for about70-file allowlisted subset (not full source identity). Fixed output stability checks do not prove process quiescence; server forced-command installation, exact minimal SSH options/environment and test-only temporary root seams are required. Reuse strict source/artifact validators for bounded SSH framing and fixed independently installed nonroot receiver stage/collect operations, tested only through local fake executables and synthetic fixtures. No execution opcode, actual endpoint, training, provider API or paid enablement. Public execute_remote stays denied. Consumed CPU reference and frozen protocols remain unchanged; a later unique reviewed CPU successor and separate GPU/provider termination contracts are still required. Transport integrity is distinct from source provenance, remote cleanup and billing enforcement."
 sources = ["docs/phase4/remote-transport-design.md"]
 
 [[edges]]
@@ -3703,3 +3703,17 @@ predicate = "supports"
 subject = "decision-bounded-remote-transport-design-20261112"
 object = "constraint-rental-needs-human-approval"
 predicate = "constrained_by"
+
+[[nodes]]
+id = "finding-bounded-remote-design-review-v1-20261112"
+type = "Finding"
+label = "Actual Claude rejects initial transport design with seven fixable gaps"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto NO GO at 5ed2d6653e9f195aa5dbed5cbe8146a0bf5856de: canonical manifest/control size feasibility; spec ordering and controller semantics; pure validator versus dirfd safety; allowlisted subset source claims; fixed collection output/stability semantics; forced SSH command and exact client controls; production root/nonroot and test-only injection seam. Smaller cleanup/watchdog/private publish/synthetic fixture/installed dependency requirements also recorded. Author revised proposal without implementation or workload; rereview pending. Raw126045B SHA256e39097e3aa24bd93e48d71f44722a209ca02de0ab10e81dc65480f8250b43642 wrapper81.0552339219721s. Review ran no tests or validator; not a measured result or code acceptance."
+sources = ["docs/phase4/remote-transport-design.md", "runs/reviews/phase4-remote-transport-design-review.jsonl"]
+
+[[edges]]
+subject = "finding-bounded-remote-design-review-v1-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
