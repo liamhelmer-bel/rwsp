@@ -3662,7 +3662,7 @@ type = "Decision"
 label = "Propose separate bounded local ROCm runtime context preparation"
 evidence = "design_decision"
 recorded = "2026-11-12"
-detail = "Design only awaiting actual Claude GO. Preserve CPU 1GiB per-file/3GiB bundle limits; propose separate trusted-runtime 3GiB file/32GiB total/100000 entry/32MiB manifest budgets for fixed installed CPython, both venvs and full ROCm prefix plus pinned system closure. No build or GPU execution; initial increment prepares exclusive fully hashed context and dry offline build plan. Build supervision/ABI validation and container admission/relay/numerical wiring need separately reviewed committed protocols and unique latches. Local preparation needs no provider choice; CUDA, provider billing termination and paid approval remain unmet."
+detail = "Design only, actual Claude conditional GO on proposal15bdf41822ae6c86b3ac01a07f5470f2ae23ef5c; all nine essential conditions incorporated as builder requirements, not a new unconditional verdict. Preserve CPU 1GiB per-file/3GiB bundle limits; propose separate trusted-runtime 3GiB file/32GiB total/100000 entry/32MiB manifest budgets for fixed installed CPython, both venvs and full ROCm prefix plus pinned system closure. No build or GPU execution; initial increment prepares exclusive fully hashed context and dry offline build plan. Build supervision/ABI validation and container admission/relay/numerical wiring need separately reviewed committed protocols and unique latches. Local preparation needs no provider choice; CUDA, provider billing termination and paid approval remain unmet."
 sources = ["docs/phase4/rocm-container-design.md"]
 
 [[nodes]]
@@ -3683,3 +3683,22 @@ object = "phase-4-rental-ready"
 subject = "decision-rocm-container-preparation-20261112"
 predicate = "derived_from"
 object = "artifact-rocm-container-static-inventory-20261112"
+
+[[nodes]]
+id = "finding-rocm-container-design-review-20261112"
+type = "Finding"
+label = "Actual Claude conditionally accepts offline ROCm context preparation design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO WITH CONDITIONS on proposal15bdf41822ae6c86b3ac01a07f5470f2ae23ef5c. Nine essential conditions now mandatory design text: attempt-owned inventory, six pinned alias triples and literal aliases, stdlib no-child ELF parser, every-ELF closure, no glibc/base overwrite with unresolved ABI gate, staged no-RUN recipe, nonroot openclaw preparation, exclusive consumed latch/verified completion/chunk deadline, private-only test constants. Raw100858 bytes SHA256 d6a3d61eba697cadbb55e0a24e5c15ad63a44ef69bbc1ae335c0802c536b2343; wrapper80.86640729702776 seconds. Conditions addressed by design amendment, no new unconditional reviewer verdict. 600s I/O and32MiB manifest may refuse. No implementation, runtime copy, engine, GPU or experiment approval; image ID null, dry plan non-executable pending separate build ownership and ABI validation."
+sources = ["docs/phase4/rocm-container-design-review.json", "docs/phase4/rocm-container-design.md"]
+
+[[edges]]
+subject = "finding-rocm-container-design-review-20261112"
+predicate = "evaluates"
+object = "decision-rocm-container-preparation-20261112"
+
+[[edges]]
+subject = "finding-rocm-container-design-review-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
