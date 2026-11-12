@@ -37,3 +37,7 @@ __pycache__/
 # Exact accepted review transcripts remain bulk evidence, never tracked payload.
 /docs/phase4/rocm-image-identity-code-review.raw.json
 /docs/phase4/rocm-image-identity-protocol-review.raw.json
+
+# Exact actual reviewer raw streams; seals only are tracked.
+/docs/phase4/rocm-go-metadata-code-review.raw.json
+/docs/phase4/rocm-go-metadata-protocol-review.raw.json

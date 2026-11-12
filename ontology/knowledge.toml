@@ -5283,3 +5283,18 @@ sources = ["docs/phase4/rocm-go-metadata-code-review.json", "docs/phase4/rocm-go
 subject = "finding-rocm-go-metadata-code-go-20261112"
 predicate = "evaluates"
 object = "finding-rocm-go-metadata-code-candidate-20261112"
+
+[[nodes]]
+id = "exp-rocm-image-go-buildinfo-v1"
+type = "Experiment"
+label = "One passive bounded embedded Go metadata extraction"
+evidence = "planned"
+recorded = "2026-11-12"
+status = "planned"
+detail = "Frozen full TOML under exact166source acceptedc9491ce and actual composedCODEGO895b726; sole known-two-path/historical-hash same-buffer passive attempt only after actual PROTOCOL/externaldriverGO, clean executionseal and separate rootrelease. Missing/unsupported metadata remain scopednegatives/null, no engine/version/provenance/ABI/B1-B10/scientific/readiness claim. Exact inheritedcredentials or refusal,10main+5cleanup plus separate external45/20/post30scopes, exclusive no-retry latch and immediate sourcepostcheck. No target/ancestor I/O performed for freeze; planned only."
+sources = ["experiments/20261112-rocm-image-go-buildinfo-v1/protocol.toml", "experiments/20261112-rocm-image-go-buildinfo-v1/recipe.md"]
+
+[[edges]]
+subject = "exp-rocm-image-go-buildinfo-v1"
+predicate = "derived_from"
+object = "finding-rocm-go-metadata-code-go-20261112"
