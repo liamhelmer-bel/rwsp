@@ -128,6 +128,39 @@ def _api_receipts(c, admission, deadline):
     return result
 
 
+def _api_failure_diagnostic(c, cleanup, states, outer_end):
+    """One private bounded read after owned cleanup; any uncertainty stays unknown."""
+    unknown = {'state': 'unknown', 'stage': None, 'category': None}
+    try:
+        from .rocm_container_bundle import _DIAGNOSTIC_STAGES, _DIAGNOSTIC_CATEGORIES
+        deadline = min(outer_end - .5, time.monotonic() + .25)
+        p.check(deadline)
+        if not cleanup or states != {'consumed': True, 'started.json': True,
+                                     'complete.json': False, 'incomplete.json': True}:
+            return unknown
+        path = c.OUTPUT / 'incomplete.json'
+        before = p.private(c, path, 'file')
+        receipt = strict_json(p.read(path, 8192, deadline))
+        if p.private(c, path, 'file') != before:
+            return unknown
+        p.check(deadline)
+        if type(receipt) is not dict or set(receipt) != {'status', 'error_type', 'reason', 'diagnostic'}:
+            return unknown
+        diagnostic = receipt['diagnostic']
+        if type(diagnostic) is not dict or set(diagnostic) != {'version', 'stage', 'category'}:
+            return unknown
+        stage, category = diagnostic['stage'], diagnostic['category']
+        if (type(diagnostic['version']) is not int or diagnostic['version'] != 1
+                or type(stage) is not str or stage not in _DIAGNOSTIC_STAGES
+                or type(category) is not str or category not in _DIAGNOSTIC_CATEGORIES
+                or receipt['status'] != 'incomplete' or receipt['error_type'] != category
+                or receipt['reason'] != ('fatal omitted runtime input' if category == 'OmittedInputError' else 'runtime preparation failed')):
+            return unknown
+        return {'state': 'available', 'stage': stage, 'category': category}
+    except BaseException:
+        return unknown
+
+
 def _evidence_size(c):
     total = 0
     names = os.listdir(c.EVIDENCE)
@@ -158,7 +191,8 @@ def _run(c):
     record = {'status': 'failed', 'started_utc': _utc(), 'started_monotonic': started,
               'source_admission': admission, 'controller_groups': sorted(os.getgroups()), 'scientific_acceptance': False, 'image_id': None,
               'build_executable': False, 'retry_authorized': False, 'error': None,
-              'cleanup': {'confirmed': False}, 'api': None, 'samples': []}
+              'cleanup': {'confirmed': False}, 'api': None, 'samples': [],
+              'api_failure_diagnostic': {'state': 'unknown', 'stage': None, 'category': None}}
     latched = False
     try:
         _clean(c, clients, main_end, admission)
@@ -206,6 +240,8 @@ def _run(c):
             if not record['cleanup']['confirmed'] or clients.ambiguous:
                 record['status'] = 'cleanup_incomplete'
             record['api_states'] = {name: os.path.lexists(c.OUTPUT / name) for name in ('consumed', 'started.json', 'complete.json', 'incomplete.json')}
+            record['api_failure_diagnostic'] = _api_failure_diagnostic(
+                c, record['cleanup']['confirmed'] and not clients.ambiguous, record['api_states'], outer_end)
             record['clients'] = clients.records
             record['cleanup_monotonic'] = time.monotonic()
             record['wall_seconds'] = time.monotonic() - started

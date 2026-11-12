@@ -9,6 +9,7 @@ from . import rocm_context_fs as fs
 from . import rocm_context_omission as omission
 from . import rocm_context_identity as identity
 from . import rocm_context_resolve as resolver
+from .rocm_prepare_environment import failure_category
 
 _ROOT = Path(__file__).absolute().parent.parent
 _PYTHON = '/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu'
@@ -30,6 +31,24 @@ _ADDRESS_SPACE = 2 * 1024**3
 _FREE_DISK = 100 * 1024**3
 _UID = 1001
 _IMAGE = 'localhost/rwsp-rocm-context:phase4-offline'
+
+
+_DIAGNOSTIC_STAGES = frozenset(('unknown', 'limits', 'omission', 'source-before',
+    'inventory', 'aliases', 'pins', 'closure', 'copy', 'interpreter', 'supplemental-copy',
+    'recipe', 'sources-after-copy', 'records', 'verify-context', 'sources-before-manifest',
+    'manifest', 'verify-publication', 'completion', 'restore-limits'))
+_DIAGNOSTIC_CATEGORIES = frozenset(('TimeoutError', 'PermissionError', 'FileNotFoundError',
+    'FileExistsError', 'OSError', 'ValueError', 'MemoryError', 'KeyboardInterrupt',
+    'RuntimeError', 'OmittedInputError', 'OmissionContractError'))
+
+
+def _failure_diagnostic(stage, error):
+    # Never retain an exception or consult its formatter, args or custom type name.
+    category = ('OmittedInputError' if isinstance(error, omission.OmittedInputError) else
+                'OmissionContractError' if isinstance(error, omission.OmissionContractError) else
+                failure_category(error))
+    return {'version': 1, 'stage': stage if type(stage) is str and stage in _DIAGNOSTIC_STAGES else 'unknown',
+            'category': category}
 
 
 def _attempt_path(attempt_id):
@@ -212,13 +231,18 @@ def _build_plan(context, closure):
                      '--file', str(context / 'Containerfile'), str(context)]}
 
 
-def _copy_context(attempt, budget):
+def _copy_context(attempt, budget, cursor):
+    cursor[0] = 'inventory'
     inventories = {root: fs.inventory(root, budget) for root, _ in _ROOTS}
+    cursor[0] = 'aliases'
     aliases = _cross_aliases(inventories)
     for root, inv in inventories.items():
         fs.validate_links(root, inv, aliases)
+    cursor[0] = 'pins'
     pins = _pins(inventories, budget)
+    cursor[0] = 'closure'
     closure = resolver.closure(inventories, budget)
+    cursor[0] = 'copy'
     _mkdir(attempt, 'context', budget)
     context = attempt / 'context'
     _mkdir(context, 'runtime', budget)
@@ -226,11 +250,14 @@ def _copy_context(attempt, budget):
     for root, stage in _ROOTS:
         _mkdir(context / 'runtime', stage, budget)
         output[stage] = fs.copy_tree(root, inventories[root], context / 'runtime' / stage, budget)
+    cursor[0] = 'interpreter'
     _interpreter(output)
+    cursor[0] = 'supplemental-copy'
     for stage in ('aliases', 'syslibs'):
         _mkdir(context / 'runtime', stage, budget)
     output['aliases'] = _stage_aliases(context / 'runtime/aliases', budget)
     output['syslibs'] = _stage_external(closure, context / 'runtime/syslibs', budget)
+    cursor[0] = 'recipe'
     recipe = _recipe()
     identity.write_exclusive(context, 'Containerfile', recipe, budget)
     return inventories, output, aliases, pins, closure
@@ -277,18 +304,24 @@ def _context_records(output, recipe):
     return dict(sorted(records.items()))
 
 
-def _prepare(attempt, attempt_id, budget):
+def _prepare(attempt, attempt_id, budget, cursor):
+    cursor[0] = 'source-before'
     source = identity.source_commit(_ROOT, budget)
-    inventories, output, aliases, pins, closure = _copy_context(attempt, budget)
+    inventories, output, aliases, pins, closure = _copy_context(attempt, budget, cursor)
+    cursor[0] = 'sources-after-copy'
     _verify_sources(inventories, closure, budget)
+    cursor[0] = 'records'
     records = _context_records(output, _recipe())
     context = attempt / 'context'
+    cursor[0] = 'verify-context'
     with fs.open_absolute(str(context), budget) as fd:
         _seal_directories(fd, records, budget)
     fs.verify_tree(str(context), records, budget)
+    cursor[0] = 'sources-before-manifest'
     _verify_sources(inventories, closure, budget)
     if identity.source_commit(_ROOT, budget) != source:
         raise ValueError('preparation source commit changed')
+    cursor[0] = 'manifest'
     manifest = {'schema_version': 2, 'attempt_id': attempt_id, 'preparation_source_commit': source,
                 'base': _BASE, 'pins': pins, 'omissions': omission.current().manifest(),
                 'selected_roots': {root: {'stage': stage, 'root_identity': inventories[root]['root_identity']} for root, stage in _ROOTS},
@@ -301,6 +334,7 @@ def _prepare(attempt, attempt_id, budget):
     payload = identity.json_bytes(manifest, budget)
     identity.write_exclusive(attempt, 'manifest.json', payload, budget)
     # Re-open all output bytes after manifest publication, before the completion commit marker.
+    cursor[0] = 'verify-publication'
     fs.verify_tree(str(context), records, budget)
     _verify_sources(inventories, closure, budget)
     if 'locks' in pins and _lock_pins(budget) != pins['locks']:
@@ -326,37 +360,65 @@ def prepare_runtime_context(attempt_id):
     started = time.monotonic()
     budget = fs.Budget(started + _SECONDS)
     attempt = _admit(attempt_id, budget)
-    previous = resource.getrlimit(resource.RLIMIT_AS)
-    before = resource.getrusage(resource.RUSAGE_SELF)
+    cursor = ['unknown']
+    previous = None
+    changed = False
+    diagnostic = redacted = None
     try:
+        cursor[0] = 'limits'
+        previous = resource.getrlimit(resource.RLIMIT_AS)
+        before = resource.getrusage(resource.RUSAGE_SELF)
         hard = previous[1]
         if hard != resource.RLIM_INFINITY and hard < _ADDRESS_SPACE:
             raise ValueError('existing address space limit below fixed preparation cap')
         resource.setrlimit(resource.RLIMIT_AS, (_ADDRESS_SPACE, hard))
+        changed = True
+        cursor[0] = 'omission'
         with omission.activate(omission.load(budget)):
-            receipt = _prepare(attempt, attempt_id, budget)
+            receipt = _prepare(attempt, attempt_id, budget, cursor)
+            cursor[0] = 'omission'
+        cursor[0] = 'restore-limits'
+        # Clear before checking/restoring: even a failed restoration is attempted once.
+        changed = False
+        budget.check()
+        resource.setrlimit(resource.RLIMIT_AS, previous)
+        budget.check()
+        cursor[0] = 'completion'
         after = resource.getrusage(resource.RUSAGE_SELF)
         receipt['accounting'] = {'wall_seconds': time.monotonic() - started,
                                  'self_cpu_seconds': after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime,
                                  'self_inblock': after.ru_inblock - before.ru_inblock,
                                  'self_oublock': after.ru_oublock - before.ru_oublock,
                                  'children_created': False, 'cleanup_seconds_reserved': _CLEANUP_SECONDS,
-                                 'scope': 'self only; counters end before completion receipt encoding and fsync'}
+                                 'scope': 'self only; includes AS restoration; counters end before completion receipt encoding and fsync'}
         identity.write_exclusive(attempt, 'complete.json', identity.json_bytes(receipt, budget), budget)
         return receipt
     except BaseException as error:
+        diagnostic = _failure_diagnostic(cursor[0], error)
         redacted = _redacted_failure(error)
-        category = ('OmittedInputError' if isinstance(error, omission.OmittedInputError) else
-                    'OmissionContractError' if isinstance(error, omission.OmissionContractError) else type(redacted).__name__)
-        failure_budget = fs.Budget(time.monotonic() + _CLEANUP_SECONDS)
-        try:
-            identity.write_exclusive(attempt, 'incomplete.json', identity.json_bytes({'status': 'incomplete', 'error_type': category,
-                                     'reason': 'fatal omitted runtime input' if isinstance(error, omission.OmittedInputError) else 'runtime preparation failed'}, failure_budget, 8192), failure_budget)
-        except (OSError, ValueError, TimeoutError, MemoryError):
-            pass  # Missing complete is authoritative even if failure reporting itself failed.
-    finally:
-        resource.setrlimit(resource.RLIMIT_AS, previous)
-    # Raise after leaving the original exception handler: no private __context__.
+    # Freeze first failure before cleanup. Never let cleanup/reporting replace it.
+    try:
+        failure_budget = fs.Budget(min(started + _SECONDS + _CLEANUP_SECONDS,
+                                      time.monotonic() + _CLEANUP_SECONDS))
+        if changed:
+            changed = False
+            try:
+                failure_budget.check()
+                resource.setrlimit(resource.RLIMIT_AS, previous)
+                failure_budget.check()
+            except BaseException:
+                pass
+        from . import rocm_prepare_provenance as provenance
+        from .rocm_prepare_binding import _SUCCESSOR
+        failure = {'status': 'incomplete', 'error_type': diagnostic['category'],
+                   'reason': 'fatal omitted runtime input' if diagnostic['category'] == 'OmittedInputError' else 'runtime preparation failed',
+                   'diagnostic': diagnostic}
+        # Existing exclusive writer seals0400 then relaxes only owner-write to0600.
+        provenance.exclusive(_SUCCESSOR, attempt / 'incomplete.json',
+                             identity.json_bytes(failure, failure_budget, 8192), failure_budget.deadline)
+    except BaseException:
+        pass  # Missing complete is authoritative; reporting cannot mask first failure.
+    # Raise after leaving all handlers: no private original exception context.
     raise redacted from None
 
 
