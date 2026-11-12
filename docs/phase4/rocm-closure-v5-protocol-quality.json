@@ -1,0 +1,525 @@
+{
+  "measurement_exit_code": 2,
+  "quality_clean": false,
+  "suppression_or_baseline_changes": false,
+  "measurement": {
+    "baseline": "git-HEAD",
+    "regressions": 52,
+    "minor": 0,
+    "acked": 0,
+    "preexisting-worse": 27,
+    "new-symbol": 25,
+    "gating": 27,
+    "at": "544817e32+dirty",
+    "r": [
+      {
+        "kind": "complexity",
+        "sym": "external_inputs",
+        "was": 25,
+        "now": 33,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/external-postcheck.py:111",
+        "gating": true,
+        "index": 1,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Retain bounded closed metadata verification loops before imports and independent postcheck; full inventory and drift tests exercise the added checks. Extracting shared imported helpers would weaken independent stdlib admission."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::AdmissionTests::AdmissionTests",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:21",
+        "origin": "new-symbol",
+        "index": 2,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::AdmissionTests::setUp",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:22",
+        "origin": "new-symbol",
+        "index": 3,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::AdmissionTests::test_extra_importable_source_refused",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:67",
+        "origin": "new-symbol",
+        "index": 4,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::AdmissionTests::test_full_toml_all_192_source_and_review_pins",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:50",
+        "origin": "new-symbol",
+        "index": 5,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::AdmissionTests::test_real_preparation_table_change_refused",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:73",
+        "origin": "new-symbol",
+        "index": 6,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::AdmissionTests::test_source_drift_refused_by_both_independent_boundaries",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:60",
+        "origin": "new-symbol",
+        "index": 7,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::ExternalMetadataTests::ExternalMetadataTests",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:81",
+        "origin": "new-symbol",
+        "index": 8,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::ExternalMetadataTests::digest",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:116",
+        "origin": "new-symbol",
+        "index": 9,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::ExternalMetadataTests::git",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:120",
+        "origin": "new-symbol",
+        "index": 10,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::ExternalMetadataTests::test_full_review_inventory_and_48_protocols",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:139",
+        "origin": "new-symbol",
+        "index": 11,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::ExternalMetadataTests::test_historical_protocol_drift_refused",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:161",
+        "origin": "new-symbol",
+        "index": 12,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::ExternalMetadataTests::test_postcheck_metadata_boundaries_equal_tested_guard",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:147",
+        "origin": "new-symbol",
+        "index": 13,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::ExternalMetadataTests::test_supplementary_quality_receipt_drift_refused",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:156",
+        "origin": "new-symbol",
+        "index": 14,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Clients::Clients",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:27",
+        "origin": "new-symbol",
+        "index": 15,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Clients::__init__",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:29",
+        "origin": "new-symbol",
+        "index": 16,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::GuardTests",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:17",
+        "origin": "new-symbol",
+        "index": 17,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::test_arbitrary_text_discarded",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:100",
+        "origin": "new-symbol",
+        "index": 18,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::test_capture_failure_has_no_exact_counts",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:109",
+        "origin": "new-symbol",
+        "index": 19,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::test_valid_channel_only_after_cleanup",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:92",
+        "origin": "new-symbol",
+        "index": 20,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Service::Service",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:46",
+        "origin": "new-symbol",
+        "index": 21,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Service::__init__",
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:47",
+        "origin": "new-symbol",
+        "index": 22,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Executed unittest-discovered fixture/test or injected callback; static caller graph does not model unittest/runpy/mock dispatch."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::Clients",
+        "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:27",
+        "gating": true,
+        "index": 23,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Frozen v4 fixture is unchanged; dynamic unittest/runpy dispatch and same-name index attribution are not runtime unreachability."
+      },
+      {
+        "kind": "dead-code",
+        "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Service::Service",
+        "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:46",
+        "gating": true,
+        "index": 24,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Frozen v4 fixture is unchanged; dynamic unittest/runpy dispatch and same-name index attribution are not runtime unreachability."
+      },
+      {
+        "kind": "duplication",
+        "members": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::AdmissionTests::test_extra_importable_source_refused | experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::AdmissionTests::test_source_drift_refused_by_both_independent_boundaries",
+        "tokens": 67,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:67",
+        "origin": "new-symbol",
+        "index": 25,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Distinct source-drift and extra-file rejection scenarios deliberately retain independent small assertions."
+      },
+      {
+        "kind": "duplication",
+        "members": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Clients::cleanup | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::cleanup",
+        "tokens": 23,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:40",
+        "gating": true,
+        "index": 26,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Clients::cleanup | tests/test_surgeon_rocm_lifecycle.py::LifecycleTests::absence",
+        "tokens": 23,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:40",
+        "gating": true,
+        "index": 27,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Clients::run | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::run",
+        "tokens": 78,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:31",
+        "gating": true,
+        "index": 28,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::decode | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::decode",
+        "tokens": 48,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:65",
+        "gating": true,
+        "index": 29,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::exercise | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::exercise",
+        "tokens": 899,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:18",
+        "gating": true,
+        "index": 30,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::module | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::module",
+        "tokens": 50,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:52",
+        "gating": true,
+        "index": 31,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::test_arbitrary_text_discarded | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::test_arbitrary_text_discarded",
+        "tokens": 116,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:100",
+        "gating": true,
+        "index": 32,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::test_capture_failure_has_no_exact_counts | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::test_capture_failure_has_no_exact_counts",
+        "tokens": 124,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:109",
+        "gating": true,
+        "index": 33,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::test_valid_channel_only_after_cleanup | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::test_valid_channel_only_after_cleanup",
+        "tokens": 105,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:92",
+        "gating": true,
+        "index": 34,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "bounded | bounded | bounded | bounded | bounded | bounded | bounded | bounded",
+        "tokens": 232,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/external-postcheck.py:33",
+        "gating": true,
+        "index": 35,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "check | check | check | check | check | check | check | check",
+        "tokens": 19,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/external-postcheck.py:28",
+        "gating": true,
+        "index": 36,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "consume_external | consume_external | consume_external",
+        "tokens": 112,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/launch.py:232",
+        "gating": true,
+        "index": 37,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "exclusive | exclusive | exclusive | exclusive",
+        "tokens": 103,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/launch.py:98",
+        "gating": true,
+        "index": 38,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "external_inputs | external_inputs",
+        "tokens": 967,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/external-postcheck.py:111",
+        "gating": true,
+        "index": 39,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "git | git | git | git | git | git",
+        "tokens": 95,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/external-postcheck.py:121",
+        "gating": true,
+        "index": 40,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "pairs | pairs | pairs | pairs | pairs | pairs | unique",
+        "tokens": 33,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/external-postcheck.py:101",
+        "gating": true,
+        "index": 41,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "source_before_imports | source_before_imports | source_before_imports | source_before_imports | source_before_imports | source_before_imports | source_before_imports | source_before_imports",
+        "tokens": 496,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/external-postcheck.py:59",
+        "gating": true,
+        "index": 42,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "duplication",
+        "members": "strict | strict | strict | strict | strict | strict",
+        "tokens": 75,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/external-postcheck.py:100",
+        "gating": true,
+        "index": 43,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "new-clone-of-reused-helper",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Clients::cleanup | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::cleanup",
+        "was": 0,
+        "now": 4,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:40",
+        "gating": true,
+        "index": 44,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "new-clone-of-reused-helper",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Clients::run | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::run",
+        "was": 0,
+        "now": 6,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:31",
+        "gating": true,
+        "index": 45,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "new-clone-of-reused-helper",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::exercise | experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::GuardTests::exercise",
+        "was": 0,
+        "now": 3,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:18",
+        "gating": true,
+        "index": 46,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "new-clone-of-reused-helper",
+        "sym": "bounded | bounded | bounded | bounded | bounded | bounded | bounded | bounded",
+        "was": 0,
+        "now": 4,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/external-postcheck.py:33",
+        "gating": true,
+        "index": 47,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "new-clone-of-reused-helper",
+        "sym": "check | check | check | check | check | check | check | check",
+        "was": 0,
+        "now": 9,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/external-postcheck.py:28",
+        "gating": true,
+        "index": 48,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Literal frozen v4 guard/fixture reuse and independent stdlib launcher/postcheck are deliberate; no imports from consumed historical experiment or mutable project helpers before source verification. AST equivalence and synthetic cleanup tests verify this duplication."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py::ExternalMetadataTests::ExternalMetadataTests",
+        "was": 0,
+        "now": 83,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/admission-tests.py:81",
+        "origin": "new-symbol",
+        "index": 49,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Retain explicit safety fixture setup and assertions for independent source, cleanup and metadata boundaries; all discovered tests execute. Splitting fixtures would obscure sequencing with no behavior benefit."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::GuardTests",
+        "was": 0,
+        "now": 100,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:17",
+        "origin": "new-symbol",
+        "index": 50,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Retain explicit safety fixture setup and assertions for independent source, cleanup and metadata boundaries; all discovered tests execute. Splitting fixtures would obscure sequencing with no behavior benefit."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::GuardTests::exercise",
+        "was": 0,
+        "now": 73,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:18",
+        "origin": "new-symbol",
+        "index": 51,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Retain explicit safety fixture setup and assertions for independent source, cleanup and metadata boundaries; all discovered tests execute. Splitting fixtures would obscure sequencing with no behavior benefit."
+      },
+      {
+        "kind": "verbosity",
+        "sym": "review_inventory",
+        "was": 28,
+        "now": 77,
+        "p": "experiments/20261112-rocm-context-closure-preparation-v5/execution-recipe.json:66",
+        "gating": true,
+        "index": 52,
+        "author_disposition": "retain-explicit",
+        "author_rationale": "Explicit complete review inventory is data, not procedural complexity; every pin is verified and drift tested, including supplementary quality raw and parent harness."
+      }
+    ]
+  },
+  "independent_review": "pending"
+}
