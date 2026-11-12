@@ -155,6 +155,6 @@ class _Publisher:
         if _private_directory(c.EVIDENCE, self.deadline) != self.identity:
             raise ValueError('diagnostic evidence root changed')
         self.total += len(payload)  # reserve even if an exclusive write fails partially
-        p.exclusive(c.EVIDENCE / name, payload, self.deadline)
+        p.exclusive(c, c.EVIDENCE / name, payload, self.deadline)
         if _private_directory(c.EVIDENCE, self.deadline) != self.identity:
             raise ValueError('diagnostic evidence root changed')

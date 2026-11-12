@@ -14,7 +14,8 @@ import time
 import unittest
 from unittest.mock import patch
 
-from rwsp import rocm_prepare_contract as c
+from rwsp import rocm_prepare_narrow_contract as c
+from rwsp import rocm_prepare_binding as binding
 from rwsp import rocm_prepare_provenance as p
 from rwsp import rocm_prepare_ipc as ipc
 from rwsp import rocm_prepare_clients as clients_module
@@ -24,9 +25,21 @@ from rwsp import rocm_context_prepare_child as child
 from rwsp.targets import canonical_json
 
 
+def synthetic_omissions():
+    from rwsp import rocm_prepare_completion as completion
+    return {'version': 1, 'scope': 'omission-limited', 'report_sha256': completion._REPORT_SHA,
+            'report_size_bytes': 2135, 'observed_omitted_entries': 2,
+            'omitted_payload_bytes_charged': 0, 'descendant_count': None,
+            'descendant_bytes': None, 'diagnostic_coverage': 'incomplete',
+            'selectors': [{'root': label, 'action': action, 'selector_sha256': digest,
+                           'stat_only_identity': [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+                          for label, action, digest in completion._SELECTORS]}
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.stack = ExitStack()
+        self.stack.enter_context(patch.object(binding, '_ALLOWED', (c,)))
         parent = Path(__file__).resolve().parents[1] / 'runs'
         parent.mkdir(exist_ok=True)
         self.temp = self.stack.enter_context(tempfile.TemporaryDirectory(dir=parent))
@@ -42,7 +55,7 @@ class Fixture(unittest.TestCase):
 
     def write(self, name, value):
         path = self.evidence / name
-        p.exclusive(path, value, self.deadline)
+        p.exclusive(c, path, value, self.deadline)
         return path
 
 
@@ -73,12 +86,12 @@ class ContractTests(unittest.TestCase):
     def test_unfrozen_protocol_denies_without_side_effects(self):
         with patch.object(c, 'PROTOCOL', Path('/definitely-absent-rwsp-protocol')), patch.object(c, 'UID', os.geteuid()), patch.object(c, 'GID', os.getegid()), patch.object(c, 'GROUPS', sorted(os.getgroups())):
             with self.assertRaises(FileNotFoundError):
-                p.admission(time.monotonic() + 1)
+                p.admission(c, time.monotonic() + 1)
 
     def test_nonisolated_controller_refused_before_rlimits(self):
         with patch.object(resource, 'setrlimit') as limit:
             with self.assertRaises(PermissionError):
-                controller._bootstrap()
+                controller._bootstrap(c)
             limit.assert_not_called()
 
     def test_source_constants_have_no_public_root_arguments(self):
@@ -92,7 +105,7 @@ class ContractTests(unittest.TestCase):
 class FileAndSocketTests(Fixture):
     def test_exclusive_0600_nonce_and_no_overwrite(self):
         path = self.write('admission-nonce', b'a' * 64)
-        self.assertEqual(p.private(path, 'file')[3], 0o600)
+        self.assertEqual(p.private(c, path, 'file')[3], 0o600)
         with self.assertRaises(FileExistsError):
             self.write('admission-nonce', b'b')
         self.assertEqual(path.read_bytes(), b'a' * 64)
@@ -111,10 +124,10 @@ class FileAndSocketTests(Fixture):
         path = self.write('one', b'one')
         path.chmod(0o644)
         with self.assertRaises(ValueError):
-            p.private(path, 'file')
+            p.private(c, path, 'file')
         (self.evidence / 'link').symlink_to(path)
         with self.assertRaises(ValueError):
-            p.private(self.evidence / 'link', 'file')
+            p.private(c, self.evidence / 'link', 'file')
 
     def test_relative_socket_works_even_when_absolute_path_overlong(self):
         old = os.open('.', os.O_RDONLY)
@@ -122,10 +135,10 @@ class FileAndSocketTests(Fixture):
         long.mkdir(mode=0o700)
         try:
             with patch.object(c, 'EVIDENCE', long):
-                sock = ipc.setup_socket(self.deadline)
+                sock = ipc.setup_socket(c, self.deadline)
                 self.addCleanup(sock.close)
                 self.assertGreater(len(str(long / 'admission.sock').encode()), 108)
-                self.assertEqual(p.private(long / 'admission.sock', 'socket')[3], 0o600)
+                self.assertEqual(p.private(c, long / 'admission.sock', 'socket')[3], 0o600)
                 self.assertTrue((long / 'socket-identity.json').exists())
         finally:
             os.fchdir(old)
@@ -136,10 +149,10 @@ class FileAndSocketTests(Fixture):
         self.addCleanup(sock.close)
         sock.bind(str(self.evidence / 'x.sock'))
         os.chmod(self.evidence / 'x.sock', 0o600)
-        expected = p.private(self.evidence / 'x.sock', 'socket')
+        expected = p.private(c, self.evidence / 'x.sock', 'socket')
         with patch.object(c, 'EVIDENCE', self.evidence), patch.object(p, 'private', return_value=[0, 0, 0, 0]):
             with self.assertRaises(ValueError):
-                child._socket_check(expected)
+                child._socket_check(c, expected)
 
     def test_json_duplicate_and_noncanonical_refused(self):
         for payload in (b'{"a":1,"a":2}\n', b'{ "a":1}\n', b'{}\n{}\n'):
@@ -175,14 +188,14 @@ class FileAndSocketTests(Fixture):
                 ipc.receive(right, time.monotonic() + .01)
 
     def test_late_fifo_writer_early_eof_and_log_bound(self):
-        logs = ipc.Logs()
+        logs = ipc.Logs(c)
         self.addCleanup(logs.close)
         logs.drain()  # EOF before connection does not unregister/declare terminal.
         writer = os.open(self.evidence / 'stdout.fifo', os.O_WRONLY | os.O_NONBLOCK)
         try:
-            os.write(writer, b'later')
+            os.write(writer, b'child output redacted\n')
             logs.drain()
-            self.assertEqual((self.evidence / 'stdout.log').read_bytes(), b'later')
+            self.assertEqual((self.evidence / 'stdout.log').read_bytes(), b'child output redacted\n')
             with patch.object(c, 'LOG_CAP', 5):
                 os.write(writer, b'!')
                 with self.assertRaises(ValueError):
@@ -191,18 +204,18 @@ class FileAndSocketTests(Fixture):
             os.close(writer)
 
     def test_child_clears_nonblocking_before_dup(self):
-        logs = ipc.Logs()
+        logs = ipc.Logs(c)
         self.addCleanup(logs.close)
-        expected = {name: p.private(self.evidence / (name + '.fifo'), 'fifo') for name in ('stdout', 'stderr')}
+        expected = {name: p.private(c, self.evidence / (name + '.fifo'), 'fifo') for name in ('stdout', 'stderr')}
         actual = []
         def observe(fd, target):
             actual.append((target, bool(fcntl.fcntl(fd, fcntl.F_GETFL) & os.O_NONBLOCK)))
         with patch.object(os, 'dup2', side_effect=observe):
-            ipc.redirect_logs(expected)
+            ipc.redirect_logs(c, expected)
         self.assertEqual(actual, [(1, False), (2, False)])
 
     def test_fifo_large_blocking_write_drains_without_blockingerror(self):
-        logs = ipc.Logs()
+        logs = ipc.Logs(c)
         self.addCleanup(logs.close)
         path = self.evidence / 'stdout.fifo'
         fd = os.open(path, os.O_WRONLY | os.O_NONBLOCK)
@@ -236,33 +249,37 @@ class SourceAdmissionTests(Fixture):
         (self.root / 'tests').mkdir()
         (self.root / 'rwsp/accepted.py').write_bytes(b'accepted')
         (self.root / 'rwsp/new.py').write_bytes(b'new')
-        accepted = {'files': [{'path': 'rwsp/accepted.py', 'sha256': p.sha(b'accepted'), 'size_bytes': 8}]}
+        rows = []
+        for name in ('accepted', 'new'):
+            data = (self.root / ('rwsp/' + name + '.py')).read_bytes()
+            blob = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+            rows.append({'path': 'rwsp/' + name + '.py', 'sha256': p.sha(data),
+                         'size_bytes': len(data), 'git_blob': blob, 'mode': '100644'})
         path = self.root / 'accepted.json'
-        path.write_bytes(canonical_json(accepted))
+        path.write_bytes(canonical_json({'schema_version': 1, 'files': rows}))
         self.stack.enter_context(patch.object(c, 'ACCEPTED', path))
-        self.stack.enter_context(patch.object(c, 'ACCEPTED_SHA', p.sha(path.read_bytes())))
-        self.stack.enter_context(patch.object(c, 'ADDITIONS', ('rwsp/new.py',)))
-        return {'supervisor_sources': {'rwsp/new.py': p.sha(b'new')}}
+        return {'source_manifest': {'path': str(path), 'sha256': p.sha(path.read_bytes()),
+                                    'size_bytes': path.stat().st_size}}
 
     def test_source_hash_drift_and_unexpected_file(self):
         protocol = self.source_fixture()
-        original = p.source_files(protocol, self.deadline)
+        original = p.source_files(c, protocol, self.deadline)
         self.assertEqual(set(original), {'rwsp/accepted.py', 'rwsp/new.py'})
         (self.root / 'rwsp/new.py').write_bytes(b'changed')
         with self.assertRaises(ValueError):
-            p.source_files(protocol, self.deadline)
+            p.source_files(c, protocol, self.deadline)
         (self.root / 'rwsp/new.py').write_bytes(b'new')
         (self.root / 'rwsp/extra.so').write_bytes(b'extension')
         with self.assertRaises(ValueError):
-            p.source_files(protocol, self.deadline)
+            p.source_files(c, protocol, self.deadline)
 
     def test_unexpected_supervisor_key_or_cached_prefix_refused(self):
         protocol = self.source_fixture()
         with self.assertRaises(ValueError):
-            p.source_files({'supervisor_sources': {}}, self.deadline)
+            p.source_files(c, {'source_manifest': {'path': str(c.ACCEPTED), 'sha256': 'bad', 'size_bytes': 0}}, self.deadline)
         (self.evidence / 'bytecode-disabled').mkdir()
         with self.assertRaises(ValueError):
-            p.source_files(protocol, self.deadline)
+            p.source_files(c, protocol, self.deadline)
 
     def test_adjacent_wrong_source_bytecode_is_not_read_by_bootstrap(self):
         import py_compile
@@ -291,17 +308,17 @@ class SourceAdmissionTests(Fixture):
         fake.run.return_value = (0, b'', b'')
         with patch.object(p.identity, 'source_commit', return_value='new'):
             with self.assertRaises(ValueError):
-                controller._clean(fake, self.deadline, {'execution_head': 'old'})
+                controller._clean(c, fake, self.deadline, {'execution_head': 'old'})
         fake.run.return_value = (0, b' M protocol.toml\n', b'')
         with self.assertRaises(ValueError):
-            controller._clean(fake, self.deadline, {'execution_head': 'old'})
+            controller._clean(c, fake, self.deadline, {'execution_head': 'old'})
 
 
 class ApiReceiptTests(Fixture):
     def setUp(self):
         super().setUp()
         self.output.mkdir(mode=0o700)
-        self.manifest = {'attempt_id': c.ATTEMPT, 'preparation_source_commit': 'a' * 40, 'context_entries': {}}
+        self.manifest = {'schema_version': 2, 'omissions': synthetic_omissions(), 'attempt_id': c.ATTEMPT, 'preparation_source_commit': 'a' * 40, 'context_entries': {}}
         self.complete = {'status': 'complete', 'attempt_id': c.ATTEMPT,
                          'image_id': None, 'build_executable': False}
 
@@ -312,7 +329,7 @@ class ApiReceiptTests(Fixture):
         (self.output / 'complete.json').write_bytes(canonical_json(self.complete))
 
     def verify(self):
-        return controller._api_receipts({'execution_head': 'a' * 40}, self.deadline)
+        return controller._api_receipts(c, {'execution_head': 'a' * 40, 'omissions': synthetic_omissions()}, self.deadline)
 
     def test_valid_hash_size_attempt_and_source_binding(self):
         self.populate()
@@ -346,51 +363,51 @@ class ApiReceiptTests(Fixture):
     def test_expired_final_verification_refuses(self):
         self.populate()
         with self.assertRaises(TimeoutError):
-            controller._api_receipts({'execution_head': 'a' * 40}, time.monotonic() - 1)
+            controller._api_receipts(c, {'execution_head': 'a' * 40, 'omissions': synthetic_omissions()}, time.monotonic() - 1)
 
     def test_latch_consumes_once_and_does_not_create_api_output(self):
         self.output.rmdir()
         self.evidence.rmdir()
         (self.root / 'runs').mkdir()
         (self.root / 'artifacts').mkdir()
-        controller._latch({'execution_head': 'x'}, self.deadline)
+        controller._latch(c, {'execution_head': 'x'}, self.deadline)
         self.assertTrue((self.evidence / 'consumed').exists())
         self.assertFalse(self.output.exists())
         with self.assertRaises(FileExistsError):
-            controller._latch({}, self.deadline)
+            controller._latch(c, {}, self.deadline)
 
 
 class ServiceTests(unittest.TestCase):
     def raw(self):
-        return {**service_module._EFFECTIVE, 'Id': c.UNIT, 'Description': c.DESCRIPTION,
+        return {**service_module._effective(c), 'Id': c.UNIT, 'Description': c.DESCRIPTION,
                 'InvocationID': 'a' * 32, 'ExecMainStartTimestampMonotonic': '1234',
                 'ControlGroup': c.CGROUP, 'MainPID': '123', 'LoadState': 'loaded',
                 'ActiveState': 'active', 'SubState': 'running', 'Result': 'success',
                 'ExecMainCode': '1', 'ExecMainStatus': '0'}
 
     def test_missing_counters_stay_missing(self):
-        parsed = service_module.counters({'CPUUsageNSec': '[not set]', 'MemoryPeak': '18446744073709551615', 'IOReadBytes': '0'})
+        parsed = service_module.counters(c, {'CPUUsageNSec': '[not set]', 'MemoryPeak': '18446744073709551615', 'IOReadBytes': '0'})
         self.assertIsNone(parsed['cpu_usage_nsec'])
         self.assertIsNone(parsed['memory_peak_bytes'])
         self.assertEqual(parsed['io_read_bytes'], 0)
         self.assertIsNone(parsed['io_write_bytes'])
 
     def test_duplicate_show_and_unexpected_properties(self):
-        self.assertEqual(service_module.parse_show(b'Id=x\nUnused=y\n'), {'Id': 'x'})
+        self.assertEqual(service_module.parse_show(c, b'Id=x\nUnused=y\n'), {'Id': 'x'})
         with self.assertRaises(ValueError):
-            service_module.parse_show(b'Id=x\nId=y\n')
+            service_module.parse_show(c, b'Id=x\nId=y\n')
 
     def test_effective_hard_property_drift(self):
         raw = self.raw()
-        service_module.effective(raw)
+        service_module.effective(c, raw)
         for key in ('LimitASSoft', 'PrivateDevices', 'TasksMax', 'RuntimeMaxUSec'):
             with self.subTest(key=key), self.assertRaises(ValueError):
-                service_module.effective({**raw, key: 'wrong'})
+                service_module.effective(c, {**raw, key: 'wrong'})
 
     def test_identity_drift_before_each_mutation(self):
         fake = unittest.mock.Mock()
-        service = service_module.Service(fake)
-        service.owned = service_module._identity(self.raw())
+        service = service_module.Service(c, fake)
+        service.owned = service_module._identity(c, self.raw())
         for key, value in (('InvocationID', 'b' * 32), ('Description', 'foreign'), ('ControlGroup', '/foreign')):
             with patch.object(service, 'show', return_value={**self.raw(), key: value}):
                 with self.assertRaises(ValueError):
@@ -399,7 +416,7 @@ class ServiceTests(unittest.TestCase):
 
     def test_preexisting_unit_refused_and_no_mutation(self):
         fake = unittest.mock.Mock()
-        service = service_module.Service(fake)
+        service = service_module.Service(c, fake)
         with patch.object(service, 'show', return_value=self.raw()):
             with self.assertRaises(ValueError):
                 service.absent(time.monotonic() + 1)
@@ -407,7 +424,7 @@ class ServiceTests(unittest.TestCase):
 
     def test_unowned_cleanup_never_mutates(self):
         fake = unittest.mock.Mock()
-        service = service_module.Service(fake)
+        service = service_module.Service(c, fake)
         with patch.object(service, 'show', return_value=self.raw()):
             result = service.cleanup(time.monotonic() + 10)
         self.assertFalse(result['confirmed'])
@@ -415,13 +432,13 @@ class ServiceTests(unittest.TestCase):
 
     def test_reserve_blocks_late_mutation(self):
         fake = unittest.mock.Mock()
-        service = service_module.Service(fake)
+        service = service_module.Service(c, fake)
         with self.assertRaises(TimeoutError):
             service.mutate('stop', time.monotonic() + 1.9)
         fake.run.assert_not_called()
 
     def test_peer_pid_source_and_limits_refused(self):
-        service = service_module.Service(unittest.mock.Mock())
+        service = service_module.Service(c, unittest.mock.Mock())
         with self.assertRaises(ValueError):
             service.bind(self.raw(), {}, [124, c.UID, c.GID], {})
         admission = {'nonce': 'n', 'source_sha256': 's', 'protocol_sha256': 'p'}
@@ -449,7 +466,7 @@ class ServiceTests(unittest.TestCase):
 
     def test_not_found_show_exit_status_and_defaults(self):
         fake = unittest.mock.Mock()
-        service = service_module.Service(fake)
+        service = service_module.Service(c, fake)
         payload = lambda raw: ''.join(key + '=' + value + '\n' for key, value in raw.items()).encode()
         for code in (0, 1):
             fake.run.return_value = (code, payload(self.gone()), b'')
@@ -473,9 +490,9 @@ class ServiceTests(unittest.TestCase):
                 fake.run.return_value = (1 if failure == 'stop-failed' else 0, b'', b'')
                 fake.cleanup.return_value = {'confirmed_absent': True}
                 fake.ambiguous = failure == 'client-ambiguity'
-                service = service_module.Service(fake)
+                service = service_module.Service(c, fake)
                 raw = self.raw()
-                service.owned = service_module._identity(raw)
+                service.owned = service_module._identity(c, raw)
                 before = {**raw, 'InvocationID': 'b' * 32} if failure == 'identity-before-stop' else raw
                 after = {**raw, 'InvocationID': 'b' * 32} if failure == 'changed-after-stop' else self.gone()
                 final = raw if failure == 'reappeared' else self.gone()
@@ -499,9 +516,9 @@ class ServiceTests(unittest.TestCase):
         fake.run.return_value = (0, b'', b'')
         fake.cleanup.return_value = {'confirmed_absent': True}
         fake.ambiguous = False
-        service = service_module.Service(fake)
+        service = service_module.Service(c, fake)
         raw = {**self.raw(), 'ActiveState': 'inactive', 'SubState': 'dead'}
-        service.owned = service_module._identity(raw)
+        service.owned = service_module._identity(c, raw)
         with patch.object(service, 'show', return_value=raw), patch.object(service_module, 'task_absence', return_value={'proof': 'test-empty'}):
             result = service.cleanup(time.monotonic() + 10)
         self.assertTrue(result['confirmed'])
@@ -516,7 +533,7 @@ class ControllerOrchestrationTests(Fixture):
         (self.root / 'runs').mkdir()
         (self.root / 'artifacts').mkdir()
         self.output.mkdir(mode=0o700)
-        manifest = canonical_json({'attempt_id': c.ATTEMPT, 'preparation_source_commit': 'a'*40})
+        manifest = canonical_json({'schema_version': 2, 'omissions': synthetic_omissions(), 'attempt_id': c.ATTEMPT, 'preparation_source_commit': 'a'*40})
         (self.output / 'manifest.json').write_bytes(manifest)
         (self.output / 'complete.json').write_bytes(canonical_json({'status': 'complete', 'attempt_id': c.ATTEMPT,
             'manifest_sha256': p.sha(manifest), 'manifest_size_bytes': len(manifest), 'image_id': None, 'build_executable': False}))
@@ -536,7 +553,7 @@ class ControllerOrchestrationTests(Fixture):
             for name, value in saved.items():
                 (self.output / name).write_bytes(value)
             return {'released_monotonic': time.monotonic()}
-        source = {'execution_head': 'a'*40, 'protocol_sha256': 'p', 'source_sha256': 's'}
+        source = {'execution_head': 'a'*40, 'omissions': synthetic_omissions(), 'protocol_sha256': 'p', 'source_sha256': 's'}
         for name in ('_bootstrap', '_clean', '_disk', '_interpreter'):
             self.stack.enter_context(patch.object(controller, name))
         self.stack.enter_context(patch.object(controller, 'Clients', return_value=client))
@@ -552,7 +569,7 @@ class ControllerOrchestrationTests(Fixture):
 
     def test_success_requires_api_binding_and_cleanup(self):
         _, service = self.arrange()
-        record = controller.run()
+        record = controller._run(c)
         self.assertEqual(record['status'], 'success')
         self.assertTrue(record['api']['complete'])
         self.assertTrue((self.evidence / 'consumed').exists())
@@ -563,7 +580,7 @@ class ControllerOrchestrationTests(Fixture):
     def test_complete_receipt_does_not_override_cleanup_failure(self):
         self.arrange(cleanup=False)
         with self.assertRaisesRegex(RuntimeError, 'cleanup_incomplete'):
-            controller.run()
+            controller._run(c)
         result = p.strict_json((self.evidence / 'controller-final.json').read_bytes())
         self.assertEqual(result['status'], 'cleanup_incomplete')
         self.assertTrue(result['api']['complete'])
@@ -572,7 +589,7 @@ class ControllerOrchestrationTests(Fixture):
         _, service = self.arrange()
         with patch.object(controller, '_monitor', side_effect=TimeoutError('synthetic blocked IO')):
             with self.assertRaisesRegex(RuntimeError, 'failed'):
-                controller.run()
+                controller._run(c)
         result = p.strict_json((self.evidence / 'controller-final.json').read_bytes())
         self.assertEqual(result['error']['type'], 'TimeoutError')
         self.assertLessEqual(service.cleanup.call_args.args[0], result['started_monotonic'] + 610)
@@ -581,7 +598,7 @@ class ControllerOrchestrationTests(Fixture):
     def test_launch_failure_consumes_attempt_without_fabricating_api(self):
         self.arrange(cleanup=False, launch=1)
         with self.assertRaises(RuntimeError):
-            controller.run()
+            controller._run(c)
         result = p.strict_json((self.evidence / 'controller-final.json').read_bytes())
         self.assertFalse(result['api_states']['complete.json'])
         self.assertIsNone(result['api'])

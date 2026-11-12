@@ -8,7 +8,6 @@ import stat
 import struct
 import time
 
-from . import rocm_prepare_contract as c
 from . import rocm_prepare_provenance as p
 from .targets import canonical_json, strict_json
 
@@ -97,15 +96,16 @@ def receive(sock, deadline, drain=lambda: None):
 
 class Logs:
     """EOF before a writer arrives is harmless; service state determines completion."""
-    def __init__(self):
+    def __init__(self, c):
+        self.c = c
         self.readers = {}
         self.sizes = {'stdout': 0, 'stderr': 0}
         for name in self.sizes:
-            path = c.EVIDENCE / (name + '.fifo')
+            path = self.c.EVIDENCE / (name + '.fifo')
             os.mkfifo(path, 0o600)
-            p.private(path, 'fifo')
+            p.private(self.c, path, 'fifo')
             reader = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
-            output = os.open(c.EVIDENCE / (name + '.log'), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            output = os.open(self.c.EVIDENCE / (name + '.log'), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
             self.readers[name] = (reader, output)
 
     def drain(self):
@@ -119,9 +119,9 @@ class Logs:
                 if not data:
                     break
                 self.sizes[name] += len(data)
-                if self.sizes[name] > c.LOG_CAP:
+                if self.sizes[name] > self.c.LOG_CAP:
                     raise ValueError('child log overflow')
-                view = memoryview(data)
+                view = memoryview(b'child output redacted\n')
                 while view:
                     view = view[os.write(output, view):]
 
@@ -132,10 +132,10 @@ class Logs:
         self.readers.clear()
 
 
-def redirect_logs(expected):
+def redirect_logs(c, expected):
     for target, name in ((1, 'stdout'), (2, 'stderr')):
         path = c.EVIDENCE / (name + '.fifo')
-        if p.private(path, 'fifo') != expected[name]:
+        if p.private(c, path, 'fifo') != expected[name]:
             raise ValueError('FIFO path identity mismatch')
         fd = os.open(path, os.O_WRONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
         try:
@@ -151,8 +151,8 @@ def redirect_logs(expected):
             os.close(fd)
 
 
-def setup_socket(deadline):
-    p.private(c.EVIDENCE, 'directory')
+def setup_socket(c, deadline):
+    p.private(c, c.EVIDENCE, 'directory')
     # All later paths are absolute. Dedicated processes only; never a library thread.
     with p.fs.open_absolute(str(c.EVIDENCE), p.fs.Budget(deadline)) as directory:
         os.fchdir(directory)
@@ -162,7 +162,7 @@ def setup_socket(deadline):
         os.chmod('admission.sock', 0o600)
         server.listen(1)
         server.setblocking(False)
-        p.write('socket-identity.json', p.private(c.EVIDENCE / 'admission.sock', 'socket'), deadline)
+        p.write(c, 'socket-identity.json', p.private(c, c.EVIDENCE / 'admission.sock', 'socket'), deadline)
         return server
     except BaseException:
         server.close()
