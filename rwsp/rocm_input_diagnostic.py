@@ -46,7 +46,7 @@ def main():
     publisher = None
     final = {'status': 'failed', 'retry': False, 'cleanup': None, 'error_type': None,
              'aggregate_cpu_seconds': None, 'aggregate_cpu_reason': 'scopes may overlap; not summed',
-             'worker_cpu_seconds': None, 'worker_wait_cpu_seconds': None, 'worker_wall_seconds': None,
+             'worker_cpu_seconds': None, 'worker_wait_usage': None, 'worker_wall_seconds': None,
              'missing_worker_accounting_reason': 'worker report not accepted',
              'attempt': c.ATTEMPT, 'image_id': None}
     try:
@@ -69,7 +69,7 @@ def main():
         result = _result(code, stdout, stderr, record, clients.known, admission)
         publisher.write('report.json', stdout)
         final.update(status=result['report']['status'], worker_cpu_seconds=result['worker_cpu_seconds'],
-                     worker_wait_cpu_seconds=record['waited'], worker_wall_seconds=result['worker_wall_seconds'],
+                     worker_wait_usage=record['waited'], worker_wall_seconds=result['worker_wall_seconds'],
                      missing_worker_accounting_reason=None,
                      stdout_bytes=len(stdout), stderr_bytes=len(stderr),
                      stderr_sha256=p.sha(stderr), client_records=clients.records,
@@ -81,11 +81,18 @@ def main():
     finally:
         if clients is not None:
             # The same fixed reserve covers cleanup and publication, never another10s.
-            final['cleanup'] = clients.cleanup(outer)
+            try:
+                final['cleanup'] = clients.cleanup(outer)
+            except BaseException as error:
+                final['cleanup'] = {'confirmed_absent': False, 'errors': [type(error).__name__], 'waited': []}
             if not final['cleanup']['confirmed_absent']:
                 final['status'] = 'cleanup_incomplete'
             final['client_records'] = clients.records
-            clients.close()
+            try:
+                clients.close()
+            except BaseException as error:
+                final['status'] = 'cleanup_incomplete'
+                final['close_error_type'] = type(error).__name__
         now = resource.getrusage(resource.RUSAGE_SELF)
         final.update(controller_wall_seconds=time.monotonic() - started,
                      controller_cpu_seconds=now.ru_utime + now.ru_stime,

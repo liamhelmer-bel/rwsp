@@ -20,6 +20,19 @@ def _limits(worker):
         raise PermissionError('diagnostic bootstrap umask differs')
 
 
+def _encode_report(value):
+    data = canonical_json(value)
+    if len(data) > c.REPORT_BYTES:
+        report = value['report']
+        report.update(status='incomplete', stop='envelope_cap',
+                      omitted_rows=report.get('omitted_rows', 0) + len(report['rows']), rows=[])
+        report['coverage_gaps'] += 1
+        data = canonical_json(value)
+        if len(data) > c.REPORT_BYTES:
+            raise ValueError('diagnostic summary exceeds fixed cap')
+    return data
+
+
 def main():
     started = getattr(sys, '_rwsp_input_started', time.monotonic())
     try:
@@ -31,9 +44,7 @@ def main():
                  'report': report, 'worker_wall_seconds': time.monotonic() - started,
                  'worker_cpu_seconds': resource.getrusage(resource.RUSAGE_SELF).ru_utime
                  + resource.getrusage(resource.RUSAGE_SELF).ru_stime}
-        data = canonical_json(value)
-        if len(data) > c.REPORT_BYTES:
-            raise ValueError('diagnostic worker report cap')
+        data = _encode_report(value)
         view = memoryview(data)
         while view:
             if time.monotonic() >= started + c.MAIN_SECONDS:

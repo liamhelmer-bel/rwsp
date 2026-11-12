@@ -20,6 +20,7 @@ from rwsp.targets import canonical_json
 
 class _InventoryFixture(unittest.TestCase):
     def setUp(self):
+        Path('runs').mkdir(exist_ok=True)
         self.temp = tempfile.TemporaryDirectory(dir='runs')
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).absolute()
@@ -241,6 +242,7 @@ class ClientObservationTests(unittest.TestCase):
 
 class PublicationTests(unittest.TestCase):
     def setUp(self):
+        Path('runs').mkdir(exist_ok=True)
         self.temp = tempfile.TemporaryDirectory(dir='runs')
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).absolute()
@@ -406,6 +408,7 @@ class StreamEvidenceTests(unittest.TestCase):
 
 class ControllerLifecycleTests(unittest.TestCase):
     def setUp(self):
+        Path('runs').mkdir(exist_ok=True)
         self.temp = tempfile.TemporaryDirectory(dir='runs')
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).absolute()
@@ -470,6 +473,78 @@ class ControllerLifecycleTests(unittest.TestCase):
         self.assertEqual(controller.main(), 1)
         final = provenance.strict_json((self.attempt / 'controller-final.json').read_bytes())
         self.assertEqual(final['status'], 'cleanup_incomplete')
+
+
+class ReviewConditionTests(_InventoryFixture):
+    def test_unknown_policy_error_preserves_incomplete_evidence(self):
+        (self.root / 'leaf').touch()
+        with patch.object(inv.fs, 'relative', side_effect=ValueError('future refusal')):
+            result = self.run_inventory()
+        self.assertEqual(result['status'], 'incomplete')
+        self.assertEqual(result['categories'], {'unknown_policy_error': 1})
+        self.assertEqual(result['coverage_gaps'], 1)
+
+    def test_original_policy_messages_are_exact(self):
+        for path, message in (('', 'invalid runtime relative path'),
+                              ('.env', 'unexpected secret-like or ignored runtime input')):
+            with self.assertRaises(ValueError) as caught:
+                inv.fs.relative(path)
+            self.assertEqual(str(caught.exception), message)
+
+    def test_envelope_overhead_retains_bounded_partial_summary(self):
+        from rwsp.rocm_input_worker import _encode_report
+        report = {'status': 'complete', 'stop': None, 'rows': [{'path': 'x' * 900}],
+                  'coverage_gaps': 0, 'categories': {'name_policy': 1}}
+        value = {'report': report, 'admission': {'source': 'synthetic'}}
+        with patch.object(c, 'REPORT_BYTES', 400):
+            payload = _encode_report(value)
+        self.assertLessEqual(len(payload), 400)
+        self.assertEqual(report['stop'], 'envelope_cap')
+        self.assertEqual(report['status'], 'incomplete')
+        self.assertEqual(report['omitted_rows'], 1)
+        self.assertEqual(report['categories'], {'name_policy': 1})
+
+    def test_real_toml_fixed_map_passes_admission(self):
+        import json
+        import tomllib
+        from types import SimpleNamespace
+        sources = {'rwsp/x.py': {'sha256': 'a' * 64, 'size_bytes': 1}}
+        seals = {c.CODE_REVIEW: canonical_json({'status': 'GO', 'source_sha256': sources}),
+                 c.DESIGN_REVIEW: canonical_json({'verdict': 'GO_WITH_CONDITIONS'}),
+                 c.NEGATIVE_REVIEW: canonical_json({'status': 'GO'})}
+        literal = '[diagnostic]\n' + ''.join(key + ' = ' + json.dumps(value) + '\n'
+                                             for key, value in c.fixed_protocol().items())
+        literal += '[sources."rwsp/x.py"]\nsha256 = "' + 'a' * 64 + '"\nsize_bytes = 1\n[reviews]\n'
+        for key, path in (('code', c.CODE_REVIEW), ('design', c.DESIGN_REVIEW), ('negative', c.NEGATIVE_REVIEW)):
+            literal += key + ' = "' + provenance.p.sha(seals[path]) + '"\n'
+        protocol = literal.encode()
+        self.assertEqual(tomllib.loads(literal)['diagnostic'], c.fixed_protocol())
+        review = {'status': 'GO', 'protocol_sha256': provenance.p.sha(protocol)}
+        source_sha = provenance.p.sha(canonical_json(sources))
+        external = {'tracked_clean': True, 'execution_head': 'synthetic',
+                    'protocol_sha256': provenance.p.sha(protocol), 'source_sha256': source_sha,
+                    'protocol_review_sha256': provenance.p.sha(canonical_json(review))}
+        files = {**seals, c.PROTOCOL: protocol, c.PROTOCOL_REVIEW: canonical_json(review),
+                 c.EXTERNAL: canonical_json(external)}
+        flags = SimpleNamespace(isolated=True, no_site=True, dont_write_bytecode=True)
+        with patch.object(provenance, '_self_credentials'), patch.object(provenance, '_source_files', return_value=source_sha), patch.object(provenance.p, 'read', side_effect=lambda path, cap, deadline: files[path]), patch.object(provenance.identity, 'source_commit', return_value='synthetic'), patch.object(provenance.sys, 'executable', str(c.PYTHON)), patch.object(provenance.sys, 'flags', flags), patch.object(provenance.sys, 'argv', ['-c']), patch.object(provenance.sys, 'pycache_prefix', str(c.EVIDENCE / 'bytecode-disabled')), patch.object(provenance.sys, '_rwsp_input_started', time.monotonic(), create=True), patch.object(provenance.os.path, 'lexists', return_value=False):
+            admitted = provenance._admission(time.monotonic() + 5)
+        self.assertEqual(admitted['protocol_sha256'], provenance.p.sha(protocol))
+        self.assertNotIn('image_id', c.fixed_protocol())
+
+
+class CleanupReviewTests(unittest.TestCase):
+    setUp = ControllerLifecycleTests.setUp
+
+    def test_outer_cleanup_exception_publishes_incomplete_receipt(self):
+        with patch.object(controller.Clients, 'cleanup', side_effect=TimeoutError):
+            self.assertEqual(controller.main(), 1)
+        final = provenance.strict_json((self.attempt / 'controller-final.json').read_bytes())
+        self.assertEqual(final['status'], 'cleanup_incomplete')
+        self.assertEqual(final['cleanup']['errors'], ['TimeoutError'])
+        self.assertTrue((self.attempt / 'consumed').exists())
+        self.assertIn('worker_wait_usage', final)
+        self.assertNotIn('worker_wait_cpu_seconds', final)
 
 
 if __name__ == '__main__':

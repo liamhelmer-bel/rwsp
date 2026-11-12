@@ -4443,6 +4443,34 @@ predicate = "depends_on"
 object = "decision-rocm-input-diagnostic-design-20261112"
 
 [[nodes]]
+id = "finding-rocm-input-diagnostic-code-v1-20261112"
+type = "Finding"
+label = "Actual Claude accepts first diagnostic source candidate; independent freeze blocker remains"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO bound exactly to9688ebd2b43ea17db11e1fb39a4508c2da01076e: raw138989bytes SHAb80a9ec5356028b59efff50665a43a75c45efdf6ed3bca3825fb5969c8718c37 wrapper69.74586648697732s, reviewer84focusedtests3.011s and10ontologytests. Full rwsp/tests source map retained in v1seal. Reviewer conditions motivate bounded final receipt on outer-cleanup exception, incomplete unknown policy errors and preserved report-overhead partial evidence; scoped wait4 row field renamed. Independent fresh protocol preparer found a concrete blocker after GO: required diagnostic image_id=None cannot be represented in TOML, making exact protocol admission impossible. This blocker prevents final seal/execution and must be fixed and independently rereviewed. Code GO is source-bound and does not prove protocol representability, runtime coverage or scientific results. No diagnostic was executed."
+sources = ["docs/phase4/rocm-input-diagnostic-code-review-v1.json", "docs/phase4/rocm-input-diagnostic-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-code-v1-20261112"
+predicate = "evaluates"
+object = "decision-rocm-input-diagnostic-implementation-20261112"
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-code-final-20261112"
+type = "Finding"
+label = "Actual Claude accepts corrected fixed metadata diagnostic code"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO code-only at exact5785e42b978da472794278650285e266595e575c versus9688ebd: raw111156bytes SHAe9049f54620055c3089a6115bc084daf49ef297e3e3a5fda27bc52935e8cf644 wrapper65.63706945395097s. Final fixed seal retains full141rwsp/tests SHA256/size map and prior GO/blocker. Real TOML admission regression verifies representable exact map without weakening admission; JSON image_id remains null. Cleanup failures preserve incomplete receipts when publication possible; unknown policy errors and report overhead retain explicit incomplete evidence. Reviewer42new plus179legacy/ontology tests pass; builder fresh checkout576tests39.379s, ontology269/371 before final metadata Finding; logs/failures hashed. Quality delta versus prior candidate exits0 with3minor rows; original four structural tradeoffs remain disclosed. Nonblocking overhead fallback loses original stop detail and relies on worker final cap. Metadata-only seal does not change reviewed source, freeze a protocol, authorize execution or establish runtime/scientific results. No actual diagnostic executed; protocol GO and external binding remain required."
+sources = ["docs/phase4/rocm-input-diagnostic-code-review.json", "docs/phase4/rocm-input-diagnostic-validation-final.json", "docs/phase4/rocm-input-diagnostic-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-code-final-20261112"
+predicate = "evaluates"
+object = "decision-rocm-input-diagnostic-implementation-20261112"
+
+[[nodes]]
 id = "decision-rocm-input-diagnostic-protocol-proposal-20261112"
 type = "Decision"
 label = "Draft separate metadata diagnostic freeze and admission contract"

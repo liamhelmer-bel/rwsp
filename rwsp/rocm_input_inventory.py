@@ -18,7 +18,7 @@ def _reasons(path):
         first = 'encoding'
     except ValueError as error:
         first = {'invalid runtime relative path': 'invalid_shape',
-                 'unexpected secret-like or ignored runtime input': 'name_policy'}[str(error)]
+                 'unexpected secret-like or ignored runtime input': 'name_policy'}.get(str(error), 'unknown_policy_error')
     reasons = []
     for index, part in enumerate(path.split('/')):
         for rule in ('.env', 'id_rsa', 'id_ed25519', '.containerignore'):
@@ -96,6 +96,8 @@ class _Inventory:
             return
         first, reasons = _reasons(path)
         categories = [first] if first else []
+        if first == 'unknown_policy_error':
+            self.gaps += 1
         if depth > c.MAX_DEPTH:
             self.gaps += 1
             self._row(label, path, categories + ['depth_cap'], reasons=reasons)
@@ -166,5 +168,6 @@ class _Inventory:
                   'categories': self.categories, 'rows': self.rows, 'roots': self.roots,
                   'file_contents_read': False, 'link_targets_read': False, 'atomic_snapshot': False}
         if len(canonical_json(result)) > c.REPORT_BYTES:
-            raise ValueError('encoded report cap')
+            result.update(status='incomplete', stop='report_overhead_cap', omitted_rows=len(self.rows), rows=[])
+            result['coverage_gaps'] += 1
         return result
