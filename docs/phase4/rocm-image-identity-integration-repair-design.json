@@ -20,5 +20,11 @@
     "Audit every p.function and ipc.function call in passive modules by inspect.signature binding without executing production functions; ensure all four adapted calls covered. Run complete pinned suite and ontology plus honest quality after changes."
   ],
   "preservation": "All150mainfiles byte-exact; adapt only2passive modules+test. Other3passive modules and all historical protocol/docs/manifests/reviewJSON remain byte-exact. Original147fixedconsumed source never touched. Update union receipt with exact current pins and explicit adaptation, not historical admission. No runtime/model/engine/GPU/network or production entrypoint execution.",
-  "review_gate": "Actual Claude quick design GO then root design acceptance before implementation; exact new committed code candidate receives actual Claude integration code review + full pinned tests before metadata-only seal."
+  "review_gate": "Actual Claude quick design GO then root design acceptance before implementation; exact new committed code candidate receives actual Claude integration code review + full pinned tests before metadata-only seal.",
+  "amendments_before_implementation": [
+    "Actual review confirms private/exclusive helpers are identical to P apart from explicit c; both original and passive UID1001.",
+    "Correct unused IPC import: passive modules have no ipc calls. Leave import unchanged.",
+    "Real synthetic fixtures in TemporaryDirectory under tests, explicit all-parent directory ownership/type/write-mode checks. Patch c.UID to current euid and c.GID to current egid in synthetic tests; separately patch c.UID to mismatching value for negative owner check. Never patch p.private/p.exclusive.",
+    "Real publisher test asserts payload bytes, final0600, exclusive refusal and reservedtotal. Signature-binding audit covers all4calls and negative control catches each missingc; preserve existing strong assertions and autospec mock."
+  ]
 }
