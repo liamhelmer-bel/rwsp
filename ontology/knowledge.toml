@@ -3841,11 +3841,11 @@ object = "phase-4-rental-ready"
 id = "exp-rocm-context-preparation-v1"
 type = "Experiment"
 label = "Sole supervised offline installed ROCm runtime context preparation"
-evidence = "planned"
-status = "running"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-12"
-detail = "One fixed nonroot offline context preparation after actual packager and corrected supervisor code GO. Frozen protocol binds exact source/review hashes, literal controller/service commands,600s main plus10s cleanup,2GiB service AS/memory,32GiB payload/3GiB file/32MiB manifest and100GiB free-disk admission. No runtime/model/data reads have occurred for this attempt. First failure stops and consumed attempts cannot retry. Completion requires exact API manifest and source binding, exit0 and independent service/client cleanup; missing measurements remain null. Preparation does not build an image or establish ABI/GPU/scientific/rental readiness. Protocol GO is recorded; execution is admitted next and no measured result is yet claimed."
-sources = ["experiments/20261112-rocm-context-preparation-v1/protocol.toml", "docs/phase4/rocm-supervisor-code-review.json", "docs/phase4/rocm-context-code-review.json"]
+detail = "Sole attempt at95206c69ed7fee200b934809974770e315890042 failed in2.0163691469933838 controller wall seconds; child inventory raised unexpected secret-like or ignored runtime input. Exact offending path and class unknown. API consumed/started/incomplete exist, complete absent; no complete context/image or scientific success. Service exit1 and cleanup confirmed; no retry. Frozen9058-byte protocol unchanged. Negative Run/Result recorded; actual Claude evidence audit pending."
+sources = ["experiments/20261112-rocm-context-preparation-v1/protocol.toml", "experiments/20261112-rocm-context-preparation-v1/REPORT.md", "experiments/20261112-rocm-context-preparation-v1/manifest.json"]
 
 [[edges]]
 subject = "exp-rocm-context-preparation-v1"
@@ -3870,4 +3870,37 @@ sources = ["docs/phase4/rocm-preparation-protocol-review.json", "experiments/202
 [[edges]]
 subject = "finding-rocm-preparation-protocol-go-20261112"
 predicate = "gates"
+object = "exp-rocm-context-preparation-v1"
+
+[[nodes]]
+id = "run-20261112-rocm-context-preparation-v1"
+type = "Run"
+label = "Sole supervised ROCm preparation exits at inventory refusal"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Clean execution95206c69ed7fee200b934809974770e315890042, frozen protocol8d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d; controllerPID625581, servicePID625810 exit1. Wall2.0163691469933838s, controllerCPU0.6608519999999999s; pre-reset serviceCPU158508000ns, peak16592896B, IORead/Write0B. Overlapping scopes not summed; manager/aggregate CPU and post-stop counters unavailable. Raw receipt/output/source/review pins in manifest; no fresh runtime investigation."
+sources = ["experiments/20261112-rocm-context-preparation-v1/manifest.json", "runs/rocm-context-preparation-20261112-local-rocm-context-v1/controller-final.json"]
+
+[[nodes]]
+id = "result-rocm-context-preparation-v1-20261112"
+type = "Result"
+label = "Runtime inventory refusal leaves no complete ROCm context"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Controller failed service API exit; stderr/incomplete receipt report ValueError unexpected secret-like or ignored runtime input in relative during inventory. Offending path and input class unknown, no causal inference. Consumed/started/incomplete true, complete false. Cleanup confirmed with not-found/inactive/dead unit, pre-reset921PIDs37306B and final927PIDs37841B absence scans; clients absent/errors empty. No retry, deletion, model/data/protected-row/GPU/engine/network or scientific result. Qwen unchanged per parent. Negative preparation gate only, later copy/IO/ELF/image readiness untested; actual Claude evidence audit pending."
+sources = ["experiments/20261112-rocm-context-preparation-v1/REPORT.md", "experiments/20261112-rocm-context-preparation-v1/manifest.json"]
+
+[[edges]]
+subject = "run-20261112-rocm-context-preparation-v1"
+predicate = "part_of"
+object = "exp-rocm-context-preparation-v1"
+
+[[edges]]
+subject = "result-rocm-context-preparation-v1-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-context-preparation-v1"
+
+[[edges]]
+subject = "result-rocm-context-preparation-v1-20261112"
+predicate = "derived_from"
 object = "exp-rocm-context-preparation-v1"

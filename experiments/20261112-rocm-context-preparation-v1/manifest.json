@@ -1,0 +1,445 @@
+{
+  "api_incomplete": {
+    "error_type": "ValueError",
+    "reason": "unexpected secret-like or ignored runtime input",
+    "status": "incomplete"
+  },
+  "attempt_id": "20261112-local-rocm-context-v1",
+  "code_commit": "95206c69ed7fee200b934809974770e315890042",
+  "controller_pid": 625581,
+  "data_scope": "Installed runtime inventory attempted by frozen child; no model, dataset or protected rows. No seed-based or scored work. Packaging only reads existing output files and Git source blobs.",
+  "dataset_revisions": null,
+  "evidence_review_status": "pending_actual_claude_audit",
+  "experiment_id": "exp-rocm-context-preparation-v1",
+  "hardware": {
+    "scope": "External admission host identity, no new device probe.",
+    "uname": [
+      "Linux",
+      "belthanior",
+      "6.17.0-1033-oem",
+      "#33-Ubuntu SMP PREEMPT_DYNAMIC Mon Aug 24 05:45:54 UTC 2026",
+      "x86_64"
+    ]
+  },
+  "interpreter": {
+    "path": "/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11",
+    "pin_origin": "Frozen protocol and protocol-review admission; not rehashed for packaging.",
+    "sha256": "6759dcc6aa5a3fe3377349092f92f6700f1f79017294c1d0085009eb8802cb1e",
+    "size_bytes": 21609352
+  },
+  "ipc_metadata": [
+    {
+      "content_hashed": false,
+      "mode": "0o140000",
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/admission.sock",
+      "size_bytes": 0
+    },
+    {
+      "content_hashed": false,
+      "mode": "0o10000",
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/stderr.fifo",
+      "size_bytes": 0
+    },
+    {
+      "content_hashed": false,
+      "mode": "0o10000",
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/stdout.fifo",
+      "size_bytes": 0
+    }
+  ],
+  "limitations": [
+    "Error category does not establish which path or input class caused rejection.",
+    "No complete context or image exists; no ABI, GPU, training, scoring or rental-readiness conclusion.",
+    "Service IO counters reflect kernel accounting, not all userspace reads; zero is not proof of no runtime input access.",
+    "Controller and service counters overlap; no aggregate CPU total is inferred. Post-stop counters are null.",
+    "Bulk receipts and consumed latches retained in place; no retry, deletion or runtime investigation during packaging."
+  ],
+  "model_revisions": null,
+  "offending_runtime_path": null,
+  "outcome": {
+    "accounting": {
+      "aggregate_cpu_seconds": null,
+      "controller_cpu_seconds": 0.6608519999999999,
+      "controller_inblock": 0,
+      "controller_oublock": 128,
+      "manager_cpu_seconds": null,
+      "scope": "overlapping counters; IO blocks are not bytes; final receipt tail excluded"
+    },
+    "api_states": {
+      "complete.json": false,
+      "consumed": true,
+      "incomplete.json": true,
+      "started.json": true
+    },
+    "build_executable": false,
+    "cleanup": {
+      "after": {
+        "cpu_usage_nsec": null,
+        "io_read_bytes": null,
+        "io_write_bytes": null,
+        "memory_peak_bytes": null,
+        "missing": {
+          "CPUUsageNSec": "unset or invalid",
+          "IOReadBytes": "unset or invalid",
+          "IOWriteBytes": "unset or invalid",
+          "MemoryPeak": "unset or invalid",
+          "TasksCurrent": "unset or invalid"
+        },
+        "raw": {
+          "ActiveState": "inactive",
+          "CPUAccounting": "yes",
+          "CPUUsageNSec": "[not set]",
+          "ControlGroup": "",
+          "Description": "rwsp-phase4-rocm-context-preparation-v1.service",
+          "DevicePolicy": "auto",
+          "ExecMainCode": "0",
+          "ExecMainPID": "0",
+          "ExecMainStartTimestampMonotonic": "0",
+          "ExecMainStatus": "0",
+          "Group": "",
+          "IOAccounting": "no",
+          "IOReadBytes": "[not set]",
+          "IOWriteBytes": "[not set]",
+          "Id": "rwsp-phase4-rocm-context-preparation-v1.service",
+          "InvocationID": "",
+          "KillMode": "control-group",
+          "LimitAS": "infinity",
+          "LimitASSoft": "infinity",
+          "LimitCORE": "infinity",
+          "LimitCPU": "infinity",
+          "LimitCPUSoft": "infinity",
+          "LimitFSIZE": "infinity",
+          "LimitFSIZESoft": "infinity",
+          "LoadState": "not-found",
+          "MainPID": "0",
+          "MemoryAccounting": "yes",
+          "MemoryMax": "infinity",
+          "MemoryPeak": "[not set]",
+          "MemorySwapMax": "infinity",
+          "NoNewPrivileges": "no",
+          "PrivateDevices": "no",
+          "PrivateNetwork": "no",
+          "RemainAfterExit": "no",
+          "RestrictAddressFamilies": "~",
+          "Result": "success",
+          "RuntimeMaxUSec": "infinity",
+          "SendSIGKILL": "yes",
+          "StandardError": "inherit",
+          "StandardOutput": "inherit",
+          "SubState": "dead",
+          "SupplementaryGroups": "",
+          "TasksCurrent": "[not set]",
+          "TasksMax": "153285",
+          "TimeoutStopUSec": "1min 30s",
+          "UMask": "0022",
+          "User": "",
+          "WorkingDirectory": ""
+        },
+        "scope": "service counters; manager CPU unknown",
+        "tasks_current": null
+      },
+      "before": {
+        "cpu_usage_nsec": 158508000,
+        "io_read_bytes": 0,
+        "io_write_bytes": 0,
+        "memory_peak_bytes": 16592896,
+        "missing": {
+          "TasksCurrent": "unset or invalid"
+        },
+        "raw": {
+          "ActiveState": "failed",
+          "CPUAccounting": "yes",
+          "CPUUsageNSec": "158508000",
+          "ControlGroup": "",
+          "Description": "rwsp local ROCm context preparation 20261112-local-rocm-context-v1",
+          "DevicePolicy": "closed",
+          "ExecMainCode": "1",
+          "ExecMainPID": "625810",
+          "ExecMainStartTimestampMonotonic": "322537184079",
+          "ExecMainStatus": "1",
+          "Group": "claws",
+          "IOAccounting": "yes",
+          "IOReadBytes": "0",
+          "IOWriteBytes": "0",
+          "Id": "rwsp-phase4-rocm-context-preparation-v1.service",
+          "InvocationID": "747ca5e75344468eb30ab2c4c382e917",
+          "KillMode": "control-group",
+          "LimitAS": "2147483648",
+          "LimitASSoft": "2147483648",
+          "LimitCORE": "0",
+          "LimitCPU": "600",
+          "LimitCPUSoft": "600",
+          "LimitFSIZE": "3221225472",
+          "LimitFSIZESoft": "3221225472",
+          "LoadState": "loaded",
+          "MainPID": "0",
+          "MemoryAccounting": "yes",
+          "MemoryMax": "2147483648",
+          "MemoryPeak": "16592896",
+          "MemorySwapMax": "0",
+          "NoNewPrivileges": "yes",
+          "PrivateDevices": "yes",
+          "PrivateNetwork": "yes",
+          "RemainAfterExit": "yes",
+          "RestrictAddressFamilies": "AF_UNIX",
+          "Result": "exit-code",
+          "RuntimeMaxUSec": "10min",
+          "SendSIGKILL": "yes",
+          "StandardError": "null",
+          "StandardOutput": "null",
+          "SubState": "failed",
+          "SupplementaryGroups": "",
+          "TasksCurrent": "[not set]",
+          "TasksMax": "1",
+          "TimeoutStopUSec": "10s",
+          "UMask": "0077",
+          "User": "openclaw",
+          "WorkingDirectory": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol"
+        },
+        "scope": "service counters; manager CPU unknown",
+        "tasks_current": null
+      },
+      "clients": {
+        "confirmed_absent": true,
+        "errors": [],
+        "waited": []
+      },
+      "confirmed": true,
+      "errors": [],
+      "pre_reset_absence": {
+        "bytes_scanned": 37306,
+        "pids_scanned": 921,
+        "proof": "absent cgroup and bounded proc membership scan"
+      },
+      "task_absence": {
+        "bytes_scanned": 37841,
+        "pids_scanned": 927,
+        "proof": "absent cgroup and bounded proc membership scan"
+      },
+      "terminal": {
+        "ActiveState": "failed",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "1",
+        "Result": "exit-code",
+        "SubState": "failed"
+      },
+      "unit_retained": false
+    },
+    "error": {
+      "reason": "service API exit failed",
+      "type": "ValueError"
+    },
+    "image_id": null,
+    "release": {
+      "main_pid": 625810,
+      "released_monotonic": 322537.368115749,
+      "released_utc": "2026-11-12T09:59:45.989646+00:00",
+      "start": 32253716,
+      "unit_identity": {
+        "Description": "rwsp local ROCm context preparation 20261112-local-rocm-context-v1",
+        "ExecMainStartTimestampMonotonic": "322537184079",
+        "Id": "rwsp-phase4-rocm-context-preparation-v1.service",
+        "InvocationID": "747ca5e75344468eb30ab2c4c382e917"
+      }
+    },
+    "retry_authorized": false,
+    "scientific_acceptance": false,
+    "status": "failed",
+    "terminal": {
+      "cpu_usage_nsec": 158508000,
+      "io_read_bytes": 0,
+      "io_write_bytes": 0,
+      "memory_peak_bytes": 16592896,
+      "missing": {
+        "TasksCurrent": "unset or invalid"
+      },
+      "raw": {
+        "ActiveState": "failed",
+        "CPUAccounting": "yes",
+        "CPUUsageNSec": "158508000",
+        "ControlGroup": "",
+        "Description": "rwsp local ROCm context preparation 20261112-local-rocm-context-v1",
+        "DevicePolicy": "closed",
+        "ExecMainCode": "1",
+        "ExecMainPID": "625810",
+        "ExecMainStartTimestampMonotonic": "322537184079",
+        "ExecMainStatus": "1",
+        "Group": "claws",
+        "IOAccounting": "yes",
+        "IOReadBytes": "0",
+        "IOWriteBytes": "0",
+        "Id": "rwsp-phase4-rocm-context-preparation-v1.service",
+        "InvocationID": "747ca5e75344468eb30ab2c4c382e917",
+        "KillMode": "control-group",
+        "LimitAS": "2147483648",
+        "LimitASSoft": "2147483648",
+        "LimitCORE": "0",
+        "LimitCPU": "600",
+        "LimitCPUSoft": "600",
+        "LimitFSIZE": "3221225472",
+        "LimitFSIZESoft": "3221225472",
+        "LoadState": "loaded",
+        "MainPID": "0",
+        "MemoryAccounting": "yes",
+        "MemoryMax": "2147483648",
+        "MemoryPeak": "16592896",
+        "MemorySwapMax": "0",
+        "NoNewPrivileges": "yes",
+        "PrivateDevices": "yes",
+        "PrivateNetwork": "yes",
+        "RemainAfterExit": "yes",
+        "RestrictAddressFamilies": "AF_UNIX",
+        "Result": "exit-code",
+        "RuntimeMaxUSec": "10min",
+        "SendSIGKILL": "yes",
+        "StandardError": "null",
+        "StandardOutput": "null",
+        "SubState": "failed",
+        "SupplementaryGroups": "",
+        "TasksCurrent": "[not set]",
+        "TasksMax": "1",
+        "TimeoutStopUSec": "10s",
+        "UMask": "0077",
+        "User": "openclaw",
+        "WorkingDirectory": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol"
+      },
+      "scope": "service counters; manager CPU unknown",
+      "tasks_current": null
+    },
+    "wall_seconds": 2.0163691469933838
+  },
+  "parent_observed_tool_exit_status": 1,
+  "protocol": {
+    "path": "experiments/20261112-rocm-context-preparation-v1/protocol.toml",
+    "sha256": "8d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d",
+    "size_bytes": 9058
+  },
+  "protocol_freeze_commit": "1ac598b263ff843804739265b1262a511d7a6a20",
+  "raw_evidence": [
+    {
+      "path": "runs/rocm-context-preparation-root-v1-admission.json",
+      "sha256": "f516b91e2ff715b7c3dc11350db4a769755c183e34edaa844eaf5431790f80ee",
+      "size_bytes": 2393
+    },
+    {
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/admission-identity.json",
+      "sha256": "9a249e3b11db1429aac3b3e91c9fdfe1ddb1abb689a6bedcf01b492b57f27969",
+      "size_bytes": 24463
+    },
+    {
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/admission-nonce",
+      "sha256": "1b9b758900517cf67c5488458985a9720b4d20da373977271b1b268cbd87bcef",
+      "size_bytes": 64
+    },
+    {
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/consumed",
+      "sha256": "bbe22b5a5e3991d71729a83c25c91ca73658249faaa483063edce8ae48e58bf7",
+      "size_bytes": 22
+    },
+    {
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/controller-final.json",
+      "sha256": "00aebf5c3681c34e32a12fabd707b75587b94695365827f0e940c96104deb007",
+      "size_bytes": 40262
+    },
+    {
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/socket-identity.json",
+      "sha256": "33c1b68c5e5e892f7ebea78f94d92cd42dc32dae17bb64a900a87bd7f28f8e9b",
+      "size_bytes": 26
+    },
+    {
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/source-admission.json",
+      "sha256": "6354218ec5327fdcf74785b4228316c3f10dd0978f94782ad16145ee74bb278a",
+      "size_bytes": 24257
+    },
+    {
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/stderr.log",
+      "sha256": "202c4f2bfc7143b89ff019c98f60d52ce4e9ce7b4137b1e0ee77a30f1f2ece2c",
+      "size_bytes": 2314
+    },
+    {
+      "path": "runs/rocm-context-preparation-20261112-local-rocm-context-v1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "artifacts/rocm-context-20261112-local-rocm-context-v1/consumed",
+      "sha256": "6996692eb1c89d9bcf83ac52ecd63d76df3902b6bb6bc3978a353431fbfef8c8",
+      "size_bytes": 9
+    },
+    {
+      "path": "artifacts/rocm-context-20261112-local-rocm-context-v1/incomplete.json",
+      "sha256": "debe22c55832c152c1c108d3c96d3b847fd9004e129fca6b82599de39a14e9c3",
+      "size_bytes": 108
+    },
+    {
+      "path": "artifacts/rocm-context-20261112-local-rocm-context-v1/started.json",
+      "sha256": "0c0be9d4044897717e71553062a095ff3d9ac828461f4922fcc55017fd4d7bed",
+      "size_bytes": 66
+    }
+  ],
+  "review_pins": [
+    {
+      "path": "docs/phase4/rocm-context-code-review.json",
+      "pin_origin": "Existing tracked review seal; raw review not rerun for evidence packaging.",
+      "raw_path": "runs/reviews/phase4-rocm-context-code-review.jsonl",
+      "raw_sha256": "3489e49fa60d19645c359bf523925ab512ea23cc92ed1e8b08e047b33bbb5605",
+      "raw_size_bytes": 215894,
+      "reviewed_commit": "42a9a426ea9578f910b3bf3803dcf4a7b1dc498c",
+      "sha256": "7a6ff5497a15d1ab1a812a876d2516df2aca3f1550d2a1f1fd14bc16d3174c92",
+      "size_bytes": 7875,
+      "status": "GO"
+    },
+    {
+      "path": "docs/phase4/rocm-supervisor-design-review.json",
+      "pin_origin": "Existing tracked review seal; raw review not rerun for evidence packaging.",
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/reviews/phase4-rocm-supervisor-design-review.jsonl",
+      "raw_sha256": "31f926a5ab648ca57a84975873238e3f07041a9927e8e18cee0c9920adad1e4b",
+      "raw_size_bytes": 118254,
+      "reviewed_commit": "8974f3228ffa156d84aa1543bea394d27e60ee84",
+      "sha256": "d3b6c32b0d64e646ea69486821603b57f5c7717bd11e98be136bb0f5a82da77b",
+      "size_bytes": 7898,
+      "status": null
+    },
+    {
+      "path": "docs/phase4/rocm-supervisor-code-review.json",
+      "pin_origin": "Existing tracked review seal; raw review not rerun for evidence packaging.",
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/reviews/phase4-rocm-supervisor-code-review-v2.jsonl",
+      "raw_sha256": "35a46405e54ba49c2cc9810f4b1948f99c7170dbc64c817506e1ec6f39e74175",
+      "raw_size_bytes": 128388,
+      "reviewed_commit": "b768fbc35ac781e40211e94c7cc27364d626d99f",
+      "sha256": "261069234df53b4bfd325872122fd297a06d278267a13d605219bfa70b3390a3",
+      "size_bytes": 6770,
+      "status": "GO"
+    },
+    {
+      "path": "docs/phase4/rocm-preparation-protocol-review.json",
+      "pin_origin": "Existing tracked review seal; raw review not rerun for evidence packaging.",
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/reviews/phase4-rocm-preparation-protocol-review.jsonl",
+      "raw_sha256": "81dfb850cb247bae7cf3f832c0e0eb29508f9a13ccae0404211228000f4e67b3",
+      "raw_size_bytes": 112893,
+      "reviewed_commit": "1ac598b263ff843804739265b1262a511d7a6a20",
+      "sha256": "9aeb4e10063208e69fc7f5c90008191135496bb2c70ef048e85717be8054bc10",
+      "size_bytes": 5856,
+      "status": "GO"
+    },
+    {
+      "path": "docs/phase4/rocm-preparation-accepted-source-manifest.json",
+      "pin_origin": "Existing tracked review seal; raw review not rerun for evidence packaging.",
+      "raw_path": null,
+      "raw_sha256": null,
+      "raw_size_bytes": null,
+      "reviewed_commit": null,
+      "sha256": "88a60a8c535bfdc31df6d82703c81e7a2ec62f2e2166594a1c8780d3b50a0d42",
+      "size_bytes": 28858,
+      "status": null
+    }
+  ],
+  "schema_version": 1,
+  "seeds": null,
+  "service_pid": 625810,
+  "source_manifest": {
+    "path": "experiments/20261112-rocm-context-preparation-v1/source-manifest.json",
+    "sha256": "110c5ce7662b5afb0b6631eef61e499c5f3371fb98824d0540c6268d13081c36",
+    "size_bytes": 29429
+  }
+}
