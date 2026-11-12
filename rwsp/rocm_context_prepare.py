@@ -192,7 +192,12 @@ def _run(c):
     clients = logs = server = None
     outer_end = None
     try:
-        started = getattr(sys, '_rwsp_prepare_started', time.monotonic())
+        started = (getattr(sys, '_rwsp_prepare_started', None) if early.enabled
+                   else getattr(sys, '_rwsp_prepare_started', time.monotonic()))
+        early.stage = 'bootstrap'
+        if early.enabled and (type(started) is not float
+                or not 0 <= time.monotonic() - started < c.MAIN_SECONDS):
+            raise PermissionError('fixed controller clock missing or expired')
         main_end = started + c.MAIN_SECONDS
         outer_end = main_end + c.CLEANUP_SECONDS
         before = resource.getrusage(resource.RUSAGE_SELF)
@@ -305,7 +310,6 @@ def _run(c):
                     server.close()
                 if logs is not None:
                     logs.close()
-            if not early.enabled:
                 clients.close()
         if record['status'] != 'success':
             early.stage = 'unknown'

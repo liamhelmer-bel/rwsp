@@ -73,7 +73,7 @@ def _fallback():
     """An executable stub may emit unknown; failures before it runs remain missing."""
     import sys
     started = getattr(sys, '_rwsp_prepare_started', None)
-    if type(started) is float:
+    if type(started) is float and 0 <= time.monotonic() - started < 610.0:
         _Early().emit(started + 610.0)
 
 

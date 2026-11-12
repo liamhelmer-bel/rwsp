@@ -554,5 +554,101 @@
       "disposition": "accepted_with_reason",
       "reason": "Linear static stage assignments plus outer initialization/close failure boundary add source lines while preserving ordered production operations; broader controller refactor would enlarge this scope."
     }
-  ]
+  ],
+  "corrective_delta": {
+    "baseline": "78a4978",
+    "rows": [
+      {
+        "id": "D1",
+        "finding": {
+          "kind": "complexity",
+          "sym": "_run",
+          "was": "30",
+          "now": "33",
+          "p": "rwsp/rocm_context_prepare.py:185",
+          "gating": "1"
+        },
+        "disposition": "accepted_with_reason",
+        "reason": "Accepted 30-to-33 delta is the v4-only original-clock type/range guard before deriving any deadline. Actual isolated entry invalid-clock controls verify it; legacy path preserved."
+      },
+      {
+        "id": "D2",
+        "finding": {
+          "kind": "dead-code",
+          "sym": "tests/test_rocm_prepare_early.py::FixedTests::test_shared_handoff_never_attempts_stub_fallback_after_runner_failure",
+          "origin": "new-symbol",
+          "p": "tests/test_rocm_prepare_early.py:159"
+        },
+        "disposition": "accepted_with_reason",
+        "reason": "Named unittest method is executed by unittest discovery and focused tests, including actual isolated production entry and injected handoff interruptions."
+      },
+      {
+        "id": "D3",
+        "finding": {
+          "kind": "dead-code",
+          "sym": "tests/test_rocm_prepare_early.py::IsolatedBootstrapTests::test_invalid_original_clock_never_mints_deadline_or_writes_through_entry",
+          "origin": "new-symbol",
+          "p": "tests/test_rocm_prepare_early.py:476"
+        },
+        "disposition": "accepted_with_reason",
+        "reason": "Named unittest method is executed by unittest discovery and focused tests, including actual isolated production entry and injected handoff interruptions."
+      },
+      {
+        "id": "D4",
+        "finding": {
+          "kind": "short-horizon-churn",
+          "sym": "_run",
+          "was": "0",
+          "now": "5",
+          "churn": "self",
+          "p": "rwsp/rocm_context_prepare.py:185",
+          "gating": "1"
+        },
+        "disposition": "accepted_with_reason",
+        "reason": "Narrow shared controller correction is necessary to prevent invented diagnostic allowance; no generic observer/framework introduced."
+      },
+      {
+        "id": "D5",
+        "finding": {
+          "kind": "verbosity",
+          "sym": "tests/test_rocm_prepare_early.py::ControllerTests::ControllerTests",
+          "was": "109",
+          "now": "110",
+          "sev": "minor",
+          "p": "tests/test_rocm_prepare_early.py:191"
+        },
+        "disposition": "accepted_with_reason",
+        "reason": "Explicit bounded invalid-clock matrix and pre-handoff fallback controls add fixture detail; production delta is a small clock guard. Tests verify no stderr write/no latch for all invalid clocks."
+      },
+      {
+        "id": "D6",
+        "finding": {
+          "kind": "verbosity",
+          "sym": "tests/test_rocm_prepare_early.py::IsolatedBootstrapTests::IsolatedBootstrapTests",
+          "was": "98",
+          "now": "142",
+          "p": "tests/test_rocm_prepare_early.py:375",
+          "gating": "1"
+        },
+        "disposition": "accepted_with_reason",
+        "reason": "Explicit bounded invalid-clock matrix and pre-handoff fallback controls add fixture detail; production delta is a small clock guard. Tests verify no stderr write/no latch for all invalid clocks."
+      },
+      {
+        "id": "D7",
+        "finding": {
+          "kind": "verbosity",
+          "sym": "_run",
+          "was": "135",
+          "now": "139",
+          "sev": "minor",
+          "p": "rwsp/rocm_context_prepare.py:185"
+        },
+        "disposition": "accepted_with_reason",
+        "reason": "Explicit bounded invalid-clock matrix and pre-handoff fallback controls add fixture detail; production delta is a small clock guard. Tests verify no stderr write/no latch for all invalid clocks."
+      }
+    ],
+    "gating": 3,
+    "checker_exit": 2,
+    "note": "Original Q1-Q47 refer to initial candidate and remain preserved; these seven individually assessed rows describe the substantive corrective delta."
+  }
 }

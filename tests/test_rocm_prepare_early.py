@@ -143,7 +143,7 @@ class FixedTests(unittest.TestCase):
         self.assertEqual(fixed.ATTEMPT, '20261112-local-rocm-context-early-v4')
         self.assertEqual(fixed.UNIT, 'rwsp-phase4-rocm-context-early-preparation-v4.service')
         self.assertEqual(str(fixed.PROTOCOL.relative_to(fixed.ROOT)), 'experiments/20261112-rocm-context-early-preparation-v4/protocol.toml')
-        self.assertEqual(fixed.RAW_REVIEWS['supervisor'], '/home/openclaw/repos/rwsp-phase4-rocm-early-preparation-code/runs/reviews/rocm-early-v4-supervisor-code.jsonl')
+        self.assertEqual(fixed.RAW_REVIEWS['supervisor'], '/home/openclaw/repos/rwsp-phase4-rocm-early-preparation-code/runs/reviews/rocm-early-v4-supervisor-code-v2.jsonl')
         for run in (controller._run,):
             with patch.object(controller, '_bootstrap') as bootstrap, self.assertRaises(PermissionError):
                 run(replace(fixed))
@@ -155,6 +155,21 @@ class FixedTests(unittest.TestCase):
         self.assertIn('rocm_context_prepare_early_v4 import run', fixed.CONTROLLER_PAYLOAD)
         self.assertIn('rocm_context_child_early_v4 import main', fixed.PAYLOAD)
         self.assertEqual(fixed.CONTROLLER[:4], (str(fixed.INTERPRETER), '-I', '-B', '-S'))
+
+    def test_shared_handoff_never_attempts_stub_fallback_after_runner_failure(self):
+        for error in (KeyboardInterrupt(), MemoryError(), ValueError()):
+            attempts = []
+            def runner(*args):
+                attempts.append('one shared emission attempt')
+                raise error
+            with self.subTest(error=type(error).__name__), patch.object(
+                    entry, '__file__', str(binding._EARLY_V4.ROOT / 'rwsp/rocm_context_prepare_early_v4.py')), patch.object(
+                    controller, '_run', side_effect=runner), patch.object(early, '_fallback') as fallback:
+                with self.assertRaises(SystemExit) as caught:
+                    entry.run()
+                self.assertEqual(caught.exception.code, 1)
+                self.assertEqual(attempts, ['one shared emission attempt'])
+                fallback.assert_not_called()
 
     def test_wrong_entry_location_quiet_unknown_and_no_double_report(self):
         with patch.object(early, '_fallback') as fallback, patch.object(controller, '_run') as run:
@@ -178,6 +193,7 @@ class ControllerTests(unittest.TestCase):
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
         self.events = []
+        self.stack.enter_context(patch.object(controller.sys, '_rwsp_prepare_started', time.monotonic(), create=True))
         self.failure = None
         self.close_error = False
         self.fixed = SimpleNamespace(MAIN_SECONDS=600, CLEANUP_SECONDS=10, META_CAP=1024**2,
@@ -389,6 +405,18 @@ if VARIANT == 'prefix':
     sys.pycache_prefix = None
 if VARIANT == 'clock':
     sys._rwsp_prepare_started = None
+if VARIANT == 'clock_absent':
+    del sys._rwsp_prepare_started
+if VARIANT == 'clock_nan':
+    sys._rwsp_prepare_started = float('nan')
+if VARIANT == 'clock_inf':
+    sys._rwsp_prepare_started = float('inf')
+if VARIANT == 'clock_negative_inf':
+    sys._rwsp_prepare_started = float('-inf')
+if VARIANT == 'clock_future':
+    sys._rwsp_prepare_started = time.monotonic() + 60.0
+if VARIANT == 'clock_expired':
+    sys._rwsp_prepare_started = time.monotonic() - 611.0
 if VARIANT == 'location':
     c.__file__ = str(root/'rwsp/wrong.py')
 class Client:
@@ -444,6 +472,38 @@ entry.run()
             expected = (None, None) if variant == 'clock' else ('bootstrap', 'PermissionError')
             self.assertEqual((value['stage'], value['category']), expected)
             self.assertFalse((root / 'runs').exists())
+
+    def test_invalid_original_clock_never_mints_deadline_or_writes_through_entry(self):
+        root = self.fixture()
+        invalid = ('clock', 'clock_absent', 'clock_nan', 'clock_inf',
+                   'clock_negative_inf', 'clock_future', 'clock_expired')
+        for variant in invalid:
+            with self.subTest(variant=variant):
+                result = self.invoke(root, variant)
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (1, b'', b''))
+                self.assertEqual(early.decode(result.stdout, result.stderr, 1)['state'], 'unknown')
+                self.assertFalse((root / 'runs').exists())
+                self.assertFalse((root / 'artifacts').exists())
+        # Repeat with failure before shared _run import: the fixed stub fallback
+        # must also refuse to invent any diagnostic allowance.
+        (root / 'rwsp/rocm_context_prepare.py').write_text("raise ValueError('synthetic-private-import')\n")
+        for variant in invalid:
+            code = "import sys,time;sys.path.append(" + repr(str(root)) + ");"
+            setup = {
+                'clock': 'sys._rwsp_prepare_started=None',
+                'clock_absent': 'pass',
+                'clock_nan': "sys._rwsp_prepare_started=float('nan')",
+                'clock_inf': "sys._rwsp_prepare_started=float('inf')",
+                'clock_negative_inf': "sys._rwsp_prepare_started=float('-inf')",
+                'clock_future': 'sys._rwsp_prepare_started=time.monotonic()+60.0',
+                'clock_expired': 'sys._rwsp_prepare_started=time.monotonic()-611.0'}[variant]
+            code += setup + ";from rwsp import rocm_prepare_binding as b;from pathlib import Path;v=dict(b._EARLY_V4._values);v['ROOT']=Path(" + repr(str(root)) + ");b._EARLY_V4=b._Binding(tuple(v.items()));from rwsp.rocm_context_prepare_early_v4 import run;run()"
+            result = subprocess.run([_CPU, '-I', '-B', '-S', '-c', code],
+                                    cwd=root, capture_output=True, timeout=5)
+            with self.subTest(fallback=variant):
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (1, b'', b''))
+                self.assertFalse((root / 'runs').exists())
+                self.assertFalse((root / 'artifacts').exists())
 
     def test_pre_shared_import_failure_has_only_unknown_and_quiet_exit(self):
         root = self.fixture()
