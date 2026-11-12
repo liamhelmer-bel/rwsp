@@ -3159,3 +3159,53 @@ object = "decision-surgeon-rocm-host-20261112"
 subject = "exp-surgeon-rocm-smoke-v1"
 predicate = "constrained_by"
 object = "decision-phase4-engineering-waiver-20261111"
+
+
+[[nodes]]
+id = "finding-surgeon-rocm-design-nogo-20261112"
+type = "Finding"
+label = "Actual Claude rejects v1 transient unit accounting lifecycle"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto design NO GO at d36db3e2: post-stop transient-unit CPUUsageNSec/MemoryPeak may be garbage-collected; RemainAfterExit with wait hangs. Raw178953bytes SHA2569fe613656e0f14fafac2bdd1f9feefb9400adfdb642389422267334c1b50acd0,wrapper117.494849987seconds. Eight required implementation conditions cover allocator, native GRU, escaped inner verifier cgroup containment, runtime sealing, relay environment, bounded tmpfs, inside-service gates and accepted CPU predecessor. No experiment was executed."
+sources = ["docs/phase4/rocm-design-v1-review.json", "runs/reviews/phase4-rocm-design-v1.jsonl", "runs/reviews/phase4-rocm-design-v1-summary.json"]
+
+[[nodes]]
+id = "exp-surgeon-rocm-smoke-v2"
+type = "Experiment"
+label = "Revised offline host ROCm surgeon with inspect-before-stop accounting"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "Supersedes unexecuted v1 after actual Claude design NO GO, preserving its frozen protocol and no invented Run/Result. RemainAfterExit yes without wait/pipe/collect; poll exited/failed, require cached CPUUsageNSec/MemoryPeak/Result/TasksCurrent0 and empty cgroup or bounded proof of absent membership BEFORE stop/reset/not-found. Missing cached stats or cleanup is incomplete. All eight Claude conditions frozen, same numerical fixture and bounded host-only GPU engineering scope. Accepted CPU implementation required before code review and accepted corrected host evidence before execution. Fresh actual Claude design/code GO pending."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v2/protocol.toml", "docs/phase4/surgeon-rocm-design-v2.md", "docs/phase4/rocm-design-v1-review.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-design-nogo-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-rocm-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "supersedes"
+object = "exp-surgeon-rocm-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "depends_on"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "uses"
+object = "artifact-phase4-rocm-runtime-inventory-20261112"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v2"
+predicate = "constrained_by"
+object = "decision-surgeon-rocm-host-20261112"
