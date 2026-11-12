@@ -5255,3 +5255,17 @@ sources = ["docs/phase4/rocm-next-identity-design-review.json", "docs/phase4/roc
 subject = "finding-rocm-next-identity-design-conditional-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-next-identity-go-buildinfo-20261112"
+
+[[nodes]]
+id = "finding-rocm-go-metadata-code-candidate-20261112"
+type = "Finding"
+label = "Bounded pure embedded-Go parser and fixed snapshot adapter candidate"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Implementation-only on accepted integrated main4edd69c with156prior source files preserved and43protocols unchanged. New pure stdlib ELF64LE inline build-info parser emits bounded selected claims/enums/counts, field-only quoted-setting negatives, exacttab grammar and main role from mod. New fixed adapter hashes same transient bytearray against historical sizes/digests before parse, reuses accepted nofollow metadata/name/close logic, clears all accepted rows on incomplete attempt. New fixed controller/admission/worker preserve c-first provenance and Clients ownership cleanup; exact historical inherited credentials require independent future admission or refuse, no migration. Synthetic tests only; actual source-bound code review remains separate. No selected target/ancestor I/O, binary/Go/compiler execution, protocol freeze/experiment/runtime/store/service/network/model/GPU action or scientific/readiness result. Quality scan nonzero; every finding retained for explicit independent disposition. Old316nodes437edges preserved."
+sources = ["docs/phase4/rocm-go-metadata-implementation.md", "docs/phase4/rocm-go-metadata-quality.json"]
+
+[[edges]]
+subject = "finding-rocm-go-metadata-code-candidate-20261112"
+predicate = "derived_from"
+object = "finding-rocm-next-identity-design-conditional-go-20261112"
