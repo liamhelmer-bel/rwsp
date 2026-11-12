@@ -40,26 +40,26 @@ missing. An unreviewed saved inspect result would not discharge it either.
 
 | Stage | Permitted future work after its own approvals | Hard boundary |
 |---|---|---|
-| P: passive known-path metadata | One fixed nonforking worker observes the two exact engine/runtime paths below | No file payload, hash, symlink target, directory enumeration, engine or store access |
+| P: passive known-path identity | One fixed nonforking worker hashes the two exact engine/runtime files below through validated read-only descriptors | No retained binary bytes, execution, symlink target, directory enumeration, engine or store access |
 | I: identity/config/helper contract | New separately reviewed contract using accepted P evidence to fix bounded exact paths, bytes-to-hash and permitted nonsecret config fields | No automatic continuation from P; unknown paths or symlink resolution require explicit review before access |
 | E: source-store/base identity | New exact B1–B5 contract, code GO and separate frozen sole attempt establish nonmutating source access and OCI identity | No engine call, including help, info, inspect or save, until nonmutating namespace/store behavior and ownership are established |
 | F: metadata fixture | New B1–B10-complete code/protocol review after accepted identity evidence | No fixture freeze, load/create/export/build or context derivation follows from P/I/E |
 
 P is deliberately the only concrete discovery increment proposed for the next
-implementation review. It can produce useful observed path metadata even though
-helper/config/store identities remain absent. It cannot prove current binary
-bytes or close B1–B5. The local records do not support an exact nonmutating E
-command today. Therefore the decision is **PASSIVE metadata first, then stop**.
+implementation review. It supplies SHA256 identities for the selected binary bytes, enabling later
+matching documentation/source review, while helper/config/store identities
+remain absent. It does not close B1–B5. The local records do not support an exact nonmutating E
+command today. Therefore the decision is **one PASSIVE identity attempt, then stop**.
 Do not implement an engine adapter whose commands are completed after seeing P.
 No stage may widen the scope of a consumed protocol or continue automatically.
 
-## P: fixed metadata-only contract for review
+## P: fixed passive identity contract for review
 
-Candidate attempt identity: `20261112-rocm-image-path-metadata-v1`. Candidate
+Candidate attempt identity: `20261112-rocm-image-path-identity-v1`. Candidate
 execution worktree:
-`/home/openclaw/repos/rwsp-phase4-rocm-image-path-metadata-v1`.
+`/home/openclaw/repos/rwsp-phase4-rocm-image-path-identity-v1`.
 Its fixed evidence directory would be
-`runs/rocm-image-path-metadata-20261112-rocm-image-path-metadata-v1` under that
+`runs/rocm-image-path-identity-20261112-rocm-image-path-identity-v1` under that
 worktree. These are proposed future paths; none is created by this design.
 
 The entire target allowlist, in order, is:
@@ -67,17 +67,53 @@ The entire target allowlist, in order, is:
 1. `/opt/podman5/bin/podman`
 2. `/opt/podman5/bin/crun`
 
-No PATH lookup, alternate binary, directory traversal, target resolution or
-helper/config/store search is allowed. For each target obtain one nofollow
-`lstat` tuple, repeat it once, and record equality without claiming an atomic
-snapshot. Retain only target index and type, device, inode, uid, gid, permission
-and special mode bits, nlink, size, mtime_ns and ctime_ns. Do not open the target,
-hash bytes, call `readlink`, inspect capabilities/xattrs or follow a symlink.
-Symlink/nonregular/missing/inaccessible/changed tuples make P incomplete and
-stop; even their targets remain unknown. Parent-component resolution inherent
-in `lstat` is disclosed: P does not establish ancestor trust or race freedom.
-A later bytes-reading contract must prove safe component-by-component access;
-a pair of matching tuples does not authorize it.
+No PATH lookup, alternate binary, symlink resolution, directory enumeration or
+helper/config/store search is allowed. Open `/` once as a read-only directory
+with O_DIRECTORY/O_NOFOLLOW/O_CLOEXEC. Traverse only the literal components
+`opt`, `podman5`, `bin` using descriptor-relative open with those same flags;
+retain the ancestor descriptors through each target operation. Never reopen a
+constructed absolute target path. Open the literal final component relative to
+its validated parent with O_RDONLY/O_NOFOLLOW/O_NONBLOCK/O_CLOEXEC. Immediately
+fstat the resulting descriptor and refuse anything except a regular file before
+reading any bytes; O_NONBLOCK prevents a substituted FIFO from blocking open.
+No writable descriptor, mmap, loader, ELF execution, readlink or xattr/capability
+query is permitted. Missing/inaccessible/symlink/nonregular input refuses.
+
+Observe ancestor and target type, device, inode, uid, gid, permission/special
+mode bits, nlink, size, mtime_ns and ctime_ns. Do not invent expected installed
+owners/modes. Proposed admission policy for actual design review: each ancestor
+must be a directory, each target a regular file, owners must be root or the
+trusted worker UID1001, and group/other write bits must be absent. These are
+proposed trust predicates, not measured metadata; exact installed ownership is
+retained as observation. A different policy needs explicit design review before
+freeze, never a fallback chosen after a rejection. An unsafe/unreviewed ownership
+predicate refuses before target bytes are read. This policy trusts the operator
+UID; it cannot exclude a privileged or same-UID concurrent writer.
+
+Pre-read fstat size must be positive and at most128 MiB per file; cumulative
+accepted sizes and actual bytes read must not exceed256 MiB. Read at most64 KiB
+per call, with a deadline check before/after every open/stat/read. The first read
+is exactly four bytes and must equal ELF magic `7f 45 4c 46`; short/other magic
+refuses without hashing the remainder. Feed those same four bytes and subsequent
+bounded reads into SHA256 on that same descriptor, without seek/reopen or payload
+retention. Consume exactly the pre-read size, then request at most one byte to
+prove EOF. That sentinel can bring total read requests to256 MiB plus two bytes;
+any returned sentinel byte refuses, is never retained and is not accepted input.
+No subprocess parses the ELF, and no version is inferred from magic or hash.
+
+After hashing, require the target fstat tuple equal its pre-read tuple and every
+retained ancestor tuple unchanged. Use nofollow descriptor-relative stat of each
+literal child name to confirm its device/inode/type still matches the opened
+object; never use the returned name to redirect access. Compare the full target
+name tuple to the final descriptor tuple. Any changed identity, byte-count/size
+mismatch, deadline/cap overflow or path-to-descriptor disagreement makes P
+INCOMPLETE and stops without fallback. Close all descriptors on every exit.
+Retain only fixed target index, digest, accepted byte count and bounded
+pre/post metadata/ancestry evidence; never log or save binary bytes or decoded
+strings. A failed/incomplete hash has no accepted digest. These checks detect
+specified drift but do not prove an atomic snapshot or exclude undetectable
+concurrent modification. Reads may cause kernel access-time updates; the design
+claims no explicit file/store writes, not a bit-identical filesystem snapshot.
 
 Run only as inherited nonroot UID1001/GID1004 with the exact historical group
 set `[1002, 1004, 1005]` from
@@ -102,22 +138,33 @@ freeze; there are no default-derived paths.
 Proposed P ceilings are 10 seconds main plus 5 seconds cleanup (15 total),
 512 MiB hard address space for controller and worker, 15 CPU seconds controller
 and 5 CPU seconds worker, zero core, 1 MiB per-file output limit, 64 KiB each captured stdout/stderr and 1 MiB total retained
-metadata including receipts. At most four target `lstat` calls, two target rows,
-and one worker launch. All admission, reads and serialization must fit the main
+metadata including receipts. At most two target rows and one worker launch;
+only the four fixed ancestor directories and two fixed final components may be
+opened or examined, with at most six opens and32 stat/fstat calls. Close each
+target descriptor before changing targets; close retained ancestors at final
+exit. The byte caps are maxima, not a claim that
+hashing that much data fits the hard10-second main deadline. All admission, reads and serialization must fit the main
 deadline; cleanup starts on completion or failure, nested in the fixed total.
 Reuse existing bounded 4096-PID/depth64 descendant accounting only for the
 controller's own ancestry, never as host discovery. Failure to obtain final EOF,
 reap or trusted absence by the deadline is cleanup-incomplete. No root service
 exists to clean, and no external process is signaled by UID or name.
 
-Before P: actual design GO, reviewed committed implementation and synthetic
+Synthetic tests must cover a symlink at every component, nonregular/FIFO leaf,
+unsafe owner/write-bit policy, descriptor/name replacement, changed pre/post
+metadata, short/non-ELF magic, truncation/growth/EOF sentinel, per-file/aggregate
+caps, deadline/stream cap, missing EOF/reap and partial receipt failures. Assert
+only synthetic fixtures are opened, and no binary bytes reach evidence/errors.
+
+Before P: actual design GO, reviewed committed implementation and these synthetic
 negative tests, then a committed immutable protocol and planned Experiment,
 then actual protocol GO and an exclusive external0600 admission receipt binding
 the actual clean execution HEAD, exact source-blob manifest, raw protocol hash,
 canonical parsed review-seal hash and fixed argv digest. Recheck clean HEAD and
 source before/after; reject existing evidence/admission/latch. Consume a distinct
-exclusive latch before the first target metadata call, including calls in an
-admission path. Never use a target precheck outside that consumed attempt.
+exclusive latch before the first target or ancestor open/stat/read, including
+calls in an admission path. Never use a target precheck outside that consumed
+attempt.
 Code/protocol review seals must remain outside any source-map self-reference.
 No frozen protocol or Experiment is created in this design task.
 
@@ -126,8 +173,10 @@ cleanup failures separately, target rows attempted/not attempted, cap/EOF states
 controller wall/self CPU and reaped-worker CPU with explicit scopes. Missing
 counters remain null with reasons; overlapping values are not summed. Failure to
 write a final receipt leaves the latch/partial evidence and an incomplete outcome.
-Success means only two repeated nofollow tuples and complete owned-client cleanup.
-It does not establish helper existence, executable bytes, namespace ownership,
+Success means two bounded descriptor-bound SHA256 identities with stable checked
+metadata and complete owned-client cleanup. It establishes the observed bytes
+only, not trusted provenance or selected-version behavior. It does not establish
+helper existence, namespace ownership,
 source-store identity, base config or compatibility. Preserve every refusal;
 no retry, alternate path or dynamic increase of a cap. Independent evidence review
 and ontology recording precede any separately designed I.
@@ -213,6 +262,9 @@ scientific gates or rental readiness. Existing Qwen and all 42 historical
 protocols remain unchanged. Separate code audits are continuing; no new phase
 pass follows from this design.
 
-Validation for this documentation candidate: ontology valid (279 nodes,384 edges);
+The identity revision supersedes the metadata-only proposal at `5cebd14`; no
+extra metadata-only attempt is implemented or frozen.
+
+Validation for this documentation candidate: ontology valid (280 nodes,386 edges);
 10 ontology unit tests pass; `git diff --check` passes; ripwire quality delta
 against accepted HEAD reports zero regressions. No full training suite was rerun.

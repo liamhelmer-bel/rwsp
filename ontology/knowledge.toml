@@ -4618,3 +4618,22 @@ sources = ["docs/phase4/rocm-image-identity-discovery-design.md", "docs/phase4/r
 subject = "decision-rocm-image-passive-identity-discovery-20261112"
 predicate = "depends_on"
 object = "finding-rocm-image-gate-design-review-20261112"
+
+[[nodes]]
+id = "decision-rocm-image-passive-binary-identity-20261112"
+type = "Decision"
+label = "Replace metadata-only proposal with one bounded passive binary identity stage"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only revision supersedes the metadata-only proposal at 5cebd14 before any implementation or freeze. One future separately reviewed/frozen attempt uses the same two recorded engine/runtime paths, descriptor-relative nofollow traversal of all components, nonblocking regular-file validation, proposed reviewed ownership/write-bit trust predicates and observed metadata, ELF magic admission, bounded same-descriptor SHA256 with pre/post fd and path identity checks. Proposed128MiB/file,256MiB aggregate,64KiB chunks and10+5seconds remain hard refusal ceilings without a feasibility claim; EOF sentinel requests are bounded separately. No binary bytes retained or executed; matching tuples are not an atomic-snapshot proof. Hashes supply observed source identity for later selected-version documentation matching, not trusted provenance. No extra low-value metadata-only phase. Later closed helper/config/store allowlists and exact B1-B5 contract remain required; no guessed paths, engine/store access or automatic continuation. Design/code/protocol GO, immutable freeze and exclusive admission precede future access. No target or ancestor metadata/payload was accessed now, no code/tests/protocol/Experiment changed, no runtime/model/data/GPU/sudo/service/network experiment or new phase pass."
+sources = ["docs/phase4/rocm-image-identity-discovery-design.md"]
+
+[[edges]]
+subject = "decision-rocm-image-passive-binary-identity-20261112"
+predicate = "supersedes"
+object = "decision-rocm-image-passive-identity-discovery-20261112"
+
+[[edges]]
+subject = "decision-rocm-image-passive-binary-identity-20261112"
+predicate = "depends_on"
+object = "finding-rocm-image-gate-design-review-20261112"
