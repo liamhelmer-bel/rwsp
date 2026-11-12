@@ -5027,3 +5027,17 @@ sources = ["docs/phase4/rocm-successor-preparation-protocol-review-v1.json", "ex
 subject = "finding-rocm-successor-protocol-initial-review-20261112"
 predicate = "evaluates"
 object = "exp-rocm-context-narrow-preparation-v2"
+
+[[nodes]]
+id = "finding-rocm-successor-protocol-review-incomplete-20261112"
+type = "Finding"
+label = "Second actual protocol review closes driver issues but lacks full acceptance audit"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 conditionalNO_GO exactbea8c06 because mandatoryfullprotocol/designcrosscheck andontologygate unfinished; no code defectsfound. Allrootdriverclock/deadline/nonsymlinkroot/cleanupclosefindings closed;3syntheticguardtestsPASS and realunmockedp.admissionPASS0.01s; exactfixedpreparationtablePASS. Missing explicitdecodednull,experiment/execution/reviewsealdesignaudit,42oldprotocols,codeGOsize,qualitydisposition andontologycheck preventfinalGO. Raw99893bytes immutable,metadatarecordsidentity. Stop honored beforeanyruntime orattemptconsumption. Next review limitedto missingaudit with allsource/driver/protocolunchanged; no GO inferredfrompassingpartialchecks."
+sources = ["docs/phase4/rocm-successor-preparation-protocol-review-v2.json"]
+
+[[edges]]
+subject = "finding-rocm-successor-protocol-review-incomplete-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-narrow-preparation-v2"

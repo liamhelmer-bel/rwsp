@@ -1,0 +1,23 @@
+{
+  "status": "NO_GO_INCOMPLETE_REVIEW",
+  "reviewed_commit": "bea8c06",
+  "reviewer": "Actual Claude Opus5.5 auto",
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-protocol/runs/reviews/rocm-successor-narrow-protocol-v2.jsonl",
+  "raw_sha256": "782370d2780fe880d1d9604be94a37718c83499b2834fd5cd51cd04681396bdd",
+  "raw_size_bytes": 99893,
+  "wrapper_wall_seconds": 67.13203084096313,
+  "driver_sha256": "37a58dd7e625e57c2c7ecaeb8bc746e17bef1fd166bb3fedbeb484e5fde1d473",
+  "protocol_sha256": "c5e0bf47da50f0150d5feec6d09df09c85fa6dac15b95409ec66d35701556a69",
+  "recipe_sha256": "e500b2da49d555155644983487c123aefb45aa3a33bb3161cc0bd6ea38530f9f",
+  "closed": [
+    "All root wholeclock,perread/row/walkdeadline,nonsymlinkroots,guardedcleanup/close issues closed.",
+    "3 synthetic guardtestsPASS; real p.admission no mocksPASS0.01s; exactfixedpreparation."
+  ],
+  "remaining": [
+    "Complete experiment/execution/review/evidence-seals design/phaseplan crosscheck.",
+    "Explicit decoded descendant None assertions; ontology303/422;42oldprotocolhashes;39893B codeGO; exactqualitydelta disposition."
+  ],
+  "defects_found": [],
+  "runtime_authorized": false,
+  "next": "Metadata record first, then actual focused remaining-audit review with unchangedprotocol/driver/source; no runtime."
+}
