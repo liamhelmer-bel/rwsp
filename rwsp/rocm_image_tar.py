@@ -92,6 +92,8 @@ def export_header(row):
     if tar_number(row[148:156]) != checksum:
         raise ValueError('invalid tar checksum or unsupported format')
     if row[257:265] == b'ustar\0' + b'00':
+        if any(row[500:512]):
+            raise ValueError('nonzero USTAR header padding')
         prefix = tar_text(row[345:500])
     elif row[257:265] == b'ustar  \0':
         # Old GNU uses this region for timestamps/sparse metadata, never a prefix.

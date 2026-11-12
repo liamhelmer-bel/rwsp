@@ -169,16 +169,24 @@ class ExportTests(unittest.TestCase):
             row = bytearray(_header('passwd'))
             row[257:265] = b'ustar  \0'
             row[offset:offset + len(value)] = value
-            with self.subTest(offset=offset, value=value), self.assertRaises(ValueError):
+            reason = 'unsupported GNU extended header metadata' if offset >= 345 else 'unsupported tar magic/version'
+            with self.subTest(offset=offset, value=value), self.assertRaisesRegex(ValueError, reason):
                 self.parse(_checksum(row))
         row = bytearray(_header('passwd'))
         row[263:265] = b' \0'
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, 'unsupported tar magic/version'):
             self.parse(_checksum(row))
         # A canonical USTAR prefix is a distinct, supported representation.
         row = bytearray(_header('passwd'))
         row[345:348] = b'etc'
         self.assertEqual(set(self.parse(_checksum(row))['entries']), {'etc/passwd'})
+
+    def test_nonzero_ustar_padding_refuses_with_valid_checksum(self):
+        for offset in range(500, 512):
+            row = bytearray(_header('passwd'))
+            row[offset] = 1
+            with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, 'nonzero USTAR header padding'):
+                self.parse(_checksum(row))
 
     def test_forward_protected_hardlink(self):
         result = self.parse(_member('etc/passwd', kind=b'1', link='etc/group'), _member('etc/group', b'accounts'))
