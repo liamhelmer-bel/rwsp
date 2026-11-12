@@ -4543,3 +4543,50 @@ object = "phase-4-rental-ready"
 subject = "decision-rocm-narrow-packaging-design-20261112"
 predicate = "depends_on"
 object = "exp-rocm-input-diagnostic-v1"
+
+[[nodes]]
+id = "finding-rocm-narrow-packaging-design-conditional-20261112"
+type = "Finding"
+label = "Actual Claude conditionally accepts exact omission packaging design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude GO_WITH_CONDITIONS design-only bound to f943588916a8c3cb148f2493e31d1bc838a6a6df; raw182051bytes SHA65dc236082c50e77d1e1a706e840d319f2a236783e9c4c609acf0dbbe5bb71f3, wrapper136.79093974101124s. Nine conditions require fatal distinct omission exception surviving missing-inventory catch, fixed alias normalization, explicit9versus8stat mapping and separate GID/type checks, host-pin/lock pure-data preflight, stat-before-prune but omission-before-relative/directory-open, narrow omission-only dependency fatal gate, module constants/no API override, zero payload-byte charge for omitted entries, exact bounded nofollow report admission with fixed redacted errors. Five specific synthetic regressions added. Reviewer independently reproduced both selectors from existing private report with aggregate-only output, performed no runtime walk or payload read and did not rerun tests. Conditions incorporated in amended design, not yet a new unconditional verdict. No code/protocol/execution authorization."
+sources = ["docs/phase4/rocm-narrow-packaging-design.md"]
+
+[[nodes]]
+id = "artifact-rocm-narrow-packaging-pin-preflight-20261112"
+type = "Artifact"
+label = "Existing host-seal path metadata has zero proposed omission conflicts"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "Explicitly authorized bounded existing-record preflight only: host seal32422bytes SHA07eaf908ce81e159342eefb956c03f6b1d045fd4e80eb73d6f28575c0b07ba0e and private diagnostic report2135bytes SHA235b17bb01511e864ea19753c4dbbc018b3e94115067ece06db3a9ee0402f59e. Pure lexical fixed-alias normalization and exact byte selectors/component-prefix comparison found0matches among154host-pin paths and0among4lockfile-path variants. Only aggregate counts output; no diagnostic names or encoded paths disclosed. No runtime/lock payload reads, runtime stat/readlink/traversal, engine/service/GPU/network/model activity. Removes immediate required-pin conflict only; not future dependency closure or runtime/ABI validity. Repeat against exact final protocol source constants before freeze; any match stops design viability."
+sources = ["docs/phase4/rocm-narrow-packaging-design.md"]
+
+[[nodes]]
+id = "decision-rocm-narrow-packaging-amendments-20261112"
+type = "Decision"
+label = "Incorporate all conditional omission-design requirements before implementation"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "All9actualClaude conditions and5synthetic cases incorporated; zero154hostpin/4lockpath matches leaves narrow omission design provisionally viable. Preserve ordinary unresolved closure behavior and build gates; only omission-touching resolution is newly fatal, with unsupported alias identity transitions fail-closed. No host changes or blanket suffix bypass. Exact2135B private-report module-constant input, UID1001GID1004mode0600link1 future admission, full9field metadata/type checks, count2omitted entries with0payloadbytes and unchanged APIs/caps. Initial negative audit GO at98b6073 reported by parent; final clarifications and amended design acceptance remain pending. No code, new protocol or execution, no consumed-attempt retry, no full-context/GPU/ABI claim."
+sources = ["docs/phase4/rocm-narrow-packaging-design.md"]
+
+[[edges]]
+subject = "finding-rocm-narrow-packaging-design-conditional-20261112"
+predicate = "evaluates"
+object = "decision-rocm-narrow-packaging-design-20261112"
+
+[[edges]]
+subject = "artifact-rocm-narrow-packaging-pin-preflight-20261112"
+predicate = "supports"
+object = "decision-rocm-narrow-packaging-amendments-20261112"
+
+[[edges]]
+subject = "decision-rocm-narrow-packaging-amendments-20261112"
+predicate = "depends_on"
+object = "finding-rocm-narrow-packaging-design-conditional-20261112"
+
+[[edges]]
+subject = "decision-rocm-narrow-packaging-amendments-20261112"
+predicate = "supersedes"
+object = "decision-rocm-narrow-packaging-design-20261112"

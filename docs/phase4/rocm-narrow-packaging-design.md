@@ -3,7 +3,10 @@
 Design candidate only, 2026-11-12; Bead `rwsp-8mu.5.4.4.5`.
 Source baseline: `7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386`.
 No implementation, protocol, runtime traversal or execution is authorized by this document.
-The actual diagnostic evidence audit is pending and must be accepted before execution.
+The actual diagnostic negative-evidence initial GO is recorded by the parent at
+`98b6073`; final clarification acceptance remains pending before execution.
+Actual Claude design review of `f943588916a8c3cb148f2493e31d1bc838a6a6df`
+returned GO_WITH_CONDITIONS, not an unconditional or amended-source GO.
 
 ## Evidence and limits
 
@@ -64,28 +67,51 @@ ordinary UTF-8 conversion must not replace undecodable bytes.
 A future frozen protocol must bind this exact report's bytes/hash, selector
 version/table, accepted evidence seal, full reviewed source map, selected roots,
 full recorded stat tuples and a new unique attempt identity. The report remains
-private and is a bounded nofollow regular-file input, not a caller-configurable
-exclusion file. Its parent directories, ownership, link count and stable identity
-are admitted under reviewed private-evidence rules; no relaxed runtime policy is
-needed to read it. Copy its bytes into memory once under the cap, hash and parse
-those same bytes, and carry immutable decoded selectors through the attempt.
-No report content or decoded name may enter tracebacks, logs or tracked files.
+private. Its exact absolute path, 2135-byte size, SHA256 and both selectors are
+module constants. There is no CLI/environment/keyword-argument omission override;
+`prepare_runtime_context(attempt_id)` and `verify_context(attempt_id)` keep their
+existing signatures. Open every report-path directory component nofollow with
+existing safe-directory checks, then open the report nofollow and require a
+regular file owned by UID 1001 / GID 1004, permission mode 0600 and link count 1.
+These are future admission requirements, not newly observed report metadata.
+Require pre-read size 2135, read at most 2135 bytes once, verify EOF and unchanged
+full identity, and hash/parse those exact bytes. A read cap of 2135 is not a
+permission to accept a shorter report. Require strict schema and parsing errors
+to use fixed strings; never publish `str(exc)`, filenames, report contents or
+parser fragments. Carry immutable decoded selectors through the attempt; no
+report content or decoded name may enter tracebacks, logs or tracked files.
 
 Each selected object must occur exactly once in each source inventory pass and
-match the pinned recorded stat tuple, including object type. Missing/changed
+match the pinned recorded stat tuple, including object type. The report's nine
+fields are `[dev, ino, full_mode, uid, gid, size, nlink, mtime_ns, ctime_ns]`.
+`fs.identity` is eight differently ordered fields:
+`[dev, ino, size, mtime_ns, ctime_ns, uid, S_IMODE(full_mode), nlink]`.
+Map explicitly; never compare these arrays directly. Also check GID and
+`S_IFMT(full_mode)` separately, and compare all nine recorded fields using the
+same mapping on every source pass. Missing/changed
 selectors, a newly rejected input, encoding ambiguity, duplicate match, inaccessible
 parent or budget exhaustion stops the attempt. The observed root-owned writable
 directory is *not* admitted for traversal: only its parent's bounded enumeration
 and nofollow stat identify the exact object; never open it or inspect descendants.
-The file is likewise stat-only and never opened. Count the two observed omitted
-objects against entry limits; do not invent a descendant count or byte total.
+The file is likewise stat-only and never opened. Count each observed omitted
+object against entry limits with **zero payload
+bytes** charged to the 32 GiB included-source-byte budget. Thus the omitted
+file's recorded size 272441 is metadata, not copied/hash-read bytes and not
+charged to that total. Record this accounting choice in the manifest. Do not
+invent a descendant count or byte total.
 Inherited diagnostic coverage remains explicitly incomplete.
 
 ## One admission boundary, every path
 
 Use one immutable selection object for both inclusion checks and omission
-accounting. Recognize only the exact fixed selectors before the old name-policy
-and directory-mode checks at those two objects. For every other input, execute
+accounting. The walk order is parent bounded listing, exact lexical selector
+recognition, nofollow stat of that one observed object, recorded metadata/type
+comparison, and omission accounting/prune. This happens before `relative()`,
+`Budget.entry()`'s old name check, `_directory()` or a directory-descending
+`os.open`. A dedicated omission entry-accounting path preserves the count cap
+without passing the excluded name through ordinary included-name admission.
+Recognize only the exact fixed selectors before the old name-policy and
+directory-mode checks at those two objects. For every other input, execute
 the unchanged checks. A directory descendant is excluded by component-prefix
 comparison against the privately decoded anchor, never by enumerating its tree
 or by string-prefix matching unrelated siblings. An unreviewed refusal never
@@ -98,13 +124,24 @@ The implementation review must trace all of these seams:
 | `fs.inventory`, `_walk`, `Budget.entry` | Match and stat the exact anchors, account the omissions, prune before opening the directory; preserve included-input policy and caps. |
 | `_copy_context`, `copy_tree`, `copy_file`, `regular_fd` | Copy only sealed included inventory entries; reject an omitted anchor/descendant before any payload open, including direct helper calls. No caller-supplied inventory can bypass the selection check. |
 | `_pins`, `_interpreter`, `_cross_aliases`, `_lock_pins` | Required interpreter/host-seal/lock/alias pins remain required. Check source and resolved paths before reads; any required pin intersecting an omission fails rather than dropping a pin. Fixed nonruntime lock/seal inputs retain their existing admission. |
-| `resolve_link`, `validate_links`, resolver `_selected` | Check every component and every expanded symlink target, including fixed cross-root aliases. A link into an omitted anchor/subtree is a fatal missing-input condition, never a copied dangling link or external fallback. |
+| `resolve_link`, `validate_links`, resolver `_selected` | Check every component and every expanded symlink target, including fixed cross-root aliases. A link into an omitted anchor/subtree raises a distinct fatal `OmittedInputError`, never the existing missing-inventory `ValueError`. `_selected` must not catch this type, and `_dependency` must not continue search after it. No dangling link or external fallback is permitted. |
 | Resolver `_dependency`, `_inspect`, `_system`, `verify_external`, `_stage_external` | Check logical and canonical candidates before stat/open/readlink/ELF reads and after every permitted resolution step. An explicit search candidate blocked by omission is fatal; do not substitute a later system library. External aliases cannot reintroduce a selected-root omission. Fixed external directories and nofollow policy remain unchanged. |
 | `_verify_sources` | Every final source rewalk uses the identical selection and verifies the same two omission records and stat tuples; never compare filtered initial inventory against an unfiltered final walk. |
 | `_context_records`, `fs.verify_tree`, `verify_context` | Destination verification is deliberately **unfiltered**, with exact expected names and full rehashing: unexpected output must fail, not disappear behind the source omission filter. Independently reject any output path mapped to omitted root coordinates, including generated aliases/syslibs. Validate the fixed omission contract and manifest schema at re-verification. |
 
-Paths outside known selected roots do not gain exemption; unknown alias mappings
-fail conservatively. Path equality does not establish content independence:
+Before omission checks, normalize lexical dot components and expand only the
+two fixed root aliases (`/opt/rocm` to `/opt/rocm-7.2.4`, and `_HOME_ALIAS` to
+`_PYTHON`), plus the existing fixed `_SYSTEM_ALIASES` for system directories.
+Recheck each expansion and all six pinned interpreter alias mappings against the
+same selection object; literal-root-prefix matching alone is insufficient.
+No OS `realpath`, guessed prefix, or dynamic alias discovery is allowed. Known
+literal selected roots and fixed system directories are the only candidate
+namespaces. An alias transition requiring any other mapping fails with a fixed
+unsupported-alias error rather than being treated as an absent candidate or
+search fallback. This is fail-closed handling of unresolved alias identity, not
+a claim to detect every unknown host alias without inspecting the host.
+Paths outside known selected roots do not gain exemption. Path equality does
+not establish content independence:
 included hard-link aliases to the omitted file's recorded device/inode must fail
 before payload reads. Physical aliases into the pruned subtree cannot be fully
 identified without inspecting that subtree; do not claim inode/content-level
@@ -123,10 +160,13 @@ and protocol pins, observed omitted count 2, unknown descendant count/bytes, and
 incomplete diagnostic coverage. Do not record names, encoded names, guessed
 content hashes, zero-filled missing measurements or an assertion of full coverage.
 Completion may mean only successful production of this explicit limited context;
-image ID stays null and build execution remains false. Any unresolved static
-non-core dependency is a failed preparation, even though the current implementation
-can retain unresolved closure rows in a completed dry proposal. Existing base ABI
-and dynamic-loading uncertainty remain separate blocked gates.
+image ID stays null and build execution remains false. Only resolution paths
+that touch an omitted anchor/subtree/known identity are
+new fatal omission failures. Ordinary unresolved dependency rows preserve the
+existing completion behavior and blocked build-plan gate; no unrelated closure
+strictness is added. Unsupported alias transitions above remain fatal identity
+failures, never a license for fallback. Existing base ABI and dynamic-loading
+uncertainty remain separate blocked gates.
 
 Future implementation tests use synthetic fixtures only: exact file and subtree
 pruning with traps on forbidden open/scandir; unchanged sibling/name-policy
@@ -135,11 +175,18 @@ source mutation and final-rewalk omission accounting; direct helper bypasses;
 symlink chains, cross-root aliases, hard links and dependency fallback attempts;
 required-pin conflicts; tampered omission manifests; and output reintroduction
 that unfiltered verification rejects. Verify bounded report handling and redaction
-on every failure path. Synthetic fixture success cannot establish actual runtime
+on every failure path. Add five explicit synthetic regressions: omission survives
+`_selected`'s ordinary missing-target catch as a fatal distinct exception; RUNPATH
+through `/opt/rocm` hits the same selector; omitted-file link count 2 fails the
+pinned count-1 identity; nine-report-field/eight-identity-field mapping includes
+separate GID/type checks; directory-as-file and file-as-directory selector swaps
+both fail. Also assert unchanged public API signatures and rejection of any
+omission override. Synthetic fixture success cannot establish actual runtime
 or GPU/ABI validity.
 
-Order: accept the pending actual diagnostic evidence audit; obtain actual Claude
-design review and incorporate findings; implement in a fresh agent/worktree under
+Order: accept final diagnostic evidence clarifications; obtain acceptance of
+this amended design after the source-bound conditional Claude review; implement
+in a fresh agent/worktree under
 a new Bead; actual Claude code review with tests; freeze a distinct immutable
 preparation protocol and obtain protocol review; only then consider one new local
 attempt under existing authorization. Preserve 600s main/10s cleanup, 2GiB AS,
@@ -155,5 +202,34 @@ Documentation and ontology only; no packager behavior changed. Ontology validati
 passed with 274 nodes / 379 edges. The pinned project CPU interpreter ran all
 576 existing tests successfully in 39.700 seconds. These tests validate the
 unchanged source baseline and ontology consistency, not the proposed omission
-implementation. `git diff --check` passed. Actual independent design review is
-still pending.
+implementation. `git diff --check` passed. Actual Claude reviewed the prior
+candidate; acceptance of these amendments is
+pending. No source changed, so that unchanged-baseline 576-test result remains
+the applicable code check. Amendment validation passed: ontology 277 nodes /
+383 edges, all 10 ontology tests (0.211s), and `git diff --check`.
+
+
+## Conditional review and required-pin preflight
+
+Actual Claude's design-only GO_WITH_CONDITIONS binds exactly to
+`f943588916a8c3cb148f2493e31d1bc838a6a6df`. Raw review: 182051 bytes,
+SHA256 `65dc236082c50e77d1e1a706e840d319f2a236783e9c4c609acf0dbbe5bb71f3`;
+wrapper wall time 136.79093974101124 seconds. All nine conditions and the five
+additional synthetic cases are incorporated above. This records the review,
+not a new unconditional verdict on these amendments.
+
+With explicit parent authorization, a bounded read of the **existing** host-seal
+JSON (32422 bytes, SHA256
+`07eaf908ce81e159342eefb956c03f6b1d045fd4e80eb73d6f28575c0b07ba0e`)
+was compared privately against the two selectors. Pure string/component-prefix
+comparison used both fixed root aliases, exact byte-path selectors and all 154
+host-pin paths. It also checked the two lock-file paths at both source-worktree
+bases used by `_pins` (four lexical paths). Result: **0 host-pin matches and 0
+lock-path matches**. Only these aggregate counts were emitted. No pinned runtime
+file or lock-file payload was read, no runtime metadata or symlink was inspected,
+and no directory was walked. Both existing JSON inputs matched their pinned
+hashes. This preflight removes the immediate required-pin conflict, but does not
+prove future dependency closure, usability, dynamic loading or GPU/ABI validity.
+Before a future protocol freeze, repeat this pure-data check against the exact
+final worktree/source constants and keep its aggregate evidence. Any match stops
+the omission design before code execution; do not drop a required pin.
