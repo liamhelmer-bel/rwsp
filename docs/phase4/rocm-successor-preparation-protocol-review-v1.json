@@ -1,0 +1,19 @@
+{
+  "status": "GO_HISTORICAL_CANDIDATE_ONLY",
+  "reviewed_commit": "c1e7881caec69b2ab6a2a8e57471924afcb74410",
+  "reviewer": "Actual Claude Opus5.5 auto",
+  "protocol_sha256": "c5e0bf47da50f0150d5feec6d09df09c85fa6dac15b95409ec66d35701556a69",
+  "driver_sha256": "86a9bf4284ab455a051d3fdebf129e3278016d773b0ca14df1304c39b615f7a4",
+  "recipe_sha256": "e500b2da49d555155644983487c123aefb45aa3a33bb3161cc0bd6ea38530f9f",
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-protocol/runs/reviews/rocm-successor-narrow-protocol-v1.jsonl",
+  "raw_sha256": "6f16d9b3e430fa23c948340de0daab38a73e51257d9496c0ce20ab3952f7a100",
+  "raw_size_bytes": 88159,
+  "wrapper_wall_seconds": 97.2651565609849,
+  "checks": "659pinnedCPUtestsPASS42.2s;150source-before-import PASS; optimize refusal/missingreview prelaunch syntheticPASS; clean exactcandidate during review",
+  "limitations": [
+    "Reviewer verified protocol hash and argv but did not reread every protocol field against ontology/phaseplan/predecessors.",
+    "Root found wholepre/post source scan clocks missing plus cleanup/close exceptions can skipreceipt; fixes required before runtime despite initialreviewGO.",
+    "Review accepted scoped main82LOC/source21/prelaunch19 tradeoffs only; newerdriver mustreceive newreview."
+  ],
+  "runtime_authorized": false
+}

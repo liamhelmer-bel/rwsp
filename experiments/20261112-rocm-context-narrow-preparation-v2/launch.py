@@ -21,19 +21,28 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def bounded(path, limit):
+def check(deadline):
+    if time.monotonic() >= deadline:
+        raise TimeoutError('external metadata deadline')
+
+
+def bounded(path, limit, deadline):
     """Bounded nofollow local metadata read, with stable regular-file identity."""
+    check(deadline)
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
     try:
+        check(deadline)
         before = os.fstat(fd)
         if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > limit:
             raise ValueError('metadata type or cap')
         data = bytearray()
         while len(data) <= limit:
+            check(deadline)
             piece = os.read(fd, min(65536, limit + 1 - len(data)))
             if not piece:
                 break
             data.extend(piece)
+        check(deadline)
         after = os.fstat(fd)
         keys = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns', 'st_uid', 'st_gid', 'st_mode', 'st_nlink')
         if len(data) > limit or any(getattr(before, key) != getattr(after, key) for key in keys):
@@ -43,21 +52,27 @@ def bounded(path, limit):
         os.close(fd)
 
 
-def source_before_imports():
-    manifest = bounded(ROOT / 'docs/phase4/rocm-narrow-preparation-accepted-source-manifest.json', 65536)
+def source_before_imports(deadline):
+    manifest = bounded(ROOT / 'docs/phase4/rocm-narrow-preparation-accepted-source-manifest.json', 65536, deadline)
     if digest(manifest) != MANIFEST_SHA:
         raise ValueError('source manifest drift')
     entries = json.loads(manifest)['files']
     if len(entries) != 150:
         raise ValueError('source count')
+    for prefix in ('rwsp', 'tests'):
+        check(deadline)
+        root_info = (ROOT / prefix).lstat()
+        if not stat.S_ISDIR(root_info.st_mode):
+            raise ValueError('source root type')
     expected = set()
     for row in entries:
+        check(deadline)
         name = row['path']
         if not name.startswith(('rwsp/', 'tests/')) or any(x in ('', '.', '..') for x in name.split('/')) or name in expected:
             raise ValueError('source name')
         expected.add(name)
         path = ROOT / name
-        data = bounded(path, 1024**2)
+        data = bounded(path, 1024**2, deadline)
         info = path.lstat()
         blob = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
         mode = '100755' if info.st_mode & 0o111 else '100644'
@@ -65,7 +80,9 @@ def source_before_imports():
             raise ValueError('source content drift')
     found = set()
     for prefix in ('rwsp', 'tests'):
+        check(deadline)
         for parent, dirs, names in os.walk(ROOT / prefix, followlinks=False):
+            check(deadline)
             dirs[:] = [name for name in dirs if name != '__pycache__']
             if any((Path(parent) / name).is_symlink() for name in dirs + names):
                 raise ValueError('source tree link')
@@ -87,14 +104,14 @@ def exclusive(value):
         os.fsync(output.fileno())
 
 
-def prelaunch(c, p, clients, service):
-    deadline = time.monotonic() + 30
+def prelaunch(c, p, clients, service, deadline):
+    check(deadline)
     def git(*args):
         code, stdout, _ = clients.run(['/usr/bin/git', '-C', str(ROOT), *args], deadline, seconds=5, cap=65536)
         if code:
             raise ValueError('git admission failed')
         return stdout.decode().strip()
-    recipe_bytes = bounded(DIRECTORY / 'execution-recipe.json', 65536)
+    recipe_bytes = bounded(DIRECTORY / 'execution-recipe.json', 65536, deadline)
     if digest(recipe_bytes) != RECIPE_SHA:
         raise ValueError('recipe drift')
     recipe = json.loads(recipe_bytes)
@@ -104,15 +121,15 @@ def prelaunch(c, p, clients, service):
     if git('diff', recipe['accepted_code_commit'], 'HEAD', '--', 'rwsp', 'tests'):
         raise ValueError('reviewed source diff')
     for path, expected in recipe['old_protocols'].items():
-        if digest(bounded(ROOT / path, 65536)) != expected:
+        if digest(bounded(ROOT / path, 65536, deadline)) != expected:
             raise ValueError('historical protocol drift')
-    approval_bytes = bounded(REVIEW, 65536)
+    approval_bytes = bounded(REVIEW, 65536, deadline)
     approval = json.loads(approval_bytes)
     if (approval['status'] != 'GO' or approval['protocol_sha256'] != PROTOCOL_SHA
-            or approval['driver_sha256'] != digest(bounded(DIRECTORY / 'launch.py', 65536))
+            or approval['driver_sha256'] != digest(bounded(DIRECTORY / 'launch.py', 65536, deadline))
             or approval['recipe_sha256'] != RECIPE_SHA):
         raise ValueError('external approval identity')
-    raw = bounded(Path(approval['raw_path']), 2 * 1024**2)
+    raw = bounded(Path(approval['raw_path']), 2 * 1024**2, deadline)
     if digest(raw) != approval['raw_sha256'] or len(raw) != approval['raw_size_bytes']:
         raise ValueError('protocol review raw drift')
     admission = p.admission(c, deadline)
@@ -120,7 +137,7 @@ def prelaunch(c, p, clients, service):
         raise ValueError('external admission differs')
     argv = ['/usr/bin/env', '-i', 'HOME=/home/openclaw', 'LANG=C.UTF-8', 'PATH=/usr/bin:/bin', *c.CONTROLLER]
     import tomllib
-    if tomllib.loads(bounded(c.PROTOCOL, 65536).decode())['execution']['controller_argv'] != argv:
+    if tomllib.loads(bounded(c.PROTOCOL, 65536, deadline).decode())['execution']['controller_argv'] != argv:
         raise ValueError('literal controller argv differs')
     for path in (c.EVIDENCE, c.OUTPUT):
         if os.path.lexists(path):
@@ -133,12 +150,14 @@ def prelaunch(c, p, clients, service):
 
 
 def main():
+    prelaunch_started = time.monotonic()
+    prelaunch_deadline = prelaunch_started + 45
     if (sys.flags.optimize or not sys.flags.isolated or not sys.flags.no_site or not sys.flags.dont_write_bytecode
             or sys.executable != INTERPRETER or len(sys.argv) != 1 or Path(__file__) != DIRECTORY / 'launch.py'):
         raise PermissionError('fixed dedicated isolated guard required')
     if os.path.lexists(EXTERNAL):
         raise FileExistsError('external guard already used')
-    source_before_imports()
+    source_before_imports(prelaunch_deadline)
     sys.pycache_prefix = str(ROOT / 'runs/rocm-narrow-v2-external-bytecode-disabled')
     if os.path.lexists(sys.pycache_prefix):
         raise FileExistsError('external bytecode isolation path exists')
@@ -152,15 +171,17 @@ def main():
     for module in (p, rocm_prepare_clients, rocm_prepare_service):
         if Path(module.__file__).parent != ROOT / 'rwsp':
             raise ValueError('import origin')
+    check(prelaunch_deadline)
     clients = Clients()
     service = Service(c, clients)
     record = {'schema_version': 1, 'status': 'failed', 'source_before_imports': True,
               'controller_returncode': None, 'first_failure': None, 'controller_final': None,
-              'external_cleanup': None, 'unit_identity': None, 'service_tasks_absent': None,
+              'external_cleanup': {'confirmed_absent': False, 'errors': []}, 'unit_identity': None, 'service_tasks_absent': None,
               'scientific_acceptance': False, 'retry_authorized': False,
               'scope': 'External pre/post read-only admission separate from controller600main+10cleanup clipped610; external615guard and10cleanup do not extend controller budget.'}
     try:
-        record.update(prelaunch(c, p, clients, service))
+        record.update(prelaunch(c, p, clients, service, prelaunch_deadline))
+        record['prelaunch_wall_seconds'] = time.monotonic() - prelaunch_started
         argv = record['argv']
         record['controller_started_monotonic'] = time.monotonic()
         code, _, _ = clients.run(argv, time.monotonic() + 615, seconds=615, cap=1024**2)
@@ -172,7 +193,14 @@ def main():
         record['first_failure'] = failure_category(error)
     finally:
         cleanup_end = time.monotonic() + 10
-        record['external_cleanup'] = clients.cleanup(cleanup_end)
+        cleanup_started = time.monotonic()
+        try:
+            record['external_cleanup'] = clients.cleanup(cleanup_end)
+        except BaseException as error:
+            category = failure_category(error)
+            record['external_cleanup']['errors'].append(category)
+            if record['first_failure'] is None:
+                record['first_failure'] = category
         record['external_clients'] = clients.records
         # Controller owns service mutation. This guard never infers ownership or mutates a unit.
         try:
@@ -191,16 +219,31 @@ def main():
             record['service_tasks_absent'] = task_absence(c, cleanup_end)
         except BaseException as error:
             record['post_service_error'] = failure_category(error)
-        clients.close()
+        try:
+            clients.close()
+        except BaseException as error:
+            category = failure_category(error)
+            record['external_close_error'] = category
+            record['external_cleanup']['confirmed_absent'] = False
+            if record['first_failure'] is None:
+                record['first_failure'] = category
+        record['external_cleanup_wall_seconds'] = time.monotonic() - cleanup_started
     # Read-only final source/review check; outside runtime and cleanup budgets, bounded30s.
+    post_started = time.monotonic()
+    post_deadline = post_started + 30
     try:
-        source_before_imports()
-        if p.admission(c, time.monotonic() + 30) != record.get('prelaunch_admission'):
+        source_before_imports(post_deadline)
+        if p.admission(c, post_deadline) != record.get('prelaunch_admission'):
             raise ValueError('post source admission drift')
         record['post_admission_matches'] = True
     except BaseException as error:
         record['post_admission_matches'] = False
         record['post_admission_error'] = failure_category(error)
+        if record['first_failure'] is None:
+            record['first_failure'] = failure_category(error)
+    record['post_admission_wall_seconds'] = time.monotonic() - post_started
+    record['prelaunch_wall_seconds'] = record.get('prelaunch_wall_seconds', None)
+    record['metadata_scope'] = 'Whole prelaunch45s clock begins before source checks/imports; whole postread30s begins before source scan; synchronous kernel calls cannot guarantee physical termination. Final receipt serialization tail excluded.'
     final = record['controller_final']
     if (record['controller_returncode'] == 0 and record['first_failure'] is None and final
             and final['status'] == 'success' and final['cleanup']['confirmed']

@@ -5013,3 +5013,17 @@ object = "phase-4-rental-ready"
 subject = "exp-rocm-context-narrow-preparation-v2"
 predicate = "depends_on"
 object = "finding-rocm-omission-toml-repair-code-go-20261112"
+
+[[nodes]]
+id = "finding-rocm-successor-protocol-initial-review-20261112"
+type = "Finding"
+label = "Initial protocol and external guard review GO requires root driver corrections"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 initialGO exactc1e7881 cleanunchanged review candidate; raw88159bytes SHA6f16d9b3e430fa23c948340de0daab38a73e51257d9496c0ce20ab3952f7a100 wrapper97.2651565609849s. Independent659CPUtestsPASS42.2s,150sourcehashchecks/optimizerefusal/missingreview-before-runtimePASS. Reviewer didnotreadeveryprotocolfield andnotedcleanup/close exceptions canpreventreceipt. Root independently requires wholeprelaunchclock before source/import and wholepostclock before scan, per-read/walkchecks, nonsymlinkrwsp/testsroots and guardedcleanup/close preservingfirstfailure. Driver-onlyrevision outside frozenprotocol; originalprotocol remainsimmutable; rereviewrequired before runtime. No service/controller/runtime/latchconsumption. Quality1initialmainverbosity/newcomplexity acceptedonlyscope; updateddrivergates remainvisible."
+sources = ["docs/phase4/rocm-successor-preparation-protocol-review-v1.json", "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py", "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py"]
+
+[[edges]]
+subject = "finding-rocm-successor-protocol-initial-review-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-narrow-preparation-v2"
