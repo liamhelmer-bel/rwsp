@@ -5901,3 +5901,45 @@ object = "result-rocm-context-early-preparation-v4-20261112"
 subject = "result-rocm-context-early-preparation-v4-20261112"
 predicate = "derived_from"
 object = "exp-rocm-context-early-preparation-v4"
+
+[[nodes]]
+id = "finding-rocm-closure-reason-gap-20261112"
+type = "Finding"
+label = "Static closure stage has multiple distinguishable refusal checks"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Source inspection after recorded negative v4 identifies many resolver, ELF and closure-reachable filesystem checks sharing ValueError. Observed v4 terminal_counters/ValueError and API closure/ValueError identify boundaries only; no specific check, offending input or cause is established. Design proposes closed throw-site reason codes without changing exception objects, recovery or rejection semantics. No consumed checkout, installed payload, private report row, host/service/proc, model/GPU/network probe. This is a design finding, not runtime diagnosis or evidence that any check should be relaxed."
+sources = ["docs/phase4/rocm-closure-reason-design.md", "rwsp/rocm_context_resolve.py", "rwsp/rocm_context_elf.py", "rwsp/rocm_context_fs.py"]
+
+[[nodes]]
+id = "decision-rocm-closure-reason-v5-20261112"
+type = "Decision"
+label = "Propose a fresh fixed offline preparation with bounded closure reasons"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design only: new literal v5 binding, one private per-call exception-identity cursor, closed check reason catalog, separate strict v2 API diagnostic producer/validator, unchanged v1/early transport and historical bindings. Same exception object/type/args/control flow, recovered-error identity mismatch yields null, consume before cleanup and unconditional reset. Source-only synthetic coverage must exercise every cataloged check and old-wire/bootstrap regressions. Separate fresh CODE, frozen PROTOCOL and sole RUNTIME/EVIDENCE phases each require Beads and actual Claude AUTO review, with independent exact-HEAD root release before invocation. All caps, omission pins and consumed attempts preserved; no implementation, protocol freeze, ROOT creation/probe or execution in this design. Network intake still awaits specific user approval. Actual design review pending."
+sources = ["docs/phase4/rocm-closure-reason-design.md"]
+
+[[edges]]
+subject = "finding-rocm-closure-reason-gap-20261112"
+predicate = "derived_from"
+object = "result-rocm-context-early-preparation-v4-20261112"
+
+[[edges]]
+subject = "decision-rocm-closure-reason-v5-20261112"
+predicate = "depends_on"
+object = "finding-rocm-closure-reason-gap-20261112"
+
+[[nodes]]
+id = "finding-rocm-closure-reason-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves bounded closure-reason design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO DESIGN GO at immutable42507d5, exit0, wrapper94.169611s, raw196317bytes SHA2267c2052c96d1cd835ce6dc46d2525226ae89bd2dc9548de137c741ad0cebee. Independent ontology358/489 and10tests PASS; append-only source-free diff and source contracts inspected. No blockers; five nonblocking clarifications incorporated: trusted omission-class versus identity lookup and actual Budget.check deadline tag, second recovered FileNotFoundError test, whole-statement encoding catches, retained-frame memory under unchanged AS cap, all explicit early identity sites in CODE map. Both unchanged frozen Clients/Service quality warnings separately accepted; quality delta exit2 not clean, no suppression. Clarifications/seal/this Finding postreview not independently re-reviewed. Catalog completeness remains future CODE acceptance obligation, not executed coverage. Fresh CODE/PROTOCOL/sole RUNTIME-EVIDENCE phases retain Beads/actual Claude/root gates and all old bytes/caps/consumed state. No runtime/target/network/private payload/model/GPU probe, cause attribution or readiness/scientific acceptance."
+sources = ["docs/phase4/rocm-closure-reason-design.md", "docs/phase4/rocm-closure-reason-design-review.json"]
+
+[[edges]]
+subject = "finding-rocm-closure-reason-design-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-closure-reason-v5-20261112"

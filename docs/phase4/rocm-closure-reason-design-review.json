@@ -1,0 +1,88 @@
+{
+  "phase": "DESIGN",
+  "bead": "rwsp-8mu.5.4.4.5.2.8",
+  "candidate_commit": "42507d5a8f9fd8ea8598cece294776361271a6a8",
+  "base_commit": "f93548c40b687dc68a224937373fe6c15229439f",
+  "reviewer": "actual Claude claude-opus-5-5, permission-mode auto, effort medium",
+  "verdict": "GO",
+  "exit_code": 0,
+  "hard_timeout_seconds": 300,
+  "wrapper_wall_seconds": 94.16961133701261,
+  "raw_review": {
+    "path": "runs/reviews/rocm-closure-reason-design-v1.jsonl",
+    "bytes": 196317,
+    "sha256": "2267c2052c96d1cd835ce6dc46d2525226ae89bd2dc9548de137c741ad0cebee",
+    "tracked": false
+  },
+  "review_scope": "Public tracked source/docs and bounded synthetic ontology checks only; no runtime, target, consumed payload, network, service, proc, model or GPU inspection.",
+  "independent_checks": [
+    "ontology validation 358 nodes / 489 edges",
+    "10 ontology tests passed",
+    "only design doc and append-only ontology changed at candidate",
+    "source contract comparison; catalog coverage remains CODE acceptance obligation"
+  ],
+  "author_checks": {
+    "unit_tests": 809,
+    "unit_tests_wall_seconds": 65.076,
+    "ontology_nodes": 358,
+    "ontology_edges": 489,
+    "unchanged_source_test_files": 184,
+    "unchanged_frozen_protocols": 48,
+    "preserved_prior_nodes": 356,
+    "preserved_prior_edges": 487
+  },
+  "suggestions": [
+    {
+      "topic": "omission and deadline origin",
+      "disposition": "Incorporated: trusted omission-class recognition at API catch bypasses identity lookup and always clears; deadline tagged only at Budget.check throw."
+    },
+    {
+      "topic": "_system recovery",
+      "disposition": "Incorporated: separate recovered tagged FileNotFoundError followed by unrelated error must yield null."
+    },
+    {
+      "topic": "encoding boundary",
+      "disposition": "Incorporated: catch built-in Unicode error around entire original statement, preserving combined expression and check order."
+    },
+    {
+      "topic": "memory retention",
+      "disposition": "Incorporated: retained traceback/frame locals including ELF buffers acknowledged under unchanged AS cap."
+    },
+    {
+      "topic": "early binding source map",
+      "disposition": "Incorporated: enumerate _disk, _latch and _run enabled/clock identity sites, explicit fixed tuple only."
+    }
+  ],
+  "quality_delta": {
+    "exit_code": 2,
+    "clean": false,
+    "exceptions": [
+      {
+        "symbol": "Clients",
+        "path": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:27",
+        "reviewer_disposition": "Accepted unchanged frozen fixture: passed by name into mocked module at line 62."
+      },
+      {
+        "symbol": "Service",
+        "path": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:46",
+        "reviewer_disposition": "Accepted unchanged frozen fixture: passed by name into mocked module at line 63."
+      }
+    ],
+    "suppression_or_baseline_change": false
+  },
+  "postreview_changes": "Five nonblocking wording clarifications, this seal and an appended review Finding; not independently re-reviewed. Final author checks pass except the explicitly accepted unchanged-fixture quality exceptions.",
+  "limits": "Design GO only. No implementation, protocol freeze, ROOT creation/probe, runtime/retry, science/ABI/B1-B10/readiness acceptance or network intake authority.",
+  "final_author_checks": {
+    "ontology_nodes": 359,
+    "ontology_edges": 490,
+    "unit_tests": 809,
+    "unit_tests_wall_seconds": 63.701,
+    "git_diff_check": "PASS",
+    "prior_source_test_files_exact": 184,
+    "prior_frozen_protocols_exact": 48,
+    "prior_nodes_exact_in_order": 356,
+    "prior_edges_exact_in_order": 487,
+    "quality_delta_exit_code": 2,
+    "quality_delta_rows": "same two separately accepted unchanged frozen fixtures; no suppression"
+  }
+}
