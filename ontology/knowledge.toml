@@ -4492,7 +4492,7 @@ label = "Terminated metadata diagnostic attempt with incomplete coverage"
 evidence = "measured_local"
 status = "complete"
 recorded = "2026-11-12"
-detail = "Sole preregistered metadata-only diagnostic completed at execution HEAD7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386 after actual Claude code/protocol GO. Controller and worker exited incomplete with tool exit1 and no internal exception:78366 entries, one name-policy rejection, one unsafe directory and one pruned-subtree coverage gap. Completion denotes a finished negative operational attempt, not full coverage or success. Frozen protocol30820bytes SHA4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8 unchanged; consumed latch preserved, no retry. No model/data/GPU/scoring or scientific claim. Actual Claude accepted98b6073 as incomplete operational evidence; later documentation clarifications await targeted rereview."
+detail = "Sole preregistered metadata-only diagnostic completed at execution HEAD7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386 after actual Claude code/protocol GO. Controller and worker exited incomplete with tool exit1 and no internal exception:78366 entries, one name-policy rejection, one unsafe directory and one pruned-subtree coverage gap. Completion denotes a finished negative operational attempt, not full coverage or success. Frozen protocol30820bytes SHA4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8 unchanged; consumed latch preserved, no retry. No model/data/GPU/scoring or scientific claim. Actual Claude accepted98b6073 and targeted rereview accepted corrected73e1713 as incomplete operational evidence only; no remaining evidence blockers and no coverage/preparation success."
 sources = ["experiments/20261112-rocm-input-diagnostic-v1/REPORT.md", "experiments/20261112-rocm-input-diagnostic-v1/manifest.json", "experiments/20261112-rocm-input-diagnostic-v1/protocol.toml", "docs/phase4/rocm-input-diagnostic-code-review.json", "docs/phase4/rocm-input-diagnostic-protocol-proposal.md"]
 
 [[edges]]
@@ -4584,3 +4584,23 @@ sources = ["docs/phase4/rocm-input-diagnostic-evidence-review-v1.json", "docs/ph
 subject = "finding-rocm-input-diagnostic-evidence-go-20261112"
 predicate = "evaluates"
 object = "result-rocm-input-diagnostic-v1-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-evidence-final-go-20261112"
+type = "Finding"
+label = "Targeted Claude review accepts corrected incomplete evidence only"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO at exact73e1713a8ac320014389197c67f27155cdd5f592 after prior98b6073 GO. Raw90637bytes SHA3643047f2549da6fa1c3929093f6e256ec68b594e11535f6174897df91d2ab26 wrapper58.07345453300513seconds. Verified document-only changes, prior raw audit pins, added negative seal, full576-test validation receipt and existing log, privacy-scope correction and terminated-attempt/incomplete-coverage distinction. No remaining evidence blockers. No suite rerun, new runtime access, interpreter/GPU/network work or retry. Acceptance covers incomplete operational evidence only, not full coverage, installed-file harmlessness, ABI, science, preparation success or rental readiness. Prior GO preserved; exact verdict source-bound in final seal."
+sources = ["docs/phase4/rocm-input-diagnostic-evidence-review-final.json", "experiments/20261112-rocm-input-diagnostic-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-evidence-final-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-input-diagnostic-v1-20261112"
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-evidence-final-go-20261112"
+predicate = "derived_from"
+object = "finding-rocm-input-diagnostic-evidence-go-20261112"
