@@ -4718,10 +4718,10 @@ object = "finding-rocm-image-passive-identity-code-candidate-20261112"
 id = "exp-20261112-rocm-image-path-identity-v1"
 type = "Experiment"
 label = "Sole bounded offline passive identity of two known engine binaries"
-evidence = "planned"
-status = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-12"
-detail = "Frozen source-bound protocol for one passive nofollow same-FD ELF-gated SHA256 observation of exactly the two accepted literal local binary paths. Accepted code69a9679/seal87c2132/full147source map is preserved. Real TOML serialization and real admission preflight passed with only fixed missing protocol/review/external file inputs synthetic; synthetic GO is not actual approval. No target or ancestor adapter I/O has occurred. Actual independent protocol GO and root external clean-source/HEAD receipt must precede the sole latch-consuming attempt. Target-only6opens/32stats,128MiB/file256MiBtotal64KiBchunks plus two1byte EOF sentinels, controller10main+5cleanup and shrink-only worker deadline, fixed resource/credentials/output/metadata ceilings apply. First/subsequent refusals, target close and owned process cleanup remain separate; incomplete discards all digest rows, missing accounting stays null and overlapping scopes are not summed. External prelaunch separately timed. No model/data/seed/baseline applies and no target execution, engine/store/helper/config/namespace/service/network/GPU/provider action is permitted. Hashes would identify observed bytes only, not version/provenance/ABI/compatibility/B1-B10/sandbox/atomic snapshot/writer immunity. Atime may change. No retry/fallback or automatic successor. Root corrected an unused metadata-v1 dispatch to this accepted literal identity-v1 contract before freeze; no source change or code defect."
+detail = "Frozen protocol retained unchanged at31524bytes SHA256e9028db890d48b9258c1fb7922ea1a6dde13413b6583661a506318b3fd89c11c, initially committed with planned Experiment at1f4334e. Actual independent protocol GO, focused final external driver/postcheck GO and root verification preceded one completed latch-consuming passive attempt at9e5413. New typed Run and Result record two observed byte hashes, clean immediate source/protocol/review postcheck and independent owned-process cleanup. No retry, binary execution or scientific/phase success. The pre-run planned record remains in immutable freeze history; completion is supported by the new Result. No version/provenance/ABI/compatibility/B1-B10/sandbox/atomic snapshot/writer-immunity claim; atime may change. Old285ontology nodes, old42protocols and accepted147source preserved."
 sources = ["experiments/20261112-rocm-image-path-identity-v1/protocol.toml", "docs/phase4/rocm-image-identity-protocol-prefreeze.json", "docs/phase4/rocm-image-identity-code-review.json", "docs/phase4/rocm-image-identity-discovery-design.md"]
 
 [[edges]]
@@ -4747,4 +4747,38 @@ sources = ["docs/phase4/rocm-image-identity-protocol-review.json", "experiments/
 [[edges]]
 subject = "finding-rocm-image-passive-identity-protocol-go-20261112"
 predicate = "evaluates"
+object = "exp-20261112-rocm-image-path-identity-v1"
+
+
+[[nodes]]
+id = "run-20261112-rocm-image-path-identity-v1"
+type = "Run"
+label = "Sole passive two-binary byte identity attempt completed"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "One frozen attempt at execution9e5413cc43f01b28a1c4f2fe6fe90f0690637e92 with accepted147source69a9679 and protocolSHAe9028db890d48b9258c1fb7922ea1a6dde13413b6583661a506318b3fd89c11c. Actual independent protocol and final external driver/postcheck GO preceded root release. External receipt and exclusive consumed latch created; no retry. Controller and outer supervisor confirmed owned absence, EOF/reap, no first/subsequent/target-close/process-cleanup failures. Immediate clean-HEAD full147/protocol/review postcheck passed before tracked writes. Controller wall0.5673533960/selfCPU0.337093s; worker wall0.1715363540/selfCPU0.178181s, wait4CPU0.187256s. Separate externalprelaunch0.1392546810, launchcleanup0.7203010800, postcheck0.0186077770s. Scopes overlap, aggregateCPU null, initial stdlib and final serialization exclusions explicit; no total-host15s claim. Hardware from prior host observation, not remeasured; no GPU/model/data/network/engine action."
+sources = ["docs/phase4/rocm-image-identity-run-manifest.json"]
+
+[[nodes]]
+id = "result-rocm-image-path-identity-v1-20261112"
+type = "Result"
+label = "Observed byte hashes of two fixed local binaries"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Both accepted digest rows from complete same-FD passive nofollow observation: podman46220176bytes SHA25689825bd632546a9b70a7fdaed4ca929c5cfe405616ea1a0e8e0e1df491127b9c; crun4032416bytes SHA256470318b2163fef4e93a09feb28da0157fba05144d444a08d71d6ba268739990c. Target adapter6opens24stats50252592bytes2EOFsentinels; cap32stats is not observed count. Stable file/ancestor/name ownership checks accepted. Hashes identify observed bytes only, not version/provenance/ABI/engine compatibility/B1-B10/sandbox/atomic snapshot/root-or-sameUID writer immunity. Atime may change. No file payload retained or binary executed. No baseline/noise estimate applies to this single passive byte identity; no scientific/phase pass or automatic successor."
+sources = ["experiments/20261112-rocm-image-path-identity-v1/REPORT.md", "docs/phase4/rocm-image-identity-run-manifest.json"]
+
+[[edges]]
+subject = "run-20261112-rocm-image-path-identity-v1"
+predicate = "part_of"
+object = "exp-20261112-rocm-image-path-identity-v1"
+
+[[edges]]
+subject = "result-rocm-image-path-identity-v1-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-image-path-identity-v1"
+
+[[edges]]
+subject = "result-rocm-image-path-identity-v1-20261112"
+predicate = "derived_from"
 object = "exp-20261112-rocm-image-path-identity-v1"

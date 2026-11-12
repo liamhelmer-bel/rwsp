@@ -1,0 +1,318 @@
+{
+  "attempt": "20261112-rocm-image-path-identity-v1",
+  "status": "complete",
+  "execution_head": "9e5413cc43f01b28a1c4f2fe6fe90f0690637e92",
+  "accepted_code_commit": "69a9679467ded4d31e2c7eb56b694c6c702cdff5",
+  "source_files": 147,
+  "source_map_sha256": "bdce0d2c596b0c4cbdda63714c52e0eff67d5a8df7754dd96d2905bdc5e8db70",
+  "protocol_freeze_commit": "1f4334e48b9ad7f391e0c413430f1ec6ea308b47",
+  "protocol_sha256": "e9028db890d48b9258c1fb7922ea1a6dde13413b6583661a506318b3fd89c11c",
+  "hardware": {
+    "description": "Local Ryzen AI Max+ 395 host from prior recorded operational observation; not remeasured",
+    "gpu_used": false
+  },
+  "models": null,
+  "datasets": null,
+  "seeds": null,
+  "baseline": null,
+  "not_applicable_reason": "Passive fixed-file byte identity; no model, dataset, random sampling or scientific comparison",
+  "attempt_count": 1,
+  "external_receipt_created": true,
+  "exclusive_consumed_latch_created": true,
+  "retry": false,
+  "target_counts": {
+    "attempted": 2,
+    "bytes_read": 50252592,
+    "not_attempted": 0,
+    "sentinel_requests": 2,
+    "target_opens": 6,
+    "target_stats": 24
+  },
+  "observed_hashes": [
+    {
+      "path": "/opt/podman5/bin/podman",
+      "bytes": 46220176,
+      "sha256": "89825bd632546a9b70a7fdaed4ca929c5cfe405616ea1a0e8e0e1df491127b9c"
+    },
+    {
+      "path": "/opt/podman5/bin/crun",
+      "bytes": 4032416,
+      "sha256": "470318b2163fef4e93a09feb28da0157fba05144d444a08d71d6ba268739990c"
+    }
+  ],
+  "failure": {
+    "first": null,
+    "subsequent": [],
+    "target_cleanup": [],
+    "process_cleanup": []
+  },
+  "cleanup": {
+    "controller": {
+      "confirmed_absent": true,
+      "errors": [],
+      "waited": []
+    },
+    "external": {
+      "confirmed_absent": true,
+      "errors": [],
+      "waited": []
+    },
+    "external_stream_states": {
+      "stdout": "eof",
+      "stderr": "eof"
+    },
+    "controller_stream_states": {
+      "stderr": "eof",
+      "stdout": "eof"
+    },
+    "historical_zombie_identity_states": "Captured before final owned-absence verification; not evidence of remaining live processes"
+  },
+  "timing": {
+    "aggregate_cpu_reason": "scopes may overlap; not summed",
+    "aggregate_cpu_seconds": null,
+    "controller_accounting_scope": "CPU/blocks process start through receipt preparation; final serialization/write excluded",
+    "controller_cpu_seconds": 0.337093,
+    "controller_wall_scope": "bootstrap after initial stdlib imports through receipt preparation",
+    "controller_wall_seconds": 0.5673533960361965,
+    "worker_accounting_scope": "bootstrap after initial stdlib imports through postadmission; output serialization/write excluded",
+    "worker_cpu_seconds": 0.17818099999999998,
+    "worker_wait_usage": [
+      {
+        "cpu_seconds": 0.18725599999999998,
+        "pid": 1700788,
+        "status": 0
+      }
+    ],
+    "worker_wall_seconds": 0.1715363539988175
+  },
+  "external_timing": {
+    "external_prelaunch_seconds": 0.13925468100933358,
+    "external_prelaunch_cap_seconds": 45,
+    "external_prelaunch_scope": "after initial stdlib imports through source validation, repository imports, review/Git/credentials and exclusive admission write; outside controller deadline",
+    "external_launch_cleanup_cap_seconds": 20,
+    "controller_limits_unchanged": "10main+5cleanup",
+    "external_launch_scope": "dedicated accepted Clients supervisor construction through launch, EOF/reap, independent owned cleanup and close; receipt serialization excluded",
+    "external_launch_cleanup_seconds": 0.7203010800294578
+  },
+  "postcheck": {
+    "status": "PASS",
+    "expected_execution_head": "9e5413cc43f01b28a1c4f2fe6fe90f0690637e92",
+    "source_files": 147,
+    "source_map_sha256": "bdce0d2c596b0c4cbdda63714c52e0eff67d5a8df7754dd96d2905bdc5e8db70",
+    "head_stable": true,
+    "tracked_clean": true,
+    "protocol_unchanged": true,
+    "reviews_unchanged": true,
+    "failure": null,
+    "wall_seconds": 0.018607776961289346,
+    "cap_seconds": 30,
+    "scope": "Separate stdlib-only external postlaunch source/Git/protocol/review verification; no repository imports/target/runtime entry; outside controller15s, externalprelaunch45s and externallaunch20s scopes.",
+    "argv": [
+      "/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/rwsp-identity-postcheck.py"
+    ]
+  },
+  "driver": {
+    "path": "/tmp/rwsp-identity-root-driver.py",
+    "size_bytes": 10208,
+    "sha256": "bea6a9335ecb55d57cac5abaac4c3e8beb757c04887c78c2dd169893d175557c",
+    "argv": [
+      "/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/rwsp-identity-root-driver.py"
+    ]
+  },
+  "postcheck_script": {
+    "path": "runs/reviews/identity-external-postcheck-final.py",
+    "size_bytes": 5289,
+    "sha256": "fa5ea570a0aa9c7b49b9f434b983509655d815f32e547d905049d2c58c6a32ab"
+  },
+  "root_release": "Root independently checked exact final driver/postcheck and actual combined GO before sole launch; root prelaunch prehash repeated immediately before invocation",
+  "external_reviews": [
+    {
+      "status": "GO",
+      "scope": "External driver source/synthetic review only; root must disposition minors and verify final exact bytes before sole launch",
+      "reviewed_execution_head": "9e5413cc43f01b28a1c4f2fe6fe90f0690637e92",
+      "driver_path": "/tmp/rwsp-identity-root-driver.py",
+      "driver_size_bytes": 9102,
+      "driver_sha256": "9ddea3ef15b51ef0c00d8c7f26036492cc0431577bdac64f881e387216b57171",
+      "raw_path": "runs/reviews/rocm-image-identity-external-driver-v1.jsonl",
+      "raw_size_bytes": 133559,
+      "raw_sha256": "0870ec976fbd81a70684d9f8008b48dfd8be1e8ad35dc6a9ef9f523f8334f8bd",
+      "wrapper_wall_seconds": 96.99665260099573,
+      "exit_code": 0,
+      "final_result": "**Verdict: GO.** I found no blockers. There are six minor issues; the first two are cheap to fix and worth doing before the launch.\n\nI checked the driver at HEAD `9e5413c` with a clean tree. Its hash matches (`9ddea3ef\u20267171`, 9102 bytes). I did not run the driver or any production code, and I edited nothing.\n\n**What I checked**\n- **(1) Source admission happens before any repository import.** The clock starts right after the stdlib imports. The 45s prelaunch deadline is checked by every `read`/`git` call. Each git call has a timeout of 5s or the remaining prelaunch time, whichever is less, and fails if it returns non-zero, writes to stderr, or prints more than 1 MiB.\n  - HEAD, clean status and the diff against `69a9679` are all checked before `sys.path.insert`.\n  - The walk of `rwsp`/`tests` rejects symlinks and requires the files found to match the source map exactly. For each file it checks a 1 MiB cap, a 32 MiB running total, sha256, size, git blob, mode, one link and no group/other write bits.\n  - The map has 147 entries (95 `rwsp/`, 52 `tests/`), including `rwsp/__init__.py`, all mode 100644, about 1.38 MB in total, so the exact match can succeed.\n  - The cache prefix must be absent and the interpreter flags `-I`/`-S`/`-B` are asserted. The interpreter binary exists at the pinned path.\n- **(2) Protocol checks happen before the admission file is written.** The driver checks the protocol hash, the protocol bytes at the frozen commit, the identity/sources match, review GO with the 134253-byte raw review, the code review with the 171732-byte raw review, the 42 old protocols, credentials, and that the evidence and admission paths are absent. Only then does it write the admission file, exclusively, `O_NOFOLLOW`, mode 0600, then fsync and `private()`.\n  - The external dict is exactly the one `_external_admission` expects (`rocm_image_identity_admission.py:108-111`), including `argv_sha256` of `bootstrap(True)`.\n  - There is no target precheck.\n- **(3) The launch uses the accepted `Clients` exactly with `c.bootstrap(False)`.** It runs to `main_end = launch+15`; `Clients` stops work 0.25s before that. Outer cleanup runs to `launch+20`. The stream cap of 65536 is aggregate.\n  - The observer calls `_credentials`, which uses `rocm_input_contract`. Its UID 1001, GID 1004 and GROUPS `[1002,1004,1005]` are a list, so the `sorted()` comparison works.\n  - The observer also checks the controller start time and allows at most 2 descendants; `children()` excludes the driver itself.\n  - A synthetic fork test confirmed that a zombie held by `WNOWAIT` still shows Uid/Gid/Groups in `/proc/<pid>/status`, so the observer's pre-reap check works.\n  - Cleanup checks identity before each kill and never kills by UID or name. Only hashes and counts of the controller's output are recorded, and `outcome_inferred_from_exit` is false.\n- **(4) The record has separate prelaunch and launch/cleanup clocks, and the controller is described as 10 main + 5 cleanup.** The output paths `runs/rocm-image-path-identity-v1-admission.json` and `runs/reviews/identity-external-attempt.json` are both currently absent and ignored by git under `/runs/`, and `runs/reviews/` exists.\n\n**Minor issues**\n1. **Every check is a bare `assert`, including line 33.** If the driver runs with `-O`, or without `-I` while `PYTHONOPTIMIZE` is set, all the checks disappear. The argv in the record is a constant, not the real one. Fix: add an explicit `if sys.flags.optimize: raise` and record `sys.orig_argv`. Otherwise you are relying on your own exact-argv launch.\n2. **The output record path is only checked when it is written, after the launch.** If `runs/reviews/identity-external-attempt.json` appeared during prelaunch, the attempt would run and its record would be lost. Fix: add `assert not os.path.lexists(...)` to the prelaunch checks.\n3. **`first_failure` records only a generic label.** Adding `type(e).__name__`, which carries no payload, would distinguish a timeout, a stream-cap hit and an observer refusal.\n4. **The driver is hashed after the run, not at startup.** This is fine as long as you verify the bytes yourself before launch.\n5. **The git subprocesses inherit the environment.** `GIT_DIR`/`GIT_INDEX_FILE` could change what the HEAD and clean checks see. This is within the trusted same-UID tradeoff; passing a minimal `env=` would close it.\n6. **`ROOT/rwsp` and `ROOT/tests` themselves are not checked for being symlinks**, only their contents. This is also within the trusted tradeoff.",
+      "root_minor_disposition": "pending",
+      "target_io": false,
+      "driver_executed": false
+    },
+    {
+      "status": "GO",
+      "scope": "Actual focused final external driver delta and stdlib postcheck combined source review only; no script execution or target I/O",
+      "execution_head": "9e5413cc43f01b28a1c4f2fe6fe90f0690637e92",
+      "scripts": [
+        {
+          "path": "/tmp/rwsp-identity-root-driver.py",
+          "snapshot_path": "runs/reviews/identity-external-driver-final.py",
+          "size_bytes": 10208,
+          "sha256": "bea6a9335ecb55d57cac5abaac4c3e8beb757c04887c78c2dd169893d175557c"
+        },
+        {
+          "path": "/tmp/rwsp-identity-postcheck.py",
+          "snapshot_path": "runs/reviews/identity-external-postcheck-final.py",
+          "size_bytes": 5289,
+          "sha256": "fa5ea570a0aa9c7b49b9f434b983509655d815f32e547d905049d2c58c6a32ab"
+        }
+      ],
+      "raw_path": "runs/reviews/rocm-image-identity-external-delta-v2.jsonl",
+      "raw_size_bytes": 97733,
+      "raw_sha256": "3ff1c8fbcae22cfba9205f2e73d40cb2814cf743fae5a8b4fb7a8a0ad3e95233",
+      "wrapper_wall_seconds": 52.455508071987424,
+      "exit_code": 0,
+      "final_result": "**Verdict: GO** for both scripts at these exact digests: driver `bea6a933\u2026557c` (10208 B) and postcheck `fa5ea570\u202632ab` (5289 B). I found no blockers.\n\n**What I checked (I read the source only; I ran neither script and edited nothing)**\n- **Identity:** both digests and the old driver's digest `9ddea3ef\u20267171` match what you gave. HEAD is `9e5413c`, the working tree is clean, and `rwsp`/`tests` have no diff against `69a9679`.\n- **Driver changes since the prior GO:** a line-by-line diff against the old driver shows only the changes you described.\n  - It refuses to run with the optimize flag (`sys.flags.optimize`) or if `sys.orig_argv` differs from the exact pinned argv. This happens at line 37, before any `assert`, so the asserts can't be optimized away. The argv actually recorded is `list(sys.orig_argv)`.\n  - It checks that the final report doesn't exist yet (`REPORT` absent) at line 38.\n  - Git always runs as `/usr/bin/git` with the fixed minimal environment `GIT_ENV`.\n  - It checks that the `rwsp` and `tests` directories themselves are real directories and not symlinks.\n  - `failure_detail` is null, with an explicit reason. The failure code stays generic, and no exception text is recorded.\n  - The external admission receipt is written with an exclusive create inside a try/except. A failure there is recorded as `EXTERNAL_PRELAUNCH_OR_ADMISSION_FAILURE`, `external_admission_may_exist` is set from whether the file exists, and the script exits 1 without retrying or deleting anything.\n  - No repository code is imported until all checks pass: the 147-file source map, the full tree walk, size/SHA/blob/mode/link/write-bit checks, and HEAD plus clean status before and after.\n  - The 20 s launch window and the 15 s main window start only after the receipt is written. The accepted Clients launch, the identity check, EOF/reap and owned cleanup are unchanged. The controller's own 10+5 s limits are untouched and are not added to any other window.\n- **Postcheck:**\n  - It imports only the standard library and nothing from the repository.\n  - It refuses to run unless the argv exactly matches the pinned argv, the interpreter is the pinned path, `-I -B -S` are set and optimize is off.\n  - Git runs with the same fixed environment, a 5 s limit per call and a 30 s overall limit.\n  - The protocol file is pinned by its hash, `e9028db8\u2026`. The code and design review hashes, which the protocol itself pins, match: `a3b73543\u2026` and `d79f8c11\u2026`. The code review has 147 entries, equals the protocol's source list, and hashes canonically to `bdce0d2c\u2026`, which matches the pinned SOURCE digest.\n  - The protocol review hashes to `5893cc8e\u2026`, and the protocol hash it records matches. The raw code and protocol reviews are checked against the sizes and hashes in those sealed files (`888cad0f\u2026`/171732 and `1a984d5e\u2026`/134253, which I confirmed match what the driver pins).\n  - It checks the complete 147-file tree (no extra files, no symlinks, plus the per-file checks) and HEAD/clean status before and after.\n  - It uses one fixed failure code, leaves missing evidence as null, and writes its result once with exclusive create, so there is no retry or overwrite.\n- **Environment:** `runs/` is gitignored, so the attempt, postcheck, admission receipt and evidence paths won't make the tree dirty. All four of those paths are currently absent. Both scripts parse with the pinned Python 3.11.15.\n\n**Minor findings (none block)**\n1. If the driver fails before line 107 (source checks, imports, review admission, credentials), it just raises: no report is written and no experiment is consumed. Python will print a traceback on stderr, so the root should not copy that stderr into tracked evidence.\n2. The postcheck writes its result file even when it refuses to run (argv recorded as null). That's acceptable because it is a single exclusive write.\n3. Neither script checks again that `REPORT` is absent right before writing it. The exclusive create (`open('x')`) prevents an overwrite anyway.\n4. The postcheck relies on the hash chain and does not compare the protocol bytes against `git show 1f4334e` the way the driver does. The hash pin is enough.\n5. The driver hashes its own bytes after the run; that limitation was already accepted, and the root's pre-launch hash covers it.\n\nI did not run any production, admission, `/opt`, network or GPU code, and I did not read raw reviews or thinking. I opened the raw review files only through their recorded metadata.",
+      "prior_review": "runs/reviews/identity-external-driver-review-v1.json",
+      "independent_scope": "Read both exact sources/diff, checked source147/cleanHEAD and pins; parsed with pinnedPython; no production or script execution. Prior v1 synthetic WNOWAIT credentials test remains prior review evidence.",
+      "root_release": "pending",
+      "source_code_or_protocol_changed": false
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "runs/rocm-image-path-identity-20261112-rocm-image-path-identity-v1/consumed",
+      "size_bytes": 22,
+      "sha256": "bbe22b5a5e3991d71729a83c25c91ca73658249faaa483063edce8ae48e58bf7"
+    },
+    {
+      "path": "runs/rocm-image-path-identity-20261112-rocm-image-path-identity-v1/controller-final.json",
+      "size_bytes": 6060,
+      "sha256": "2144b16f5118b955ef86bdec4a556585968f80d578228c36113cf9ad2129552f"
+    },
+    {
+      "path": "runs/rocm-image-path-identity-20261112-rocm-image-path-identity-v1/report.json",
+      "size_bytes": 7080,
+      "sha256": "dfa7534d91d0b4efcddba21886deab34ecc2ce681e9ace613fa626684d31287d"
+    },
+    {
+      "path": "runs/rocm-image-path-identity-20261112-rocm-image-path-identity-v1/source-admission.json",
+      "size_bytes": 416,
+      "sha256": "7dd1622ae9c87738df158404d757d1a08cc7fe769ecb6cc31af75d5ae029cb4f"
+    },
+    {
+      "path": "runs/rocm-image-path-identity-20261112-rocm-image-path-identity-v1/target-observations.json",
+      "size_bytes": 4424,
+      "sha256": "7f6ac9f3c36ecd6cdc239c7f8a480b2bdf4cfc6ad5ab586bb57bcc78b382d5ad"
+    },
+    {
+      "path": "runs/rocm-image-path-identity-v1-admission.json",
+      "size_bytes": 423,
+      "sha256": "a80d49137188688e4ed1e81bc95d57d1dbc2a1a94057a9f810c74cb3b50697ec"
+    },
+    {
+      "path": "runs/reviews/identity-external-attempt.json",
+      "size_bytes": 2674,
+      "sha256": "8fac9f603206fc4dad236b0c27960b8e4a4ad3f60988c2fa3147add9d112b4c5"
+    },
+    {
+      "path": "runs/reviews/identity-external-postcheck.json",
+      "size_bytes": 789,
+      "sha256": "2f5677f8e79a50477414f4c474281b4cccea8645551c3892570d4bc81910f10e"
+    },
+    {
+      "path": "runs/reviews/identity-driver-invocation.stdout",
+      "size_bytes": 207,
+      "sha256": "25d31403a8370c259485ecf58b0252a1cf589722fc4663ac95d16f278d840c1b"
+    },
+    {
+      "path": "runs/reviews/identity-driver-invocation.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/reviews/identity-postcheck-invocation.stdout",
+      "size_bytes": 737,
+      "sha256": "7a9d18c3157d1b470a624416c42dbd1964b11c0ad32db42313579d3e1e7369c6"
+    },
+    {
+      "path": "runs/reviews/identity-postcheck-invocation.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/reviews/identity-external-driver-final.py",
+      "size_bytes": 10208,
+      "sha256": "bea6a9335ecb55d57cac5abaac4c3e8beb757c04887c78c2dd169893d175557c"
+    },
+    {
+      "path": "runs/reviews/identity-external-postcheck-final.py",
+      "size_bytes": 5289,
+      "sha256": "fa5ea570a0aa9c7b49b9f434b983509655d815f32e547d905049d2c58c6a32ab"
+    },
+    {
+      "path": "runs/reviews/identity-external-driver-review-v1.json",
+      "size_bytes": 5299,
+      "sha256": "2980a0340c5e5b3dc4de91adfde23282c9b1ca522d284feaaa074d753c04bc68"
+    },
+    {
+      "path": "runs/reviews/identity-external-driver-postcheck-review-v2.json",
+      "size_bytes": 5938,
+      "sha256": "9a37845985357f0e7d036c6e2dfb883b62854cc8f349035a6d88c76d9bb3d9bc"
+    },
+    {
+      "path": "runs/reviews/rocm-image-identity-external-driver-v1.jsonl",
+      "size_bytes": 133559,
+      "sha256": "0870ec976fbd81a70684d9f8008b48dfd8be1e8ad35dc6a9ef9f523f8334f8bd"
+    },
+    {
+      "path": "runs/reviews/rocm-image-identity-external-delta-v2.jsonl",
+      "size_bytes": 97733,
+      "sha256": "3ff1c8fbcae22cfba9205f2e73d40cb2814cf743fae5a8b4fb7a8a0ad3e95233"
+    }
+  ],
+  "limits": [
+    "Hashes identify observed bytes only; no version/provenance/ABI/engine compatibility/B1-B10/sandbox evidence",
+    "No atomic snapshot or root/same-UID concurrent-writer immunity; atime may change",
+    "Target counters count adapter operations, not all process I/O",
+    "Self CPU, wait4 CPU and nested wall scopes overlap; aggregate CPU is null and not summed",
+    "Controller15s, externalprelaunch45s, externallaunch20s and externalpostcheck30s are separate checked scopes, not a total-host15s claim",
+    "Postcheck timing excludes its final serialization/write; initial stdlib imports excluded by bootstrap timing conventions",
+    "No second actual attempt, target reread, binary execution, engine/config/store/service/namespace/network/model/data/GPU action"
+  ],
+  "postrun_validation": {
+    "command": [
+      "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "tests": 609,
+    "seconds": 39.711,
+    "status": "PASS",
+    "artifact": {
+      "path": "runs/reviews/identity-postrun-pinned-cpu-validation.txt",
+      "size_bytes": 764,
+      "sha256": "ca705f741bb64679a39e70a84f38e36464cec0f562dcf1dbab2b3f8616317885"
+    },
+    "ontology": {
+      "status": "PASS",
+      "nodes": 289,
+      "edges": 397
+    },
+    "preservation": {
+      "old_nodes": 285,
+      "old_edges": 391,
+      "old_protocols": 42,
+      "accepted_source_files": 147,
+      "all_preserved": true
+    },
+    "lifecycle_transition": "Only own new Experiment planned->complete/measured_local after sole actual run and typed Result; pre-run planned record immutable at1f4334e. Old285nodes391edges unchanged.",
+    "negative_validation_record": "docs/phase4/rocm-image-identity-evidence-validation.json"
+  }
+}
