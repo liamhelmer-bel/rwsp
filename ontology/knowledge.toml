@@ -5971,3 +5971,23 @@ sources = ["docs/phase4/rocm-closure-v5-code-review.json", "docs/phase4/rocm-clo
 subject = "finding-rocm-closure-reason-quality-go-20261112"
 predicate = "evaluates"
 object = "finding-rocm-closure-reason-code-go-20261112"
+
+[[nodes]]
+id = "exp-rocm-context-closure-preparation-v5"
+type = "Experiment"
+label = "Single offline v5 preparation with bounded closure refusal reasons"
+evidence = "planned"
+recorded = "2026-11-12"
+status = "planned"
+detail = "Frozen protocol preparation only at accepted main544817e: literal fixed v5 checkout and attempt, all192 source files and48 historical protocols pinned, existing-records-only omission provenance, supplementary CODE quality receipt separately pinned. Explicit reviewed empty private role-parent setup passed before freeze. Main600 plus cleanup10 clipped610; separate external45/615+10/postread30/postcheck30 scopes, AS2GiB Tasks1 unchanged. Early legacy v1/512 transport retained; strict v2 API includes closed reason or null. Parent one-shot harness is pinned source-only and must launch then immediately independently postcheck before receipt reads or tracked writes. Actual Claude PROTOCOL GO plus separate exact clean execution HEAD root release required before any invocation; this phase grants no runtime authority. First target invocation consumes even pre-latch; no retry/reset/delete/reuse. No target/private payload/host/service/proc/engine/model/GPU/network/paid probe. Prior v4 specific check/cause unknown; no science, ABI, B1-B10 or readiness closure."
+sources = ["experiments/20261112-rocm-context-closure-preparation-v5/protocol.toml", "experiments/20261112-rocm-context-closure-preparation-v5/execution-recipe.json", "experiments/20261112-rocm-context-closure-preparation-v5/EXECUTION.md"]
+
+[[edges]]
+subject = "exp-rocm-context-closure-preparation-v5"
+predicate = "depends_on"
+object = "finding-rocm-closure-reason-code-go-20261112"
+
+[[edges]]
+subject = "exp-rocm-context-closure-preparation-v5"
+predicate = "depends_on"
+object = "finding-rocm-closure-reason-quality-go-20261112"
