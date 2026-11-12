@@ -5301,3 +5301,18 @@ sources = ["docs/phase4/rocm-preparation-failure-diagnostic-design-review.json",
 subject = "finding-rocm-preparation-static-diagnostic-design-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-preparation-static-failure-diagnostics-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-preparation-static-diagnostic-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts bounded privacy-safe preparation failure diagnostic code"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto composed CODE GO on immutable e642d3d22ada8ef4a7d96291a9037fbd0fbc9419 against e031165: first review executed focused regressions and full710tests63.883seconds OK; supplemental review closed whole-design, binding notes, ontology/preservation and44qualityfinding coverage gaps on unchanged candidate. Author full710tests60.168seconds OK. Ripwire exit2 retained with individual dispositions; no blanket quality PASS. Existing exclusive0400 writer safely relaxes only incomplete owner-write to0600 via fixed immutable UID1001 binding; minimal legacy fatal-omission expected-schema extension retains old assertions. All43old protocols and319nodes440edges preserved before this Finding append; only two production files, one legacy expected object and one new synthetic test module changed. No installed inputs, private historical evidence, runtime/service/model/GPU/network/Go/compiler, new experiment/protocol/admission/retry or consumed-worktree action. v2 failure stage and causal input remain unknown; no package, B1-B10, scientific or phase/readiness success. review1 raw132538bytes SHA256e6d801382ef79bc309b9cb22327f904e844f49334ababfcc634a981f03e20ade wall105.09258088696515seconds; review2 raw217240bytes SHA25657fdbc52d5bf62bf7f5bfc5aef9ed0ed2a6fb19fc154ef8dde1c45a8b2f73e69 wall89.88549474900356seconds . Root acceptance remains separate."
+sources = ["docs/phase4/rocm-preparation-failure-diagnostic-code-review.json", "docs/phase4/rocm-preparation-failure-diagnostic-code-checks.json"]
+
+[[edges]]
+subject = "finding-rocm-preparation-static-diagnostic-code-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-preparation-static-failure-diagnostics-20261112"
