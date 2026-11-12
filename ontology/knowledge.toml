@@ -5442,3 +5442,22 @@ sources = ["docs/phase4/rocm-preparation-failure-diagnostic-code-review.json", "
 subject = "finding-rocm-preparation-static-diagnostic-code-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-preparation-static-failure-diagnostics-20261112"
+
+[[nodes]]
+id = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
+type = "Decision"
+label = "Propose one fresh literal v3 diagnostic preparation binding"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design only at accepted main8a15c8e: preserve consumed v2 and old literal values; one fixed v3 immutable binding and zero-argument controller/child entries, old entries refuse, no configurable profiles. Existing UID-only incomplete writer reused unchanged. Full current composed source map, fixed raw paths and acyclic new CODE/protocol admission required; synthetic whole-TOML admission and existing-records preflight are future gates. No code/protocol/runtime/target/service action or failure-cause inference. Independent design GO and root acceptance pending."
+sources = ["docs/phase4/rocm-preparation-diagnostic-v3-binding-design.md"]
+
+[[edges]]
+subject = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
+predicate = "depends_on"
+object = "finding-rocm-preparation-static-diagnostic-code-go-20261112"
