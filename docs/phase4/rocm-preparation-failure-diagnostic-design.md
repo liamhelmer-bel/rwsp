@@ -29,8 +29,8 @@ callbacks or public arguments. The public API remains
 `prepare_runtime_context(attempt_id)` with unchanged return/raise semantics.
 
 Add one private per-call cursor holding a literal `stage` string. Thread it
-explicitly only through `_prepare`, `_copy_context` and `_verify_sources` where
-needed. No mutable module-global cursor, thread-local state, input-derived stage,
+explicitly only through `_prepare` and `_copy_context`; `_verify_sources`
+receives no cursor and its call sites set the stage. No mutable module-global cursor, thread-local state, input-derived stage,
 context manager or exception object retention. Set the stage immediately BEFORE
 the corresponding operation; a failed operation leaves that value as the first
 failure stage. Use one static label per operation group, never per observed
@@ -53,7 +53,9 @@ of `TimeoutError`, `PermissionError`, `FileNotFoundError`, `FileExistsError`,
 `OSError`, `ValueError`, `MemoryError`, `KeyboardInterrupt`, `RuntimeError`,
 `OmittedInputError`, `OmissionContractError`. Order subclass tests before OSError;
 unknown exceptions, including SystemExit and hostile subclass names, map to
-RuntimeError. Do not access str/repr/args/traceback/type(error).__name__, errno,
+RuntimeError. Obtain category from literals or kind.__name__ of trusted built-in
+classes only; type(redacted).__name__ is acceptable solely because redacted was
+just constructed from that trusted whitelist, never from the original type. Do not access str/repr/args/traceback/type(error).__name__, errno,
 filenames or custom attributes. Omission classes are tested before the ordinary
 whitelist and retain existing static reason/raise behavior.
 
@@ -63,7 +65,7 @@ The stage whitelist and exact insertion locations are:
 |---|---|
 | unknown | Initial value before instrumented try; no stage evidence |
 | limits | get previous AS limit, get initial rusage, validate/set AS limit |
-| omission | load and activate existing omission selection |
+| omission | load/activate existing omission selection; reset to omission as last statement inside with after _prepare returns, before deactivation |
 | source-before | initial source_commit in _prepare |
 | inventory | five-root inventory comprehension in _copy_context |
 | aliases | cross-root alias construction and validate_links loop |
@@ -120,9 +122,19 @@ raise the redacted replacement outside the original exception handler from None.
 
 This is a narrowly justified lifecycle adjustment, not a resource-policy change.
 Keep existing main and cleanup limits, no extra deadline window, and account
-for diagnostics in the existing operation scope. AS restoration and all writes
-must respect the existing outer deadline rather than create a fresh cleanup
-extension. No aggregate CPU/IO claim: controller and service counters overlap;
+for diagnostics in the existing operation scope. Failure receipt publication uses a fresh failure Budget with deadline
+`min(started + _SECONDS + _CLEANUP_SECONDS, time.monotonic() + _CLEANUP_SECONDS)`.
+This preserves up to10seconds reporting after a main timeout, capped at API
+start+610seconds, with no further extension. The controller retains its own
+earlier absolute outer deadline and can terminate the service first. The API
+cannot promise reporting beyond that independent controller cap.
+On failure the order is exactly: freeze first stage/category and trusted redacted
+replacement, restore AS if changed, then publish incomplete.json. A restoration
+failure preserves the first stage/category/replacement; a first restoration
+failure uses restore-limits. Receipt publication uses that bounded failure Budget,
+not the expired600second main Budget. On success restoration is before completion
+sampling/publication and those operations still use the main Budget. AS restore
+is an immediate local setrlimit with budget checks, not a new cleanup interval. No aggregate CPU/IO claim: controller and service counters overlap;
 API self-only accounting keeps exclusions explicit (final serialization/fsync
 excluded), and changed restoration inclusion must be declared in the receipt
 scope text and future protocol. Failure diagnostic contains no new counters.
@@ -135,9 +147,18 @@ Use one bounded8192byte read of the literal incomplete.json through existing
 private/nofollow provenance helpers and strict JSON. No directory walk, context
 reopening, manifest or private payload read. Require consumed+started existence,
 complete absent, incomplete present from the already-bound OUTPUT directory;
-verify regular private ownership/mode via existing p.private before reading.
+verify regular private ownership/mode via existing p.private before reading:
+expected st_uid is the fixed service/controller binding c.UID (1001), mode0600.
+The fixture must use that service-user owner/mode, without production chown.
 Do not invoke success-only `_api_receipts` or validate a nonexistent manifest.
-No new path argument and no change to service success/cleanup determination.
+Place the read after service.cleanup and before _evidence_size/final metadata
+cap check. Use a shrink-only read deadline `min(outer_end - .5,
+time.monotonic() + .25)`; if already expired skip to unknown. This reserves at
+least .5seconds of the existing outer deadline for controller final publication,
+without guaranteeing its success. Contain every read/validation BaseException
+as unknown so it cannot skip remaining finalization; never swallow a process
+signal into successful preparation. No new path argument and no change to
+service success/cleanup determination.
 
 Controller field is exactly
 `{"state":"available","stage":"inventory","category":"ValueError"}`
@@ -202,3 +223,16 @@ without a future runtime inventory. They cannot identify the v2 cause, prove
 installed runtime closure/permissions/resources, build a package or establish
 B1–B10, training feasibility, WSP improvement or phase success. Such observations
 remain absent. No paid work or internet experiment is part of this design.
+
+## Review history and preservation definition
+
+Actual Claude r1 at f7ca0fb returned NO_GO: explicit failure deadline/order,
+omission deactivation label and unnecessary cursor threading required correction.
+All three are incorporated here, along with owner, controller read margin and
+trusted-category clarifications. The original negative review is retained in
+rocm-preparation-failure-diagnostic-design-review-v1.json. No approval is inferred
+from this amendment; a fresh actual review must approve it.
+
+Preservation counts mean exactly tracked Python files under rwsp/ and tests/
+(156), experiments/*/protocol.toml (43), and all original313nodes434edges at
+eb7a256. Other Python/protocol-like files are not included in those counts.

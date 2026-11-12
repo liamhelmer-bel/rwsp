@@ -5226,3 +5226,18 @@ sources = ["docs/phase4/rocm-preparation-failure-diagnostic-design.md"]
 subject = "decision-rocm-preparation-static-failure-diagnostics-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+
+[[nodes]]
+id = "finding-rocm-preparation-static-diagnostic-design-no-go-20261112"
+type = "Finding"
+label = "Actual Claude requires explicit deadline and lifecycle design corrections"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto DESIGN NO_GO atf7ca0fb, exit0 wrapper93.54022989101941seconds, raw145634bytes SHA2567db8856330ed6a8cea12905ccf9d6fb41f9fd910ac1887a640264bf7917f2c33. Required explicit capped failure reporting deadline and restore-before-report ordering, omission deactivation stage reset, and removing cursor threading from verify_sources; owner, controller read reserve and trusted category clarifications also incorporated. Reviewer source/docs/ontology-only; no target/private/service/runtime operation. No approval or failure diagnosis follows. Exact preservation definition subsequently supplied; negative review retained pending independent amended design review."
+sources = ["docs/phase4/rocm-preparation-failure-diagnostic-design-review-v1.json", "docs/phase4/rocm-preparation-failure-diagnostic-design.md"]
+
+[[edges]]
+subject = "finding-rocm-preparation-static-diagnostic-design-no-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-preparation-static-failure-diagnostics-20261112"
