@@ -3402,3 +3402,17 @@ object = "run-20261112-surgeon-accounting-v1-container"
 subject = "result-surgeon-accounting-v1-host"
 predicate = "derived_from"
 object = "exp-surgeon-accounting-smoke-v1"
+
+[[nodes]]
+id = "finding-surgeon-accounting-evidence-review-20261112"
+type = "Finding"
+label = "Independent audit accepts corrected host and failed container evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto audit at cb4febaf verified all 42 saved evidence identities, checkpoint parameter bytes, 16 rewards and distinct verifier PIDs, preserved original negatives and corrected accounting exclusion. GO for evidence accuracy only; container failed before Python, readiness remains unmet. 311 tests passed and ontology 202 nodes/271 edges before this review record. Author annotations and distinct Podman/inspect exit fields clarified afterwards without changing measured evidence."
+sources = ["docs/phase4/accounting-evidence-review.json", "experiments/20261112-surgeon-accounting-smoke-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-surgeon-accounting-evidence-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-accounting-smoke-v1"
