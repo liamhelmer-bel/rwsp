@@ -4999,8 +4999,8 @@ type = "Experiment"
 label = "Sole offline omission-limited ROCm context preparation successor"
 evidence = "planned"
 recorded = "2026-11-12"
-status = "planned"
-detail = "Frozen full real-TOML protocol after accepted repair CODE70677fca and seal1e11d0a; source manifest150files30224bytes and fixed code/raw/design/diagnostic/packager evidence pinned. Both descendant wirefields exact unknown decode to unchanged runtime nulls. FinalROOT existing-records-only preflight154pins/fourlocks has zero normalization/omission conflicts; real full-tree parse and actual admission pass with only futureprotocol read substituted. Sole attempt600main+10cleanup clipped610, unchanged AS2GiB/TasksMax1/private network/devices and no engine/build/model/GPU/data/network/paidwork. Unknown omitted descendants/bytes remainnull. Exact sourcebound protocol and externaldriver review plus root coordination release still required; no runtimeGO/consumption or result claimed. Original prefreeze negative and42oldprotocols preserved."
+status = "complete"
+detail = "Frozen full real-TOML protocol after accepted repair CODE70677fca and seal1e11d0a; source manifest150files30224bytes and fixed code/raw/design/diagnostic/packager evidence pinned. Both descendant wirefields exact unknown decode to unchanged runtime nulls. FinalROOT existing-records-only preflight154pins/fourlocks has zero normalization/omission conflicts; real full-tree parse and actual admission pass with only futureprotocol read substituted. Sole attempt600main+10cleanup clipped610, unchanged AS2GiB/TasksMax1/private network/devices and no engine/build/model/GPU/data/network/paidwork. Unknown omitted descendants/bytes remainnull. At freeze, sourcebound protocol/externaldriver review and root release remained required; later actual GO and root release authorized the sole failed attempt recorded by its Run/Result. Experiment complete means the stopped attempt is recorded, not preparation success. Original prefreeze negative and42oldprotocols preserved."
 protocol = "experiments/20261112-rocm-context-narrow-preparation-v2/protocol.toml"
 sources = ["experiments/20261112-rocm-context-narrow-preparation-v2/protocol.toml", "docs/phase4/rocm-successor-prefreeze-repair-manifest.json"]
 
@@ -5054,4 +5054,37 @@ sources = ["docs/phase4/rocm-successor-preparation-protocol-review.json", "exper
 [[edges]]
 subject = "finding-rocm-successor-protocol-final-go-20261112"
 predicate = "evaluates"
+object = "exp-rocm-context-narrow-preparation-v2"
+
+[[nodes]]
+id = "run-20261112-rocm-context-narrow-preparation-v2"
+type = "Run"
+label = "Sole released offline ROCm context preparation v2 failed"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Root-released sole attempt at execution909a3f9d316b5c40c893546246484713ddba621d with immutable9799byte protocol SHA256c5e0bf47da50f0150d5feec6d09df09c85fa6dac15b95409ec66d35701556a69 and accepted150source70677fca. Both controller/API latches consumed; verified controller release preceded API entered/started/incomplete. Controller wall16.69242715399014s CPU1.212847s; service terminal CPU7.533234s peak374165504B read285667328B write8192B. Overlapping counters cannot be summed; manager/aggregateCPU null and finalserialization/engineering/reviewexcluded. Exact bound controller cleanup confirmed, external clients absent and independent expectedcgroup/proc taskabsence920records37317bytes; postadmission matches. No runtime reinventory/payload reread/retry after terminal. Bulk evidence fourteen regularfiles SHA/size pinned in tracked manifest; originalnegative/all42oldprotocols preserved."
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v2/manifest.json", "experiments/20261112-rocm-context-narrow-preparation-v2/REPORT.md"]
+
+[[nodes]]
+id = "result-rocm-context-narrow-preparation-v2-20261112"
+type = "Result"
+label = "Runtime preparation v2 incomplete with private ValueError and no package"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Exit1 controllerfailed; API incomplete exact ValueError/static runtime preparation failed; stderr child output redacted. Detailedsubstage/cause unknown, no omission/input/rule attribution justified. Output only consumed/started/incomplete; no context/manifest/complete/completedpackage. Includedentry/byte totalsnull; two omissionanchors chargedzero with descendantcounts/bytesnull retained as contract not measuredsubtreetotals. External conservative status failed_or_cleanup_incomplete reflects controllerfailure although controllercleanup/externalclients/taskabsence confirmed. No image/build/engine/model/GPU/network/scientific acceptance. Consumed state immutable, no retry/reset/delete/partialreuse; separatefuturedesign required. Actual evidence audit pending."
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v2/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v2/manifest.json"]
+
+[[edges]]
+subject = "run-20261112-rocm-context-narrow-preparation-v2"
+predicate = "part_of"
+object = "exp-rocm-context-narrow-preparation-v2"
+
+[[edges]]
+subject = "result-rocm-context-narrow-preparation-v2-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-context-narrow-preparation-v2"
+
+[[edges]]
+subject = "result-rocm-context-narrow-preparation-v2-20261112"
+predicate = "derived_from"
 object = "exp-rocm-context-narrow-preparation-v2"
