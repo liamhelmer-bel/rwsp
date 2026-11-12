@@ -1,0 +1,259 @@
+# Sole local ROCm context preparation: protocol and supervisor proposal
+
+Status: **design only, pending**. Bead `rwsp-8mu.5.4.4.2`. This document is a
+reviewable operational contract, not a frozen protocol, code GO or permission to
+copy. It was written from clean candidate
+`42a9a426ea9578f910b3bf3803dcf4a7b1dc498c`; actual Claude's packager code review
+was reported GO by the controller while drafting (393 tests,30.7 seconds;
+raw215894 bytes SHA256
+`3489e49fa60d19645c359bf523925ab512ea23cc92ed1e8b08e047b33bbb5605`,
+wrapper137.822762827 seconds). Its durable seal/path must still be incorporated
+and checked before protocol freeze. No installed-runtime walk, copy, GPU
+import, device open, unit launch, engine action or experiment occurs here.
+
+## Exact scope and remaining gates
+
+One controller-orchestrated, nonroot invocation of
+`rwsp.rocm_container_bundle.prepare_runtime_context(attempt_id)` prepares an
+installed-runtime build context and dry non-executable plan. There is no CLI in
+the candidate. There is no image, build, dependency download, network operation,
+model load, data scoring, training, provider action or Qwen change. Image ID stays
+null. Unresolved static closure and unknown base ABI remain explicit even after
+a successful copy; neither authorizes building.
+
+Before a frozen protocol exists, a fresh builder must implement the fixed
+supervisor specified here with synthetic tests. Actual Claude must review that
+code, its tests and this operational contract; root incorporates findings. The
+packager must independently have actual code GO with its exact reviewed source
+and raw review path/bytes/SHA256/wall time. Neither review can be inferred from
+the earlier conditional design GO. No human input is currently required: these
+are concrete local engineering and review prerequisites.
+
+Only after the code/supervisor/design are reviewable should root commit a new
+`experiments/20261112-rocm-context-preparation-v1/protocol.toml` plus a planned
+ontology node. Its bytes are then immutable. Corrections after freezing require
+a new protocol/attempt that supersedes it, and a new review; no retry is implied.
+This proposal deliberately creates no incomplete `protocol.toml` today.
+
+## Fixed identities and exact child command
+
+Proposed sole attempt ID is `20261112-local-rocm-context-v1`; any existing
+controller latch, output, or service identity refuses before launch. Refusal
+stops this protocol; choosing a successor requires a separate review.
+
+| Identity | Literal value |
+|---|---|
+| Execution worktree | `/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol` |
+| API output | `/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/artifacts/rocm-context-20261112-local-rocm-context-v1/` |
+| Controller evidence | `/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/rocm-context-preparation-20261112-local-rocm-context-v1/` |
+| Unit | `rwsp-phase4-rocm-context-preparation-v1.service` |
+| Description | `rwsp local ROCm context preparation 20261112-local-rocm-context-v1` |
+| User/group | `openclaw` UID1001 / `claws` GID1004 |
+| Interpreter | `/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11` |
+| Interpreter pin | 21,609,352 bytes, SHA256 `6759dcc6aa5a3fe3377349092f92f6700f1f79017294c1d0085009eb8802cb1e` |
+| Accepted host seal | `/home/openclaw/repos/rwsp-phase4-rocm/runs/phase4-surgeon-rocm-v3/runtime-seal.json` |
+| Host seal SHA256 | `07eaf908ce81e159342eefb956c03f6b1d045fd4e80eb73d6f28575c0b07ba0e` |
+
+The supervisor uses an argv vector, never shell evaluation. Its fixed child argv
+is the following command, shown for review only, not to run by hand:
+
+```text
+/usr/bin/env -i HOME=/home/openclaw LANG=C.UTF-8 PATH=/usr/bin:/bin /home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11 -I -B -S -c "import sys; sys.path.insert(0, '/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol'); from rwsp.rocm_container_bundle import prepare_runtime_context; prepare_runtime_context('20261112-local-rocm-context-v1')"
+```
+
+The `-c` text is a literal trusted entry point, never model-generated code or a
+user-supplied string. `-I -B -S` prevents environment/site/bytecode surprises;
+explicit insertion selects only the reviewed clean source. No torch/GPU import
+is intended or needed. The supervisor must verify the imported module's source
+location and source manifest before admitting the child. It does not call
+`verify_context` as a second full runtime walk: preparation already performs
+multiple final verifications within its single budget. A separately proposed
+later full re-verification would need its own reviewed bounded stage.
+
+The service's primary group is fixed to claws. Account supplementary groups
+observed through `id openclaw` on2026-11-12 were4,27,44,993,1004. A blank
+`SupplementaryGroups=` resets explicit additions but does **not** remove
+systemd's account-derived groups; do not claim it does. The frozen protocol
+pins/validates that actual set. `PrivateDevices=yes` and `DevicePolicy=closed`
+remove GPU device exposure regardless of membership. No login-group mutation,
+render-group workaround or host-GPU service constant is reused.
+
+## Fixed budgets and kernel enforcement
+
+| Budget | Contract |
+|---|---|
+| Copied regular file | 3 GiB, existing separate packager cap plus hard `LimitFSIZE=3221225472:3221225472` |
+| Copied regular bytes | 32 GiB across selected roots and private system closure, streamed packager counter |
+| Inventory | 100,000 entries; 512 UTF-8 bytes per relative path |
+| Manifest | 32 MiB canonical bytes; overflow refuses |
+| Main wall | 600 seconds from controller admission start through preparation; outer monotonic watchdog |
+| Termination/failure reserve | At most10 additional seconds; no extended cleanup retry |
+| Address space | Hard and soft `LimitAS=2147483648:2147483648` before Python starts |
+| Main CPU | Hard/soft `LimitCPU=600:600`; one process, no children or threads allowed |
+| Service resources | `MemoryMax=2147483648`, `MemorySwapMax=0`, `TasksMax=1`, `LimitCORE=0`, CPU/Memory/IO accounting enabled |
+| Disk admission | At least100 GiB available to openclaw on the actual destination filesystem before launch and again by API |
+| Controller evidence/logs | 1 MiB stdout, 1 MiB stderr, 16 MiB total retained controller metadata; bounded streaming, overflow fails |
+| Buffering | At most1 MiB per read/hash chunk; no accumulating context bytes in memory |
+| Supervisor resources | 256 MiB address space and30 CPU seconds; metadata/monitoring only, no runtime hashing or copying |
+
+The reviewed implementation may perform roughly115 GB aggregate I/O (copy,
+accepted-seal checks, ELF reads and two output rehashes) inside600 seconds; it
+may refuse on time,32 MiB serialization, unsupported ELF32/machine, dangling or
+absolute aliases, or other fixed validation. Failure is preserved without retry.
+The future COPY of the aliases tree to `/` may affect base ancestor ownership/
+modes through chown; that is an unresolved later build gate, not permission to
+build and not evidence the base remains unchanged.
+
+The packager's cooperative deadline is insufficient for blocking read/fsync.
+The new supervisor launches exactly the above child with `/usr/bin/sudo -n
+/usr/bin/systemd-run`, `--service-type=exec`, literal unit and Description,
+`WorkingDirectory` equal to the execution worktree, the fixed User/Group and
+limits above, `UMask=0077`, `NoNewPrivileges=yes`, `KillMode=control-group`,
+`SendSIGKILL=yes`, `RuntimeMaxSec=600`, `TimeoutStopSec=10`,
+`RemainAfterExit=yes`, `PrivateDevices=yes`, `DevicePolicy=closed`,
+`PrivateNetwork=yes` and `RestrictAddressFamilies=AF_UNIX`. Do not use
+`--collect`, `--wait` or `--pipe`: the owned terminal unit stays inspectable and
+the controller monitors it independently. Set service StandardOutput/StandardError to null. The controller exclusively
+creates two0600 FIFOs under its fixed evidence directory and opens nonblocking
+readers before launch. The trusted child wrapper opens these exact FIFOs with
+O_NOFOLLOW|O_NONBLOCK, checks owner/type/identity, and redirects its stdout/stderr
+there before API work. The supervisor drains them, enforcing streaming caps.
+Its per-operation deadlines also bound blocked writer/read paths. Before wrapper
+redirection, unexpected startup errors are still service failures even if logs
+are missing. No journal fallback or unbounded file is allowed. Synthetic FIFO
+lifetime/overflow tests are required. Every effective unit property is verified
+before copying is released.
+
+A fixed child admission handshake is therefore required: the trusted wrapper
+starts in the service, reports its PID/cgroup/UID/groups/rlimits, waits on an
+owned bounded filesystem AF_UNIX socket under the evidence directory for the
+controller's release, and only then calls the
+literal API. It must not inventory the runtime before release. The command above defines the API payload. The proposed exact wrapper payload
+is `import sys; sys.path.insert(0,
+'/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol'); from
+rwsp.rocm_context_prepare_child import main; main()` with the same interpreter,
+env and flags, replacing only the literal `-c` payload. That future module accepts
+no roots, budgets, shell strings or attempt overrides; it uses this one fixed
+attempt and calls the literal API only after release. The supervisor implementation
+must pin the final wrapper bytes and exact argv before freezing the protocol. This
+missing wrapper is an explicit engineering task, not an executable command yet.
+
+Service runtime is an independent kernel/systemd backstop. The outer deadline
+starts earlier, immediately before admission/source/protocol checks, and ends
+main work at T0+600 even if service launch was delayed. At T0+600 initiate owned
+unit stop; use the remaining10 seconds for bounded TERM/KILL/absence evidence.
+The API's own ten-second best-effort failure receipt is inside this outer
+reserve, never added as another ten seconds. No full rehash is started after
+the main deadline. A stalled/uninterruptible kernel task can defeat a physical
+termination guarantee: at T0+610 record cleanup incomplete, stop this workflow
+and do not claim absence, success or permission to retry. Future remediation
+needs explicit reviewed ownership-aware recovery; unrelated units remain alone.
+
+All systemctl/sudo/launch subprocesses have individual deadlines within the
+remaining outer budget, bounded output and separate process groups. Kill and
+reap only those owned clients after timeout. No command's fixed timeout may
+extend the total610 seconds. Kernel-uninterruptible client/child state remains
+an explicit failure, never a fabricated hard-completion guarantee.
+
+## Ownership, latches and lifecycle
+
+1. Before any service mutation, no-follow open the reviewed worktree, its Git
+   identity, frozen protocol and code-review seals. Verify clean tracked status,
+   exact source blob manifest, no unexpected staged/untracked executable source,
+   literal output/evidence parents, openclaw ownership, effective resource and
+   disk admission, and absence of the exact unit and both attempt outputs.
+   Checking absence is read-only; never reset/stop a preexisting unit.
+2. Exclusively create the controller evidence directory and consumed latch with
+   O_EXCL and fsync. Record attempt/protocol SHA256/execution HEAD/review hashes,
+   literal unit Description and requested unit properties before launch.
+   A partial launch consumes the sole attempt. The API independently creates
+   its own exclusive context, `consumed` and `started.json` before any copying;
+   do not precreate its output directory or replace its latch.
+3. Launch the exact service, then require a successful uniquely owned launch job and a handshake bound to the
+   controller's exclusive admission token, then capture and bind InvocationID, MainPID,
+   ControlGroup, Description and start identity to the controller's receipt.
+   Release the handshake only after effective properties and MainPID/cgroup/
+   nonroot identity match. A launch failure does not authorize blind cleanup:
+   if ownership cannot be proven, record ambiguity and stop without mutating
+   the possibly preexisting unit. Description alone is never sufficient proof.
+4. Monitor from a separate parent, drain logs within caps and retain actual
+   counter samples. The service creates no child processes; exact cgroup task
+   emptiness after termination is the cleanup proof. Unit cgroup membership
+   must not be inferred solely from one PID that could be reused.
+5. On API exception, timeout, property drift or any failed gate, first failure
+   stops. Preserve partial files and the best-effort `incomplete.json`; absence
+   of a valid complete receipt is authoritative. No deletion, resume or retry.
+6. On nominal exit or failure, verify the captured InvocationID/Description/
+   cgroup identity again **before every** stop/kill/reset mutation. Capture
+   terminal exit/result and CPUUsageNSec, MemoryPeak and IO counters before
+   stopping/collection can remove them; take final counters after stop while
+   the retained unit is inspectable. Boundedly stop/kill only the owned unit,
+   then prove no live cgroup tasks, inactive unit and no owned clients. Reset
+   only the exact owned failed unit after evidence capture. Never reset a
+   successful or unrelated unit merely to force a desired absence check.
+7. Require eventual unit absence or an explicitly retained inactive unit with
+   stable identity and empty task set; record which proof was obtained. Runtime
+   success additionally requires a valid API completion receipt/manifest binding,
+   exit0, no exceeded budgets and complete cleanup evidence. A `complete.json`
+   beside a timeout/failed cleanup does not make the outer attempt successful.
+
+## Provenance and frozen source handshake
+
+There are no model revisions, dataset splits, scoring seeds or LoRA baseline
+in this filesystem-engineering attempt; mark them explicitly not applicable
+rather than opening reward/held-out/final rows. Hardware/OS/kernel/systemd and
+filesystem identities are recorded through bounded metadata probes only.
+
+The protocol records the implementation parent reviewed by Claude, final
+supervisor module/handshake SHA256s, exact review verdicts/raw hashes, command,
+unit properties, attempt paths, runtime/lock/host-seal pins, budgets, resource
+sampling and stopping rules. It records `execution_source_policy` as “the clean
+commit containing these frozen protocol bytes and accepted reviewed source”.
+It does not guess its own containing commit hash.
+
+After the freeze commit, root records actual clean execution HEAD and protocol
+byte size/SHA256 in an exclusive external controller admission receipt, then
+rechecks them immediately before and after execution. The packager manifest's
+`preparation_source_commit` must equal that actual HEAD. Review seals bind code
+blob identities: documentation-only freeze descendants are allowed only after
+an exact source-blob equality check, including the supervisor/handshake. A code
+change after review requires new actual code review and a new freeze; do not
+silently inherit GO through a changed code tree. No fake self-pin is committed.
+
+The API manifest supplies full installed file hashes, original stat identities,
+source/output modes, interpreter aliases, both lock hashes, full ELF closure,
+unknown base ABI, recipe and dry plan. Preserve its canonical bytes and hash.
+Do not rewalk installed runtime for provenance outside the admitted attempt.
+The controller records UTC/monotonic launch, release, exit and cleanup times;
+its own and waited-client CPU; sampled/final service CPU, memory and IO when
+available; `/proc/<PID>/io` if obtainable before exit; actual wall and receipt
+hashes. `ru_inblock/ru_oublock` are block counters, not unique byte totals.
+Cache effects and overlapping IO/memory measures stay explicit. API self counters
+stop before completion encoding/fsync; controller final service counters cover
+that tail when available. Unknown service/manager CPU remains null/unknown;
+client CPU is not substituted and complete aggregate CPU is never inferred.
+
+Controller final receipt is exclusive and independently names `success`,
+`failed` or `cleanup_incomplete`, observed API receipt states, source/protocol
+hashes and reasons. It cannot synthesize an API completion receipt after SIGKILL.
+Partial context and bounded evidence remain untracked; only manifests/reports
+and typed observations are later committed. No weights or bulk context enter Git.
+
+## Reviewable implementation work
+
+The supervisor Bead owns fixed source/protocol admission, the nonroot handshake,
+bounded log wiring, hard-limit property verification, one-unit ownership and
+all lifecycle/accounting receipts. Synthetic subprocess/service-adapter tests
+must exercise preexisting/mismatched units, launch ambiguity, changed InvocationID,
+missing counters, source/protocol drift, deadline/TERM/KILL reserve, blocked I/O
+simulation, partial/complete disagreement, output overflow and exact empty-task
+proof. They must create no real services or installed-runtime walks/copies.
+
+Actual Claude must review both operational contract and implemented supervisor
+before root freezes the sole protocol and performs the attempt. This proposal
+records reported packager code GO but leaves its durable seal integration,
+supervisor GO, protocol GO, execution HEAD and all run measurements pending;
+it reports no preparation result.
+
+Supervisor implementation is tracked by Bead `rwsp-8mu.5.4.4.2.1`, pending
+root design GO and fresh builder assignment.

@@ -3721,3 +3721,22 @@ object = "decision-rocm-container-preparation-20261112"
 subject = "comp-rocm-offline-context"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "decision-rocm-context-preparation-supervisor-20261112"
+type = "Decision"
+label = "Require separately reviewed hard OS supervision before sole ROCm context preparation"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only proposal from packager42a9a426ea9578f910b3bf3803dcf4a7b1dc498c. API has no CLI; fixed nonroot child wrapper and independently bounded owned-unit supervisor are required before real runtime walk/copy. Hard2GiB AS before Python,600s main plus10s cleanup, fixed file/CPU/resource budgets, admission handshake, exact InvocationID/cgroup ownership before mutations, bounded FIFO logs and counters/empty-task proof. Actual packager code GO reported by controller; supervisor/protocol actual Claude GO and durable code seal integration remain prerequisites. Freeze protocol only after implementation/review; actual clean execution HEAD recorded after freeze commit without fabricated self-pin. No protocol frozen, services changed, runtime copied, engine/GPU/network used or result claimed."
+sources = ["docs/phase4/rocm-preparation-protocol-proposal.md"]
+
+[[edges]]
+subject = "decision-rocm-context-preparation-supervisor-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-context-preparation-supervisor-20261112"
+predicate = "depends_on"
+object = "decision-rocm-container-preparation-20261112"
