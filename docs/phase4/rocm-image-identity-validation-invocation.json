@@ -1,0 +1,27 @@
+{
+  "status": "FAIL_VALIDATION_INVOCATION",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
+  ],
+  "python_version": "3.12.3",
+  "tests": 587,
+  "seconds": 38.204,
+  "failures": 4,
+  "errors": 19,
+  "skipped": 30,
+  "classification": "Wrong validation interpreter. Errors identify missing torch/transformers; four subprocess assertion failures occurred in reasoning readiness, so no source correctness conclusion follows from this invocation.",
+  "raw_path": "runs/reviews/identity-prefreeze-host-python-validation.txt",
+  "raw_size_bytes": 16343,
+  "raw_sha256": "affc8247cc41f4eb64f434fc2c2449604a78b710162a1614f82fc4b6e859ecb5",
+  "raw_scope": "Final retained output chunk, preceding progress dots not included.",
+  "root_corrective_authorization": "Root explicitly authorizes full CPU suite using exact accepted phase3-cpu interpreter after this negative is retained.",
+  "experiment_consumed": false,
+  "source_changed": false,
+  "target_io": false
+}

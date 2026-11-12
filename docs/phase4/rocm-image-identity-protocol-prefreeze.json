@@ -1,0 +1,65 @@
+{
+  "status": "SOURCE_ONLY_PREFREEZE_PASS",
+  "accepted_code_commit": "69a9679467ded4d31e2c7eb56b694c6c702cdff5",
+  "accepted_seal": "87c2132d94f2ce2e504bfa233a74e247d44cedeb",
+  "protocol_sha256": "e9028db890d48b9258c1fb7922ea1a6dde13413b6583661a506318b3fd89c11c",
+  "protocol_size_bytes": 31524,
+  "boundary_preflight": {
+    "status": "PASS",
+    "kind": "source-only real TOML and real admission preflight",
+    "sources": 147,
+    "source_map_sha256": "bdce0d2c596b0c4cbdda63714c52e0eff67d5a8df7754dd96d2905bdc5e8db70",
+    "protocol_bytes": 31524,
+    "protocol_sha256": "e9028db890d48b9258c1fb7922ea1a6dde13413b6583661a506318b3fd89c11c",
+    "mocks": "only fixed protocol/protocol-review/raw/external reads and external lstat; real parser, contract equality, credential/source/git/code/design admission",
+    "production_entry_called": false,
+    "target_adapter_called": false,
+    "actual_target_io": false,
+    "synthetic_review_is_approval": false,
+    "actual_calls": "Real inherited getresuid/getresgid/getgroups, own /proc process identity/status/groups, fixed147 source walk/read/lstat/blob/hash, code/design seals and exact actual CODE raw read, isolated worktree Git pointer/HEAD/ref reads; real parser and complete admission comparisons. Only missing fixed protocol/protocol-review/protocol-raw/external reads plus external lstat were mocked. No target adapter was instantiated or called; no actual target or /opt traversal/stat/read."
+  },
+  "artifacts": [
+    {
+      "path": "runs/reviews/identity-prefreeze-boundary.json",
+      "size_bytes": 617,
+      "sha256": "5e6c9a9052cc9ef637a64b7406c98dc1632c489927640727edd1cdbc60e741ba"
+    },
+    {
+      "path": "runs/reviews/identity-prefreeze-protocol.toml",
+      "size_bytes": 31524,
+      "sha256": "e9028db890d48b9258c1fb7922ea1a6dde13413b6583661a506318b3fd89c11c"
+    }
+  ],
+  "dispatch_correction": "Root corrected superseded metadata-v1 dispatch to literal identity-v1; unused metadata checkout retained; no accepted source defect or failed experiment.",
+  "scientific_scope": "One passive local byte-identity observation only. No model/dataset/seed/baseline applies; no training/scoring/network/provider/GPU/engine execution. EOF/stability/cleanup acceptance is technical, not scientific.",
+  "run_stopping_rule": "Sole attempt, exclusive latch, no retry/fallback. Any failure stops and records first/subsequent/target-close/process-cleanup failures; incomplete drops all digest rows. No automatic successor.",
+  "later_scope": "Observed hashes do not establish version, provenance, ABI, compatibility, B1-B10, sandbox, atomic snapshot or immunity to root/same-UID writers. Atime may change.",
+  "accounting": "Controller10+5seconds excludes separately timed external root prelaunch. Worker shares shrink-only remaining deadline. Wall/selfCPU/reaped-worker waitCPU scopes may overlap and are not summed; unavailable stays null.",
+  "validation_invocation_negative": "docs/phase4/rocm-image-identity-validation-invocation.json",
+  "pinned_cpu_validation": {
+    "argv": [
+      "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "status": "PASS",
+    "tests": 609,
+    "seconds": 45.975,
+    "path": "runs/reviews/identity-prefreeze-pinned-cpu-validation.txt",
+    "size_bytes": 764,
+    "sha256": "ed0ca149ec65d4f8221c6c97c5914fa438ccb4b892d7640965bae57f93d96d38"
+  },
+  "ontology_validation": {
+    "nodes": 286,
+    "edges": 393,
+    "status": "PASS"
+  },
+  "source_scoped_quality_delta": {
+    "regressions": 0,
+    "scope": "Current source unchanged; earlier14 accepted finding tradeoffs remain preserved, not global qualitypass"
+  }
+}

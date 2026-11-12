@@ -4712,3 +4712,24 @@ sources = ["docs/phase4/rocm-image-identity-code-review.json", "docs/phase4/rocm
 subject = "finding-rocm-image-passive-identity-whole-code-go-20261112"
 predicate = "evaluates"
 object = "finding-rocm-image-passive-identity-code-candidate-20261112"
+
+
+[[nodes]]
+id = "exp-20261112-rocm-image-path-identity-v1"
+type = "Experiment"
+label = "Sole bounded offline passive identity of two known engine binaries"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "Frozen source-bound protocol for one passive nofollow same-FD ELF-gated SHA256 observation of exactly the two accepted literal local binary paths. Accepted code69a9679/seal87c2132/full147source map is preserved. Real TOML serialization and real admission preflight passed with only fixed missing protocol/review/external file inputs synthetic; synthetic GO is not actual approval. No target or ancestor adapter I/O has occurred. Actual independent protocol GO and root external clean-source/HEAD receipt must precede the sole latch-consuming attempt. Target-only6opens/32stats,128MiB/file256MiBtotal64KiBchunks plus two1byte EOF sentinels, controller10main+5cleanup and shrink-only worker deadline, fixed resource/credentials/output/metadata ceilings apply. First/subsequent refusals, target close and owned process cleanup remain separate; incomplete discards all digest rows, missing accounting stays null and overlapping scopes are not summed. External prelaunch separately timed. No model/data/seed/baseline applies and no target execution, engine/store/helper/config/namespace/service/network/GPU/provider action is permitted. Hashes would identify observed bytes only, not version/provenance/ABI/compatibility/B1-B10/sandbox/atomic snapshot/writer immunity. Atime may change. No retry/fallback or automatic successor. Root corrected an unused metadata-v1 dispatch to this accepted literal identity-v1 contract before freeze; no source change or code defect."
+sources = ["experiments/20261112-rocm-image-path-identity-v1/protocol.toml", "docs/phase4/rocm-image-identity-protocol-prefreeze.json", "docs/phase4/rocm-image-identity-code-review.json", "docs/phase4/rocm-image-identity-discovery-design.md"]
+
+[[edges]]
+subject = "exp-20261112-rocm-image-path-identity-v1"
+predicate = "depends_on"
+object = "finding-rocm-image-passive-identity-whole-code-go-20261112"
+
+[[edges]]
+subject = "exp-20261112-rocm-image-path-identity-v1"
+predicate = "constrained_by"
+object = "decision-rocm-image-passive-binary-identity-20261112"
