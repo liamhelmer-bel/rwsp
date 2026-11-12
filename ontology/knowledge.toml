@@ -5269,3 +5269,17 @@ sources = ["docs/phase4/rocm-go-metadata-implementation.md", "docs/phase4/rocm-g
 subject = "finding-rocm-go-metadata-code-candidate-20261112"
 predicate = "derived_from"
 object = "finding-rocm-next-identity-design-conditional-go-20261112"
+
+[[nodes]]
+id = "finding-rocm-go-metadata-code-go-20261112"
+type = "Finding"
+label = "Actual composed Claude code GO after empty-checksum correction"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO v1GO dd192d7 preserved with723testsPASS, followed by root-identified legitimate emptyoptionalchecksum gap. Bounded installedGo runtime/debug/mod.go100-190reference read and full7798byteSHA bb084297a1585caed1c5c70862d271510ac463a81963c64041c9918b523dbaf3 matched accepted design reference; no target/Go execution. Corrected candidate895b726 accepts emptyoptionalchecksum as missing and ignores emptyreplacementversion/checksum; selectedemptyversion unsupported_value, LF-only split and explicit16KiBrowcap. Actual v2GO895b72612e3473da5ba274c42106b01f3f107884,727pinnedCPUtests43.097secondsPASS,317nodes438edgesvalid,166sourcepinsSHA/size/blob/mode,old156source and316nodes437edges equality independently checked. Raw109388bytes SHA cf638da29d9c6696ece5f85b8424a6709d87a83684914db844a38e566da29b32 wrapper106.499963768seconds exit0. Quality original75findings28gating nonzero and5v2findings0gating individually/range-disposed as bounded tradeoffs, not blanketPASS. V2 composes six unchanged modules withactualv1 and reviews correctedcontracts. Reviewer used systempython3 once for keys-only JSON inspection; alltests/subsequentchecks pinnedCPU. Root explicitly accepted honest read-only limitation; author repeated keys,166pins,43exactprotocols andoldgraph equality pinnedCPU. No selectedbinary/ancestor I/O or runtime/protocol/engine/service/network/model/GPU/scientific/readiness authority. New future frozenprotocol/source/interpreter/review/admission/credential/latch/postcheck gates remain mandatory; codeGO is not executionGO."
+sources = ["docs/phase4/rocm-go-metadata-code-review.json", "docs/phase4/rocm-go-metadata-code-review-v1.json", "docs/phase4/rocm-go-metadata-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-go-metadata-code-go-20261112"
+predicate = "evaluates"
+object = "finding-rocm-go-metadata-code-candidate-20261112"
