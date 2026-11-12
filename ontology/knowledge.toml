@@ -5525,3 +5525,18 @@ object = "phase-4-rental-ready"
 subject = "decision-rocm-source-provenance-intake-20261112"
 predicate = "depends_on"
 object = "decision-rocm-next-identity-go-buildinfo-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-source-intake-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves bounded candidate-source intake design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto DESIGN GO no blockers immutable6fbdccf, raw76546bytes SHA2567e0439599daf95c456a905d779feccd147fa658b45868c70dc03cc591e1e73cc wrapper44.24546351504978s exit0. Independent332nodes457edges valid and10ontologytests PASS, old331nodes455edges exactinorder and167source/44protocols unchanged. Nonblocking suggestions carried as binding future code/protocol dispositions: boundedleadingPAXglobalgrammar, exactHTTPheaders, chunked/missinglength tests and403429non200. Author final wording clarifies approvalbeforeactualnetworkrun, not syntheticimplementation; finaldispositions/seal/Finding not independentlyrereviewed. No network/selectedhostpaths/privatepayload/engine/model/GPU probes, no fullsuite design-only. URLs/revision/archivesize unverified; no Git-tree/binaryauth/B1-B10/scientific/readiness closure. Human sourcechoice/explicitInternet+tools approval and laterreview/release gates remain. Root acceptance pending."
+sources = ["docs/phase4/rocm-source-provenance-intake-design-review.json", "docs/phase4/rocm-source-provenance-intake-design.md"]
+
+[[edges]]
+subject = "finding-rocm-source-intake-design-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-source-provenance-intake-20261112"

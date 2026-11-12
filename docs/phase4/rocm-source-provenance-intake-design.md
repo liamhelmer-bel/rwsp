@@ -163,8 +163,9 @@ conclusion follows from source intake.
 ## Review and human handoff
 
 This design requires actual Claude auto DESIGN review and root acceptance. If
-network intake is chosen, obtain explicit human approval **before** implementing
-or running that acquisition experiment. Then create code and synthetic tests in
+network intake is chosen, obtain explicit human approval **before the network
+run**. Standing local authorization permits acquisition code and synthetic-only
+tests to be prepared before that answer. Create code and synthetic tests in
 a fresh phase/Bead, obtain actual Claude CODE GO; only then freeze a new planned
 Experiment and source/review/interpreter manifest, obtain actual Claude protocol
 GO and root release for its sole attempt. Failure consumes the identity; record
@@ -176,3 +177,32 @@ Reviewable human choice: “Approve the two-URL, USD0, source-only candidate int
 above, or provide an exact existing offline source archive/tree path and origin.”
 The approval boundary comes from the user's explicit internet-data-plus-tool-use
 rule, not from a new inferred restriction on ordinary authorized local work.
+
+
+## Binding review dispositions
+
+Actual Claude auto DESIGN GO on `6fbdccf` found no blockers. Before future CODE
+and protocol GO, implement and test the following small review suggestions:
+
+1. A codeload archive may use a leading PAX global header carrying commit
+   metadata. Freeze and synthetically test one tightly bounded leading-header
+   grammar (maximum 4096 data bytes), supported keys and exact expected commit
+   value. Do not broadly enable arbitrary PAX paths/size/sparse extensions.
+   Unknown/malformed metadata refuses; absence or a supported parsed header must
+   never be mistaken for cryptographic Git commit/tree verification.
+2. Freeze literal request header values: `User-Agent: rwsp-source-intake-v1`,
+   `Accept: application/vnd.github+json` for commit metadata,
+   `Accept: application/octet-stream` for the archive, and
+   `Accept-Encoding: identity` for both. Freeze transport-owned Host/TLS handling
+   and bounded header parser; prohibit inherited authentication/proxy credentials
+   and ambient request customization. No claim these endpoints presently accept
+   these headers was checked.
+3. Bounded HTTP reading must support a missing Content-Length/chunked response,
+   with strict transfer framing and body-byte accounting. Test missing/lying
+   lengths and cap overflow. Treat 403 and 429 as static `http_non_200` failure,
+   with numeric status retained; no retry or fallback.
+
+The final post-review wording clarifies that human approval gates network
+execution rather than authorized local implementation/synthetic tests. This
+clarification and these explicit implementation dispositions are author changes
+following the reviewed immutable candidate, not a second independent review.
