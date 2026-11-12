@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "base_commit": "7931b32ebe6844ba5566ef82f57174c2d62c5495",
+  "command": "ripwire . --quality-delta --json",
+  "exit_code": 2,
+  "raw": {
+    "baseline": "git-HEAD",
+    "regressions": 8,
+    "minor": 0,
+    "acked": 0,
+    "preexisting-worse": 1,
+    "new-symbol": 7,
+    "gating": 1,
+    "at": "7931b32eb+dirty",
+    "r": [
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ControllerFailureTests::ControllerFailureTests",
+        "p": "tests/test_rocm_source_intake.py:232",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ControllerFailureTests::output",
+        "p": "tests/test_rocm_source_intake.py:243",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ControllerFailureTests::test_missing_admission_static_unknown_and_no_output_creation",
+        "p": "tests/test_rocm_source_intake.py:270",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ControllerFailureTests::test_private_parent_prerequisite_and_latch_order",
+        "p": "tests/test_rocm_source_intake.py:233",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_tls_requires_close_notify_and_verified_context",
+        "p": "tests/test_rocm_source_intake.py:207",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_tls_timeout_uses_remaining_budget_after_connect",
+        "p": "tests/test_rocm_source_intake.py:215",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "error-masking",
+        "sym": "_static_failure",
+        "was": 0,
+        "now": 1,
+        "p": "rwsp/rocm_source_intake.py:94",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::HttpTests",
+        "was": 53,
+        "now": 77,
+        "p": "tests/test_rocm_source_intake.py:153",
+        "gating": true
+      }
+    ]
+  },
+  "dispositions": [
+    {
+      "row": 1,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ControllerFailureTests::ControllerFailureTests",
+        "p": "tests/test_rocm_source_intake.py:232",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: bounded static fail-closed failure-path/explicit prerequisite test. Unittest/context-manager reachability and fixture grouping are not fully modelled."
+    },
+    {
+      "row": 2,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ControllerFailureTests::output",
+        "p": "tests/test_rocm_source_intake.py:243",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: bounded static fail-closed failure-path/explicit prerequisite test. Unittest/context-manager reachability and fixture grouping are not fully modelled."
+    },
+    {
+      "row": 3,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ControllerFailureTests::test_missing_admission_static_unknown_and_no_output_creation",
+        "p": "tests/test_rocm_source_intake.py:270",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: bounded static fail-closed failure-path/explicit prerequisite test. Unittest/context-manager reachability and fixture grouping are not fully modelled."
+    },
+    {
+      "row": 4,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ControllerFailureTests::test_private_parent_prerequisite_and_latch_order",
+        "p": "tests/test_rocm_source_intake.py:233",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: bounded static fail-closed failure-path/explicit prerequisite test. Unittest/context-manager reachability and fixture grouping are not fully modelled."
+    },
+    {
+      "row": 5,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_tls_requires_close_notify_and_verified_context",
+        "p": "tests/test_rocm_source_intake.py:207",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: bounded static fail-closed failure-path/explicit prerequisite test. Unittest/context-manager reachability and fixture grouping are not fully modelled."
+    },
+    {
+      "row": 6,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::test_tls_timeout_uses_remaining_budget_after_connect",
+        "p": "tests/test_rocm_source_intake.py:215",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: bounded static fail-closed failure-path/explicit prerequisite test. Unittest/context-manager reachability and fixture grouping are not fully modelled."
+    },
+    {
+      "row": 7,
+      "finding": {
+        "kind": "error-masking",
+        "sym": "_static_failure",
+        "was": 0,
+        "now": 1,
+        "p": "rwsp/rocm_source_intake.py:94",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: controller stage recording with bounded static fallback and owned cleanup; no raw/private exceptions escape. Review must disposition this bounded delta."
+    },
+    {
+      "row": 8,
+      "finding": {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_source_intake.py::HttpTests::HttpTests",
+        "was": 53,
+        "now": 77,
+        "p": "tests/test_rocm_source_intake.py:153",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Retained: bounded static fail-closed failure-path/explicit prerequisite test. Unittest/context-manager reachability and fixture grouping are not fully modelled."
+    }
+  ]
+}

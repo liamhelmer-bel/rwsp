@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "review": {
+    "status": "GO",
+    "full_reviewed_commit": "b31611ee35658d5039d05a14896e092314b872c0",
+    "delta_reviewed": "ac7241b..HEAD (a548ef9, b31611e). Only one code file changed: rwsp/rocm_source_intake_archive.py (+6/-1). Also changed: tests/test_rocm_source_intake.py (+15), a new section in docs/phase4/rocm-source-intake-code.md, the new encoding-quality-dispositions.json, the refreshed accepted-source manifest, and the preserved review-v2/details-v2 files.",
+    "compose_prior0795_GO": {
+      "composed": true,
+      "prior_GO_7931b32": "docs/phase4/rocm-source-intake-code-review-v1.json shows review.status GO with reviewed_commit 7931b32ebe6844ba5566ef82f57174c2d62c5495",
+      "prior_GO_0795cb6": "docs/phase4/rocm-source-intake-code-review-details-v2.json shows review.status GO with reviewed_commit 0795cb6b3bc3671592fbfc881a6dfaab25fb7100 and composes_prior_go_commit 7931b32",
+      "note": "These prior GOs cover only their own source snapshots. The final seal and details are still the stale 0795 snapshot and must be refreshed against corrected source before any root release. This review covers only the corrective delta and builds on those prior GOs."
+    },
+    "tests": {
+      "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -B -m unittest tests.test_rocm_source_intake -v",
+      "result": "Ran 31 tests in 0.313s OK",
+      "expected": 31,
+      "pass": true,
+      "full_suite_run": false
+    },
+    "encoding_finding_disposition": {
+      "finding": "UTF16/32 autodetection by json.loads(bytes) bypassed the UTF8 lexical depth guard (actual depth 52 accepted)",
+      "disposition": "FIXED",
+      "verification": {
+        "byte_cap_before_decode": "yes. len(data) > 1024**2 raises JSON_BYTES before data.decode. 1 MiB+1 input gave JSON_BYTES, and strict_json was not called.",
+        "strict_utf8_decode_before_scanner_and_parser": "yes. data.decode('utf-8', errors='strict') runs before the depth scanner. Overlong sequences (C0 A2) and surrogates (ED A0 80) are rejected.",
+        "explicit_NUL_and_leading_BOM_rejection": "yes. JSON_ENCODING is raised for '\\x00' anywhere in the text and for a leading '\\ufeff'.",
+        "parser_receives_same_str": "yes. strict_json(text) is called on the decoded str, so bytes autodetection is no longer reachable.",
+        "depth_cap_before_recursive_json": "yes. Depth 32 was accepted; depth 33 gave JSON_DEPTH without calling strict_json.",
+        "scanner_byte_iteration_soundness": "The scanner still iterates over the bytes in data, but only after strict UTF8 validation. In valid UTF8, the ASCII bytes 0x22, 0x5C, 0x5B, 0x5D, 0x7B and 0x7D never appear inside multibyte sequences, so scanning the bytes gives the same result as scanning the text.",
+        "unchanged": "Node cap (50000), field cap (10000), deadline check, AS limits, revision/tree validation, and the network/authority code paths are unchanged. The only code change is in commit_metadata."
+      },
+      "independent_reproduction": {
+        "method": "Local synthetic inputs. I wrapped strict_json with mock.patch.object(wraps=...) to record whether it was called.",
+        "deep_escaped_quote_payload": {
+          "utf-8": "JSON_DEPTH, strict_json not called",
+          "utf-16-le": "JSON_ENCODING, not called",
+          "utf-16-be": "JSON_ENCODING, not called",
+          "utf-32-le": "JSON_ENCODING, not called",
+          "utf-32-be": "JSON_ENCODING, not called",
+          "utf-16 (BOM)": "UnicodeDecodeError (a ValueError subclass), not called",
+          "utf-32 (BOM)": "UnicodeDecodeError, not called",
+          "utf-8-sig": "JSON_ENCODING, not called"
+        },
+        "valid_shallow_payload_in_non_utf8_encodings": "All six variants (UTF16/32 LE/BE and their BOM forms) were rejected, and strict_json was not called.",
+        "bom_invalid_nul": "A UTF8 BOM prefix gave JSON_ENCODING. A leading 0xFF gave UnicodeDecodeError. A leading NUL and a NUL inside a string both gave JSON_ENCODING. strict_json was not called in any of these cases.",
+        "valid_controls_pass": "A UTF8 payload containing an escaped quote, a backslash, \u00e9, \u6f22, \ud83d\ude00, a \\u0001 escape and depth 3 was accepted, both with ensure_ascii=False and as ASCII escapes. strict_json was called and commit_sha matched."
+      }
+    },
+    "manifest_verification": {
+      "path": "docs/phase4/rocm-source-intake-accepted-source-manifest.json",
+      "size_bytes": 36095,
+      "sha256": "536f4a3c8945f88df57061dc67235440784ae386c81c703433f69cfd1b0489d3",
+      "size_and_sha_match_expected": true,
+      "rows": 178,
+      "duplicate_paths": 0,
+      "rows_mismatched": [],
+      "checks_per_row": "path exists in git ls-tree -r HEAD with the same mode and blob; the HEAD blob's sha256 and size match the row; the current worktree file is byte-identical to HEAD",
+      "corrected_files_present": [
+        "rwsp/rocm_source_intake_archive.py",
+        "tests/test_rocm_source_intake.py"
+      ],
+      "worktree_clean": true
+    },
+    "all4_quality_row_decisions": [
+      {
+        "row": 1,
+        "kind": "complexity",
+        "sym": "commit_metadata",
+        "was_now": "30->32",
+        "decision": "ACCEPT",
+        "reason": "The two added branches are the minimal decode/NUL/BOM refusal that must come before scanning and parsing. Refactoring them away to improve the score would weaken the fix."
+      },
+      {
+        "row": 2,
+        "kind": "dead-code",
+        "sym": "test_metadata_utf8_guard_cannot_be_bypassed_by_autoencoding",
+        "decision": "ACCEPT",
+        "reason": "False positive. unittest discovers and runs this test method, and it was among the 31 tests that passed."
+      },
+      {
+        "row": 3,
+        "kind": "short-horizon-churn",
+        "sym": "ArchiveTests",
+        "was_now": "0->2",
+        "decision": "ACCEPT",
+        "reason": "Minor ambient churn from adding one corrective regression test."
+      },
+      {
+        "row": 4,
+        "kind": "verbosity",
+        "sym": "ArchiveTests",
+        "was_now": "65->80",
+        "gating": true,
+        "decision": "ACCEPT",
+        "reason": "The +15 lines are the regression matrix for the bypass: 7 encodings, BOM/invalid/NUL inputs and a valid control. That size is proportionate."
+      }
+    ],
+    "rejected_quality_row_ids": [],
+    "blockers": [],
+    "nonblocking": [
+      "NB-A: Invalid UTF8 raises a bare UnicodeDecodeError instead of the normalized ValueError('JSON_ENCODING'). It is still a ValueError subclass, and the worker catches BaseException and reports 'stage_failure', so behaviour is the same. Normalizing it would only make the reason codes more consistent.",
+      "NB-B: The final seal and details are still the stale 0795 snapshot, as you said. They must be refreshed against b31611e before root release.",
+      "NB-C: All four disposition rows use the same reason text. They are acceptable, but row-specific reasons (for example 'test discovered by unittest' for row 2) would be clearer.",
+      "NB-D: The new code.md section says 31 focused tests pass. That is now confirmed by this review run, not only by the author's claim."
+    ],
+    "runtime_authorized": false,
+    "limitations": [
+      "This review covers only the corrective delta ac7241b..HEAD, the commit_metadata function, the added test, the code.md section, the four disposition rows and the manifest. Everything else relies on the prior GOs (7931b32, 0795cb6).",
+      "I did not run the full test suite. You said the author's final ontology-required full suite will run after the final finding update.",
+      "The ripwire structural lint results are descriptive AST output only. They are not proof of security.",
+      "All checks used local synthetic inputs, run in the review process. None of this is a frozen experiment or scientific result.",
+      "The earlier scope violation in the first review (an ls of the future ROOT) is retained only as a disclosure. I did not use it as evidence and did not repeat it."
+    ],
+    "prohibited_actions": {
+      "network": "none",
+      "downloaded_source_code_model_engine": "none",
+      "selected_host_store_ancestor_directory_probes": "none",
+      "future_or_selected_root_/home/models_/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1_access": "none",
+      "contract_bootstrap_or_experiment_execution": "none",
+      "edits": "none; worktree clean",
+      "accessed_scope": "tracked files in the current builder worktree, git objects at HEAD, the specified venv python, and in-memory synthetic inputs"
+    }
+  },
+  "capture": {
+    "exit_code": 0,
+    "wrapper_wall_seconds": 76.96352287300397,
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-builder/runs/reviews/rocm-source-intake-encoding-v3.jsonl",
+    "bytes": 134065,
+    "sha256": "3b86f08460228023d2f4ffa7cdda4fbb556203c09f93d2ae9b6e1ed3f1027da5"
+  },
+  "raw_lineage": [
+    {
+      "status": "GO",
+      "reviewed_commit": "7931b32ebe6844ba5566ef82f57174c2d62c5495",
+      "role": "original complete code review",
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-builder/runs/reviews/rocm-source-intake-code-v1.jsonl",
+      "bytes": 451050,
+      "sha256": "e20a95afbdfc47467ea315452749a520667b078ecd56889705aa91592f559258",
+      "exit_code": 0,
+      "wrapper_wall_seconds": 234.6107352039544
+    },
+    {
+      "status": "GO",
+      "reviewed_commit": "0795cb6b3bc3671592fbfc881a6dfaab25fb7100",
+      "role": "static-failure/TLS delta review",
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-builder/runs/reviews/rocm-source-intake-code-delta-v2.jsonl",
+      "bytes": 150603,
+      "sha256": "fe107cbf8359e3dc766db33c95764d883dac83dcdc5b9a27558588a698162d35",
+      "exit_code": 0,
+      "wrapper_wall_seconds": 71.44163848494645
+    },
+    {
+      "status": "GO",
+      "reviewed_commit": "b31611ee35658d5039d05a14896e092314b872c0",
+      "role": "UTF8 depth-cap corrective review",
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-builder/runs/reviews/rocm-source-intake-encoding-v3.jsonl",
+      "bytes": 134065,
+      "sha256": "3b86f08460228023d2f4ffa7cdda4fbb556203c09f93d2ae9b6e1ed3f1027da5",
+      "exit_code": 0,
+      "wrapper_wall_seconds": 76.96352287300397
+    }
+  ],
+  "prior_reviews": [
+    "docs/phase4/rocm-source-intake-code-review-v1.json",
+    "docs/phase4/rocm-source-intake-code-review-details-v2.json"
+  ],
+  "root_review_finding": {
+    "evidence_class": "local synthetic code-review observation; not scientific Result or frozen Experiment",
+    "counterexample": "escaped quote plus 50 nested lists encoded UTF16LE accepted depth52 while UTF8 refused JSON_DEPTH",
+    "cause": "json.loads(bytes) auto-detected UTF16/32 after a UTF8 lexical guard",
+    "disposition": "strict UTF8 decode and NUL/leading-BOM refusal before scanning; same decoded str passed to parser; actual Claude independently verified no parser invocation on depth/encoding refusal"
+  },
+  "future_raw_copy": {
+    "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/reviews/rocm-source-intake-code-accepted.jsonl",
+    "sha256": "3b86f08460228023d2f4ffa7cdda4fbb556203c09f93d2ae9b6e1ed3f1027da5",
+    "size_bytes": 134065,
+    "created": false,
+    "current_exclusive_source": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-builder/runs/reviews/rocm-source-intake-code-accepted-v3.jsonl"
+  },
+  "prior_accepted_alias_preserved": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-builder/runs/reviews/rocm-source-intake-code-accepted.jsonl",
+  "scope_disclosure": "First reviewer accidentally ls future ROOT with discarded/unused output; out-of-scope, not authorized observation/provenance evidence. Both subsequent reviewers report no prohibited probes or network.",
+  "nonblocking_dispositions": {
+    "NB-A": "Retain UnicodeDecodeError subtype: worker publishes only static stage_failure; normalizing would not alter acceptance.",
+    "NB-B": "Final thin seal and complete source map refreshed to b31611e snapshot.",
+    "NB-C": "Four row-specific actual reviewer reasons retained in review.all4_quality_row_decisions, with no rejected rows.",
+    "NB-D": "31 focused tests independently confirmed0.313s."
+  }
+}

@@ -5757,3 +5757,18 @@ sources = ["docs/phase4/rocm-early-preparation-design.md", "docs/phase4/rocm-ear
 subject = "finding-rocm-early-preparation-design-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-early-preparation-v4-20261112"
+
+[[nodes]]
+id = "finding-rocm-source-intake-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts inert bounded source intake code and focused hardening delta"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual independent Claude AUTO original CODE GO7931b32 (26synthetic tests PASS0.215s/all60qualityrows, raw451050bytes SHAe20a95afbdfc47467ea315452749a520667b078ecd56889705aa91592f559258) composed by delta GO0795cb6 (30PASS0.439s/all8rows, raw150603bytes SHAfe107cbf8359e3dc766db33c95764d883dac83dcdc5b9a27558588a698162d35). Root then found local synthetic UTF16LE depth52 bypass of UTF8 lexical guard through json.loads(bytes) autodetection; code-review observation, not frozen Experiment/scientific Result. Minimal corrective strict UTF8 decode, literal NUL/leadingUTF8BOM refusal, same decoded str to parser; byte/depth guards before recursive parsing. Actual Claude corrective GOb31611ee35658d5039d05a14896e092314b872c0 composes prior GOs; independently31tests PASS0.313s/encoding matrix/parser-not-called proof/all4qualityrows; wrapper76.963523s exit0 raw134065bytes SHA3b86f08460228023d2f4ffa7cdda4fbb556203c09f93d2ae9b6e1ed3f1027da5. Full178source inventory36095bytes SHA536f4a3c8945f88df57061dc67235440784ae386c81c703433f69cfd1b0489d3 independently exact. Prior reviewer one accidental ls futureROOT output discarded unused/no writes, out-of-scope limitation preserved, not authorized observation/provenance evidence; later reviewers no prohibited probe/network. Author historical full781PASS59.894s beforeTLSdelta and785PASS62.144s beforeUTF8fix, final31focusedPASS0.327s/root31PASS0.296s; final ontology-required fullsuite recorded in seal. Fixed aggregate controller+worker1GiB/CPU1/Tasks2 ownership and actual human-response-bound release remain external failclosed prerequisites; AS/affinity not cgroup. No frozenprotocol, network acquisition, target/source/store probe by author, runtime release or human approval record. Exact2URLs/180+10/$0/strict bounded HTTP-gzip-tar-UTF8JSON, no extraction/downloaded execution. Real archive/endpoint/systemd unverified; narrow grammar may refuse. Three actualraws preserved, final futureliteral raw location not created. Final seal/Finding metadata postreview not independentlyrereviewed, reviewed source unchanged. No Git-tree/binaryauth/B1-B10/scientific/readiness closure. Root acceptance pending."
+sources = ["docs/phase4/rocm-source-intake-code-review.json", "docs/phase4/rocm-source-intake-code-review-details.json", "docs/phase4/rocm-source-intake-code-review-v1.json", "docs/phase4/rocm-source-intake-code.md"]
+
+
+[[edges]]
+subject = "finding-rocm-source-intake-code-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-source-provenance-intake-20261112"

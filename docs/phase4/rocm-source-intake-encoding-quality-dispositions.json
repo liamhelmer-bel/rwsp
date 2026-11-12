@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "base_commit": "ac7241b",
+  "command": "ripwire . --quality-delta --json",
+  "exit_code": 2,
+  "raw": {
+    "baseline": "git-HEAD",
+    "regressions": 4,
+    "minor": 2,
+    "acked": 0,
+    "preexisting-worse": 3,
+    "new-symbol": 1,
+    "gating": 1,
+    "at": "ac7241bc1+dirty",
+    "r": [
+      {
+        "kind": "complexity",
+        "sym": "commit_metadata",
+        "was": 30,
+        "now": 32,
+        "p": "rwsp/rocm_source_intake_archive.py:135",
+        "sev": "minor"
+      },
+      {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_metadata_utf8_guard_cannot_be_bypassed_by_autoencoding",
+        "p": "tests/test_rocm_source_intake.py:152",
+        "origin": "new-symbol"
+      },
+      {
+        "kind": "short-horizon-churn",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::ArchiveTests",
+        "was": 0,
+        "now": 2,
+        "p": "tests/test_rocm_source_intake.py:86",
+        "sev": "minor",
+        "churn": "ambient"
+      },
+      {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::ArchiveTests",
+        "was": 65,
+        "now": 80,
+        "p": "tests/test_rocm_source_intake.py:86",
+        "gating": true
+      }
+    ]
+  },
+  "dispositions": [
+    {
+      "row": 1,
+      "finding": {
+        "kind": "complexity",
+        "sym": "commit_metadata",
+        "was": 30,
+        "now": 32,
+        "p": "rwsp/rocm_source_intake_archive.py:135",
+        "sev": "minor"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Encoding refusal must precede recursive parsing; explicit byte/text grammar prevents an observed cap bypass. Independent synthetic regressions and accepted UTF8 control justify added branches/test grouping; no score-only refactor."
+    },
+    {
+      "row": 2,
+      "finding": {
+        "kind": "dead-code",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::test_metadata_utf8_guard_cannot_be_bypassed_by_autoencoding",
+        "p": "tests/test_rocm_source_intake.py:152",
+        "origin": "new-symbol"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Encoding refusal must precede recursive parsing; explicit byte/text grammar prevents an observed cap bypass. Independent synthetic regressions and accepted UTF8 control justify added branches/test grouping; no score-only refactor."
+    },
+    {
+      "row": 3,
+      "finding": {
+        "kind": "short-horizon-churn",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::ArchiveTests",
+        "was": 0,
+        "now": 2,
+        "p": "tests/test_rocm_source_intake.py:86",
+        "sev": "minor",
+        "churn": "ambient"
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Encoding refusal must precede recursive parsing; explicit byte/text grammar prevents an observed cap bypass. Independent synthetic regressions and accepted UTF8 control justify added branches/test grouping; no score-only refactor."
+    },
+    {
+      "row": 4,
+      "finding": {
+        "kind": "verbosity",
+        "sym": "tests/test_rocm_source_intake.py::ArchiveTests::ArchiveTests",
+        "was": 65,
+        "now": 80,
+        "p": "tests/test_rocm_source_intake.py:86",
+        "gating": true
+      },
+      "decision": "retain_for_independent_review",
+      "reason": "Encoding refusal must precede recursive parsing; explicit byte/text grammar prevents an observed cap bypass. Independent synthetic regressions and accepted UTF8 control justify added branches/test grouping; no score-only refactor."
+    }
+  ]
+}

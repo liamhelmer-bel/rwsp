@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "review": {
+    "status": "GO",
+    "reviewed_commit": "7931b32ebe6844ba5566ef82f57174c2d62c5495",
+    "review_mode": "actual independent Claude CODE review, auto mode, immutable HEAD, worktree clean before and after",
+    "tests": {
+      "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -B -m unittest tests.test_rocm_source_intake -v",
+      "result": "Ran 26 tests in 0.215s OK (exit 0)",
+      "expected_count": 26,
+      "narrow_synthetic_probes": [
+        "Imported all modules with socket.connect/getaddrinfo/create_connection replaced by raising stubs, then called controller main() and worker main() from the builder worktree. Both returned 1. The worker wrote only the static SOURCE_WORKER_FAILURE. 0 network calls. Worktree stayed clean.",
+        "HTTP response() with an in-memory fake connection. Literal Content-Length was accepted. These were refused: duplicate Content-Length (http_header_duplicate_or_cap), 'Chunked' (http_framing), chunk extension (http_chunk), folded header (http_header), length over cap and EOF over cap (body_cap), length smaller than the body (http_trailing), 301 (http_non_200), gzip encoding (http_encoding), bare-LF framing (http_truncated). An EOF body exactly at cap was accepted.",
+        "Archive: a minimal synthetic USTAR root dir plus one file was accepted (2 entries). A relative '../b' symlink was refused.",
+        "commit_metadata: duplicate key and NaN were refused."
+      ],
+      "full_suite_run_by_reviewer": false
+    },
+    "blocking_findings": [],
+    "nonblocking_findings": [
+      {
+        "id": "NB1",
+        "file": "rwsp/rocm_source_intake_archive.py:114,124 via rwsp/rocm_image_tar.py:72-87",
+        "finding": "The accepted narrow grammar refuses link targets with '..' (shown in a synthetic probe), PAX 'x' or GNU 'L' long-name records, and non-first global headers. A real codeload Podman archive may contain relative '../' symlinks or paths longer than USTAR allows, so the sole attempt may end incomplete. This is accepted scoped fail-closed grammar, not a defect. It is unknown whether the real archive is affected; it was not checked."
+      },
+      {
+        "id": "NB2",
+        "file": "rwsp/rocm_source_intake_http.py:313-317",
+        "finding": "The stdlib SSLSocket default suppress_ragged_eofs=True means a body framed only by EOF cannot tell truncation apart from a clean close. Mitigations: the gzip trailer check, the strict JSON parse and the SHA256 pin. getaddrinfo/connect/handshake latency is not bounded beyond the socket timeout. The first DNS address only is used and there is no fallback. These are stdlib and kernel limits, documented as such."
+      },
+      {
+        "id": "NB3",
+        "file": "rwsp/rocm_source_intake.py:117-118; rwsp/rocm_source_intake_worker.py:110-112",
+        "finding": "first_failure records only the stage name. Non-IntakeError refusals (tar/gzip/JSON grammar, deadline) collapse to 'stage_failure', so diagnostics lose the exact refusal code. This fails closed and leaks nothing private. It is a diagnostic-granularity issue only."
+      },
+      {
+        "id": "NB4",
+        "file": "rwsp/rocm_source_intake_admission.py:26-46",
+        "finding": "The live cgroup check confirms its own and the controller's membership plus the memory.max/swap.max/cpu.max/pids.max values. It does not check cgroup.procs membership or ancestor limits. pids.max=2 counts threads, so any library thread would fail closed. Unit User/Group ownership is verified only through process credentials and the external release record, which is correctly documented as an external fail-closed prerequisite."
+      },
+      {
+        "id": "NB5",
+        "file": "rwsp/rocm_source_intake_admission.py:68-87",
+        "finding": "The approval record's reference and text SHA are bound only to themselves and the protocol/caps. Matching them to the actual human response is necessarily external (root/trusted controller), as the code comment and doc state. A file is not identity authentication."
+      },
+      {
+        "id": "NB6",
+        "file": "rwsp/rocm_source_intake_http.py:207-224",
+        "finding": "Header and chunk-size lines are read one byte per recv. This is correct and avoids body read-ahead, but uses up to about 32k small TLS reads for headers. Bounded, and acceptable within the 30/120 s allocations."
+      }
+    ],
+    "verified_properties": [
+      "Exactly 2 literal URLs, fixed header values including Accept-Encoding: identity, no proxy/auth/env input. The worker env is a fixed PATH/LANG/HOME, so there is no SSL_CERT_FILE or proxy variable. TLS verification and hostname checks are on with a TLSv1.2 minimum. No redirect or retry.",
+      "Caps match the accepted design: 1 MiB commit, 128 MiB compressed, 1 GiB logical, 16 MiB per member, 100k entries including the PAX header, 4096-byte PAX limit with an exact comment=REVISION grammar, 160 MiB retention ledger with 4x64KiB receipts reserved before body writes, 180 s main plus 10 s cleanup, 30/120 s per request within main, 2 GiB free-disk admission.",
+      "Declared and actually decoded member bytes are equal by construction (_body reads exactly the declared size). Gzip decoding is incremental with max_length, enforces a single member with no unused_data or trailing bytes, and caps total decoded size.",
+      "JSON: byte cap and depth scan before decoding, strict duplicate/nonfinite rejection, node and field caps. Only the commit SHA, tree SHA and static false flags are emitted.",
+      "Admission checks, before any transport: exact ROOT __file__, fixed interpreter, -I/-S/-B flags, argv, bootstrap clock, credentials, live cgroup properties, NoNewPrivs, literal protocol equality, full pinned source inventory and tree walk, module origin, CODE/DESIGN/PROTOCOL review pins, approval binding, and the external release bound to controller PID/start, UID/GID, worker argv, source/protocol/review SHAs and approval SHA. The single exclusive attempt directory works as a latch. Post-admission is re-checked in both worker and controller.",
+      "Process cleanup uses the reused Clients: new session, identity check before SIGKILL, descendant capture, confirmed_absent required. Cleanup or close uncertainty forces incomplete.",
+      "There is no AS/affinity-as-cgroup claim (the comment says the opposite). No engine/B2 coupling. No extraction, execution, Git tree verification or binary provenance claim; the flags are hard-coded false and the controller validates them."
+    ],
+    "quality_dispositions": {
+      "source": "docs/phase4/rocm-source-intake-quality-dispositions.json (ripwire --quality-delta, base d416b1df3, 60 rows)",
+      "reviewer_decision_summary": "I made a decision on each of the 60 rows and accept all of them. Rows 1-8 (complexity): accepted. They are linear fail-closed schema checks or state machines, and splitting them would scatter the security checks. Rows 3, 5, 8 and 57 cite unrelated files (rocm_go_metadata.py:50, rocm_prepare_provenance.py:169, docs json) because of the unqualified symbol-key collision the author lists as a limitation. I confirmed the new code behind each one: _result, admission, response and main. Rows 9-50 (dead-code): accepted. These are constructors, context managers, unittest methods and test fixtures that the tool's reachability model misses; all are exercised by the 26 passing tests. Rows 51-56 and 58 (duplication/clone): accepted. They are short bounded readers or intake-specific limits and release checks, and sharing them with the accepted engine workers would couple their caps. Row 57 (error-masking): accepted. The top-level BaseException handler fails closed, sets incomplete, runs trusted cleanup and returns 1 (see NB3 on granularity). Rows 59-60 (verbosity): accepted as unittest grouping.",
+      "rejected_row_ids": []
+    },
+    "runtime_authorized": false,
+    "limitations": [
+      "This CODE review does not authorize the network experiment. No frozen protocol, protocol review, accepted-source manifest for the intake, external release or human approval record exists at HEAD. The contract expects them under the future ROOT. Real admission was never exercised.",
+      "No intake-specific accepted-source manifest exists in this commit, so there was none to read in full. I checked that a full-tree manifest of the 178 tracked rwsp/tests files (about 36 KB) fits the reused 64 KiB reader cap and the 1024-file cap.",
+      "Reused helpers were inspected only where the intake depends on them: rocm_image_tar export_header/export_path, rocm_prepare_provenance check/read/exclusive/private/source_files, rocm_prepare_clients run/cleanup/ENV, rocm_go_metadata_admission _self_credentials/_observe, and rocm_context_identity source_commit. They were not fully re-reviewed.",
+      "The full 777-test suite was not re-run by the reviewer. There was no real-endpoint, real-archive, live cgroup or systemd validation. Endpoint acceptance of the frozen headers and the real archive's grammar compatibility remain unknown.",
+      "Process-integrity disclosure: during probing the reviewer accidentally ran one 'ls' on the future ROOT path /home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1, with output discarded to /dev/null and not inspected. This was outside the requested scope. No data from it was used and nothing was written. No other host, store or ancestor probes, network calls, downloads or model operations were made.",
+      "Review and testing stayed within roughly the 240-second budget for test execution. The analysis was static plus synthetic only."
+    ]
+  },
+  "capture": {
+    "exit_code": 0,
+    "wrapper_wall_seconds": 234.6107352039544,
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-builder/runs/reviews/rocm-source-intake-code-v1.jsonl",
+    "bytes": 451050,
+    "sha256": "e20a95afbdfc47467ea315452749a520667b078ecd56889705aa91592f559258"
+  },
+  "scope_disclosure": "Reviewer accidentally ls future ROOT, output discarded and unused. This was outside authorized scope, is not an authorized observation, and supplies no provenance evidence."
+}
