@@ -4926,3 +4926,22 @@ object = "decision-rocm-successor-preparation-code-candidate-20261112"
 subject = "artifact-rocm-successor-prefreeze-counts-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "decision-rocm-omission-toml-repair-design-20261112"
+type = "Decision"
+label = "Decode fixed TOML unknown sentinels into unchanged null omission contract"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only response to actual prefreeze null-serialization blocker: protocol descendant_count and descendant_bytes must both be exact string unknown, strict pure boundary decoder validates exact keys/types then replaces just these fields with None and applies unchanged runtime omission_contract. Original protocol bytes remain hashed; schema2 JSON/null output, reportSHA/2135bytes/count2/charged0/selectors and all fixed APIs/bindings/paths/caps stay unchanged. Full real TOML expected-tree/actual admission/controller-before-latch and strict mutations plus actual JSON completion regression required, no parser/validator mocks or host runtime access. All654passingCPUtests missed full serialization boundary; no source/test/protocol modification or new plannedExperiment/runtime, v2unconsumed and consumedv1unchanged. Fresh full150source inventory and actual exact-commit codeGO precede any refreeze; acyclic metadata only and all42frozenprotocols retained. Actual independent design review pending, no code/protocol/runtimeGO."
+sources = ["docs/phase4/rocm-omission-toml-repair-design.md", "docs/phase4/rocm-successor-prefreeze-stop.md", "rwsp/rocm_prepare_provenance.py", "rwsp/rocm_prepare_completion.py", "tests/test_rocm_prepare_successor.py"]
+
+[[edges]]
+subject = "decision-rocm-omission-toml-repair-design-20261112"
+predicate = "depends_on"
+object = "finding-rocm-successor-toml-null-admission-blocker-20261112"
+
+[[edges]]
+subject = "decision-rocm-omission-toml-repair-design-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
