@@ -1,0 +1,490 @@
+{
+  "author_scope": {
+    "phase4_acceptance": false,
+    "retry": false,
+    "scientific_gate": false,
+    "tiny_offline_cpu_container_engineering_consistency": true
+  },
+  "container": {
+    "accounting_scope": "Outer wall includes identity checks, inspect, launch, collection and cleanup. Supervisor self CPU and reaped client CPU are separate; engine-service CPU unknown. Final record construction, formatting and serialization excluded.",
+    "argv": [
+      "/opt/podman5/bin/podman",
+      "--runtime",
+      "/opt/podman5/bin/crun",
+      "run",
+      "--cidfile",
+      "/home/openclaw/repos/rwsp-phase4-devpts/runs/phase4-container-devpts-v1/container.cid",
+      "--sysctl=net.ipv4.ping_group_range=65534 65534",
+      "--mount",
+      "type=devpts,destination=/dev/pts,uid=65534,gid=65534,mode=0600,max=16",
+      "--http-proxy=false",
+      "--rm",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--userns=keep-id:uid=65534,gid=65534",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=8589934592",
+      "--pids-limit=128",
+      "--ulimit=cpu=1200:1200",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=67108864",
+      "--env=OMP_NUM_THREADS=1",
+      "--env=MKL_NUM_THREADS=1",
+      "--env=OPENBLAS_NUM_THREADS=1",
+      "--env=NUMEXPR_NUM_THREADS=1",
+      "--env=BLIS_NUM_THREADS=1",
+      "--env=VECLIB_MAXIMUM_THREADS=1",
+      "--env=PYTHONDONTWRITEBYTECODE=1",
+      "--workdir=/workspace",
+      "--mount",
+      "type=bind,src=/home/openclaw/repos/rwsp-phase4-devpts/artifacts/phase4-devpts-source-v1,dst=/workspace,ro=true",
+      "--mount",
+      "type=bind,src=/home/openclaw/repos/rwsp-phase4-devpts/runs/phase4-container-devpts-v1,dst=/workspace/runs,rw=true",
+      "--mount",
+      "type=bind,src=/home/openclaw/repos/rwsp-phase4-devpts/runs/phase4-surgeon-devpts-v1/ledger.json,dst=/inputs/host-ledger.json,ro=true",
+      "sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d",
+      "-m",
+      "rwsp.training_smoke",
+      "run",
+      "--output",
+      "/workspace/runs/phase4-container-devpts-v1",
+      "--source-manifest",
+      "/workspace/sourcebundle.json",
+      "--host-ledger",
+      "/inputs/host-ledger.json",
+      "--followup-devpts"
+    ],
+    "container_cleanup_confirmed": true,
+    "container_id": "3f1305ec029a07fd8dd15e1dd168771eee8d01a83c969b88a0a316642fc3fc21",
+    "engine_service_cpu_seconds": null,
+    "exit_code": 0,
+    "failure": null,
+    "finished_utc": "2026-11-12T08:01:26.941120+00:00",
+    "host_approval_sha256": "862d6be7be3a86ef2d48ecb6ea22dc83ff9b442d267ffbe439fbfb1b7e1edbe6",
+    "host_approval_size_bytes": 377,
+    "host_container_parameter_consistency": true,
+    "host_ledger_sha256": "506f32acc20f1e830960e11563c77cb93fb929c69cf11442db0fc6649f56aece",
+    "image_id": "sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d",
+    "inner_ledger_sha256": "0c9d074fc8d46cf173dbb7f087d66c95ac83e0583b91c59dbd7220fd5aea57c0",
+    "prior_evidence": [
+      {
+        "path": "/home/openclaw/repos/rwsp-phase4-containerfix/runs/phase4-surgeon-accounting-v1/ledger.json",
+        "sha256": "7b21b60e8b2392c14264f5418b9ec8b2c5a9f75fd179def2e1f858b79306a815",
+        "size_bytes": 7115
+      },
+      {
+        "path": "/home/openclaw/repos/rwsp-phase4-containerfix/runs/phase4-accounting-packaging/container-inspect.stdout",
+        "sha256": "b02594611d9184653ca25a76bb70b9e942f8a37c9e4912ef7daf7648a22c0722",
+        "size_bytes": 18902
+      }
+    ],
+    "protocol_sha256": "a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e",
+    "reaped_client_cpu_seconds": 0.20771699999999998,
+    "reported_devpts_mounts": [
+      {
+        "Destination": "/dev/pts",
+        "Driver": "",
+        "Mode": "",
+        "Options": [
+          "uid=65534",
+          "gid=65534",
+          "mode=0600",
+          "max=16"
+        ],
+        "Propagation": "",
+        "RW": true,
+        "Source": "devpts",
+        "Type": "bind"
+      }
+    ],
+    "reported_hostconfig_mounts": null,
+    "reported_mounts": [
+      {
+        "Destination": "/workspace",
+        "Driver": "",
+        "Mode": "",
+        "Options": [
+          "rbind"
+        ],
+        "Propagation": "rprivate",
+        "RW": false,
+        "Source": "/home/openclaw/repos/rwsp-phase4-devpts/artifacts/phase4-devpts-source-v1",
+        "Type": "bind"
+      },
+      {
+        "Destination": "/workspace/runs",
+        "Driver": "",
+        "Mode": "",
+        "Options": [
+          "rbind"
+        ],
+        "Propagation": "rprivate",
+        "RW": true,
+        "Source": "/home/openclaw/repos/rwsp-phase4-devpts/runs/phase4-container-devpts-v1",
+        "Type": "bind"
+      },
+      {
+        "Destination": "/inputs/host-ledger.json",
+        "Driver": "",
+        "Mode": "",
+        "Options": [
+          "rbind"
+        ],
+        "Propagation": "rprivate",
+        "RW": false,
+        "Source": "/home/openclaw/repos/rwsp-phase4-devpts/runs/phase4-surgeon-devpts-v1/ledger.json",
+        "Type": "bind"
+      },
+      {
+        "Destination": "/dev/pts",
+        "Driver": "",
+        "Mode": "",
+        "Options": [
+          "uid=65534",
+          "gid=65534",
+          "mode=0600",
+          "max=16"
+        ],
+        "Propagation": "",
+        "RW": true,
+        "Source": "devpts",
+        "Type": "bind"
+      }
+    ],
+    "source": {
+      "commit": "be6f2ed13da4cd529162de2cc95fe1017084a941",
+      "tracked_sha256": "abb8880b439fd8dbbc71181be8d88290a7dfc8c21c713fc65027ef7d4ad9b596"
+    },
+    "sourcebundle_sha256": "b5f86b6686e5ed909d1a532f93e5aad6a6de9bffc800b88f0ad882994b954f15",
+    "started_utc": "2026-11-12T08:00:48.878854+00:00",
+    "status": "ok",
+    "supervisor_self_cpu_seconds": 0.14256799999999997,
+    "supervisor_sha256": "a6f5e44994530a475483e5604755669978419a1ddd6161bff6291ae005f2627f",
+    "wall_seconds": 38.06231937103439
+  },
+  "dataset_manifest_sha256": "66960606cbbef5fe8a049c874c7f8d5d811db6caf7923a2f141b1b776a39289a",
+  "evidence_root": "/home/openclaw/repos/rwsp-phase4-devpts",
+  "executed_code_commit": "be6f2ed13da4cd529162de2cc95fe1017084a941",
+  "experiment_id": "exp-surgeon-devpts-smoke-v1",
+  "files": {
+    "artifacts/phase4-devpts-source-v1/sourcebundle.json": {
+      "sha256": "b5f86b6686e5ed909d1a532f93e5aad6a6de9bffc800b88f0ad882994b954f15",
+      "size_bytes": 33232
+    },
+    "experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml": {
+      "sha256": "a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e",
+      "size_bytes": 12039
+    },
+    "runs/phase4-container-devpts-v1.outer.attempt.json": {
+      "sha256": "7a5f6f84328f74184d001be2b0dfa2eadc94878ab834d7c2d579123907a62419",
+      "size_bytes": 2734
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/artifact-manifest.json": {
+      "sha256": "40e8f9238f9dc9551efea6bd396133e658987e29b2a9ff43e5f5198b40f96545",
+      "size_bytes": 2413
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/candidates/505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a.safetensors": {
+      "sha256": "505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a",
+      "size_bytes": 90
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/candidates/a9be91c164a19977cdcf68aa96b55555a2dd82bfb0738cc776bfc3167d459f46.safetensors": {
+      "sha256": "a9be91c164a19977cdcf68aa96b55555a2dd82bfb0738cc776bfc3167d459f46",
+      "size_bytes": 90
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/candidates/e30ee6a7d49e228f4c44bf6cb2f89e68c25f2ae65d5f86ce55d01015ad58ec89.safetensors": {
+      "sha256": "e30ee6a7d49e228f4c44bf6cb2f89e68c25f2ae65d5f86ce55d01015ad58ec89",
+      "size_bytes": 90
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/grpo.safetensors": {
+      "sha256": "06c6570b53cfc3b404fddb3fe9dd3a7f4b2ce46324e712c6022e2aaa457f9b61",
+      "size_bytes": 2612
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/ledger.json": {
+      "sha256": "0c9d074fc8d46cf173dbb7f087d66c95ac83e0583b91c59dbd7220fd5aea57c0",
+      "size_bytes": 7108
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/provenance.json": {
+      "sha256": "ae4ffdd34c4ec3c3a3811a0f1e05b9b227475a453f972e31004a507de8e4022c",
+      "size_bytes": 33771
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/envelope.json": {
+      "sha256": "440d029e65462144bce1e3822a7ddd8f0f77516209bebdd322138d3c55bb8a2b",
+      "size_bytes": 196
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/manifest.json": {
+      "sha256": "49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435",
+      "size_bytes": 288
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/payload.safetensors": {
+      "sha256": "505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a",
+      "size_bytes": 90
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/runtime.json": {
+      "sha256": "25e240bb54e5cf7a975a771a44d1ce0dc656994213badeb40b0499ec3201e4ee",
+      "size_bytes": 344
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/sft.safetensors": {
+      "sha256": "2ee1c5445b0966e8f9fce5c7f6bb53198d4c807b82df4598be91dc720002ef45",
+      "size_bytes": 2612
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/stage.json": {
+      "sha256": "fdd867d64f8a5a9850d5750bf57abff5c1c18dff02634f8d1df487861b56590a",
+      "size_bytes": 71
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/trajectories.jsonl": {
+      "sha256": "7871b15f8f60f98f114a4ab65ee770bba6c4eee8372ac6b55a6d9cab2168a261",
+      "size_bytes": 13695
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/verifier-evidence.json": {
+      "sha256": "7ae43fa2598074ad43417b53698c44d8e75a3b4725afe731684e6064a2f68aeb",
+      "size_bytes": 18087
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/worker-result.json": {
+      "sha256": "7532e67438958cb111b286370b467641bdd36874e225c13a5849f4c85f95ba2b",
+      "size_bytes": 6192
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/worker.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-container-devpts-v1/phase4-container-devpts-v1/worker.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-container-devpts-v1/phase4-surgeon-devpts-v1.container.attempt.json": {
+      "sha256": "e22e4fd554dfd4bb95a66b35954e05f35db827dcad49978eabbb062c9a99353b",
+      "size_bytes": 184
+    },
+    "runs/phase4-devpts-packaging/cleanup-check.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-devpts-packaging/cleanup-check.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-devpts-packaging/container-inspect.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-devpts-packaging/container-inspect.stdout": {
+      "sha256": "0bc4f91c326ff9b5a2ed299f6bb29f3d29b4891b7055d24a12cf9a9a48795452",
+      "size_bytes": 19786
+    },
+    "runs/phase4-devpts-packaging/container-remove.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-devpts-packaging/container-remove.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-devpts-packaging/container.json": {
+      "sha256": "58b87bcd5b6b18c77890caf56297968fbe7cc18eeed0a3cbc733ea15de1a3794",
+      "size_bytes": 5460
+    },
+    "runs/phase4-devpts-packaging/container.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-devpts-packaging/container.stdout": {
+      "sha256": "b9dafd6154d29d5c2f829631f8ce0a463b6896e688fc5a5a16717ac043cd2eaf",
+      "size_bytes": 8723
+    },
+    "runs/phase4-devpts-packaging/evidence-quality-check.txt": {
+      "sha256": "1b1454010af7e759d1373fda4d7bdef4e57ea5535f78293559a0dec8a18f44fa",
+      "size_bytes": 3156
+    },
+    "runs/phase4-devpts-packaging/image-inspect.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-devpts-packaging/image-inspect.stdout": {
+      "sha256": "6194827342b9f7998e019ca7380c6c8e9b4e9859adb03d2b0947c6aabc7c3c3a",
+      "size_bytes": 65
+    },
+    "runs/phase4-devpts-packaging/saved-artifact-audit.json": {
+      "sha256": "7d5820ef699a7843473bf9cdf82f962b5677e7a26b4faf89ab2ee4728e036811",
+      "size_bytes": 1383
+    },
+    "runs/phase4-devpts-supervisor/container.py": {
+      "sha256": "a6f5e44994530a475483e5604755669978419a1ddd6161bff6291ae005f2627f",
+      "size_bytes": 17013
+    },
+    "runs/phase4-devpts-supervisor/container.py.rejected-v1": {
+      "sha256": "762d3e6fa6fd2ccabc4af9cdd13307dca7da75c84d315c9093d697f6420f5fd6",
+      "size_bytes": 15893
+    },
+    "runs/phase4-devpts-supervisor/host-approval.json": {
+      "sha256": "862d6be7be3a86ef2d48ecb6ea22dc83ff9b442d267ffbe439fbfb1b7e1edbe6",
+      "size_bytes": 377
+    },
+    "runs/phase4-devpts-supervisor/test_supervisor.py": {
+      "sha256": "210ca959267da38a2c3d2b1737a1b2cd7adad1195ddff58f95084fe91e18ed71",
+      "size_bytes": 11315
+    },
+    "runs/phase4-devpts-supervisor/test_supervisor.py.rejected-v1": {
+      "sha256": "aea7f0eb2a2d571a667102ea1d421e77caf01c01de680c9ec21c5ff152c7554a",
+      "size_bytes": 9049
+    },
+    "runs/phase4-surgeon-devpts-v1.attempt.json": {
+      "sha256": "e22e4fd554dfd4bb95a66b35954e05f35db827dcad49978eabbb062c9a99353b",
+      "size_bytes": 184
+    },
+    "runs/phase4-surgeon-devpts-v1/artifact-manifest.json": {
+      "sha256": "963522100e51e24703a553b585073ac1edcec78c43b3cf91954b87101041bf34",
+      "size_bytes": 2413
+    },
+    "runs/phase4-surgeon-devpts-v1/candidates/505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a.safetensors": {
+      "sha256": "505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-devpts-v1/candidates/a9be91c164a19977cdcf68aa96b55555a2dd82bfb0738cc776bfc3167d459f46.safetensors": {
+      "sha256": "a9be91c164a19977cdcf68aa96b55555a2dd82bfb0738cc776bfc3167d459f46",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-devpts-v1/candidates/e30ee6a7d49e228f4c44bf6cb2f89e68c25f2ae65d5f86ce55d01015ad58ec89.safetensors": {
+      "sha256": "e30ee6a7d49e228f4c44bf6cb2f89e68c25f2ae65d5f86ce55d01015ad58ec89",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-devpts-v1/grpo.safetensors": {
+      "sha256": "06c6570b53cfc3b404fddb3fe9dd3a7f4b2ce46324e712c6022e2aaa457f9b61",
+      "size_bytes": 2612
+    },
+    "runs/phase4-surgeon-devpts-v1/ledger.json": {
+      "sha256": "506f32acc20f1e830960e11563c77cb93fb929c69cf11442db0fc6649f56aece",
+      "size_bytes": 7131
+    },
+    "runs/phase4-surgeon-devpts-v1/provenance.json": {
+      "sha256": "ee893050b8755fd0d5b3b24781dd4767d9b4853122326d4b6f81e6b5d1c81b43",
+      "size_bytes": 33740
+    },
+    "runs/phase4-surgeon-devpts-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/envelope.json": {
+      "sha256": "440d029e65462144bce1e3822a7ddd8f0f77516209bebdd322138d3c55bb8a2b",
+      "size_bytes": 196
+    },
+    "runs/phase4-surgeon-devpts-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/manifest.json": {
+      "sha256": "49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435",
+      "size_bytes": 288
+    },
+    "runs/phase4-surgeon-devpts-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/payload.safetensors": {
+      "sha256": "505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-devpts-v1/runtime.json": {
+      "sha256": "25e240bb54e5cf7a975a771a44d1ce0dc656994213badeb40b0499ec3201e4ee",
+      "size_bytes": 344
+    },
+    "runs/phase4-surgeon-devpts-v1/sft.safetensors": {
+      "sha256": "2ee1c5445b0966e8f9fce5c7f6bb53198d4c807b82df4598be91dc720002ef45",
+      "size_bytes": 2612
+    },
+    "runs/phase4-surgeon-devpts-v1/stage.json": {
+      "sha256": "fdd867d64f8a5a9850d5750bf57abff5c1c18dff02634f8d1df487861b56590a",
+      "size_bytes": 71
+    },
+    "runs/phase4-surgeon-devpts-v1/trajectories.jsonl": {
+      "sha256": "54ad3ccfdd682103fb57b6c47c91e05a0a1fef534e9bb2240a015dc0b1367692",
+      "size_bytes": 13695
+    },
+    "runs/phase4-surgeon-devpts-v1/verifier-evidence.json": {
+      "sha256": "9d256f2f9e45c38650c46d7f9ccabefce54475a85960314e9b2fcec8f8dbfaae",
+      "size_bytes": 18183
+    },
+    "runs/phase4-surgeon-devpts-v1/worker-result.json": {
+      "sha256": "908f7e756ce5b46e130ebbb245f55137f80e555787899371936f2f2928fd4b37",
+      "size_bytes": 6206
+    },
+    "runs/phase4-surgeon-devpts-v1/worker.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-surgeon-devpts-v1/worker.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/reviews/phase4-devpts-code-v1-summary.json": {
+      "sha256": "9c11303bf33cad0982f2ee985b42a6a74e80193eb335d86dd709b3bd630e1053",
+      "size_bytes": 8070
+    },
+    "runs/reviews/phase4-devpts-code-v1.jsonl": {
+      "sha256": "9b340514d4f459bb419d64724d7372d40e682c9b9ddfa4dbca3dcc2672e14e11",
+      "size_bytes": 202746
+    },
+    "runs/reviews/phase4-devpts-code-v1.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/reviews/phase4-devpts-design-v1-summary.json": {
+      "sha256": "c32402d10a67c0ba3dcc7c95a45a223dd79382bae25781fc375c3de4619db5cd",
+      "size_bytes": 8183
+    },
+    "runs/reviews/phase4-devpts-design-v1.jsonl": {
+      "sha256": "6b9dcd30972a0abefff2f1dedd9fd69105dd5656d176c89500441dc9007bbca6",
+      "size_bytes": 207902
+    },
+    "runs/reviews/phase4-devpts-design-v1.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/reviews/phase4-devpts-glue-review-v2-summary.json": {
+      "sha256": "6db99e2c924dc3390d09ea4e1122e84e22c0e3bf2784b8db62c7a4a882243d46",
+      "size_bytes": 8249
+    },
+    "runs/reviews/phase4-devpts-glue-review-v2.jsonl": {
+      "sha256": "d50334bf5ff3720114ce385d47d0d1a6f16c0788b1294f3c15725ba8beeaa66f",
+      "size_bytes": 218245
+    },
+    "runs/reviews/phase4-devpts-glue-review-v2.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  },
+  "hardware_platform": "Linux-6.17.0-1033-oem-x86_64-with-glibc2.39",
+  "host": {
+    "accounting_complete": true,
+    "accounting_exclusion": "final ledger/manifest construction and serialization, hashing the newly written ledger, and CLI response formatting after timing snapshot",
+    "charged_cpu_seconds": 21.918509999999998,
+    "peak_child_rss_kib": 292432,
+    "wall_seconds": 14.709984337969217
+  },
+  "inner_container": {
+    "accounting_complete": true,
+    "accounting_exclusion": "final ledger/manifest construction and serialization, hashing the newly written ledger, and CLI response formatting after timing snapshot",
+    "charged_cpu_seconds": 36.873268,
+    "peak_child_rss_kib": 336012,
+    "wall_seconds": 37.14034703996731
+  },
+  "model_init_manifest_sha256": "53313d60270cb953e21888844f8be8a4d843888aeb1fd6be8914db88d040c2a6",
+  "prior_evidence": [
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-containerfix/runs/phase4-surgeon-accounting-v1/ledger.json",
+      "sha256": "7b21b60e8b2392c14264f5418b9ec8b2c5a9f75fd179def2e1f858b79306a815",
+      "size_bytes": 7115
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-containerfix/runs/phase4-accounting-packaging/container-inspect.stdout",
+      "sha256": "b02594611d9184653ca25a76bb70b9e942f8a37c9e4912ef7daf7648a22c0722",
+      "size_bytes": 18902
+    }
+  ],
+  "protocol_sha256": "a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e",
+  "runtime": {
+    "files": {
+      "python": "6759dcc6aa5a3fe3377349092f92f6700f1f79017294c1d0085009eb8802cb1e",
+      "safetensors_python": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
+      "torch_python": "51c90fe34a7cf869517d1bab4cd114498790e169ec668f1a154c35ec64117a5e"
+    },
+    "python_version": "3.11.15",
+    "safetensors_version": "0.8.0",
+    "torch_version": "2.10.0+cpu"
+  },
+  "seeds": {
+    "initialization": 0,
+    "sampling": 11
+  },
+  "source_tracked_sha256": "abb8880b439fd8dbbc71181be8d88290a7dfc8c21c713fc65027ef7d4ad9b596"
+}

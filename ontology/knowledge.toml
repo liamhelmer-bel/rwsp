@@ -3403,6 +3403,49 @@ subject = "result-surgeon-accounting-v1-host"
 predicate = "derived_from"
 object = "exp-surgeon-accounting-smoke-v1"
 
+
+[[nodes]]
+id = "artifact-private-devpts-static-observation-20261112"
+type = "Artifact"
+label = "Saved one-ID mapping and local private-devpts option documentation"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "Read-only static inspection of saved prior container metadata reports UID/GID maps65534:0:1 and devpts mount failure before Python. Saved inspect18902B SHA256b02594611d9184653ca25a76bb70b9e942f8a37c9e4912ef7daf7648a22c0722. Installed podman-run manual35713B SHA2564e909edb66981770629b86452b2a46ad472b676ccd7b328a0e5817e817e6ab59 documents private devpts mount ownership/mode/max options. Neither observation proves root cause or a working fix. No new engine/container/model/verifier/service/GPU/network experiment."
+sources = ["docs/phase4/private-devpts-design.md", "experiments/20261112-surgeon-accounting-smoke-v1/manifest.json"]
+
+[[nodes]]
+id = "decision-private-devpts-followup-20261112"
+type = "Decision"
+label = "Preserve failed launches and freeze a distinct private-devpts hypothesis"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Standing local engineering authorization permits a separately frozen same-fixture host/container study after the prior devpts failure is recorded. Choose one private devpts mount owned by mapped65534:65534,mode0600,max16 plus successor-only http-proxy=false; retain mapped ping sysctl and all isolation/resource/accounting limits. No host device passthrough, privileged mode, host namespace/configuration change or runtime fallback. Actual Claude design/code GO and exact operational-supervisor review precede root sole new host then eligible sole container. Only the failed accounting-container branch is superseded as the next engineering direction. The accepted corrected accounting host remains accepted, and all prior protocols/results remain unchanged."
+sources = ["docs/phase4/private-devpts-design.md", "experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml"]
+
+[[nodes]]
+id = "exp-surgeon-devpts-smoke-v1"
+type = "Experiment"
+label = "Separate tiny CPU host/container study with private mapped-owner devpts"
+evidence = "measured_local"
+status = "complete"
+recorded = "2026-11-12"
+detail = "Freeze original data/model/target/training/runtime/decision sections byte-equivalent in parsed values to accounting protocolc2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65. Fixed --followup-devpts selects new protocol/latches/source pins, one new host then matching-source/protocol container only after host complete accounting and retained corrected-host parameter/greedy consistency. Reuse immutable offline CPU image f7311c49; explicit private devpts uid/gid65534 mode0600 max16 and http-proxy=false are launch hypotheses. 523FP32 parameters,oneSFT/oneGRPO,16freshverifiers,seeds0/11,600wall1200CPU,noheldout/final/network/tools/GPU/paid work. First failure stops,no adaptive retry. Sole host and sole CPU container completed at acceptedbe6f2ed; results below. No Phase4/scientific readiness claim."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml", "docs/phase4/private-devpts-design.md"]
+
+[[edges]]
+subject = "decision-private-devpts-followup-20261112"
+predicate = "derived_from"
+object = "result-surgeon-accounting-v1-container-stop"
+
+[[edges]]
+subject = "decision-private-devpts-followup-20261112"
+predicate = "uses"
+object = "artifact-private-devpts-static-observation-20261112"
+
+[[edges]]
+subject = "exp-surgeon-devpts-smoke-v1"
+predicate = "constrained_by"
+object = "decision-private-devpts-followup-20261112"
 [[nodes]]
 id = "finding-surgeon-accounting-evidence-review-20261112"
 type = "Finding"
@@ -3417,6 +3460,19 @@ subject = "finding-surgeon-accounting-evidence-review-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-accounting-smoke-v1"
 
+[[nodes]]
+id = "finding-private-devpts-design-review-20261112"
+type = "Finding"
+label = "Actual Claude approves private-devpts design with eight code conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto design GO at ffe8725 requires fixed three-way mutually exclusive selection, exact matching CPU host at both gates, strict JSON, exact successor mount/proxy argv and unchanged legacy argv, distinct latches/outputs, saved owned-CID cleanup despite corruption/reap errors, and absolute pinned prior evidence. Correct manual attribution: distro4.9.3 documentation differs from selected5.x binary; syntax remains an untested hypothesis. Raw review207902B SHA2566b9dcd30972a0abefff2f1dedd9fd69105dd5656d176c89500441dc9007bbca6,wrapper87.340863719s. Implementation and exact supervisor still require code review before any successor run."
+sources = ["docs/phase4/devpts-review.md", "docs/phase4/private-devpts-design.md"]
+
+[[edges]]
+subject = "finding-private-devpts-design-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
 
 [[nodes]]
 id = "finding-surgeon-rocm-v2-design-go-20261112"
@@ -3445,6 +3501,109 @@ sources = ["docs/phase4/rocm-code-v1-review.json", "runs/reviews/phase4-rocm-cod
 subject = "finding-surgeon-rocm-v2-code-no-go-20261112"
 predicate = "gates"
 object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "finding-private-devpts-code-review-20261112"
+type = "Finding"
+label = "Actual Claude host GO and rejected initial supervisor"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude at be6f2ed passed316tests,ontology207/277; hostGO, original privateglue762d3e6f NOGO before container. Startup empty/partialCID race, absentpackagingpreflight and privatefile/cachemodes required correction. Raw202746B SHA9b340514d4f459bb419d64724d7372d40e682c9b9ddfa4dbca3dcc2672e14e11 wrapper112.136866918s. Rejected bytes preserved; no rejected supervisor execution."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "finding-private-devpts-glue-review-20261112"
+type = "Finding"
+label = "Actual Claude corrected private supervisor GO"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Exact corrected supervisora6f5e44994530a475483e5604755669978419a1ddd6161bff6291ae005f2627f and tests210ca959267da38a2c3d2b1737a1b2cd7adad1195ddff58f95084fe91e18ed71 approved;8fake tests pass. StartupCIDpending, ownedCIDcleanup, private0700/0600 and -P -B checks; storemustbeemptybeforelaunch. Raw218245B SHAd50334bf5ff3720114ce385d47d0d1a6f16c0788b1294f3c15725ba8beeaa66f wrapper129.313087374s. Review is separatefrom training evidence."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-devpts-v1-host"
+type = "Run"
+label = "Sole new matching-source CPU host passes"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Executedbe6f2ed13da4cd529162de2cc95fe1017084a941 protocol a591d4a2c4ac7aa5f5caa5df5014fd3b6974291f9c7214e9b0d5ddc26ec37e3e. Ledger506f32acc20f1e830960e11563c77cb93fb929c69cf11442db0fc6649f56aece. Wall14.709984337969217 CPU21.918509999999998,completecorrectedaccounting,no descendants,16freshverifiers. Final validation included before snapshots; explicit finalserialization/newledgerhash/CLI exclusion. No rerun."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "result-surgeon-devpts-v1-host"
+type = "Result"
+label = "New host matches prior corrected-host numerical fixture"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "17savedartifacts85438bytes checked;16rewardrows16distinctverifierPIDs,rewards=-savedKL,safetensorsparameterbytes matchledger. SFT/GRPO sevenparameter maps and greedy[2,2,2,2] matchpriorcorrectedhost. Model/patch/base restores true. Stalestage15/pending retained;completed16callfilescanonical. Unpretrained523parameter engineering only,no policyqualityclaim."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-devpts-v1-container"
+type = "Run"
+label = "Sole private-devpts CPU container completes and cleans up"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Acceptedbe6f2ed and reviewedsupervisora6f5e449; cachedimmutableimagef7311c49; one launch08:00:48.878854Z,exit0. Outerwall38.06231937103439,selfCPU0.14256799999999997,allreapedengineclientsCPU0.20771699999999998,engineServiceCPUunknown. Innerwall37.14034703996731 chargedCPU36.873268 completewithsameexclusion,no descendants. SavedCID3f1305ec029a07fd8dd15e1dd168771eee8d01a83c969b88a0a316642fc3fc21 inspected/removed,cleanupconfirmedtrue. No retry."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[nodes]]
+id = "result-surgeon-devpts-v1-container"
+type = "Result"
+label = "Tiny offline CPU container consistency passes without broader readiness claim"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Innerledger0c9d074fc8d46cf173dbb7f087d66c95ac83e0583b91c59dbd7220fd5aea57c0.17artifacts85336bytes checked;16freshverifiers16distinctPIDs,rewards=-savedKL,exact model/patch/base restores,SFT/GRPO hashes and greedy[2,2,2,2] equalnewhost. Savedinspect /dev/pts Source=devpts options65534owners,mode0600,max16;Type=bind is producerlabel,not hostdevicepassthrough. Allrewardonly, noheldout/finalrows/network/tools/paid/GPU/remote. Earliernegativeevidencepreserved;no scientific,WSPadvantage,LoRA,pretrainedsurgeon,ROCm/CUDA/rental-readinessclaim."
+sources = ["experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md", "experiments/20261112-surgeon-devpts-smoke-v1/manifest.json", "docs/phase4/devpts-execution-reviews.json"]
+
+[[edges]]
+subject = "finding-private-devpts-code-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "finding-private-devpts-glue-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "run-20261112-surgeon-devpts-v1-host"
+predicate = "part_of"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "result-surgeon-devpts-v1-host"
+predicate = "derived_from"
+object = "run-20261112-surgeon-devpts-v1-host"
+
+[[edges]]
+subject = "run-20261112-surgeon-devpts-v1-container"
+predicate = "part_of"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "result-surgeon-devpts-v1-container"
+predicate = "derived_from"
+object = "run-20261112-surgeon-devpts-v1-container"
+
+[[edges]]
+subject = "result-surgeon-devpts-v1-container"
+predicate = "derived_from"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[nodes]]
+id = "finding-private-devpts-evidence-review-20261112"
+type = "Finding"
+label = "Actual Claude accepts sole CPU host and container evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto evidence GO at clean 0024c5730c758858879e1e14602abaa9cb2f4bc2. All 68 current manifest files and the original 40/40 and accounting 42/42 preserved files verified; saved parameter bytes, 16 rewards and distinct verifier PIDs per run, latches, source bundle and approval identities matched. Pinned CPU 316 tests passed in 21.139 seconds; ontology 213 nodes/284 edges before this seal. Raw 444329 bytes SHA256 d73ecea3d35874312f51b6d04d2a6855bf35b654bb72ad9ce6dff3b668e7e65d, wrapper 254.352843976 seconds. Nonblocking seal refinements change completed experiment evidence to measured_local, remove broad experiment supersedes edge while explicitly preserving accepted prior host, and replace pending review text. No workload rerun or readiness/scientific claim."
+sources = ["docs/phase4/devpts-evidence-review.json", "experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-private-devpts-evidence-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
 
 [[nodes]]
 id = "finding-surgeon-rocm-v2-code-go-20261112"
@@ -3507,6 +3666,24 @@ subject = "finding-surgeon-rocm-v2-static-failure-hypothesis-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-rocm-smoke-v2"
 
+[[nodes]]
+id = "finding-phase4-integration-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts combined Phase 4 engineering milestone"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO at clean 5ee1ac94c162cc647ba1840786e54ee35e3854d8. Raw 364787 bytes SHA256 415ead7d7e2513348040b2ff9c2d518e35c4ffae0b128702c151e46be9c99fc4, wrapper 192.70748447999358 seconds. All 348 pinned CPU tests passed in 21.08 seconds, ontology 225/302 valid; accepted branch protocols, ontology union, selection API and reference spec verified. No blockers. Nonblocking findings retained: 21 inherited ripwire findings; later ROCm evidence metadata/status seal; reviewed hook adds inner_verifier_launcher_threads and rewords OpenBLAS note in CPU accounting records without numerical changes. Accepted be6 evidence remains source-bound; any new experiment requires its own frozen protocol and exact source. GO covers milestone merge only, not full Phase4, GPU, rental or scientific readiness. No experiments or protected rows accessed."
+sources = ["docs/phase4/integration-review.json", "docs/phase4/integration.md", "docs/phase4/readiness-handoff.md"]
+
+[[edges]]
+subject = "finding-phase4-integration-go-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "finding-phase4-integration-go-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-rocm-smoke-v2"
 
 [[nodes]]
 id = "decision-surgeon-rocm-v3-20261112"
@@ -3655,6 +3832,24 @@ subject = "finding-surgeon-rocm-v3-evidence-go-20261112"
 predicate = "evaluates"
 object = "result-surgeon-rocm-v3-host-engineering"
 
+[[nodes]]
+id = "finding-phase4-rocm-v3-integration-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts CPU and local host ROCm v3 integration milestone"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO with no blockers at c9a9aae6c67f5c53c8b58bbb0c3d45ce05174852, exact parents f86a046 and 102f891. Raw 115571 bytes SHA256 44191bf049b62b05dcc4b8c07867113c9aae40b7d05c4fac08f8829f9b50256e, wrapper 84.02070146100596 seconds. All 370 pinned CPU tests passed in 22.130 seconds, ontology 235/317 valid. Reviewer reconstructed automatic source/test merge, exact ontology union, all 40 protocols and preserved v2 negative/devpts/CPU reference identities; author production quality report and prior artifact audits were not independently rerun. Earlier integration audit and 21 historical quality findings preserved. Milestone acceptance only; merged source not experimentally executed, exact execution source 1571ed4 retained. GPU container, CUDA, remote, rental and scientific gates remain open."
+sources = ["docs/phase4/rocm-integration-review.json", "docs/phase4/integration.md", "docs/phase4/readiness-handoff.md"]
+
+[[edges]]
+subject = "finding-phase4-rocm-v3-integration-go-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[edges]]
+subject = "finding-phase4-rocm-v3-integration-go-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
 
 [[nodes]]
 id = "decision-rocm-container-preparation-20261112"
@@ -3723,25 +3918,6 @@ predicate = "part_of"
 object = "phase-4-rental-ready"
 
 [[nodes]]
-id = "decision-rocm-context-preparation-supervisor-20261112"
-type = "Decision"
-label = "Require separately reviewed hard OS supervision before sole ROCm context preparation"
-evidence = "design_decision"
-recorded = "2026-11-12"
-detail = "Design-only proposal from packager42a9a426ea9578f910b3bf3803dcf4a7b1dc498c. API has no CLI; fixed nonroot child wrapper and independently bounded owned-unit supervisor are required before real runtime walk/copy. Hard2GiB AS before Python,600s main plus10s cleanup, fixed file/CPU/resource budgets, admission handshake, exact InvocationID/cgroup ownership before mutations, bounded FIFO logs and counters/empty-task proof. Actual packager code GO seal integrated from7c693cd with unchanged accepted source; actual Claude supervisor design GO WITH CONDITIONS at8974f32 incorporated as design requirements, not a new unconditional verdict. Supervisor code/protocol GO remain prerequisites. Freeze protocol only after implementation/review; actual clean execution HEAD recorded after freeze commit without fabricated self-pin. No protocol frozen, services changed, runtime copied, engine/GPU/network used or result claimed."
-sources = ["docs/phase4/rocm-preparation-protocol-proposal.md"]
-
-[[edges]]
-subject = "decision-rocm-context-preparation-supervisor-20261112"
-predicate = "part_of"
-object = "phase-4-rental-ready"
-
-[[edges]]
-subject = "decision-rocm-context-preparation-supervisor-20261112"
-predicate = "depends_on"
-object = "decision-rocm-container-preparation-20261112"
-
-[[nodes]]
 id = "finding-rocm-context-code-go-20261112"
 type = "Finding"
 label = "Actual Claude accepts offline packager code and a later frozen preparation only"
@@ -3761,6 +3937,123 @@ predicate = "part_of"
 object = "phase-4-rental-ready"
 
 [[nodes]]
+id = "decision-bounded-remote-transport-design-20261112"
+type = "Decision"
+label = "Propose bounded provider-independent transport before remote training enablement"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Actual Claude revised-design GO at df4d024 after NO GO at 5ed2d66; synthetic implementation subsequently accepted at dd04d83 after initial code GO at 4313061. Real connection and execution enablement remain denied. Pure manifest validators get public interfaces; receiver uses new dirfd no-follow opens, canonical manifest and whole control each <=64KiB, canonical spec precedes bodies, controller checks protocol semantics and per-path git blob claims for about70-file allowlisted subset (not full source identity). Fixed output stability checks do not prove process quiescence; server forced-command installation, exact minimal SSH options/environment and test-only temporary root seams are required. Reuse strict source/artifact validators for bounded SSH framing and fixed independently installed nonroot receiver stage/collect operations, tested only through local fake executables and synthetic fixtures. No execution opcode, actual endpoint, training, provider API or paid enablement. Public execute_remote stays denied. Consumed CPU reference and frozen protocols remain unchanged; a later unique reviewed CPU successor and separate GPU/provider termination contracts are still required. Transport integrity is distinct from source provenance, remote cleanup and billing enforcement."
+sources = ["docs/phase4/remote-transport-design.md"]
+
+[[edges]]
+subject = "decision-bounded-remote-transport-design-20261112"
+object = "comp-remote-runner"
+predicate = "supports"
+
+[[edges]]
+subject = "decision-bounded-remote-transport-design-20261112"
+object = "constraint-rental-needs-human-approval"
+predicate = "constrained_by"
+
+[[nodes]]
+id = "finding-bounded-remote-design-review-v1-20261112"
+type = "Finding"
+label = "Actual Claude rejects initial transport design with seven fixable gaps"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto NO GO at 5ed2d6653e9f195aa5dbed5cbe8146a0bf5856de: canonical manifest/control size feasibility; spec ordering and controller semantics; pure validator versus dirfd safety; allowlisted subset source claims; fixed collection output/stability semantics; forced SSH command and exact client controls; production root/nonroot and test-only injection seam. Smaller cleanup/watchdog/private publish/synthetic fixture/installed dependency requirements also recorded. Author revised proposal without implementation or workload; rereview pending. Raw126045B SHA256e39097e3aa24bd93e48d71f44722a209ca02de0ab10e81dc65480f8250b43642 wrapper81.0552339219721s. Review ran no tests or validator; not a measured result or code acceptance."
+sources = ["docs/phase4/remote-transport-design.md", "runs/reviews/phase4-remote-transport-design-review.jsonl"]
+
+[[edges]]
+subject = "finding-bounded-remote-design-review-v1-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
+
+[[nodes]]
+id = "finding-bounded-remote-design-review-v2-20261112"
+type = "Finding"
+label = "Actual Claude approves revised stage and collect transport design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO at df4d024f5378abc6223f7ca62b474a136c1e6116, no essential blockers. Seven initial blockers resolved; four nonblocking builder requirements sealed: full installed import chain including __init__/replay_patch, separate git-claims object counted within64KiB, ctime_ns stability, receiver-written manifest/reserved output paths. Raw159116B SHA25640d3cd24362f56a9df1e573fa7f888e4125d616e1faa1e498f22b11de9d03091 wrapper69.389949843s. Reviewer ran17remote/ontology tests and ontology228/307, clean diff/tree; no network/GPU/services or fullsuite. GO permits implementation and synthetic local tests only, not real connections, training or paid execution. Public execute_remote remains denied; fresh builder and actual independent code review required."
+sources = ["docs/phase4/remote-transport-design-review.json", "docs/phase4/remote-transport-design.md"]
+
+[[edges]]
+subject = "finding-bounded-remote-design-review-v2-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
+
+[[nodes]]
+id = "finding-bounded-remote-code-review-v1-20261112"
+type = "Finding"
+label = "Actual Claude accepts initial synthetic transport code at 4313061"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Initial actual Claude auto GO at clean 4313061d9aedd702eaf7dd31e1ab01f19f0d9888 for fake-local stage/collect only. Raw201329 bytes SHA256becca176398b709d6e28ab217ccdf8cf5bc9aada7a42899e4797af214ca231e6 wrapper162.04123069898924 seconds. Seven nonblocking findings prompted revisions to failure uncertainty, canonical typed comparisons, malformed structure classification, final verification deadlines, installation closure naming and quality; private-parent publication assumption retained explicitly. Prior GO is source-bound and retained separately from revised acceptance. No remote training, paid launch or real connection approval."
+sources = ["docs/phase4/remote-transport-code-review.json", "docs/phase4/remote-transport-implementation.md"]
+
+[[edges]]
+subject = "finding-bounded-remote-code-review-v1-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
+
+[[nodes]]
+id = "finding-bounded-remote-code-review-v2-20261112"
+type = "Finding"
+label = "Actual Claude accepts revised synthetic transport code at dd04d83"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Targeted actual Claude auto GO at clean dd04d83f699ec3a4ec309fc4a27c9e7668dae9fd, no new blockers, synthetic fake-local stage/collect only. Raw131300 bytes SHA2564c8c731816355b31bdd450dd40adc68c89dc865f436ff3fc4000063a2b601ac7 wrapper123.43886320199817 seconds. Reviewer reports 408 full tests in32.4s,38 transfer tests in10.0s, combined remote/transfer/process suite and ontology tests passed; clean before/after, no edits or SSH/network/GPU/service commands. Accepted all revised checks, deadline-aware descriptor artifact verification preserving public pure rules, explicit distribution union and quality tradeoffs. Cooperative filesystem calls cannot be interrupted in kernel; check/rename excludes concurrent same-UID writers; mutation checks describe only observable stability. Interrupts conservatively retain possible-consumed/no-retry receipts. Installation hash is not independent provenance. Literal connections gate and public execution denial retained; no real connection, training or paid launch approved. Exact verdict preserved in review manifest; engineering review is not an experiment result."
+sources = ["docs/phase4/remote-transport-code-review.json", "docs/phase4/remote-transport-implementation.md"]
+
+[[edges]]
+subject = "finding-bounded-remote-code-review-v2-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
+
+
+[[nodes]]
+id = "finding-phase4-transport-packager-integration-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts code-only offline packager and synthetic transport integration"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO with no blockers at clean a51d61cc3673e04a2c5888d93d0850404b8787d0 based3fbe660. Raw196034 bytes SHA25612e6f10ccf774092a1f7a7b0f1ffb83254f7117cdd7477fcfc993a168a7f4644 wrapper79.1152089870302 seconds. Reviewer passed458 pinned CPU tests in35.949 seconds and ontology246/333, verified all13 changed production/test files exact accepted parents, other production/tests base-identical,40 protocols and execution evidence unchanged. Quality name collisions and29 inherited new-symbol rows retained. Neither component reviewer wrote adversarial tests and integration reviewer did not audit individual assertions. Code-only acceptance; no actual preparation/build/GPUcontainer/provider/connection/execution or rental/scientific claim. Supervisor excluded; independent installation provenance, cooperative deadlines/private-parent assumptions and real-scale packager/ABI/alias gates remain open."
+sources = ["docs/phase4/transport-packager-integration-review.json", "docs/phase4/integration.md", "docs/phase4/readiness-handoff.md"]
+
+[[edges]]
+subject = "finding-phase4-transport-packager-integration-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-container-preparation-20261112"
+
+[[edges]]
+subject = "finding-phase4-transport-packager-integration-go-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
+
+[[nodes]]
+id = "decision-rocm-context-preparation-supervisor-20261112"
+type = "Decision"
+label = "Require separately reviewed hard OS supervision before sole ROCm context preparation"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only proposal from packager42a9a426ea9578f910b3bf3803dcf4a7b1dc498c. API has no CLI; fixed nonroot child wrapper and independently bounded owned-unit supervisor are required before real runtime walk/copy. Hard2GiB AS before Python,600s main plus10s cleanup, fixed file/CPU/resource budgets, admission handshake, exact InvocationID/cgroup ownership before mutations, bounded FIFO logs and counters/empty-task proof. Actual packager code GO seal integrated from7c693cd with unchanged accepted source; actual Claude supervisor design GO WITH CONDITIONS at8974f32 incorporated as design requirements, not a new unconditional verdict. Supervisor code/protocol GO remain prerequisites. Freeze protocol only after implementation/review; actual clean execution HEAD recorded after freeze commit without fabricated self-pin. No protocol frozen, services changed, runtime copied, engine/GPU/network used or result claimed."
+sources = ["docs/phase4/rocm-preparation-protocol-proposal.md"]
+
+
+[[edges]]
+subject = "decision-rocm-context-preparation-supervisor-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[edges]]
+subject = "decision-rocm-context-preparation-supervisor-20261112"
+predicate = "depends_on"
+object = "decision-rocm-container-preparation-20261112"
+
+
+[[nodes]]
 id = "finding-rocm-supervisor-design-review-20261112"
 type = "Finding"
 label = "Actual Claude conditionally accepts sole ROCm preparation supervisor design"
@@ -3769,15 +4062,18 @@ recorded = "2026-11-12"
 detail = "GO WITH CONDITIONS on8974f3228ffa156d84aa1543bea394d27e60ee84. All six conditions now mandatory design text: relative0600 filesystem socket, exclusive0600 nonce plus peercred/MainPID/cgroup/module/source handshake, blocking FIFO writes with nonterminal earlyEOF, integrated7c693cd packager seal/source equality, exact noninteractive sudo mutation argv/pty descendant ambiguity and root system-manager fixed-unit launch with nonroot service. Raw118254bytes SHA25631f926a5ab648ca57a84975873238e3f07041a9927e8e18cee0c9920adad1e4b, wrapper75.34707485494437seconds. This amendment is not a new unconditional verdict. Memory/pagecache, roughly190MB/s IO, real TasksMax proof and absent failure receipt under signals remain risks; ProtectSystem strict deferred explicitly. Supervisor code/protocol GO required before freeze/sole preparation. No code, runtime walk/copy, unit, build, GPU or experiment."
 sources = ["docs/phase4/rocm-supervisor-design-review.json", "docs/phase4/rocm-preparation-protocol-proposal.md", "docs/phase4/rocm-preparation-accepted-source-manifest.json"]
 
+
 [[edges]]
 subject = "finding-rocm-supervisor-design-review-20261112"
 predicate = "evaluates"
 object = "decision-rocm-context-preparation-supervisor-20261112"
 
+
 [[edges]]
 subject = "finding-rocm-supervisor-design-review-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
 
 [[nodes]]
 id = "comp-rocm-context-preparation-supervisor"
@@ -3788,15 +4084,18 @@ recorded = "2026-11-12"
 detail = "Fixed controller/child admission wrapper and synthetic CPU tests implement conditional design; actual Claude code GO and immutable protocol remain prerequisites. Source/protocol pins, isolated bytecode-prefix bootstraps, nonce peercred/source/cgroup handshake, hard nonroot service limits, ownership before mutations, bounded clients/FIFOs, nullable accounting and independent task/client absence checks. Controller inherited groups are observations; service groups independently enforced. Kernel-blocked calls, root pty descendants and bounded manifest expansion can fail or leave cleanup incomplete. No actual service, installed-runtime walk/copy, model/data access, GPU, build or experiment."
 sources = ["docs/phase4/rocm-supervisor-implementation.md", "rwsp/rocm_context_prepare.py", "rwsp/rocm_context_prepare_child.py", "tests/test_rocm_prepare.py"]
 
+
 [[edges]]
 subject = "comp-rocm-context-preparation-supervisor"
 predicate = "derived_from"
 object = "decision-rocm-context-preparation-supervisor-20261112"
 
+
 [[edges]]
 subject = "comp-rocm-context-preparation-supervisor"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
 
 [[nodes]]
 id = "finding-rocm-supervisor-code-no-go-20261112"
@@ -3807,15 +4106,18 @@ recorded = "2026-11-12"
 detail = "NO GO at0aa9ab1138285894a26ea5e68f8d7fb3dd6c6423: successful owned stop can unload transient unit, leaving not-found/inactive defaults, which existing identity verification rejects as cleanup_incomplete and consumes sole attempt. This is code/design reasoning, not an observed systemd behavior. Require fresh pre-stop ownership, independent task/client absence, reject reappearance or changed identity and regression coverage. Six design conditions otherwise statically accepted; quality tradeoffs nonblocking. Reviewer focused/full unittest passed without captured counts; ontology not run. Raw145153bytes SHA2562b093a5c46eba2b78f15bb93671606f76eb25762a2e51fb0ced20d77d8296cd0 wall89.02252893196419seconds. No services, sudo, runtime copy, network or GPU. Code GO and frozen protocol remain absent."
 sources = ["docs/phase4/rocm-supervisor-code-rejected-0aa9ab1.json"]
 
+
 [[edges]]
 subject = "finding-rocm-supervisor-code-no-go-20261112"
 predicate = "evaluates"
 object = "comp-rocm-context-preparation-supervisor"
 
+
 [[edges]]
 subject = "finding-rocm-supervisor-code-no-go-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
 
 [[nodes]]
 id = "finding-rocm-supervisor-code-go-20261112"
@@ -3826,36 +4128,42 @@ recorded = "2026-11-12"
 detail = "GO for corrected code b768fbc35ac781e40211e94c7cc27364d626d99f only, with exact eight-source hash map in code seal. Prior0aa9ab1 NO GO remains separately recorded. Actual reviewer passed440 full tests26.8s,47 focused1.8s and ontology232nodes319edges; read whole correction diff and cleanup caller, did not re-audit unchanged pins/cache/source/IPC/six conditions. Raw128388bytes SHA25635a46405e54ba49c2cc9810f4b1948f99c7170dbc64c817506e1ec6f39e74175 wrapper87.74623794201761s. Normal stop about8.3s fits9.5s cleanup; kill/reset may exhaust reserve and refuse. Actual systemd/missing-unit output unobserved; initial _gone mismatch refuses before launch. PID cap/race, mutation gap and synthetic-test limits remain. Code seal recorded before future protocol because protocol must hash seal; no protocol/runtime GO, frozen protocol, actual service/runtime copy/model/data/GPU/engine/network or science evidence. Unknown accounting remains null."
 sources = ["docs/phase4/rocm-supervisor-code-review.json", "docs/phase4/rocm-supervisor-implementation.md"]
 
+
 [[edges]]
 subject = "finding-rocm-supervisor-code-go-20261112"
 predicate = "evaluates"
 object = "comp-rocm-context-preparation-supervisor"
 
+
 [[edges]]
 subject = "finding-rocm-supervisor-code-go-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
 
 
 [[nodes]]
 id = "exp-rocm-context-preparation-v1"
 type = "Experiment"
 label = "Sole supervised offline installed ROCm runtime context preparation"
-evidence = "planned"
-status = "running"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-12"
-detail = "One fixed nonroot offline context preparation after actual packager and corrected supervisor code GO. Frozen protocol binds exact source/review hashes, literal controller/service commands,600s main plus10s cleanup,2GiB service AS/memory,32GiB payload/3GiB file/32MiB manifest and100GiB free-disk admission. No runtime/model/data reads have occurred for this attempt. First failure stops and consumed attempts cannot retry. Completion requires exact API manifest and source binding, exit0 and independent service/client cleanup; missing measurements remain null. Preparation does not build an image or establish ABI/GPU/scientific/rental readiness. Protocol GO is recorded; execution is admitted next and no measured result is yet claimed."
-sources = ["experiments/20261112-rocm-context-preparation-v1/protocol.toml", "docs/phase4/rocm-supervisor-code-review.json", "docs/phase4/rocm-context-code-review.json"]
+detail = "Sole attempt at95206c69ed7fee200b934809974770e315890042 failed in2.0163691469933838 controller wall seconds; child inventory raised unexpected secret-like or ignored runtime input. Exact offending path and class unknown. API consumed/started/incomplete exist, complete absent; no complete context/image or scientific success. Service exit1 and cleanup confirmed; no retry. Frozen9058-byte protocol unchanged. Negative Run/Result recorded; actual Claude initial and targeted final evidence audits accepted the negative result only."
+sources = ["experiments/20261112-rocm-context-preparation-v1/protocol.toml", "experiments/20261112-rocm-context-preparation-v1/REPORT.md", "experiments/20261112-rocm-context-preparation-v1/manifest.json"]
+
 
 [[edges]]
 subject = "exp-rocm-context-preparation-v1"
 predicate = "part_of"
 object = "phase-4-rental-ready"
 
+
 [[edges]]
 subject = "exp-rocm-context-preparation-v1"
 predicate = "depends_on"
 object = "exp-surgeon-rocm-smoke-v3"
+
 
 
 [[nodes]]
@@ -3867,10 +4175,211 @@ recorded = "2026-11-12"
 detail = "GO at1ac598b for exact9058-byte protocol SHA2568d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d. Raw112893bytes SHA25681dfb850cb247bae7cf3f832c0e0eb29508f9a13ccae0404211228000f4e67b3,wrapper54.11786658002529seconds. Metadata-only admission passed within20s and verified113 accepted sources/eight additions plus review pins. External clean execution HEAD/protocol recording and empty attempt paths remain launch conditions. Actual service/IO/manifest/memory/privileged-client behavior remains unproven; code/protocol approval is not measured preparation, image/ABI/GPU/scientific or rental evidence."
 sources = ["docs/phase4/rocm-preparation-protocol-review.json", "experiments/20261112-rocm-context-preparation-v1/protocol.toml"]
 
+
 [[edges]]
 subject = "finding-rocm-preparation-protocol-go-20261112"
 predicate = "gates"
 object = "exp-rocm-context-preparation-v1"
+
+
+[[nodes]]
+id = "run-20261112-rocm-context-preparation-v1"
+type = "Run"
+label = "Sole supervised ROCm preparation exits at inventory refusal"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Clean execution95206c69ed7fee200b934809974770e315890042, frozen protocol8d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d; controllerPID625581, servicePID625810 exit1. Wall2.0163691469933838s, controllerCPU0.6608519999999999s; pre-reset serviceCPU158508000ns, peak16592896B, IORead/Write0B. Overlapping scopes not summed; manager/aggregate CPU and post-stop counters unavailable. Raw receipt/output/source/review pins in manifest; no fresh runtime investigation."
+sources = ["experiments/20261112-rocm-context-preparation-v1/manifest.json", "runs/rocm-context-preparation-20261112-local-rocm-context-v1/controller-final.json"]
+
+
+[[nodes]]
+id = "result-rocm-context-preparation-v1-20261112"
+type = "Result"
+label = "Runtime inventory refusal leaves no complete ROCm context"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Controller failed service API exit; stderr/incomplete receipt report ValueError unexpected secret-like or ignored runtime input in relative during inventory. Offending path and input class unknown, no causal inference. Consumed/started/incomplete true, complete false. Cleanup confirmed with not-found/inactive/dead unit, pre-reset921PIDs37306B and final927PIDs37841B absence scans; clients absent/errors empty. No retry, deletion, model/data/protected-row/GPU/engine/network or scientific result. Qwen unchanged per parent. Negative preparation gate only, later copy/IO/ELF/image readiness untested; actual Claude evidence GO atd806c852f95d3ef95f87c100afc8232a686d803e accepts negative evidence only."
+sources = ["experiments/20261112-rocm-context-preparation-v1/REPORT.md", "experiments/20261112-rocm-context-preparation-v1/manifest.json"]
+
+
+[[edges]]
+subject = "run-20261112-rocm-context-preparation-v1"
+predicate = "part_of"
+object = "exp-rocm-context-preparation-v1"
+
+
+[[edges]]
+subject = "result-rocm-context-preparation-v1-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-context-preparation-v1"
+
+
+[[edges]]
+subject = "result-rocm-context-preparation-v1-20261112"
+predicate = "derived_from"
+object = "exp-rocm-context-preparation-v1"
+
+
+[[nodes]]
+id = "finding-rocm-preparation-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts failed consumed ROCm preparation evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Initial actual Claude GO at2efa3a86ff378762ce020268a198658527688da9 retained: raw146718B SHA256262153e6edcba55a6b946a56f7ebbb46a7a9eefa506a44d7e0013767ebc38060 wall75.35373099602293s. Targeted final GO atd806c852f95d3ef95f87c100afc8232a686d803e verifies three evidence-only clarifications: design GO_WITH_CONDITIONS, originating packager review log and reproducible canonical source_files digest. Final raw82093B SHA256bcd41890f93c706ee5052721039866ec099d95cedbff7a7beed4f9b3c1f5b7db wall49.216372647031676s. Source/protocol/raw attempt unchanged; final reviewer did not rerun440 tests or ontology. Accepts completed negative evidence only; no retry, diagnostic execution, complete context/image, ABI/GPU/scientific or rental approval. Exact input remains unknown; cleanup confirmed."
+sources = ["docs/phase4/rocm-preparation-evidence-review.json", "docs/phase4/rocm-preparation-evidence-review-final.json", "experiments/20261112-rocm-context-preparation-v1/REPORT.md"]
+
+
+[[edges]]
+subject = "finding-rocm-preparation-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-context-preparation-v1-20261112"
+
+
+[[edges]]
+subject = "finding-rocm-preparation-evidence-go-20261112"
+predicate = "part_of"
+object = "exp-rocm-context-preparation-v1"
+
+[[nodes]]
+id = "decision-rocm-image-build-gates-20261112"
+type = "Decision"
+label = "Propose separate offline metadata fixture, derived recipe and image compatibility gates"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only proposal from accepted main13cb242. Actual Claude at052b146 conditionally permits design direction and pure planner/archive/schema/fake-state increment under four recorded conditions; service/engine implementation NO GO pending exact reviewed B1-B5, fixture freeze NO GO pending B1-B10 committed reviewed protocol. Amendments specify always-false pure API, canonical root-owned two-link10240B ustar, separate bounded export parser and conservative fake ownership reducer. Ordinary rootless mapping helpers require no NNP on engine ancestry; diagnostic-container NNP stays required. Existing reviewed sudo authorization is historical evidence, not a new policy check. Source-store read locks are permitted; shared mutation, namespace reuse and rootful fallback are not. OCI config digest and ordered uncompressed diffIDs define save/load identity; historical8d75 digest classification remains unknown. VFS projections, sampled disk floor, exact parent metadata and recipe/commit-order closure are proposed requirements, not engine evidence. Original accepted context/recipe stay immutable; full derivation/build need accepted successful preparation plus fixture result. Exact operational commands/helper/config/base identities remain blockers. No protocol frozen, no implementation or runtime/engine/service/device/model/data/network action, image or scientific/rental claim."
+sources = ["docs/phase4/rocm-image-build-gate-design.md", "docs/phase4/rocm-image-planner-contract.md", "docs/phase4/rocm-image-operational-gates.md", "docs/phase4/rocm-image-gate-design-review.json", "docs/phase4/rocm-context-code-review.json", "docs/phase4/transport-packager-integration-review.json"]
+
+
+[[edges]]
+subject = "decision-rocm-image-build-gates-20261112"
+predicate = "derived_from"
+object = "decision-rocm-container-preparation-20261112"
+
+
+[[edges]]
+subject = "decision-rocm-image-build-gates-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[edges]]
+subject = "decision-rocm-image-build-gates-20261112"
+predicate = "constrained_by"
+object = "constraint-rental-needs-human-approval"
+
+
+
+[[nodes]]
+id = "finding-rocm-image-gate-design-review-20261112"
+type = "Finding"
+label = "Actual Claude conditionally permits pure image planner only"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto at clean052b146a20dd286e0e67d5827a33050046e8019a: design direction and first pure planner/archive/schema/fake-state increment GO WITH CONDITIONS1-4; service/supervisor/engine NO GO pending B1-B5; fixture freeze NO GO pending B1-B10; derivation/full build NO GO pending accepted successful preparation and fixture result. Raw101796 bytes SHA25627fc42d2588d30c3c4062141b1be34856bbc369d5f7cbba81e849502336f4c00 wrapper94.09051822498441 seconds. Reviewer read full design and ontology delta but did not open the two prior review JSONs, relying on their description. No engine/service/runtime/network/tests, edits or commits. Exact result is sealed; subsequent amendments incorporate conditions without asserting a new unconditional verdict. Engineering design review is not an experiment result."
+sources = ["docs/phase4/rocm-image-gate-design-review.json", "docs/phase4/rocm-image-build-gate-design.md", "docs/phase4/rocm-image-planner-contract.md", "docs/phase4/rocm-image-operational-gates.md"]
+
+
+[[edges]]
+subject = "finding-rocm-image-gate-design-review-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-build-gates-20261112"
+
+
+[[edges]]
+subject = "finding-rocm-image-gate-design-review-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[nodes]]
+id = "decision-rocm-image-pure-planner-candidate-20261112"
+type = "Decision"
+label = "Implement an inert image planner and synthetic validators for independent review"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Pure implementation candidate under conditional design conditions1-4: fixed executable/service/freeze false metadata plan, exact two-symlink canonical ustar constructor and independent validator, bounded streaming final-filesystem parser, exact metadata comparison and synthetic ownership reducer. No live dispatcher, subprocess/engine/service/network/model/runtime operation, extraction or protocol freeze. Protected hashing uses nine fixed schema paths only; unsupported legitimate tar forms may refuse. Narrower parser limits and evidence exclusions are explicit in implementation document. Independent actual Claude code review is pending; B1-B10 remain open. Synthetic success cannot establish engine compatibility, actual ownership/absence or scientific performance."
+sources = ["docs/phase4/rocm-image-planner-implementation.md", "docs/phase4/rocm-image-planner-contract.md"]
+
+
+[[edges]]
+subject = "decision-rocm-image-pure-planner-candidate-20261112"
+predicate = "derived_from"
+object = "decision-rocm-image-build-gates-20261112"
+
+
+[[edges]]
+subject = "decision-rocm-image-pure-planner-candidate-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+
+[[nodes]]
+id = "finding-rocm-image-pure-planner-code-v1-20261112"
+type = "Finding"
+label = "Actual Claude accepts original pure planner and identifies GNU header ambiguity"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude pure-code GO at 45830a9faf843890a7f5b27fb94a92afcba5072b against design 83936899370f2474ddc819c9c3aff6f7a85bcb8b, no essential blockers. Ran 26 focused synthetic tests and ontology 250/342 plus one adversarial in-memory old-GNU header probe, not full CPU suite. Probe placed etc at offset 345 under name passwd; parser incorrectly treated GNU extended metadata as USTAR prefix and classified protected etc/passwd. Reviewer also noted unchecked GNU version, both nonblocking for pure-code GO but actionable before real exports. Subsequent revision rejects nonzero GNU extended region and noncanonical magic/version, with checksum-correct synthetic regressions; original GO remains source-bound and revised review is recorded separately. Raw 122916 B SHA256 96d05b69f22701d96a07a332d17298e6babf1190c235bb7c497b5402b0ca81af wrapper 60.72277428902453 s. No engine/service/runtime/network/GPU or actual GNU tar execution. Engineering review does not establish export semantics, image/ABI compatibility, B1-B10 acceptance or protocol freeze."
+sources = ["docs/phase4/rocm-image-planner-implementation.md"]
+
+
+[[edges]]
+subject = "finding-rocm-image-pure-planner-code-v1-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-pure-planner-candidate-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-image-pure-planner-code-v2-20261112"
+type = "Finding"
+label = "Actual Claude accepts GNU header correction and suggests USTAR padding hardening"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual targeted Claude pure inert code GO at f64c5f53029aeaf869372b2adb86c7a86d672e8e versus 45830a9, no blockers. Ran 28 focused tests in 0.015 s, ontology 251/343, and in-memory error-reason probes confirming GNU extended-region and magic/version mutations refuse for intended reasons. Did not repeat full CPU suite or run GNU tar, engines, services, network, source walks or model/data reads. Raw 76632 B SHA256 9ff70fe55a648deed9d734ed03c5754cdec686c97f7434c45da1016e5eb8059b wrapper 54.00884192198282 s. Suggested nonblocking USTAR padding rejection, explicit error assertions, ontology spacing corrections and review status update. These are incorporated in a subsequent candidate awaiting final targeted review; this GO remains source-bound to f64c5f5. No actual export, image/ABI, B1-B10 or protocol freeze acceptance."
+sources = ["docs/phase4/rocm-image-planner-implementation.md"]
+
+
+[[edges]]
+subject = "finding-rocm-image-pure-planner-code-v2-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-pure-planner-candidate-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-image-pure-planner-code-v3-20261112"
+type = "Finding"
+label = "Actual Claude accepts final pure image planner code with strict USTAR padding"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Final actual Claude GO for the pure inert increment at exact f8084f7fc44a72fe692d50465f75adc68e8f828e versus previous GO f64c5f5. Ran 29 focused tests in 0.015 s, ontology 252/344 and synthetic USTAR padding/protected-prefix/full 155-byte-prefix probes; no full-suite rerun, relying on builder's 487 pinned CPU tests in 36.314 s. Confirmed exact parent, clean tree, four-file +48/-7 delta, diff checks, no added imports and only two production lines changed. Raw 65143 B SHA256 0615a5bdcdbbad18f1e1e4a1f309b2d8145d4645a11fbdb3726ee94f5b789717 wrapper 36.14275491901208 s. Review seal preserves all three source-bound verdicts and verifies raw hashes/sizes. Documentation-only seal changes no source/tests. No runtime, GNU tar, engine, service, sudo, model/data/network use or protected host access. GO does not establish actual export/GNU semantics, image/ABI compatibility, B1-B10 acceptance or protocol freeze; all operational gates remain open."
+sources = ["docs/phase4/rocm-image-planner-code-review.json", "docs/phase4/rocm-image-planner-implementation.md"]
+
+
+[[edges]]
+subject = "finding-rocm-image-pure-planner-code-v3-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-pure-planner-candidate-20261112"
+
+
+[[nodes]]
+id = "finding-phase4-preparation-planner-integration-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts supervisor, negative preparation evidence and pure planner integration"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO for integration and landing only at clean 153b8282a34d9949e364e5e67c7dc993c3e58280, main 13cb242 plus preparation seal 6f6d3a6 and planner seal 5b63c06. Raw 131379 bytes SHA256 9cde45619524f012660b420cd4afc89be9196739ac1bb9beb67441e26f00f09b, wrapper 78.558775004989 seconds. Reviewer passed 69 focused CPU tests in 3.593 seconds and ontology 263/363; verified all 41 frozen protocols, 13 added production files against accepted parents, existing production against base, complete parent ontology union and six retained validation log identities. Builder corrected two test-only fixture assumptions after three failed validation runs; full 534 tests passed in 39.000 seconds, not repeated by reviewer. Strict production startup admission unchanged; only known fixture orphan PIDs reaped. Nonzero inherited quality rows and frozen protocol EOF whitespace retained. The sole preparation remains failed with confirmed cleanup and unknown rejected input; planner remains inert with B1-B10 open. No merged-source experiment, diagnostic, preparation retry, image operation, scientific or rental acceptance."
+sources = ["docs/phase4/preparation-planner-integration-review.json", "docs/phase4/preparation-planner-integration.json", "docs/phase4/integration.md"]
+
+[[edges]]
+subject = "finding-phase4-preparation-planner-integration-go-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "finding-phase4-preparation-planner-integration-go-20261112"
+predicate = "evaluates"
+object = "comp-rocm-offline-context"
 
 [[nodes]]
 id = "decision-rocm-input-diagnostic-design-20261112"

@@ -63,6 +63,23 @@ def _validate_manifest(manifest):
     return manifest
 
 
+def validate_bundle_manifest(manifest):
+    """Pure bounded manifest validation; this does not inspect a filesystem."""
+    _validate_manifest(manifest)
+    if len(canonical_json(manifest)) > 65536:
+        raise ValueError('bundle manifest exceeds control budget')
+    return manifest
+
+
+def validate_artifact_manifest(manifest):
+    """Pure artifact contract, including the manifest's own byte budget."""
+    total = _validate_artifacts(manifest)
+    size = len(canonical_json(manifest))
+    if size > 65536 or total + size > _MAX_FILE:
+        raise ValueError('artifact manifest or aggregate exceeds budget')
+    return manifest
+
+
 def create_bundle(root, destination, relative_paths):
     """Snapshot only explicitly selected files; never recurse over a home or repository."""
     names = list(relative_paths)

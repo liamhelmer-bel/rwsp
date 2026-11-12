@@ -27,7 +27,9 @@ from rwsp.targets import canonical_json
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.stack = ExitStack()
-        self.temp = self.stack.enter_context(tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1] / 'runs'))
+        parent = Path(__file__).resolve().parents[1] / 'runs'
+        parent.mkdir(exist_ok=True)
+        self.temp = self.stack.enter_context(tempfile.TemporaryDirectory(dir=parent))
         self.root = Path(self.temp)
         self.evidence = self.root / 'evidence'
         self.evidence.mkdir(mode=0o700)
