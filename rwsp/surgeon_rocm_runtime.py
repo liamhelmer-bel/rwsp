@@ -42,6 +42,25 @@ def _resolved_libraries(path):
     return paths
 
 
+def _torch_library_roots(packages):
+    """Import extensions and every regular Torch library are independent ldd roots."""
+    extensions = {path for path in (packages / 'torch').glob('_C*.so') if path.is_file()}
+    libraries = {path for path in (packages / 'torch/lib').rglob('*.so') if path.is_file()}
+    if not extensions or not libraries:
+        raise ValueError('missing torch extension/shared-library inventory')
+    return extensions | libraries
+
+
+def _library_closure(roots, deadline):
+    """Keep root files as well as their dependencies, within admission time."""
+    paths = set(roots)
+    for library in sorted(roots):
+        if time.monotonic() >= deadline:
+            raise TimeoutError('runtime library resolution deadline exceeded')
+        paths.update(_resolved_libraries(library))
+    return paths
+
+
 def seal_runtime(deadline):
     """Seal both interpreters/RECORDs and resolved libraries inside outer accounting."""
     observation = strict_json(read_regular(ROOT / 'docs/phase4/rocm-runtime-observation.json', 65536))
@@ -67,12 +86,7 @@ def seal_runtime(deadline):
         if len(metadata) != 1:
             raise ValueError('ambiguous installed torch metadata')
         paths.update(metadata)
-        for library in (python.resolve(strict=True), packages / 'torch/lib/libtorch_cpu.so'):
-            paths.add(library)
-            paths.update(_resolved_libraries(library))
-    rocm_packages = ROCM_PYTHON.parent.parent / 'lib/python3.11/site-packages'
-    paths.add(rocm_packages / 'torch/lib/libtorch_hip.so')
-    paths.update(_resolved_libraries(rocm_packages / 'torch/lib/libtorch_hip.so'))
+        paths.update(_library_closure({python.resolve(strict=True)} | _torch_library_roots(packages), deadline))
     pins = []
     for path in sorted(paths):
         if time.monotonic() >= deadline:

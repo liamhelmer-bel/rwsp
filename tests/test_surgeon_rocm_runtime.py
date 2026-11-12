@@ -267,9 +267,17 @@ class RuntimeSealInventory(unittest.TestCase):
                 metadata.mkdir(parents=True)
                 (metadata/'RECORD').touch(); (metadata/'METADATA').touch()
                 interpreters.append(python)
-                required.update({str(packages/'torch/version.py'), str(metadata/'METADATA'), str(packages/'torch/lib/libtorch_cpu.so')})
+                libraries = packages/'torch/lib'; libraries.mkdir(parents=True)
+                for library in ('libtorch_cpu.so', 'libtorch_python.so', 'additional.so'):
+                    (libraries/library).write_bytes(b'alternate shared library')
+                    required.add(str(libraries/library))
+                extension = packages/'torch/_C.cpython-alternate.so'
+                extension.write_bytes(b'alternate extension'); required.add(str(extension))
+                required.update({str(packages/'torch/version.py'), str(metadata/'METADATA')})
             def pin(path):
                 return {'path': str(path), 'size_bytes': 0, 'sha256': 'a'*64}
-            with patch.object(runtime, 'ROOT', root), patch.object(runtime, 'CPU_PYTHON', interpreters[0]), patch.object(runtime, 'ROCM_PYTHON', interpreters[1]), patch.object(runtime, '_resolved_libraries', return_value=set()), patch.object(runtime, '_file_pin', side_effect=pin):
+            with patch.object(runtime, 'ROOT', root), patch.object(runtime, 'CPU_PYTHON', interpreters[0]), patch.object(runtime, 'ROCM_PYTHON', interpreters[1]), patch.object(runtime, '_resolved_libraries', return_value={root/'resolved-dependency.so'}) as resolve, patch.object(runtime, '_file_pin', side_effect=pin):
                 result = runtime.seal_runtime(float('inf'))
-            self.assertTrue(required <= {entry['path'] for entry in result['files']})
+            self.assertTrue(required | {str(root/'resolved-dependency.so')} <= {entry['path'] for entry in result['files']})
+            resolved_roots = {str(call.args[0]) for call in resolve.call_args_list}
+            self.assertTrue({path for path in required if path.endswith('.so')} <= resolved_roots)

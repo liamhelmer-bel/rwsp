@@ -3431,3 +3431,17 @@ sources = ["docs/phase4/rocm-design-v2-review.json", "runs/reviews/phase4-rocm-d
 subject = "finding-surgeon-rocm-v2-design-go-20261112"
 predicate = "gates"
 object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-code-no-go-20261112"
+type = "Finding"
+label = "Actual Claude rejects incomplete preimport Torch library seal"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto code review at b6b68b4ca9fedfd5553b9fe71c1db034b3e06763 returned NO GO: both venv Torch import extensions and some torch/lib roots, including libtorch_python.so, were omitted from runtime sealing. Raw249075bytes SHA2567d0943ae10d2c578b691b399f8a54f4ef8647e566ec696a9f94eb748f97bfabb, wrapper138.697561843seconds. Other reviewed conditions confirmed;343CPUtests and ontology209/284 passed. Fix requires all regular Torch extension/library roots and mocked inclusion coverage, then fresh code review. No workload or attempt was executed; no GPU result is inferred."
+sources = ["docs/phase4/rocm-code-v1-review.json", "runs/reviews/phase4-rocm-code-v1.jsonl", "runs/reviews/phase4-rocm-code-v1-summary.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-code-no-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v2"
