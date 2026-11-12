@@ -5690,3 +5690,31 @@ object = "run-20261112-rocm-context-narrow-preparation-v3"
 subject = "result-rocm-context-narrow-preparation-v3-20261112"
 predicate = "derived_from"
 object = "exp-rocm-context-narrow-preparation-v3"
+
+[[nodes]]
+id = "finding-rocm-early-preparation-gap-20261112"
+type = "Finding"
+label = "Static controller inspection identifies early diagnostic coverage gap"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Source inspection only: bootstrap/admission/Clients/Service construction precede try; clean/disk/interpreter/service absence precede latch; final receipt depends on latch. These paths can fail without persisted controller diagnostic. Missing role parent is only a synthetic hypothesis, not v3 cause. Historical v3 stage/cause and discarded stderr remain unknown. No runtime/hostdirectory/installedruntime/service/privatepayload/model/GPU/network probes."
+sources = ["docs/phase4/rocm-early-preparation-design.md", "rwsp/rocm_context_prepare.py"]
+
+[[edges]]
+subject = "finding-rocm-early-preparation-gap-20261112"
+predicate = "evaluates"
+object = "result-rocm-context-narrow-preparation-v3-20261112"
+
+[[nodes]]
+id = "decision-rocm-early-preparation-v4-20261112"
+type = "Decision"
+label = "Design fresh fixed preparation with bounded early failure reporting"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design only: new literal v4 identity, per-call static early cursor and bounded private stderr/external receipt with safe unknown fallback, explicit fixed role-parent setup/admission and exact isolated-bootstrap synthetic tests. Existing bindings/stubs/protocols immutable, same omission policy/caps; no retry or consumedROOT probes. Shared minimal controller observability preferred over external checks alone or a framework. CODE/PROTOCOL actual Claude review, frozen admission and separate root release precede any sole fresh context invocation. Actual design review pending."
+sources = ["docs/phase4/rocm-early-preparation-design.md"]
+
+[[edges]]
+subject = "decision-rocm-early-preparation-v4-20261112"
+predicate = "depends_on"
+object = "finding-rocm-early-preparation-gap-20261112"
