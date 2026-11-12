@@ -143,3 +143,24 @@ two visible gating rows: cleanup cyclomatic complexity10→23 and Service size92
 lines. These arise from explicit retained/unloaded/reset and final-proof branches;
 no baseline or suppression was changed. They remain review tradeoffs rather than
 claims that a passing unittest suite proves real systemd behavior.
+
+## Actual Claude code acceptance
+
+Actual Claude accepted corrected code `b768fbc35ac781e40211e94c7cc27364d626d99f`.
+The code-only seal `rocm-supervisor-code-review.json` preserves the exact verdict,
+raw128388-byte SHA25635a46405e54ba49c2cc9810f4b1948f99c7170dbc64c817506e1ec6f39e74175,
+wrapper87.74623794201761s and all eight admitted source hashes. The separate
+original NO GO record remains unchanged. The reviewer independently passed440
+full tests,47 focused tests and ontology232nodes/319edges. It reviewed the whole
+correction diff and cleanup caller, and did not re-audit unchanged six conditions,
+pins, cache, source, IPC or hard limits.
+
+This seal accepts code only. The verdict's future-step ordering sentence mentions
+protocol review before a seal; the code acceptance itself is explicit. The seal
+is recorded now because future protocol admission must pin its SHA256. Root owns
+separate freezing and review of that protocol; neither exists in this increment.
+Normal-stop worst-case about8.3s fits the9.5s cleanup allocation; kill/reset can
+exhaust reserves and honestly refuse. Real systemd property/unload output remains
+unobserved, and `_gone` disagreement at initial admission refuses before launch.
+There is no runtime approval, actual systemd measurement or preparation result.
+Unknown accounting remains null and overlapping counters are not invented totals.

@@ -3816,3 +3816,22 @@ object = "comp-rocm-context-preparation-supervisor"
 subject = "finding-rocm-supervisor-code-no-go-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "finding-rocm-supervisor-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts corrected supervisor code only"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO for corrected code b768fbc35ac781e40211e94c7cc27364d626d99f only, with exact eight-source hash map in code seal. Prior0aa9ab1 NO GO remains separately recorded. Actual reviewer passed440 full tests26.8s,47 focused1.8s and ontology232nodes319edges; read whole correction diff and cleanup caller, did not re-audit unchanged pins/cache/source/IPC/six conditions. Raw128388bytes SHA25635a46405e54ba49c2cc9810f4b1948f99c7170dbc64c817506e1ec6f39e74175 wrapper87.74623794201761s. Normal stop about8.3s fits9.5s cleanup; kill/reset may exhaust reserve and refuse. Actual systemd/missing-unit output unobserved; initial _gone mismatch refuses before launch. PID cap/race, mutation gap and synthetic-test limits remain. Code seal recorded before future protocol because protocol must hash seal; no protocol/runtime GO, frozen protocol, actual service/runtime copy/model/data/GPU/engine/network or science evidence. Unknown accounting remains null."
+sources = ["docs/phase4/rocm-supervisor-code-review.json", "docs/phase4/rocm-supervisor-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-supervisor-code-go-20261112"
+predicate = "evaluates"
+object = "comp-rocm-context-preparation-supervisor"
+
+[[edges]]
+subject = "finding-rocm-supervisor-code-go-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "review_kind": "actual_claude_supervisor_code_review",
+  "reviewed_commit": "b768fbc35ac781e40211e94c7cc27364d626d99f",
+  "source_sha256": {
+    "rwsp/rocm_prepare_contract.py": "8c26c55e19652acd41ea3303ac4e2e01bc553e784fb067cdeffd748e9ae916e3",
+    "rwsp/rocm_prepare_provenance.py": "54d960f5825ff0624694f3f97e83d4d57ce930ccf422da4f7d0069969d7cfd3c",
+    "rwsp/rocm_prepare_ipc.py": "ba0163057c4931388e501909de2c905d51ccb5bff9170ed08815e652e44e6e52",
+    "rwsp/rocm_prepare_clients.py": "c2137b8c25eb34aa4ec5eeba6961419843e788e4109a97577aa3ab272c59c4dd",
+    "rwsp/rocm_prepare_service.py": "683900479809938a4b649709a8e7cea3cef0b054b85071e45666d9aef939189d",
+    "rwsp/rocm_context_prepare_child.py": "e55e5921eebcc76e8260c9ae2c69d96bec7d885e87c1e82cff159d64145bff8d",
+    "rwsp/rocm_context_prepare.py": "dd100411058a32063a1ce40bed0964fa65d8393349d65ad615ca9650d60c8002",
+    "tests/test_rocm_prepare.py": "c6d3baf0715cb447e7c85f36d1561805583776f855bca73786117a7f36ed2027"
+  },
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-preparation-protocol/runs/reviews/phase4-rocm-supervisor-code-review-v2.jsonl",
+  "raw_size_bytes": 128388,
+  "raw_sha256": "35a46405e54ba49c2cc9810f4b1948f99c7170dbc64c817506e1ec6f39e74175",
+  "wrapper_wall_seconds": 87.74623794201761,
+  "scope": "Code acceptance only. No frozen-protocol approval, runtime/preparation approval or measured systemd behavior. Root must separately freeze and review the protocol. This seal precedes the protocol because admission pins its hash.",
+  "validation": {
+    "full_unittest_tests": 440,
+    "full_unittest_seconds": 26.8,
+    "focused_unittest_tests": 47,
+    "focused_unittest_seconds": 1.8,
+    "ontology_nodes": 232,
+    "ontology_edges": 319
+  },
+  "prior_rejection": "docs/phase4/rocm-supervisor-code-rejected-0aa9ab1.json",
+  "residual_risks": [
+    "Normal-stop budget about8.3s fits9.5s cleanup; kill/reset can exhaust reserve and refuse.",
+    "Real systemd property/unload/missing-unit output is unobserved; prelaunch _gone disagreement refuses before launch.",
+    "Ownership check to mutation has unavoidable gap; bounded PID scan cap and exiting-process race can refuse.",
+    "Synthetic tests do not prove actual systemd or sudo pty behavior; accounting unknowns remain null."
+  ],
+  "final_result": "**GO** for the corrected supervisor code at HEAD `b768fbc35ac781e40211e94c7cc27364d626d99f`, which replaces `0aa9ab1`. This only accepts the code. It is not a frozen protocol and not a code GO seal. The frozen protocol still needs its own review.\n\n**Checks (all passed, all in the pinned CPU venv, no edits, tree clean)**\n- Full unittest: 440 tests passed in 26.8s.\n- Focused `tests.test_rocm_prepare`: 47 tests passed in 1.8s.\n- `ontology.validate`: valid, 232 nodes and 319 edges.\n- I read the whole diff (`rwsp/rocm_prepare_service.py`, tests, docs) and the cleanup call site in `rwsp/rocm_context_prepare.py:190-220`.\n- I didn't read the prior NO GO record in `/tmp`; it wasn't needed.\n\n**What the diff does, and whether it does what you described**\n- **Unit missing after stop:** `_gone` (`rwsp/rocm_prepare_service.py:62`) needs all six values: the fixed Id, `not-found`, `inactive`, `dead`, an empty ControlGroup and `MainPID=0`. Description, InvocationID and Exec metadata are ignored, as intended.\n- **`show` exit codes:** exit 0 is accepted. Exit 1 is accepted only with the complete missing-unit values. Exit 2 or above, or incomplete properties, are refused. The tests cover this.\n- **Ownership before stop:** `mutate('stop')` reads the unit fresh and checks ownership immediately before the stop command. That identity is saved as `stopped_identity`. If the stop fails and the unit then disappears, cleanup refuses. In that case the kill step's own ownership check also fails, so there are two guards.\n- **Nothing runs against a missing unit:** the missing-unit path makes no further changes, does no ownership lookup and doesn't touch a foreign or reappeared unit. A changed identity before stop means no command runs at all (tested).\n- **Independent proofs stay mandatory:** the cgroup/proc task check, the client cleanup and the sticky ambiguity flag (`not self.clients.ambiguous`) are all still required. A final read-only `show` rejects a unit that reappears. A retained unit must still match its owned identity and be `inactive` after the proofs. A unit reset after failure goes through the same missing-unit and final checks.\n- **Errors can't produce success:** any exception skips setting `confirmed`. `ClientError` is a `RuntimeError`, so it's caught. The caller turns `success` into `cleanup_incomplete` whenever cleanup isn't confirmed or clients are ambiguous. Success reporting is consistent.\n\n**Cleanup time budget**\nThe budget is `CLEANUP_SECONDS=10` minus 0.5s, so 9.5s.\n- **Normal stop:** worst case is about 8.3s (show 1 + show 1 + stop 3 + show 1 + task check 1 + clients 0.3 + final show 1). That fits.\n- **Kill or reset path:** worst case can go over 9.5s. When it does, the 2.1s reserve check or the deadline check raises `TimeoutError` and the result is `cleanup_incomplete`. It fails safe; it just may refuse when it didn't need to.\n\n**Quality numbers**\nThe cleanup complexity rose from 10 to 23, and the Service class grew from 92 to 106 lines. Every new branch is a guard that refuses when something is wrong, with no state shared between the branches. I found no real bug; this is a metric cost, and it's disclosed in the docs. The `if code:` check inside the missing-unit branch is mostly redundant, because the kill step would already have failed. It's harmless.\n\n**What still needs doing**\n1. A separate review of the frozen protocol, then the code GO seal.\n2. Seeing real systemd output. Nobody has observed what systemd actually prints for a missing transient unit (Id, ControlGroup, MainPID, exit code), and I haven't claimed otherwise. If it differs from what the code expects, it fails safe. The same `_gone` check runs in `absent()` before launch, so a mismatch would refuse before the service starts, not during cleanup.\n\n**Residual risks**\n- There is a small unavoidable gap between the ownership check and the stop command.\n- The kill/reset path can refuse because it ran out of time.\n- The 4096-PID scan cap and a process exiting mid-read both cause refusal (unchanged).\n- The tests are synthetic mocks, so they don't prove real systemd behaviour.\n\nI didn't re-audit the other six conditions, pins, cache, source, IPC or hard limits, because nothing in this diff changes them.\n\nI ran no service, sudo, systemd-run, runtime walk, copy, model, data, GPU, engine or network actions.",
+  "preparation_executed": false,
+  "protocol_frozen": false
+}
