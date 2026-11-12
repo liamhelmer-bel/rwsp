@@ -5,7 +5,7 @@
   "unittest": {
     "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -m unittest discover -s tests",
     "tests": 606,
-    "seconds": 38.232,
+    "seconds": 42.135,
     "result": "PASS"
   },
   "ontology": {
@@ -20,7 +20,8 @@
     "preexisting_worse": 3,
     "new_symbol": 41,
     "gating": 0,
-    "acked": 0
+    "acked": 0,
+    "scope": "original production candidate; test-import-only follow-up preserves production bytes; no rerun"
   },
   "files": {
     "rwsp/rocm_context_omission.py": {
@@ -44,8 +45,8 @@
       "sha256": "88d9c7d1eabd0bf21a0ca79e3d1967ca6f694fb1aa0663ea2d911b15aca7f5a7"
     },
     "tests/test_rocm_omission.py": {
-      "size": 24126,
-      "sha256": "bfb8f18a284d257632fed3f37d05f605554a9dca9a7f161ad29cc0408bec579b"
+      "size": 24122,
+      "sha256": "d1b91ab58e5a1d1262819f0bcc5744c9af975a7a4c85b745540d6ce9fbe423af"
     },
     "runs/narrow-builder-unittest-final.log": {
       "size": 761,
@@ -54,8 +55,32 @@
     "runs/narrow-builder-quality-final.xml": {
       "size": 10626,
       "sha256": "52c9359b86211aedad5d49cccc12853ad1e3d231224d778501a8165a35bf54d4"
+    },
+    "runs/narrow-builder-unittest-v2.log": {
+      "size": 761,
+      "sha256": "cd19a903d5820693e525f430a4ef2aaf252dfd104fa0dd46e1350042b901bcaf"
+    },
+    "runs/narrow-builder-package-v2.log": {
+      "size": 157,
+      "sha256": "2e07f6fe9c5920d206037651f8773d92add29ff7fd6f7ed85dea4d4a9224e65e"
     }
   },
   "independent_code_review": "pending root actual Claude",
-  "runtime_preparation": "not performed"
+  "runtime_preparation": "not performed",
+  "focused_package": {
+    "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -m unittest tests.test_rocm_omission tests.test_rocm_context",
+    "tests": 58,
+    "seconds": 4.73,
+    "result": "PASS"
+  },
+  "production_unchanged_from": "6955e7d719cd571418242f4b3931ed8e94bfdb18",
+  "partial_independent_review": {
+    "result": "timeout_no_final_verdict_not_approval",
+    "seconds": 300.02387520699995,
+    "exit_code": 124,
+    "raw_bytes": 586959,
+    "raw_sha256": "2e3c40533f17a667418cea714056c56c736ee2eb59a177223e427cfe53a63385",
+    "wrapper": "/tmp/rwsp-narrow-packaging-code-v1-wrapper.json",
+    "finding": "package test import failed; corrected to package fixture import"
+  }
 }

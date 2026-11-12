@@ -102,3 +102,19 @@ preserve meaningful ValueError, TimeoutError and filesystem error classes;
 unknown failures become a fixed RuntimeError. Omission remains separately
 fatal. Exception chaining is suppressed. Synthetic sentinel tests inspect both
 the failure receipt and rendered public traceback, including context reset.
+
+## Import fix after incomplete independent review
+
+Root's actual Claude v1 review timed out after 300.02387520699995s with exit124
+and no final verdict. Its raw output was retained by root: 586959 bytes, SHA256
+`2e3c40533f17a667418cea714056c56c736ee2eb59a177223e427cfe53a63385`,
+wrapper `/tmp/rwsp-narrow-packaging-code-v1-wrapper.json`. This is not review
+approval. A partial focused invocation exposed the new test module's flat
+fixture import: package invocation raised ModuleNotFoundError. The import now
+uses `from tests import test_rocm_context as fixtures`, with test classes
+deriving from `fixtures.ContextCase`. No production source byte changed from
+`6955e7d719cd571418242f4b3931ed8e94bfdb18`.
+
+The corrected package invocation passed 58 tests in 4.730s. The full discovery rerun passed 606 tests in 42.135s; its hashes are recorded
+in the validation receipt. Root will
+perform focused actual Claude audit shards; independent review remains pending.

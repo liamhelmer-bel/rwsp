@@ -12,8 +12,7 @@ import traceback
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import test_rocm_context as fixtures
-from test_rocm_context import ContextCase
+from tests import test_rocm_context as fixtures
 from rwsp import rocm_context_omission as o
 from rwsp import rocm_context_fs as fs
 from rwsp import rocm_context_resolve as r
@@ -35,7 +34,7 @@ def anchor(path, root, label, kind):
     return o._Anchor(label, str(root), raw, kind, o.selector(label, raw), tuple(diagnostic_tuple(path.stat())))
 
 
-class OmissionTests(ContextCase):
+class OmissionTests(fixtures.ContextCase):
     def fixture(self):
         self.file('cpython/ordinary', b'included')
         self.private = self.file('cpython/synthetic-hidden.pem', b'not opened')
@@ -373,7 +372,7 @@ class OmissionTests(ContextCase):
 
 
 
-class OmissionBundleTests(ContextCase):
+class OmissionBundleTests(fixtures.ContextCase):
     def test_end_to_end_synthetic_omissions_manifest_and_final_rewalks(self):
         stack = fixtures.BundleTests.fixture(self)
         private = self.file('source/cpython/synthetic-hidden.pem', b'no read')
@@ -414,7 +413,7 @@ class OmissionBundleTests(ContextCase):
         self.assertIsNone(o.current())
 
 
-class RedactionTests(ContextCase):
+class RedactionTests(fixtures.ContextCase):
     def test_arbitrary_exception_sentinel_absent_from_receipt_and_public_traceback(self):
         stack = fixtures.BundleTests.fixture(self)
         sentinel = 'invented-sensitive-sentinel'
