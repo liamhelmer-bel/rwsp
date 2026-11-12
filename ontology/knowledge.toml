@@ -5792,3 +5792,17 @@ object = "decision-rocm-source-provenance-intake-20261112"
 subject = "exp-rocm-podman-source-intake-v1"
 predicate = "depends_on"
 object = "finding-rocm-source-intake-code-go-20261112"
+
+[[nodes]]
+id = "finding-rocm-source-intake-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude approves frozen source intake protocol and same-process driver boundary"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude AUTO PROTOCOL/driver GO no blockers at immutable8bc1d5213ab7f5695a0d1b388a0fbefe44319977, finalraw277822bytes SHAed230bf13714ce35fe19f8b7e9d19a635f135badaf149af2cdcc858a3aedf571 exit0 wall178.9244s. Composes first300.0248s timeout audit with no verdict, preservedraw480694bytes SHA10231d43d0666501b9be0a689eec343ab648b7ed8e62e5763c1c450d86cdb005 and original-path preservation. Explicit privilege/clock/samePID/environment boundaries and all33quality rows accepted; synthetic5PASS0.058s under futureROOT/network audit zero attempts. First independent178source/46protocol/pins and ontology10checks composed; author full786PASS61.611s beforefreeze. Reviewer fixture/home mount+atime scope deviation preserved but excluded from operational evidence; no futureROOT/selectedtarget/network action. Frozenloader fullstat includingatime may conservatively refuse; no filesystem availability claim, no readback/24h workaround adopted. Firsttargetinvocation consumesauthorization evenbeforelatch; no retry/reset. Gitthreadthreshold claims unverified, Tasks2 remainsmandatory. FutureROOT must isolateddetachedgitworktree with .git pointer atfinalsealedownbranch, exact178source evenaftermain184; source/driver/protocol/recipe unchanged afterreview. Splitinputs successoronly. Author seals/setupclarification/Finding postreview metadata not mechanicallyrereviewed. Actual human internet+tools approval absent, humanrecord/rootrelease notcreated and no executionauthority. No acquisition/engine/model/GPU/paid/Git-tree/binary/B1-B10/scientific/readiness claim."
+sources = ["docs/phase4/rocm-source-intake-protocol-review.json", "docs/phase4/rocm-source-intake-protocol-review-details.json", "docs/phase4/rocm-source-intake-protocol-preparation.md"]
+
+[[edges]]
+subject = "finding-rocm-source-intake-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-podman-source-intake-v1"

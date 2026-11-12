@@ -82,3 +82,78 @@ non-execution rule, provider-provenance limitations, and still-open B1–B10 gat
 remain those in the accepted source-intake design. No availability, source/binary
 identity, cryptographic Git-tree verification or rental readiness is established
 by this preparation.
+
+## Actual review and author postreview dispositions
+
+Actual Claude AUTO returned **GO, no blockers** for immutable
+`8bc1d5213ab7f5695a0d1b388a0fbefe44319977`. The frozen protocol is 2,290 bytes,
+SHA256 `e25aec7f17e38bda0cb01629241ef3edeffb11dff428f021381c7e44d107a1bc`.
+The final actual raw is 277,822 bytes, SHA256
+`ed230bf13714ce35fe19f8b7e9d19a635f135badaf149af2cdcc858a3aedf571`.
+It composes the completed local checks from the first 300-second audit, which
+ended without a verdict. That partial raw is preserved unchanged under
+`runs/reviews/rocm-source-intake-protocol-accepted-partial-v1.jsonl` (480,694
+bytes, SHA256 `10231d43d0666501b9be0a689eec343ab648b7ed8e62e5763c1c450d86cdb005`),
+with original paths and all moved-file hashes recorded. No audit evidence was
+overwritten or discarded. The final continuation took 178.9244 seconds and
+explicitly accepted the privilege/clock boundaries and all 33 quality rows.
+The initial quality file's 32 pending rows are a historical freeze record; the
+actual final grouped dispositions and extra bookkeeping row are in the review
+seal/details. Author validation before freeze was 786 repository tests passing
+in 61.611 seconds, ontology 349 nodes/478 edges with 10 tests passing, and five
+private synthetic checks passing. Actual final synthetic checks passed in
+0.058 seconds under a future-ROOT/network audit hook with zero attempts.
+
+The reviewer measured private fixture atime and queried fixture/home mount
+metadata outside the intended audit scope. Those outputs are preserved in the
+raw and excluded from operational evidence. No claim about the selected
+filesystem follows from them, and no future ROOT/selected target/network action
+was observed. This deviation does not consume the proposed experiment's
+execution authority. It does not justify another live check.
+
+The tiny entry loaders' full `stat_result` comparison includes access time and
+can conservatively refuse due to reading a file. No availability guarantee is
+made. The reviewer's read-back/24-hour workaround is **not adopted**. The first
+target invocation consumes authorization even if it fails before INVOCATION or
+the controller latch: the reviewer's statement that nothing is consumed cannot
+grant retry authority. No reset, read-back workaround or new invocation is
+added after review. A loader change would require a compliant reviewed successor.
+The reviewer's numeric Git preload/thread threshold is also unverified; the
+fixed TasksMax=2 requirement remains and Git can fail closed under it. Splitting
+`inputs` into smaller helpers is a successor-only maintenance suggestion.
+
+For setup after an actual human answer, **use an isolated detached Git
+worktree**, not an ordinary clone: `identity.source_commit` requires `.git` to
+be a regular gitdir-pointer file. Its detached HEAD must identify this branch's
+final sealed commit. That HEAD must retain the accepted 178 source bytes even
+when main later contains additional preparation code. Root verifies the exact
+source and driver pins, frozen recipe/protocol ancestry, actual raw copies and
+actual human response before issuing its separate release. The final source
+intake cannot silently use later main.
+
+These paragraphs, review seals and ontology Finding are author postreview
+metadata. The frozen protocol, recipe, driver files and source remain unchanged;
+no mechanical rereview of the added metadata is claimed. The actual review is
+technical acceptance only. No human record/root release was created, and no
+production service, source acquisition or downloaded-code execution ran.
+
+## Concrete human approval still required
+
+The proposed one-attempt, **$0** experiment makes only these HTTPS requests:
+
+- `https://api.github.com/repos/containers/podman/commits/ee099ca84b6c99376cefa765c84bf2082628e336`
+- `https://codeload.github.com/containers/podman/tar.gz/ee099ca84b6c99376cefa765c84bf2082628e336`
+
+It retains at most 1 MiB commit JSON and 128 MiB compressed source, within the
+160 MiB retained cap, and inspects bounded JSON/gzip/tar bytes without extraction
+or execution. Controller and worker share a fixed 1 GiB, one-CPU, two-task unit;
+180 seconds includes bootstrap and admission, with 10 seconds cleanup and a
+190-second outer service cap. The short root inline setup drops exact groups,
+GID and UID before reading any repository code. There are no credentials,
+proxy, redirects, retries, paid resources, model loading, build, engine or GPU
+execution. Failure remains failure; it does not authorize another attempt.
+
+The pending human decision is whether to approve **this specific frozen
+internet-and-tools source-intake experiment**. Existing local-experiment
+approval does not answer that question. A JSON file cannot stand in for the
+actual response. Technical review acceptance does not grant execution authority.

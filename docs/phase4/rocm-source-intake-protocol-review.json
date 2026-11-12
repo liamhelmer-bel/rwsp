@@ -1,0 +1,133 @@
+{
+  "accepted_code_commit": "b2e53b5e2b743bdbe35117f66e4679a12035ecf7",
+  "accepted_source_count": 178,
+  "actual_raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted.jsonl",
+  "details": {
+    "path": "docs/phase4/rocm-source-intake-protocol-review-details.json",
+    "sha256": "da523a2376edeb6212ee03455b795c3151d87e10849b941cf5196c28390108db",
+    "size_bytes": 13851
+  },
+  "drivers": {
+    "external-postcheck.py": {
+      "git_blob": "143a5318ee96c6fc6b70adbfc0367546d8dd1174",
+      "mode": "100644",
+      "sha256": "828da6ebcd0713ce6b0d3e815758baf0eef67eb586e88198bd14d00ff728c1a3",
+      "size_bytes": 2313
+    },
+    "guard.py": {
+      "git_blob": "495ac725459881a954ac1d5deaa4a38bf267271f",
+      "mode": "100644",
+      "sha256": "00b07538ca1894b1aa3749e0ecf02dcf04267da6ec00944fea47acec091d186e",
+      "size_bytes": 21631
+    },
+    "launch.py": {
+      "git_blob": "06f0aff03662c158ed70d8e68c7aa669726fe761",
+      "mode": "100644",
+      "sha256": "21473e1502e95e26c2dc9aae1a89c7f02641507bffe33d3ec9841d1c1e3ee2c5",
+      "size_bytes": 2271
+    },
+    "unit-gate.py": {
+      "git_blob": "795e39a19c15f4133e900a49b5f5a4684c19f924",
+      "mode": "100644",
+      "sha256": "537a5ba891db6099a91025e4a1bb1bd82f8dd86594464b23fc96d8ea4378b2b2",
+      "size_bytes": 2286
+    }
+  },
+  "execution_authority": false,
+  "historical_protocol_count": 46,
+  "human_approval_state": "ABSENT - actual internet+tools response required",
+  "limitations": [
+    "scope deviation",
+    "loader full-stat comparison",
+    "Git threading and TasksMax2",
+    "isolated worktree setup",
+    "admission complexity",
+    "loader JSON",
+    "authorization after early failure",
+    "platform trust and absent live validation"
+  ],
+  "postreview_metadata_scope": "Thin seal, full result/dispositions, setup clarification and Finding authored after actual immutable review; frozen protocol/recipe/drivers/source unchanged; no mechanical rereview claimed.",
+  "protocol_freeze_commit": "8bc1d5213ab7f5695a0d1b388a0fbefe44319977",
+  "protocol_sha256": "e25aec7f17e38bda0cb01629241ef3edeffb11dff428f021381c7e44d107a1bc",
+  "protocol_size_bytes": 2290,
+  "quality": {
+    "actual_disposition": "ALL33_ACCEPTED_NONBLOCKING",
+    "actual_reproduced_rows": 33,
+    "author_rows": 32,
+    "extra_row": "verbosity rows226\u2192324 from quality JSON bookkeeping/simple-name conflation; no executable or historical file change"
+  },
+  "raw_lineage": [
+    {
+      "exit_code": 124,
+      "original_raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted.jsonl",
+      "preserved_raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted-partial-v1.jsonl",
+      "raw_sha256": "10231d43d0666501b9be0a689eec343ab648b7ed8e62e5763c1c450d86cdb005",
+      "raw_size_bytes": 480694,
+      "verdict": null,
+      "wrapper_wall_seconds": 300.02479818300344
+    },
+    {
+      "actual_raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-source-intake-protocol-work/runs/reviews/rocm-source-intake-protocol-accepted.jsonl",
+      "coverage": "Explicit root-prelude credential/capability/environment/clock boundary and same-PID gate; all33quality rows accounted; five synthetic tests PASS0.058s with futureROOT/network audit hook zero attempts. Composes first audit independent178source/46protocol/pins and ontology10 checks.",
+      "exit_code": 0,
+      "raw_sha256": "ed230bf13714ce35fe19f8b7e9d19a635f135badaf149af2cdcc858a3aedf571",
+      "raw_size_bytes": 277822,
+      "verdict": "GO",
+      "wrapper_wall_seconds": 178.92440197599353
+    }
+  ],
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/reviews/rocm-source-intake-protocol-accepted.jsonl",
+  "raw_sha256": "ed230bf13714ce35fe19f8b7e9d19a635f135badaf149af2cdcc858a3aedf571",
+  "raw_size_bytes": 277822,
+  "recipe_pin": {
+    "git_blob": "53ad8ae0d33ed4dcc598a03d33e376f660981245",
+    "mode": "100644",
+    "sha256": "48a443bbca53f3ef56d16fbcab95b626c67a10b79de08d46d8025182fcd71498",
+    "size_bytes": 17237
+  },
+  "recipe_sha256": "48a443bbca53f3ef56d16fbcab95b626c67a10b79de08d46d8025182fcd71498",
+  "recipe_size_bytes": 17237,
+  "review_exit_code": 0,
+  "review_kind": "PROTOCOL_AND_EXTERNAL_DRIVER",
+  "review_wrapper_wall_seconds": 178.92440197599353,
+  "reviewed_commit": "8bc1d5213ab7f5695a0d1b388a0fbefe44319977",
+  "reviewer": "actual Claude AUTO",
+  "root_release_files": {
+    "execution-recipe.json": {
+      "git_blob": "53ad8ae0d33ed4dcc598a03d33e376f660981245",
+      "mode": "100644",
+      "sha256": "48a443bbca53f3ef56d16fbcab95b626c67a10b79de08d46d8025182fcd71498",
+      "size_bytes": 17237
+    },
+    "external-postcheck.py": {
+      "git_blob": "143a5318ee96c6fc6b70adbfc0367546d8dd1174",
+      "mode": "100644",
+      "sha256": "828da6ebcd0713ce6b0d3e815758baf0eef67eb586e88198bd14d00ff728c1a3",
+      "size_bytes": 2313
+    },
+    "guard.py": {
+      "git_blob": "495ac725459881a954ac1d5deaa4a38bf267271f",
+      "mode": "100644",
+      "sha256": "00b07538ca1894b1aa3749e0ecf02dcf04267da6ec00944fea47acec091d186e",
+      "size_bytes": 21631
+    },
+    "launch.py": {
+      "git_blob": "06f0aff03662c158ed70d8e68c7aa669726fe761",
+      "mode": "100644",
+      "sha256": "21473e1502e95e26c2dc9aae1a89c7f02641507bffe33d3ec9841d1c1e3ee2c5",
+      "size_bytes": 2271
+    },
+    "unit-gate.py": {
+      "git_blob": "795e39a19c15f4133e900a49b5f5a4684c19f924",
+      "mode": "100644",
+      "sha256": "537a5ba891db6099a91025e4a1bb1bd82f8dd86594464b23fc96d8ea4378b2b2",
+      "size_bytes": 2286
+    }
+  },
+  "root_release_state": "NOT_CREATED",
+  "schema_version": 1,
+  "scope_deviation": "Reviewer private fixture/home mount and atime observations are preserved but excluded from operational evidence; no futureROOT, target or network action.",
+  "service_argv_sha256": "d42917340c661a1e941dca6bc2ff7d535b3d530a187b6bfb43e8aebc4d2e1248",
+  "source_sha256": "e93cd829784fd4ade35f951f8c8b077ac4ac3dccd8e00e8316d892222eb01d33",
+  "status": "GO"
+}
