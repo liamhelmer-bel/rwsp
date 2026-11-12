@@ -72,6 +72,22 @@
     "Postreview seal and appended ontology Finding are author metadata, not independently re-reviewed. Runtime source/tests remain exactly reviewed candidate."
   ],
   "quality_dispositions": "docs/phase4/rocm-closure-v5-quality-dispositions.json",
+  "quality_review_completion": {
+    "all_rows_explicitly_accepted": 120,
+    "gating_rows": 46,
+    "index_coverage": "1..120 exactly once",
+    "limits": [
+      "300-second limit: I only partly read the bodies of _run and resolve._system beyond the diff hunks",
+      "I did not rerun the full suite or the old test modules; the source is unchanged since the prior run",
+      "No runtime, ROOT, setup or admit calls"
+    ],
+    "raw": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-closure-reason-code/runs/reviews/rocm-closure-v5-quality-v1.jsonl",
+      "sha256": "4cda5e154d504e3def58f74edfef8298046c156af9be9d9ae42c4d477bd059d4",
+      "size_bytes": 183922
+    },
+    "source_changes": 0
+  },
   "review_kind": "CODE",
   "reviewed_commit": "aeb894f8a772c0adcc00625f546a517128c3bb8b",
   "reviews": [
@@ -85,6 +101,252 @@
       "reviewed_commit": "aeb894f8a772c0adcc00625f546a517128c3bb8b",
       "verdict": "**Verdict: GO.** I found no blockers. I only read what fit in the 300-second limit, so the limits are listed below.\n\n## Checks I ran myself\n| Check | Result |\n|---|---|\n| `unittest discover -s tests -p 'test_rocm_closure*.py'` | 44 tests, OK |\n| `unittest discover -s tests -p test_rocm_preparation_diagnostic.py` | 16 tests, OK |\n| `python -B -m ontology.validate` | Valid: 359 nodes, 490 edges |\n| Source manifest against `git ls-files rwsp tests` | All 192 tracked files listed, every SHA-256 matches |\n| `git diff 26594e8..HEAD` on the v1/v3/v4 literal contracts, `rocm_prepare_early_parents.py`, `experiments/`, `ontology/` | No changes |\n| `test_rocm_prepare_diagnostic_v3.py` diff | The only change is the expected count (3\u21924) plus a check that the fourth allowed binding is exactly `_CLOSURE_V5` |\n\n**Not run:**\n- `test_rocm_prepare_diagnostic_v3.py` itself.\n- Any adversarial probes of my own.\n- The manifest check was a hash-and-path presence check. I did not separately verify size, blob or mode for each file.\n- I did not walk through all 48 frozen protocols by hash. I only confirmed `experiments/` is unchanged.\n\nI did not touch the literal ROOT, the runtime, the consumed attempt, services, proc, network or GPU.\n\n## Seams reviewed (source read)\n- **Cursor (`rwsp/rocm_closure_diagnostic.py`):**\n  - It holds only `[error, code]`. Each `tag` call returns the same exception object it was given.\n  - A second `tag` on the same object keeps the first, more specific code.\n  - An invalid code clears the cursor, and helper failures leave it unchanged, so neither sticks.\n  - `take` clears the cursor before validating and needs the pending error to be the same object.\n  - `_Scope.__exit__` clears and resets on every exit and never touches exception attributes.\n  - Nothing reads exception text or arguments.\n- **Throw sites:**\n  - The original checks, their order and the combined conditions are kept. Only the raise statements are wrapped.\n  - Encoding catches are narrow (`UnicodeError`). The five struct decode sites catch `struct.error` and re-raise it.\n  - `_system`: if `FileNotFoundError` is tagged and then recovered (returns `None`), a later different error gets a null reason because the object differs.\n  - The `OSError` catches in `_system` and `_inspect` skip `TimeoutError`, so only `Budget.check` produces `deadline`.\n- **Omission classes:** they are set only in `_failure_diagnostic_v2`, only when the stage is `closure`, and regardless of what is pending. `take` still runs first, so the cursor is cleared.\n- **Category consistency:**\n  - `struct.error` falls through `failure_category` to `RuntimeError`, which matches the `elf_struct_decode` table entry.\n  - `UnicodeError` maps to `ValueError`, which matches the encoding reasons.\n- **Binding and gating:**\n  - The scope is turned on only when `c is _CLOSURE_V5`, after the existing release checks.\n  - The v1 producer and decoder are kept. The v2 decoder is separate and strict.\n  - The v2 decoder checks that cleanup is owned, checks the file's identity before and after, does one 8192-byte read, and uses a deadline of `min(outer_end-.5, now+.25)`.\n  - All the early identity sites in `_disk`, `_latch` and `_run` are wired for v5. The literal contract keeps 600+10 seconds and schema 1.\n  - Both new entry points exit with a quiet `SystemExit(1)`.\n\n## Optional improvements (not blockers)\n1. **Retained references:** a recovered, tagged `FileNotFoundError` in `_system` stays in the cursor until the next `tag` or `take`, and with it its traceback frames. This is documented and nothing is serialized. Skipping the tag on the recovered path would release it sooner, but the coverage map would need matching changes.\n2. **Coverage claims:** the struct decode sites can mostly only be reached when `_read` is patched, because `_read` already guarantees the length. `elf_version_cycle` is the same: it is reached only through synthetic state, and that limitation is disclosed. The coverage doc should describe all of these as synthetic-only reachability, not only `elf_version_cycle`.\n3. **Duplicated adapter:** `rocm_prepare_closure_parents.py` largely copies the v4 parents adapter. I accept that, because changing the frozen v4 module would be riskier.\n4. **Lazy imports:** the imports inside `_main`, `_latch` and `_run` add complexity. They are consistent with the existing pattern, so I'm not asking for a refactor.\n\n## Quality dispositions\nI confirmed that nothing in the diff adds a suppression, changes a baseline or claims a clean quality gate. I did not have time to challenge each item in `rocm-closure-v5-quality-dispositions.json`. My view on the complexity in `_system`, `_versions` and `_run` is from reading the code: it comes from wrapping the frozen checks, and lowering it would require refactoring frozen semantics, which I don't recommend. I also did not cross-check every entry in the coverage JSON against a named test.\n\nThis review gives no runtime or protocol authorization. A separate protocol and root release are still needed. The specific cause of the old v4 failure remains unknown.",
       "wrapper_wall_seconds": 79.75740605598548
+    },
+    {
+      "exit_code": 0,
+      "raw": {
+        "path": "/home/openclaw/repos/rwsp-phase4-rocm-closure-reason-code/runs/reviews/rocm-closure-v5-quality-v1.jsonl",
+        "sha256": "4cda5e154d504e3def58f74edfef8298046c156af9be9d9ae42c4d477bd059d4",
+        "size_bytes": 183922
+      },
+      "review_kind": "CODE supplementary quality only",
+      "reviewed_commit": "aeb894f8a772c0adcc00625f546a517128c3bb8b",
+      "verdict": {
+        "candidate_commit": "aeb894f8a772c0adcc00625f546a517128c3bb8b",
+        "checks": [
+          "git rev-parse HEAD; git diff --stat aeb894f HEAD (docs/ontology only)",
+          "git diff 26594e8 aeb894f for rocm_context_elf/resolve/prepare/prepare_child; stat of all changed files; confirmed adversarial_run.py and guard-tests.py absent from diff",
+          "diff early_parents vs closure_parents at aeb894f; read closure_v5_contract fixed_protocol; grep except in rocm_context_prepare_closure_v5.py; UID/GID in v4/v5 contracts",
+          "python -B -m unittest tests.test_rocm_closure_binding tests.test_rocm_closure_checks tests.test_rocm_closure_diagnostic -v -> Ran 44, OK"
+        ],
+        "gating_count": 46,
+        "groups": [
+          {
+            "decision": "accept",
+            "indexes": [
+              2,
+              3,
+              4
+            ],
+            "rationale": "In the diff between 26594e8 and aeb894f, _versions only changes 'raise ValueError(m)' to 'raise diagnostic.tag(ValueError(m),code)' and wraps the two struct.unpack calls in 'except struct.error: tag; raise'. The messages, the combined conditions (version!=1 or aux_count>MAX, the cycle and budget check, the chain-consistency check) and their order are unchanged. In _system, plain raises become tagged raises. The original 'except FileNotFoundError' recovery stays and only gains a tag. A new OSError re-raise tags everything except TimeoutError, so the timeout classification is kept. The alias length check gets a UnicodeError re-raise. In _run, the only change is identity routing, from 'c is _EARLY_V4' to 'c is _EARLY_V4 or c is _CLOSURE_V5'. Every added branch either re-raises or is a pure identity check. Reducing branches would mean a shared wrapper or decorator around frozen check sequences, which is riskier than the metric warrants."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              1,
+              5
+            ],
+            "rationale": "Minor. In _main, the scope() wrapper applies only when c is _CLOSURE_V5, and the else branch is the original call byte for byte. In inspect_elf, the header unpack gets the same struct.error tag-and-reraise used elsewhere, and the header checks are unchanged."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              6,
+              7
+            ],
+            "rationale": "guard-tests.py is not in the base-to-candidate diff, so these are frozen v4 fixture bytes. Clients and Service are passed into mocked modules by name. Editing them would break the frozen fixture."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              8,
+              9
+            ],
+            "rationale": "_Scope.__enter__ and __exit__ are called through the with-protocol from 'with diagnostic.scope()' in prepare_child._main. CursorTests nested-scope and BaseException tests run them, and they pass in the 44-test run."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69
+            ],
+            "rationale": "These are unittest classes and test methods, setUp, the strings_read, failure and limit helpers, and the dunder methods on hostile and stationary objects (StationaryAddress.__add__, Guarded.__getattribute__/__setattr__, Hostile.__str__, HostileString.__hash__). Unittest discovery, assertions and the address and string operators reach them. The three new test modules ran 44 tests, all OK, and FixedBindingTests, IsolatedEntryTests, RoleParentTests and SharedV5ControllerTests all ran and passed. These are false positives from static analysis."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              70,
+              71
+            ],
+            "rationale": "setup() has no parameters and calls _parents with a fixed 30-second deadline and create=True. The v4 copy is frozen. The v5 copy is the explicit pre-freeze entry that RoleParentTests test_setup_admit... exercises with synthetic fixtures. No caller can select a profile, and this review did not call it on any real ROOT."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              72,
+              73,
+              74,
+              75,
+              83
+            ],
+            "rationale": "Each listed v5 test (RoleParentTests setUp and identity test, ApiFailureTests.setUp, WireTests.receipt) mirrors its v4/v3 counterpart in test_rocm_prepare_early.py or test_rocm_preparation_diagnostic.py, but targets _CLOSURE_V5 names and the version-2 receipt. Sharing a helper would mean editing the frozen old tests. Row 74 is 19 tokens. The remaining duplication is test-only and deliberate."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              76,
+              77,
+              78,
+              79,
+              84
+            ],
+            "rationale": "Running diff on rocm_prepare_early_parents.py against rocm_prepare_closure_parents.py shows only the docstring, the import, _REVIEW_NAMES and _EARLY_V4 changed to _CLOSURE_V5. The v4 functions hard-code _EARLY_V4, so v5 could only reuse them if v4 were parameterized, and that would change frozen v4 bytes. Within the frozen-v4 constraint, the copy is the smallest safe option. Minor coupling: _latch reuses the v4 _private for v5, which is correct only because both contracts set UID to 1001. Acceptable, and noted."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              80,
+              85
+            ],
+            "rationale": "fixed_protocol is a function returning module literals. The four copies each bind a different literal contract module. Sharing one parameterized builder would let a caller select the profile, which goes against the fixed-binding design. Old contract modules are unchanged."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              81
+            ],
+            "rationale": "The 'except FileExistsError: pass' runs only under create=True around os.mkdir. Right after it, lstat, _private (type/uid/0700), an fstat identity match, a content scan and a post-identity check all run, so an existing parent is validated and never silently accepted. The v4 code has the same behavior. No other exception is suppressed."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              82
+            ],
+            "rationale": "Verified: rwsp/adversarial_run.py is absent from the base-to-candidate diff. The new 'except BaseException' handlers in a function named run are in the new rocm_context_prepare_closure_v5.py::run, at lines 14 and 19. This is name-based misattribution, and the suppression semantics of adversarial_run.run are unchanged."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              86
+            ],
+            "rationale": "Not gating. The failure assertion helper checks an exception type, message, stage, category and code as separate required assertions. Six parameters is acceptable for a test helper."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110
+            ],
+            "rationale": "The churn signal comes from history. Spot-checking the diffs for resolve, elf, prepare and prepare_child shows only tag wrapping or _CLOSURE_V5 identity routing, with no removed checks or interface changes. The fs, binding and bundle diffs are small (29, 5 and 16 lines). Refactoring just to reduce churn is not justified."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              111,
+              112,
+              113,
+              114,
+              115,
+              116
+            ],
+            "rationale": "These are large synthetic test classes. ClosureChecksTests is 332 lines and covers one tag code per check family. Splitting it would duplicate setUp without adding coverage. The v3 BindingTests class is minor and grew from 98 to 99 lines. This is debt that is noted and accepted."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              117,
+              118,
+              120
+            ],
+            "rationale": "Minor, with growth of 3 to 6 lines from additive identity dispatch: the scope wrapper, the routing in _run, and the bundle tag wiring. Extracting it would move the authenticated and cleanup boundary."
+          },
+          {
+            "decision": "accept",
+            "indexes": [
+              119
+            ],
+            "rationale": "The coverage JSON is data, not code. It lists every tagged check, and that inventory is what the root review needs for coverage auditing. Its size is warranted."
+          }
+        ],
+        "limits": [
+          "300-second limit: I only partly read the bodies of _run and resolve._system beyond the diff hunks",
+          "I did not rerun the full suite or the old test modules; the source is unchanged since the prior run",
+          "No runtime, ROOT, setup or admit calls"
+        ],
+        "row_count": 120,
+        "verdict": "GO"
+      },
+      "wrapper_wall_seconds": 60.98213166301139
     }
   ],
   "runtime_authorized": false,
@@ -107,5 +369,18 @@
       "disposition": "Reviewer accepts existing pattern and preserving frozen semantics; no risky refactor introduced.",
       "topic": "lazy imports / complexity"
     }
-  ]
+  ],
+  "supplementary_metadata_checks": {
+    "all_old_edges_exact_in_order": 490,
+    "all_old_nodes_exact_in_order": 359,
+    "full_suite_not_repeated": "Source unchanged; prior stable 853PASS66.116s remains author gate; root will run integrated suite.",
+    "git_diff_check": "PASS",
+    "ontology_edges": 492,
+    "ontology_nodes": 361,
+    "ontology_test_wall_seconds": 0.287,
+    "ontology_tests": 10,
+    "row_index_coverage": "1..120 exactly once; all explicit accepts",
+    "runtime_source_tests_experiments_diff_from_reviewed_candidate": "empty",
+    "source_files_size_sha_blob_mode_exact": 192
+  }
 }
