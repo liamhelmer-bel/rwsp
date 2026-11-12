@@ -3684,3 +3684,22 @@ object = "exp-surgeon-devpts-smoke-v1"
 subject = "finding-phase4-integration-go-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "decision-bounded-remote-transport-design-20261112"
+type = "Decision"
+label = "Propose bounded provider-independent transport before remote training enablement"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Proposed design pending actual Claude review: reuse strict source/artifact validators for bounded SSH framing and fixed independently installed nonroot receiver stage/collect operations, tested only through local fake executables and synthetic fixtures. No execution opcode, actual endpoint, training, provider API or paid enablement. Public execute_remote stays denied. Consumed CPU reference and frozen protocols remain unchanged; a later unique reviewed CPU successor and separate GPU/provider termination contracts are still required. Transport integrity is distinct from source provenance, remote cleanup and billing enforcement."
+sources = ["docs/phase4/remote-transport-design.md"]
+
+[[edges]]
+subject = "decision-bounded-remote-transport-design-20261112"
+object = "comp-remote-runner"
+predicate = "supports"
+
+[[edges]]
+subject = "decision-bounded-remote-transport-design-20261112"
+object = "constraint-rental-needs-human-approval"
+predicate = "constrained_by"
