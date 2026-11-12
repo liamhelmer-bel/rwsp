@@ -5505,3 +5505,23 @@ sources = ["docs/phase4/rocm-preparation-diagnostic-v3-binding-design-review.jso
 subject = "finding-rocm-diagnostic-v3-binding-design-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
+
+
+[[nodes]]
+id = "decision-rocm-source-provenance-intake-20261112"
+type = "Decision"
+label = "Prepare finite candidate-source intake for human source choice"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only after controller-reported passive metadata observation; root reports actual Claude evidence GO d138d61, final seal/root integration pending. Propose operator exact offline path/origin or two literal HTTPS responses for candidate Podman revision ee099ca84b6c99376cefa765c84bf2082628e336. No host source absence inferred; optional known-directory listing not mandatory. Network+tool experiment needs explicit user approval, then code/protocol/release/evidence gates. Finite128MiB archive/1MiB commit/160MiB retention/180+10s/$0 limits, no extraction or downloaded execution. Provider/TLS association and local SHA256 are not cryptographic Git-tree verification or selected binary provenance. Conditional source review may narrow B1/B3/B4; all operational/scientific/readiness gates remain open. No network/path/runtime/code/protocol experiment actions performed. Actual independent design review and root acceptance pending."
+sources = ["docs/phase4/rocm-source-provenance-intake-design.md"]
+
+[[edges]]
+subject = "decision-rocm-source-provenance-intake-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-source-provenance-intake-20261112"
+predicate = "depends_on"
+object = "decision-rocm-next-identity-go-buildinfo-20261112"
