@@ -3,10 +3,17 @@
 Design candidate only, 2026-11-12; Bead `rwsp-8mu.5.4.4.5`.
 Source baseline: `7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386`.
 No implementation, protocol, runtime traversal or execution is authorized by this document.
-The actual diagnostic negative-evidence initial GO is recorded by the parent at
-`98b6073`; final clarification acceptance remains pending before execution.
+The diagnostic evidence final seal is
+`88c4c5e607ffc34dfcb5818c5cc8c896a74f3749`, retaining initial GO at
+`98b60732cc18490399e924788f0ccdde4c0597e2` and scoped targeted GO at
+`73e1713a8ac320014389197c67f27155cdd5f592`. These accept the negative evidence
+within its recorded incomplete-coverage limits; they do not authorize packaging
+execution or establish the original failure's causal path.
 Actual Claude design review of `f943588916a8c3cb148f2493e31d1bc838a6a6df`
-returned GO_WITH_CONDITIONS, not an unconditional or amended-source GO.
+returned GO_WITH_CONDITIONS. The second review binds exactly to
+`2c51178916678c3784ced2857687adc6ad2a1dbc` and permits a fresh implementation
+agent under existing user-local authorization subject to the binding criteria
+below. It is not a protocol/runtime GO or a rereview of this final seal text.
 
 ## Evidence and limits
 
@@ -51,7 +58,11 @@ Define selector version 1 as SHA256 of the byte concatenation:
 
 `ASCII("rwsp-rocm-omit-v1") || NUL || u32be(len(root)) || root || u32be(len(path)) || path`
 
-`root` is the exact ASCII selected-root label; `path` is the exact filesystem-byte
+`root` is the exact ASCII selected-root label. Resolve a report label to an
+absolute source root only through a fixed constant label-to-root table built
+from `_ROOTS`; never treat a label as an absolute path. Unknown labels, path-form
+labels, unmapped roots, or nonabsolute/nonnormalized mapped roots fail with a
+fixed error. `path` is the exact filesystem-byte
 root-relative path recovered privately from the pinned report, with slash
 separators and no normalization, lossy decoding, replacement or case folding.
 Reject malformed base64, noncanonical components, unsupported byte encoding,
@@ -124,7 +135,7 @@ The implementation review must trace all of these seams:
 | `fs.inventory`, `_walk`, `Budget.entry` | Match and stat the exact anchors, account the omissions, prune before opening the directory; preserve included-input policy and caps. |
 | `_copy_context`, `copy_tree`, `copy_file`, `regular_fd` | Copy only sealed included inventory entries; reject an omitted anchor/descendant before any payload open, including direct helper calls. No caller-supplied inventory can bypass the selection check. |
 | `_pins`, `_interpreter`, `_cross_aliases`, `_lock_pins` | Required interpreter/host-seal/lock/alias pins remain required. Check source and resolved paths before reads; any required pin intersecting an omission fails rather than dropping a pin. Fixed nonruntime lock/seal inputs retain their existing admission. |
-| `resolve_link`, `validate_links`, resolver `_selected` | Check every component and every expanded symlink target, including fixed cross-root aliases. A link into an omitted anchor/subtree raises a distinct fatal `OmittedInputError`, never the existing missing-inventory `ValueError`. `_selected` must not catch this type, and `_dependency` must not continue search after it. No dangling link or external fallback is permitted. |
+| `resolve_link`, `validate_links`, resolver `_selected` | Check every component and every expanded symlink target, including fixed cross-root aliases. A link into an omitted anchor/subtree raises a distinct fatal `OmittedInputError` that does **not** subclass `ValueError`, never the existing missing-inventory `ValueError`. `_selected` must not catch this type, and `_dependency` must not continue search after it. No dangling link or external fallback is permitted. The top-level failure receipt records its fixed fatal category, with no traceback or exception text. |
 | Resolver `_dependency`, `_inspect`, `_system`, `verify_external`, `_stage_external` | Check logical and canonical candidates before stat/open/readlink/ELF reads and after every permitted resolution step. An explicit search candidate blocked by omission is fatal; do not substitute a later system library. External aliases cannot reintroduce a selected-root omission. Fixed external directories and nofollow policy remain unchanged. |
 | `_verify_sources` | Every final source rewalk uses the identical selection and verifies the same two omission records and stat tuples; never compare filtered initial inventory against an unfiltered final walk. |
 | `_context_records`, `fs.verify_tree`, `verify_context` | Destination verification is deliberately **unfiltered**, with exact expected names and full rehashing: unexpected output must fail, not disappear behind the source omission filter. Independently reject any output path mapped to omitted root coordinates, including generated aliases/syslibs. Validate the fixed omission contract and manifest schema at re-verification. |
@@ -181,11 +192,16 @@ through `/opt/rocm` hits the same selector; omitted-file link count 2 fails the
 pinned count-1 identity; nine-report-field/eight-identity-field mapping includes
 separate GID/type checks; directory-as-file and file-as-directory selector swaps
 both fail. Also assert unchanged public API signatures and rejection of any
-omission override. Synthetic fixture success cannot establish actual runtime
+omission override. Add unknown-label and path-form-label tests and reject
+invalid mapped-root normalization. Tests use invented fixture names only: no
+observed diagnostic name, encoded path or full report row is added to source,
+logs, tracked files or review output. Existing coincidental fixture content does
+not establish harmlessness or justify further disclosure. Synthetic fixture
+success cannot establish actual runtime
 or GPU/ABI validity.
 
-Order: accept final diagnostic evidence clarifications; obtain acceptance of
-this amended design after the source-bound conditional Claude review; implement
+Order: use the accepted diagnostic negative-evidence seal; carry every binding
+criterion of the exact-source conditional design review into implementation
 in a fresh agent/worktree under
 a new Bead; actual Claude code review with tests; freeze a distinct immutable
 preparation protocol and obtain protocol review; only then consider one new local
@@ -203,8 +219,8 @@ passed with 274 nodes / 379 edges. The pinned project CPU interpreter ran all
 576 existing tests successfully in 39.700 seconds. These tests validate the
 unchanged source baseline and ontology consistency, not the proposed omission
 implementation. `git diff --check` passed. Actual Claude reviewed the prior
-candidate; acceptance of these amendments is
-pending. No source changed, so that unchanged-baseline 576-test result remains
+candidate; the second review accepts the amended design conditionally as recorded
+below. No source changed, so that unchanged-baseline 576-test result remains
 the applicable code check. Amendment validation passed: ontology 277 nodes /
 383 edges, all 10 ontology tests (0.211s), and `git diff --check`.
 
@@ -233,3 +249,49 @@ prove future dependency closure, usability, dynamic loading or GPU/ABI validity.
 Before a future protocol freeze, repeat this pure-data check against the exact
 final worktree/source constants and keep its aggregate evidence. Any match stops
 the omission design before code execution; do not drop a required pin.
+
+
+## Final design handoff seal
+
+The second actual Claude verdict is **GO_WITH_CONDITIONS, design only**, bound to
+exact `2c51178916678c3784ced2857687adc6ad2a1dbc`: raw review 148930 bytes,
+SHA256 `c429e489276f009073436ef706cc0f4b5e5a98ee2d95f09b4ea0b708703c0fa0`,
+wrapper wall time 114.47589122498175 seconds. It verified incorporation of all
+nine earlier conditions and five regressions. Its own bounded existing-record
+preflight confirmed zero of 154 host pins and zero of four lock paths match;
+25 host pins were under a selected root, so the counts were not an empty-domain
+comparison. Its first, incorrect label-as-path scratch comparison was discarded;
+the accepted check used the fixed label-to-root mapping and aggregate output.
+No runtime tree was walked or payload read; no tests were rerun by that review.
+
+All seven binding criteria are now requirements for the fresh builder and actual
+code review: (1) fixed `_ROOTS` label mapping plus unknown/path-form label tests;
+(2) non-`ValueError` fatal `OmittedInputError` with redacted top-level receipts;
+(3) implement all nine prior conditions and five regressions, tracing every seam
+including direct helpers; (4) repeat counts-only host-pin/lock preflight against
+the **final** worktree `_ROOT` and constants before protocol freeze, stop on any
+match without dropping pins; (5) unchanged caps/API, 600s/10s, 2GiB AS, null image
+ID and false build execution, unfiltered destination verification and ordinary
+unresolved-closure behavior; (6) retain the accepted diagnostic evidence source
+bindings above; (7) disclose no observed names, encoded paths, report rows or
+`str(exc)` through tests/logs/tracked artifacts/review output.
+
+This final documentation seal incorporates those conditions and updated evidence
+status; it does **not** claim its final wording was independently rereviewed.
+Implementation is covered by existing user-local authorization and this
+source-bound conditional design acceptance. Protocol freeze/review, one new
+attempt admission and any runtime/image/GPU claims remain separate later gates.
+
+The next increments are deliberately separate: first build and independently
+review the narrow packager code with synthetic tests under implementation Bead
+`rwsp-8mu.5.4.4.5.1`. Next design, implement and review a successor supervision
+and preparation contract, including its separate frozen protocol review; the
+changed source must not inherit the consumed preparation's old admission map.
+Only after that freeze and admission may a sole new offline preparation attempt
+run. A separate actual image fixture and its existing validation gates follow
+only if preparation supplies adequate evidence. These are high-level sequencing
+boundaries, not speculative executable contracts or permission to skip reviews.
+
+Final documentation-seal validation: ontology 279 nodes / 386 edges and all 10
+ontology tests pass; diff checks pass. Source remains unchanged from the already
+validated baseline; no implementation or runtime work occurred in this Bead.

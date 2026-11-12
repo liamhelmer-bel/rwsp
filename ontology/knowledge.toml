@@ -4590,3 +4590,36 @@ object = "finding-rocm-narrow-packaging-design-conditional-20261112"
 subject = "decision-rocm-narrow-packaging-amendments-20261112"
 predicate = "supersedes"
 object = "decision-rocm-narrow-packaging-design-20261112"
+
+[[nodes]]
+id = "finding-rocm-narrow-packaging-design-final-20261112"
+type = "Finding"
+label = "Actual Claude accepts amended omission design subject to seven implementation criteria"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude GO_WITH_CONDITIONS design-only bound exactly to2c51178916678c3784ced2857687adc6ad2a1dbc; raw148930bytes SHAc429e489276f009073436ef706cc0f4b5e5a98ee2d95f09b4ea0b708703c0fa0, wrapper114.47589122498175s. Confirms all9earlier conditions and5regressions; adds binding fixed_ROOTS label mapping/unknown or path-form label tests, nonValueError fatal redacted omission errors, complete seam implementation/code review, final-worktree prefreeze pin preflight, unchanged caps/API/outputverification/ordinaryunresolved gates, accepted diagnostic evidence status, and absolute observed-name/encodedpath/row/exception-text nondisclosure. Reviewer corrected an initial label-as-path scratch mistake; accepted metadata check mapped labels to roots, had25pins under selected roots, found0of154hostpin and0of4lockpath matches. Fresh implementation agent may start under existing user-local authorization; no protocol/runtime/retry GO. This Finding records the exact reviewed source, not independent rereview of final seal wording."
+sources = ["docs/phase4/rocm-narrow-packaging-design.md"]
+
+[[nodes]]
+id = "decision-rocm-narrow-packaging-builder-handoff-20261112"
+type = "Decision"
+label = "Seal conditional design requirements for fresh omission-limited implementation agent"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Carry all9prior and7final actualClaude criteria plus5regressions into fresh implementation Bead; no implementation performed by design agent. Final negative diagnostic evidence seal88c4c5e607ffc34dfcb5818c5cc8c896a74f3749 retains initialGO98b60732cc18490399e924788f0ccdde4c0597e2 and scoped targetedGO73e1713a8ac320014389197c67f27155cdd5f592; incomplete coverage, unknownsubtree and originalcausalpath limits remain. Existing user-local approval covers implementation; later actual code review/tests, immutable distinct protocol and protocol review, finalworktree countsonly preflight and single-new-attempt admission remain required. Final wording is not claimed independently rereviewed. No runtime/image/GPU/full-context claim or consumed-attempt retry."
+sources = ["docs/phase4/rocm-narrow-packaging-design.md"]
+
+[[edges]]
+subject = "finding-rocm-narrow-packaging-design-final-20261112"
+predicate = "evaluates"
+object = "decision-rocm-narrow-packaging-amendments-20261112"
+
+[[edges]]
+subject = "decision-rocm-narrow-packaging-builder-handoff-20261112"
+predicate = "depends_on"
+object = "finding-rocm-narrow-packaging-design-final-20261112"
+
+[[edges]]
+subject = "decision-rocm-narrow-packaging-builder-handoff-20261112"
+predicate = "supersedes"
+object = "decision-rocm-narrow-packaging-amendments-20261112"
