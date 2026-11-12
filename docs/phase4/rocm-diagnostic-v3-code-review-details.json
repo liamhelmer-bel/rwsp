@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "review_kind": "CODE",
+  "status": "GO",
+  "reviewed_commit": "14f37f03cd17909bd41d562d7cc04640f405eccc",
+  "base_commit": "aa6eb83defb443ad2560f8342bf604c90a879ea6",
+  "reviewer": "claude-opus-5-5",
+  "settings": {
+    "permission_mode": "auto",
+    "tools": [
+      "Read",
+      "Bash"
+    ],
+    "hooks_disabled": true,
+    "mcp_servers": {},
+    "safe_mode": true,
+    "hard_timeout_seconds": 300,
+    "requested_final_before_seconds": 150
+  },
+  "wrapper": {
+    "exit_code": 0,
+    "wrapper_wall_seconds": 114.96568472200306,
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-diagnostic-v3-binding-builder/runs/reviews/rocm-diagnostic-v3-code-v1.jsonl",
+    "bytes": 144125,
+    "sha256": "25384d4a46103327de6b50670c384b088902c107a63ca4529f5afe0b7846a3c9",
+    "results": [
+      {
+        "duration_api_ms": 68753,
+        "stop_reason": "end_turn",
+        "session_id": "4099ec8a-0d8a-4f22-a2fc-706fef735944",
+        "total_cost_usd": 0.3720518,
+        "usage": {
+          "input_tokens": 18,
+          "cache_creation_input_tokens": 27064,
+          "cache_read_input_tokens": 168539,
+          "output_tokens": 6088,
+          "output_tokens_details": {
+            "thinking_tokens": 585
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 27064,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 18,
+            "outputTokens": 6088,
+            "cacheReadInputTokens": 168539,
+            "cacheCreationInputTokens": 27064,
+            "webSearchRequests": 0,
+            "costUSD": 0.3720518,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 585,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 9,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "**Verdict: CODE GO for candidate `14f37f03cd17909bd41d562d7cc04640f405eccc`** (base `aa6eb83defb443ad2560f8342bf604c90a879ea6`). I found no blockers. I edited nothing; all work was read-only plus private synthetic tests.\n\nThe GO is bounded by what I didn't do myself: my full-suite run failed to start because I gave the wrong discovery command, so I didn't reproduce the full 755-test result. I also didn't run the ontology validator. Details below.\n\n**Source union and manifest**\n- `git ls-files rwsp tests` lists 171 files. All 167 files from the base are still there, and the 4 new ones are exactly the v3 contract, the two v3 entry stubs and the v3 test module.\n- The manifest's file set is exactly that union. All 171 path, size, SHA256, git blob and mode pins match HEAD, with 0 mismatches. No symlinks, native files or extra files.\n- The manifest is 34,633 bytes, under the 65,536 limit, and no caps were raised.\n- Only two existing source files changed:\n  - `rwsp/rocm_prepare_binding.py`: one new import, the `_DIAGNOSTIC_V3` construction (the same `_Binding`/`_freeze` pattern), and `_ALLOWED = (_SUCCESSOR, _DIAGNOSTIC_V3)`.\n  - `tests/test_rocm_go_metadata.py`: the authorized environmental test fix (below).\n- These are byte-identical to the base: the narrow-v2 contract and stubs, `rocm_container_bundle`, `rocm_prepare_provenance`, all of `experiments/` (44 `protocol.toml` files) and all of `ontology/`.\n\n**Contract against the design** (`docs/phase4/rocm-preparation-diagnostic-v3-binding-design.md`)\n- I diffed the v3 contract against the narrow-v2 contract. The only differences are ROOT, ATTEMPT, PROTOCOL, ACCEPTED, REVIEW, UNIT, the two payload stub module names and the supervisor raw path.\n- The supervisor raw path is the predeclared `/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/runs/reviews/rocm-diagnostic-v3-code-accepted.jsonl`.\n- These follow from ROOT/ATTEMPT/UNIT exactly as the design requires: CGROUP, DESCRIPTION, EVIDENCE, OUTPUT, and the WorkingDirectory/Description properties.\n- Unchanged from v2: the interpreter pin, `-I -B -S`, stdlib before ROOT via `sys.path.append`, the clean `env -i` environment, no `.replace`, UID/GID/groups, every cap and property, and the packager, diagnostic and design raw paths and seal keys.\n- Only `rocm_prepare_binding.py` imports the new contract; the AST test checks this. The new stubs take no arguments, import only the binding, check their own location before calling shared `_run`/`_main`, and redact failures.\n- There is no runtime, environment, CLI or profile selector, and the public packager API is unchanged.\n\n**Tests I ran** (pinned interpreter)\n- `tests.test_rocm_prepare_diagnostic_v3` plus `tests.test_rocm_go_metadata`: **27 tests, 1.477s, OK**.\n- My full-suite attempt failed with `ImportError: Start directory is not importable` before any test ran. That was my invocation error, not a test failure, and I didn't retry within the time limit. I relied on the author's preserved `runs/diagnostic-v3-full-tests-v2.log`, which shows 755 tests in 61.757s OK.\n- Ontology: I didn't run the validator. Because `ontology/` is byte-identical to the base, the 331 nodes / 455 edges values carry over unchanged.\n\n**What the tests cover (I read the code)**\n- **Admission fixture:** copies the complete union into a private temporary directory, makes a real separate-git-dir detached commit, computes real `hash-object` values, parses the protocol with real `tomllib`, and runs the real `p.admission`. Only the fixture paths, UID, GID and raw/seal locations are patched.\n- **Descendant fields:** both are set to `unknown`.\n- **Negative cases:** stale map, non-GO, altered source/raw/seal, old tables and wrong sentinel types.\n- **Stub tests:** old and new stubs reject a foreign location before `_run`/`_main` or `admission` is called. The redaction test confirms the private sentinel doesn't leak.\n- **Writer test:** uses the real packager writer.\n\n**Go metadata test fix**\n- It patches `Path.exists`, `stat` and `read_bytes` to fail while calling pure `bootstrap`/`fixed_protocol`.\n- It keeps the argv and value assertions, adds an exact ROOT check, and asserts `execute_target`, `network` and `retry` are all False.\n- It does not assert the protocol is absent in the source checkout, and no production Go code changed.\n\n**Composed prior reviews**\nThis acceptance covers the full 171-file union, not just the delta. It composes, unchanged:\n- the diagnostic CODE `e642d3d` / seal `c3d252e`;\n- the Go metadata CODE `895b726` / seal `c949`;\n- the successor omission/TOML repair on accepted main;\n- the new design, GO `0cefccc` / seal `85da05c`, accepted on main `aa6eb83`.\n\nI didn't reread those reviews' contents; I relied on the modules being byte-identical to the base.\n\n**Quality findings** (exit 2, 27 findings, 4 gating, 1 minor; I read every row)\n- **Q01** (gating, dead code): `FakeClients.close` in the unchanged frozen v2 `verify_launch.py`. It's called dynamically, and changing the frozen protocol isn't authorized. Accepted, not a blocker.\n- **Q02\u2013Q20** (dead code): unittest classes, `setUp` and test methods that discovery runs dynamically. These are static false positives; my focused run executed them.\n- **Q21** (gating, duplication): the 53-token private git helper in the synthetic test that mirrors one in `test_remote_transfer`. Accepted, test-only.\n- **Q22\u2013Q23** (gating, churn): the authorized Go test fix. Accepted.\n- **Q24** (minor, length): the same Go test class grew from 77 to 83 lines. Accepted.\n- **Q25\u2013Q26** (length): the new `BindingTests` (97 lines) and `DiskAdmissionTests` (152 lines) classes. Accepted rather than splitting the admission boundary.\n- **Q27** (length): the length of the quality report's own metadata. Accepted.\n\nNone of these is a real blocker, and none needs a refactor.\n\n**Residual limitations**\n- I didn't reproduce the full 755-test run or run the ontology validator, as noted above.\n- I didn't read the whole of the large test module or every shared module line.\n- The future seal must contain the entire 171-entry admitted map with `reviewed_commit` set to exactly this candidate, must fit within 65,536 bytes, and no source may change afterwards.\n- The raw for this session must be copied exactly to the fixed supervisor path, not rebuilt or concatenated.\n- This GO authorizes no protocol freeze, execution or retry, and supports no package, B1\u2013B10, scientific, GPU, ABI, readiness or failure-cause claim.",
+        "ttft_ms": 1864,
+        "type": "result",
+        "duration_ms": 114441,
+        "uuid": "6f9caf57-e0da-487b-9e08-ce6eb4c74aa8",
+        "ttft_stream_ms": 1566,
+        "time_to_request_ms": 104,
+        "first_content_frame_ms": 1566,
+        "queued_turn_count": 0,
+        "result_index": 0
+      }
+    ]
+  },
+  "accepted_raw": {
+    "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/runs/reviews/rocm-diagnostic-v3-code-accepted.jsonl",
+    "sha256": "25384d4a46103327de6b50670c384b088902c107a63ca4529f5afe0b7846a3c9",
+    "size_bytes": 144125
+  },
+  "root_scope_acceptance": "Root accepted candid bounded review: unchanged prior production modules have accepted source-bound reviews; independent27focusedPASS plus author755PASS. No supplemental review required absent defect.",
+  "final_metadata_scope": "Thin seal, details and appended Finding authored after actual CODE review; source inventory and reviewed source unchanged. No self-attestation that metadata was independently rereviewed.",
+  "protocol_handoff": {
+    "manifest": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/docs/phase4/rocm-diagnostic-v3-accepted-source-manifest.json",
+      "size_bytes": 34633,
+      "sha256": "772c25d39a531c32e895eb21086fd568f31948dc8c14f2c743040f5f94d26c51"
+    },
+    "raw_supervisor": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/runs/reviews/rocm-diagnostic-v3-code-accepted.jsonl",
+      "sha256": "25384d4a46103327de6b50670c384b088902c107a63ca4529f5afe0b7846a3c9",
+      "size_bytes": 144125
+    },
+    "source_count": 171,
+    "source_fields": [
+      "sha256",
+      "git_blob",
+      "size_bytes",
+      "git_mode"
+    ],
+    "review_cap_bytes": 65536,
+    "manifest_cap_bytes": 65536,
+    "raw_cap_bytes": 2097152
+  },
+  "limitations": [
+    "Reviewer full-suite discovery invocation failed before any test; relied on author755PASS61.757s.",
+    "Reviewer did not run ontology validator; byte-equal base ontology carried prior counts.",
+    "Reviewer did not reread priorreview contents or every sharedmodule/test line; explicitly composed byte-identical accepted base modules.",
+    "No actual service/controller/API/systemctl/runtime/target ancestry/private payload/report read, inventory/model/GPU/build/network action, protocol freeze or execution authority.",
+    "CODE GO supports no readiness/package/ABI/scientific result or inference about historical v2 failure cause."
+  ]
+}

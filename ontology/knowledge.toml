@@ -5505,3 +5505,17 @@ sources = ["docs/phase4/rocm-preparation-diagnostic-v3-binding-design-review.jso
 subject = "finding-rocm-diagnostic-v3-binding-design-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
+
+[[nodes]]
+id = "finding-rocm-diagnostic-v3-binding-code-go-20261112"
+type = "Finding"
+label = "Actual composed Claude CODE GO for fixed v3 diagnostic binding"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO CODE GO candidate14f37f03cd17909bd41d562d7cc04640f405eccc on acceptedbaseaa6eb83. Full171source SHA/size/blob/mode union independently verified;167prior files retained, only oldbinding plus authorized pureGo environmental test changed. Newliteral/v3fixedentries, immutable twoobject allowlist, staticargv/importboundary and actual completeTOML/privateGit admission plus UID-only exclusive writer synthetic gates accepted. Independent27focusedtestsPASS1.477s; author755PASS61.757s after honest initial755FAIL1 externalprotocolabsence assumption repaired without runtimechange. Reviewer fullsuite invocation failed before discovery, did not rerun ontology or reread all priorreviews/sharedlines; explicitly composed byte-identical prioraccepted modules. Root accepted candid bounded scope. Raw144125bytes SHA25384d4a46103327de6b50670c384b088902c107a63ca4529f5afe0b7846a3c9 wrapper114.96568472200306s exit0, actualraw exclusively copied to predeclared fixedsupervisor path. Nonzero quality27findings4gating1minor explicitly disposed Q01-Q27, no blanketPASS. Thin complete source seal and manifest remain within65536bytecaps; raw below2MiB. Old44protocols331nodes455edges preserved before appended Finding. Finalmetadata authored after review, not independently rereviewed. No new frozenprotocol, target/ancestor/privatepayload/report reads, real controller/service/API/runtime/inventory/model/GPU/build/network action, retry or readiness/scientific/failurecause claim. Later protocol/admission/preflight gates required."
+sources = ["docs/phase4/rocm-diagnostic-v3-code-review.json", "docs/phase4/rocm-diagnostic-v3-code-review-details.json", "docs/phase4/rocm-diagnostic-v3-code-checks.json", "docs/phase4/rocm-diagnostic-v3-quality.json"]
+
+[[edges]]
+subject = "finding-rocm-diagnostic-v3-binding-code-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
