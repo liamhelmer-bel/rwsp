@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "scope": "design-context-only; no new live discovery authorization",
+  "base_commit": "32ab155788c84c5d8fd190af16a253165e1cbb71",
+  "inputs": {
+    "docs/superpowers/specs/2026-11-08-rwsp-phase-plan.md": {
+      "bytes": 14616,
+      "sha256": "e832eb34f39cbbee5e6550a00c78239ac1c1766f592703739d2e640b578d8c44"
+    },
+    "docs/phase4/rocm-image-operational-gates.md": {
+      "bytes": 13315,
+      "sha256": "4bcc980f71ac0f3bf74c41dc83ca5a788c85df51ae3aa376fab866c9c446a272"
+    },
+    "docs/phase4/rocm-image-planner-contract.md": {
+      "bytes": 7108,
+      "sha256": "f6b7bc27969919502e1779574b81a84e439ff8a90fee9b2e91f37b04c78f0f47"
+    },
+    "docs/phase4/rocm-image-build-gate-design.md": {
+      "bytes": 17921,
+      "sha256": "fd1a1e5a2b8b12c596fdf648d5b713b080fad10da6b2c68ce8c855bf75d134d6"
+    },
+    "docs/phase4/rocm-image-identity-discovery-design.md": {
+      "bytes": 23924,
+      "sha256": "a23d1a58588b5449a717326006868897e5b215bd6ed7301351d057807fe32b60"
+    },
+    "docs/phase4/rocm-image-identity-design-review.json": {
+      "bytes": 7326,
+      "sha256": "d79f8c117fc92f7ad6f662fc32f5b51e6b2f163ace7a762a2bea0fa2099b6750"
+    },
+    "docs/phase4/rocm-image-identity-evidence-review.json": {
+      "bytes": 7047,
+      "sha256": "a8876105026f74f252c165b761b041da4fffd9f82d72ddf9c3cee6fedd738dc3"
+    },
+    "docs/phase4/rocm-image-identity-run-manifest.json": {
+      "bytes": 22042,
+      "sha256": "eadc7aed42007dfeb48fd1d72bc22249c297f62cc9f86b9e48507a736f0a0368"
+    },
+    "docs/phase4/devpts-review.md": {
+      "bytes": 4793,
+      "sha256": "1625a93573d6b5e6fa329d1b52f1774be016f5b66a7b5b9b4a939dc567a92262"
+    },
+    "docs/phase4/packaging.md": {
+      "bytes": 5044,
+      "sha256": "e0764f66c47f4d5129c51d9c7a21145c6668f1957a2e9a95f1d9a8d4390dd1db"
+    },
+    "experiments/20261111-surgeon-training-smoke-v1/manifest.json": {
+      "bytes": 10307,
+      "sha256": "9c2b18e0e4f34946a91e026eac77f90ee3e9da5cb891c7f57f6449b8b973dacc"
+    },
+    "experiments/20261112-rocm-image-path-identity-v1/REPORT.md": {
+      "bytes": 3272,
+      "sha256": "4c18f7d24a1de952e800829c1418b470da95ae4e257356d0c8c91c99a4956e92"
+    }
+  },
+  "installed_documentation_read": true,
+  "live_target_access": false,
+  "local_parser_reference_reads": {
+    "/usr/lib/go-1.22/src/debug/buildinfo/buildinfo.go": {
+      "file_bytes": 12585,
+      "file_sha256": "7a76e6b16f0347b456de1359296d9684abc03dde45cb17353f53f6c55f045271",
+      "design_read_max_lines": 300,
+      "scope": "installed Go parser reference only; not selected binary provenance"
+    },
+    "/usr/lib/go-1.22/src/runtime/debug/mod.go": {
+      "file_bytes": 7798,
+      "file_sha256": "bb084297a1585caed1c5c70862d271510ac463a81963c64041c9918b523dbaf3",
+      "design_read_max_lines": 310,
+      "scope": "installed Go parser reference only; not selected binary provenance"
+    },
+    "/usr/lib/go-1.22/src/cmd/go/internal/modload/build.go": {
+      "file_bytes": 13473,
+      "file_sha256": "96c04fc29332646ceae1268444651e2cb8c146538a85e1f76b74764a736eca26",
+      "design_read_lines": "20-35; focused sentinel search lines30/31/459",
+      "scope": "Go linker framing reference only; not target provenance"
+    }
+  },
+  "local_tool_documentation_commands": [
+    "/usr/bin/go env GOROOT",
+    "/usr/bin/go doc debug/buildinfo",
+    "/usr/bin/go doc runtime/debug.BuildInfo",
+    "/usr/bin/go doc runtime/debug.BuildSetting"
+  ]
+}

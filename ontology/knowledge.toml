@@ -5211,3 +5211,47 @@ sources = ["docs/phase4/rocm-image-identity-evidence-review.json", "docs/phase4/
 subject = "finding-rocm-image-passive-identity-evidence-go-20261112"
 predicate = "evaluates"
 object = "result-rocm-image-path-identity-v1-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-next-identity-go-metadata-feasible-20261112"
+type = "Finding"
+label = "Installed Go parser references support a bounded passive build-metadata slice"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Design-only after accepted passive seal32ab155: installed Go1.22 debug/buildinfo and runtime/debug documentation/source describe ELF Go build-info inline varint strings with module/settings records. Repository bounded ELF patterns exist. Proposed Python stdlib supports only ELF64LE explicit go.buildinfo section and modern-inline encoding, with bounded tables/strings/varints and redacted selected public-role metadata. No target/ancestor/binary/config/store/archive reads or execution; only installed Go doc/env commands and three bounded local parser/linker source reads plus reference-file hashing. Actual presence/support unknown for both selected binaries; absence/unsupported negatives are scoped. Metadata can narrow matching source review for B1/B3/B4 but does not establish provenance/version authenticity or close any gate. Prior290nodes398edges and43protocols unchanged."
+sources = ["docs/phase4/rocm-next-identity-discovery-design.md", "docs/phase4/rocm-next-identity-design-inputs.json"]
+
+[[edges]]
+subject = "finding-rocm-next-identity-go-metadata-feasible-20261112"
+predicate = "evaluates"
+object = "result-rocm-image-path-identity-v1-20261112"
+
+[[nodes]]
+id = "decision-rocm-next-identity-go-buildinfo-20261112"
+type = "Decision"
+label = "Design one bounded passive embedded-Go-metadata successor attempt"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Choose fresh candidate20261112-rocm-image-go-buildinfo-v1 only after actual design acceptance, code/synthetic GO and new immutable protocol/planned Experiment plus source admission/sole latch. Exactly two historical known paths; each same transient snapshot is SHA256 checked against historical size/digest before pure metadata parse, no persisted bytes/strings or target execution. Fixed public module roles, numeric versions/checksums and selected VCS/OS/arch settings only; unknown/private fields remain null/enums/counts. Missing/unsupported metadata is a completed scoped negative; admission/hash/cleanup failure refuses all accepted rows. No automatic expansion/retry or engine permission; offline source intake remains fallback if metadata cannot support exact B1-B5 contract. No implementation/freeze/execution occurred. B1-B10 and scientific/phase/readiness gates remain unproved."
+sources = ["docs/phase4/rocm-next-identity-discovery-design.md"]
+
+[[edges]]
+subject = "decision-rocm-next-identity-go-buildinfo-20261112"
+predicate = "derived_from"
+object = "finding-rocm-next-identity-go-metadata-feasible-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-next-identity-design-conditional-go-20261112"
+type = "Finding"
+label = "Actual Claude conditionally accepts bounded passive Go metadata design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO cross-model DESIGN GO_WITH_CONDITIONS exact837e74f17067af74e560900e7fa20601995bfb27; wrapper64.82885327201802seconds exit0 raw108402bytes SHA256eeafd3a62598233bb6ccfa394caed6280d9ed17964e271949ecbc76783ce9ba1. Independently292nodes400edges valid,10ontologytestsPASS, old290/398identical,43protocols147source unchanged,12repo pins checked. Binding future code-review conditions: count/skip unselected build values including quotedldflags; quoted selected keys/values field-level unsupported rather than whole-row negative; exacttab/recordcounts/replacementgrammar; mainmodule role from mod not path. Root accepted with current integrated main156source/c-first helper contract and exact future admitted historicalgroups mismatchrefuses; no hostgroup probe. Exact reviewed design/input files unchanged; this seal is metadata-only. No new design loop required by reviewer. Local Go reference files not independently reread; no target/engine/Go/service/config/store/network/protocol/runtime actions in review. Fresh code candidate only under conditions, then code/protocol/source/latch gates; no version/provenance/B1-B10/science/readiness GO."
+sources = ["docs/phase4/rocm-next-identity-design-review.json", "docs/phase4/rocm-next-identity-discovery-design.md"]
+
+[[edges]]
+subject = "finding-rocm-next-identity-design-conditional-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-next-identity-go-buildinfo-20261112"
