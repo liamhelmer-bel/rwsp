@@ -3778,3 +3778,22 @@ object = "decision-rocm-context-preparation-supervisor-20261112"
 subject = "finding-rocm-supervisor-design-review-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "comp-rocm-context-preparation-supervisor"
+type = "Component"
+label = "Fixed bounded offline preparation supervisor candidate"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Fixed controller/child admission wrapper and synthetic CPU tests implement conditional design; actual Claude code GO and immutable protocol remain prerequisites. Source/protocol pins, isolated bytecode-prefix bootstraps, nonce peercred/source/cgroup handshake, hard nonroot service limits, ownership before mutations, bounded clients/FIFOs, nullable accounting and independent task/client absence checks. Controller inherited groups are observations; service groups independently enforced. Kernel-blocked calls, root pty descendants and bounded manifest expansion can fail or leave cleanup incomplete. No actual service, installed-runtime walk/copy, model/data access, GPU, build or experiment."
+sources = ["docs/phase4/rocm-supervisor-implementation.md", "rwsp/rocm_context_prepare.py", "rwsp/rocm_context_prepare_child.py", "tests/test_rocm_prepare.py"]
+
+[[edges]]
+subject = "comp-rocm-context-preparation-supervisor"
+predicate = "derived_from"
+object = "decision-rocm-context-preparation-supervisor-20261112"
+
+[[edges]]
+subject = "comp-rocm-context-preparation-supervisor"
+predicate = "part_of"
+object = "phase-4-rental-ready"

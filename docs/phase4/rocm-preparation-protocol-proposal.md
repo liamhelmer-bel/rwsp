@@ -379,3 +379,14 @@ Supervisor implementation is tracked by Bead `rwsp-8mu.5.4.4.2.1`, pending
 root acceptance of the conditional design requirements and fresh builder assignment.
 The existing execution worktree is handed to that fresh builder unchanged;
 changing paths through a dynamic root parameter is outside this design.
+
+## Implementation candidate refinement
+
+The fresh builder's fixed supervisor and synthetic tests are described in
+[the implementation record](rocm-supervisor-implementation.md). Both literal
+bootstraps now redirect bytecode reads before importing rwsp; controller inherited
+groups are observations while child groups are independently enforced; exclusive
+0600 files reuse an intermediate stricter0400 writer. Bounded strict manifest
+parsing preserves execution-HEAD binding and may honestly refuse under256MiB.
+These refinements await actual code review and do not replace the conditional
+design verdict or authorize protocol execution.
