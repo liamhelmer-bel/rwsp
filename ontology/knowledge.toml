@@ -3097,3 +3097,17 @@ object = "exp-surgeon-training-smoke-v1"
 subject = "result-surgeon-training-smoke-v1-container-stop"
 predicate = "derived_from"
 object = "run-20261112-surgeon-training-smoke-v1-container"
+
+[[nodes]]
+id = "finding-phase4-evidence-review-20261112"
+type = "Finding"
+label = "Actual Claude accepts original Phase 4 evidence record with readiness unmet"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto reviewed evidence commit 9a4e51dfb9e4a6801b6a744b94518f482e81180c and returned GO for evidence/reporting only, no evidence blockers. Independently checked 38 file identities, saved reward and group arithmetic, tensor byte hashes, chronology and accounting/container limitations without reruns. Raw 176813 bytes SHA256 4fb5249748bc9c20a46c7c2409e9304db603f23f5839d224b3a8dbcd6c2ec9ca; finalized summary 7824 bytes SHA256 2e24a44abb9af0c60e0b6a66eea20353eca39996e8289389df75685e2dfe7724; wrapper 85.64388216799125 seconds exit 0 is_error false. Reviewer ontology invocation failed module lookup; correct-worktree pinned author validation is separate. Stale stage checkpoint says 15/pending; canonical completed worker result and verifier records contain 16, raw preserved. Independent full accounting and container training remain unmet; no readiness/scientific acceptance or paid approval."
+sources = ["experiments/20261111-surgeon-training-smoke-v1/REPORT.md", "experiments/20261111-surgeon-training-smoke-v1/manifest.json", "runs/reviews/phase4-evidence-v1.jsonl", "runs/reviews/phase4-evidence-v1-summary.json"]
+
+[[edges]]
+subject = "finding-phase4-evidence-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-training-smoke-v1"

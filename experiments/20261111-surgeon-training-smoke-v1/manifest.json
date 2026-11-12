@@ -15,6 +15,13 @@
     "scope": "Audit/dry-run only; original single-attempt protocol consumed, container launch failed",
     "spec": "experiments/20261111-surgeon-training-smoke-v1/run-spec.json"
   },
+  "evidence_review": {
+    "phase4_acceptance": false,
+    "reviewed_commit": "9a4e51dfb9e4a6801b6a744b94518f482e81180c",
+    "reviewer_ontology_validation": "failed_module_lookup; not independently validated by reviewer",
+    "verdict": "GO for evidence/reporting only",
+    "wrapper_wall_seconds": 85.64388216799125
+  },
   "executed_code_commit": "ac57a7d9bb56e467c1b3af38df3a39c06bd79924",
   "experiment_id": "exp-surgeon-training-smoke-v1",
   "files": {
@@ -169,6 +176,14 @@
     "runs/reviews/phase4-design-v1.jsonl": {
       "sha256": "513b88b58b6cd223faf756e6932c7e396f2979b462cdb55dbabc87530039acbd",
       "size_bytes": 133157
+    },
+    "runs/reviews/phase4-evidence-v1-summary.json": {
+      "sha256": "2e24a44abb9af0c60e0b6a66eea20353eca39996e8289389df75685e2dfe7724",
+      "size_bytes": 7824
+    },
+    "runs/reviews/phase4-evidence-v1.jsonl": {
+      "sha256": "4fb5249748bc9c20a46c7c2409e9304db603f23f5839d224b3a8dbcd6c2ec9ca",
+      "size_bytes": 176813
     }
   },
   "hardware": {
