@@ -5241,3 +5241,18 @@ sources = ["docs/phase4/rocm-preparation-failure-diagnostic-design-review-v1.jso
 subject = "finding-rocm-preparation-static-diagnostic-design-no-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-preparation-static-failure-diagnostics-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-preparation-static-diagnostic-design-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts amended static failure diagnostic design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual independent Claude Opus5.5 auto DESIGN GO at768fa78, exit0 wrapper45.81416991498554seconds, raw129321bytes SHA25667d721b310357548ce84edccc129c1a37d45f1e221380f937e0cf5987d06b933. All prior B1-B3/N1-N3 resolved; first NO_GO retained. Builder must restore AS at most once, keep controller receipt signals unknown, preserve first redacted failure across every incomplete-publication BaseException. Reviewer confirms156source43protocols and old313nodes434edges unchanged and candidate315/436valid; no suite/runtime/installed/private input reads. Author pinned CPU ontology10pass; wrong-system-Python fullsuite672tests4failures20errors30skipped retained, no global test/quality pass. Design only; root acceptance, fresh builder, exact code review and any future protocol/admission remain separate. No source/test/protocol changes, runtime/service action, consumed-attempt retry, failure diagnosis, package or scientific/phase success."
+sources = ["docs/phase4/rocm-preparation-failure-diagnostic-design-review.json", "docs/phase4/rocm-preparation-failure-diagnostic-design.md"]
+
+[[edges]]
+subject = "finding-rocm-preparation-static-diagnostic-design-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-preparation-static-failure-diagnostics-20261112"
