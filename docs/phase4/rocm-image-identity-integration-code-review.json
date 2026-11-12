@@ -1,0 +1,61 @@
+{
+  "status": "GO",
+  "reviewed_commit": "e5966034b671501b347b4b27434811da789b49cb",
+  "scope": "Actual independent integration CODE review; no experiment, runtime admission or new target evidence",
+  "reviewer": "Actual Claude Opus5.5 via AUTO OAuth wrapper, Read/Bash only, hooks disabled and strict empty MCP config",
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-image-identity-integration/runs/reviews/identity-integration-code-v2.jsonl",
+  "raw_size_bytes": 136594,
+  "raw_sha256": "f42f53a6441848fb86fc7d85bb4ef504747236f96064d5b2eb8a6072ba663dc2",
+  "wrapper_wall_seconds": 88.3739284260082,
+  "wrapper_exit_code": 0,
+  "final_result": "**Verdict: GO for exact commit `e5966034b671501b347b4b27434811da789b49cb`, as an integration review only.** Quality is still FAIL; this is not a blanket authorization. I found no blockers. I made no edits and wrote no files in the repo (scratch test log only, in `/tmp`).\n\n**Tests and ontology (actual runs)**\n- `-B -m unittest discover -s tests`: **Ran 694 tests in 41.988s, OK** (43.5s wall). The author reported 694 PASS in 42.813s.\n- `-B -m ontology.validate`: \"Ontology valid: 313 typed nodes, 434 edges\", exit code 0.\n- I also checked the ontology myself, not just through the validator: main has 301 nodes / 419 edges and P has 290 / 398. Every node and edge dictionary from both is present byte-for-byte as JSON in HEAD. HEAD's node and edge sets are exactly the union of the two. Node IDs are unique, no shared ID has conflicting content, and the `ontology` header matches.\n\n**Code delta since `40de22d`**\n- Only 4 files changed: the new validation-v2 JSON, `rwsp/rocm_image_identity_admission.py` (3 lines), `rwsp/rocm_image_identity_worker.py` (1 line) and `tests/test_rocm_image_identity.py`.\n- The source change is exactly 4 call sites gaining `c` as the first argument:\n  - `rwsp/rocm_image_identity_admission.py:106`\n  - `rwsp/rocm_image_identity_admission.py:133`\n  - `rwsp/rocm_image_identity_admission.py:165`\n  - `rwsp/rocm_image_identity_worker.py:33`\n- There is no other refactor. Comparing P (`32ab155`) to HEAD for the two modules also shows exactly these 4 lines.\n- Test changes:\n  - `autospec=True` added on the `p.exclusive` patch.\n  - The existing assertion was strengthened to `assert_called_once_with(c, \u2026)`.\n  - Two new regressions were added in `IdentityUnionContractTests`.\n- **Signature audit:** walks every `p.*` call in the admission, worker and controller modules and binds it to the current signature. For `private` and `exclusive` it asserts the first argument is the name `c`, that binding without it raises TypeError, and that the count is exactly 4. So all 4 calls fail if `c` is missing.\n- **Real-helper test:**\n  - It never mocks `p.private` or `p.exclusive`.\n  - It checks that `tests/` and all its parent directories are owned by root or the current user and are not group/other writable.\n  - The temporary directory is created under `tests/` with mode 0700.\n  - It exercises the real external admission and the released deadline, each with a pass case, a 0644 mode refusal and a wrong-UID refusal.\n  - The real `_Publisher` writes a receipt with exact bytes and mode 0600, and a duplicate write is refused with FileExistsError.\n  - `total` counts the reserved bytes twice (2\u00d7payload), and a write under a wrong UID raises PermissionError and leaves no file behind.\n- UID/GID are patched only through `c` for portability, and there are no `skip` calls in the file.\n\n**Preservation (checked myself)**\n- **Main sources:** main has 150 files, P has 147, and HEAD has 156, which is exactly their union. All 150 main files are byte-identical in HEAD.\n- **Additions:** of the 6 files P adds, 3 are byte-identical to P. The other 3 are the adapted files, and they match their separate pins in v2. All 156 `source_union` pins match.\n- **Shared helpers:** the AST of `private`, `exclusive`, `read`, `check` and `sha` is identical between main and P once the `c` parameter is removed. Both `rocm_prepare_contract` and `rocm_image_identity_contract` have `UID, GID = 1001, 1004`.\n- **Non-source files:** compared with main, only `.gitignore` (2 ignored raw-transcript paths) and `ontology/knowledge.toml` change. Compared with P, only `.beads/issues.jsonl` (intentionally not merged) and the ontology change.\n- **Protocols and docs:** there are 43 protocols, the passive `protocol.toml` is unchanged from P, and the historical docs, review JSON and manifests are unchanged.\n\n**Clients and provenance compatibility**\n- No main source changed, so the Clients ENV and `failure_category` behaviour is the main code exactly. That matches the compatibility record in v2.\n- The controller makes no `private` or `exclusive` calls. Every other `p.*` call binds to the current signatures, as checked by the signature test.\n\n**Diff check**\n- Full check `git diff 5bbbdb7..HEAD --check`: exit code 2. Its only output is `experiments/20261112-rocm-image-path-identity-v1/protocol.toml:776: new blank line at EOF`. That is the frozen protocol under the accepted byte-preservation exception.\n- Excluding only that protocol, the mutable-file check exits 0.\n\n**Quality: FAIL retained, assessed finding by finding**\n- **Original union (17 gating / 76 total):** all 76 keep their individual dispositions in the old validation JSON. None is acked, suppressed or baselined.\n- **Repair delta (9 gating / 14 total):**\n  - **9 short-horizon churn findings:** `_Publisher`, `_Publisher.write`, `_admission`, `_external_admission`, `_released_deadline`, plus 2 test classes and 2 test methods. Each is the required arity repair or the stronger assertion. Accepted as is, no refactor.\n  - **3 dead-code findings on the new test class and its 2 methods:** false positives from static analysis. Unittest discovery runs them, and they ran within the 694.\n  - **Verbosity, 72-line test class:** justified, since the two tests cover complementary things (signature binding and real fixture behaviour). Retained.\n  - **Verbosity, local review summary JSON:** the file is ignored and untracked, so this is not a code surface. Retained.\n- **Admission constructor (`_Publisher.__init__`):** it was flagged as dead code in the original findings. It is now exercised at runtime by the real-`_Publisher` regression, which confirms that disposition was a static-analysis limitation. The finding stays recorded.\n\n**Limits**\n- The real-helper test does not run the 4th call, the consumed-latch `p.private` in the worker branch of `_admission`. Only the static signature audit and the existing tests cover it.\n- I did not rerun the quality tool. The 14 and 76 findings were assessed from the recorded v2 and old validation JSON.\n- No runtime, target, GPU or network checks were done. I did not access the fixed consumed worktree or `/opt`.\n\n**Historical admission:** the original 147-file consumed source, the root, the protocol and the runtime evidence stay historical and authoritative. I did not reread or rebind them. There is no union runtime admission, and this receipt is an independent integration review only.\n\n**Note:** any metadata-only final receipt or seal committed after this review will not have been independently reviewed.",
+  "validation_receipt": {
+    "path": "docs/phase4/rocm-image-identity-integration-validation-v2.json",
+    "size_bytes": 80920,
+    "sha256": "1e22a7807d092f6f9f7cf73e908be48bce261a0ac7537669ee0364880e2bd733"
+  },
+  "source_union_map": {
+    "files": 156,
+    "sha256": "d49346ba7ca6233922622c9d4ab3ffefe177fe9088b9b80a89536399480477c2",
+    "canonicalization": "UTF8 json.dumps(sort_keys=True,separators=(comma,colon)); full156pins in validation-v2 receipt"
+  },
+  "accepted_repair_design": {
+    "reviewed_commit": "3be9283",
+    "review_status": "GO_WITH_CONDITIONS",
+    "root_acceptance": "Root explicitly accepted all conditions before implementation; amendments recorded40de22d",
+    "raw_size_bytes": 90099,
+    "raw_sha256": "3004cc62c698183b84e99cbdbba8f31689c53c5ce5f1a3c276fe94f9b3a20058"
+  },
+  "prior_refusal": "integration-review-v1.json preserves actualNO_GO41da862 and reason; required compatibility fix is independently reviewed current source, not byte-identical P",
+  "preservation": {
+    "main_base": "5bbbdb795df55b09a89d15fe2c55112a32ab3691",
+    "accepted_passive_seal": "32ab155788c84c5d8fd190af16a253165e1cbb71",
+    "main_source_files_byte_identical": 150,
+    "union_source_files": 156,
+    "adapted_passive_files": 3,
+    "other_passive_source_additions_byte_identical": 3,
+    "frozen_protocols_byte_identical": 43,
+    "ontology_nodes": 313,
+    "ontology_edges": 434,
+    "historical_passive_artifacts": "All P-added tracked docs/report/protocol/reviewJSON unchanged; original147fixedconsumed worktree never modified or rerun",
+    "beads_export": "Untouched from main base; root must preserve current sharedDB export on acceptance, never replace with passive historical export"
+  },
+  "actual_independent_tests": {
+    "tests": 694,
+    "seconds": 41.988,
+    "status": "PASS",
+    "ontology": "PASS313nodes434edges",
+    "source_ontology_dictionary_union": "independently verified",
+    "mutable_diff_check": "PASS",
+    "full_diff_check": "FAIL solely inherited frozenprotocolEOFblank; narrow preservation exception accepted"
+  },
+  "quality": {
+    "status": "FAIL",
+    "original_union": "17gating76total; individually dispositioned in original validation",
+    "repair_delta": "9gating14total; individually dispositioned in v2validation and final reviewer result",
+    "waivers": "No acknowledgements, suppression, baseline or globalpass",
+    "remaining_limit": "Consumed-latch private call is signature-audited and covered by existing tests, not real-helper fixture execution; independent reviewer explicitly accepted"
+  },
+  "historical_boundary": "Original CODE/protocol/evidence reviews apply historical candidates. This distinct integration receipt does not alter their statuses or rebind consumed source/runtime/admission pins. No target/version/provenance/ABI/B1-B10/scientific/readiness claim.",
+  "seal_limit": "This final metadata-only receipt seal is not independently rereviewed. Source/test/protocol/ontology remain exactly reviewed candidate; root acceptance and Bead closure pending."
+}
