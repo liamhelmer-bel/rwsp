@@ -33,7 +33,7 @@ def fixed_protocol():
             'evidence_bytes': EVIDENCE_BYTES, 'max_entries': MAX_ENTRIES,
             'max_depth': MAX_DEPTH, 'max_path_bytes': MAX_PATH, 'max_rows': MAX_ROWS,
             'retry': False, 'file_contents': False, 'readlink': False,
-            'gpu': False, 'internet': False, 'image_id': None}
+            'gpu': False, 'internet': False}
 
 
 def bootstrap(worker=False):

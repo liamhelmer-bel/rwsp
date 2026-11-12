@@ -4441,3 +4441,17 @@ sources = ["docs/phase4/rocm-input-diagnostic-implementation.md", "rwsp/rocm_inp
 subject = "decision-rocm-input-diagnostic-implementation-20261112"
 predicate = "depends_on"
 object = "decision-rocm-input-diagnostic-design-20261112"
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-code-v1-20261112"
+type = "Finding"
+label = "Actual Claude accepts first diagnostic source candidate; independent freeze blocker remains"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO bound exactly to9688ebd2b43ea17db11e1fb39a4508c2da01076e: raw138989bytes SHAb80a9ec5356028b59efff50665a43a75c45efdf6ed3bca3825fb5969c8718c37 wrapper69.74586648697732s, reviewer84focusedtests3.011s and10ontologytests. Full rwsp/tests source map retained in v1seal. Reviewer conditions motivate bounded final receipt on outer-cleanup exception, incomplete unknown policy errors and preserved report-overhead partial evidence; scoped wait4 row field renamed. Independent fresh protocol preparer found a concrete blocker after GO: required diagnostic image_id=None cannot be represented in TOML, making exact protocol admission impossible. This blocker prevents final seal/execution and must be fixed and independently rereviewed. Code GO is source-bound and does not prove protocol representability, runtime coverage or scientific results. No diagnostic was executed."
+sources = ["docs/phase4/rocm-input-diagnostic-code-review-v1.json", "docs/phase4/rocm-input-diagnostic-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-code-v1-20261112"
+predicate = "evaluates"
+object = "decision-rocm-input-diagnostic-implementation-20261112"
