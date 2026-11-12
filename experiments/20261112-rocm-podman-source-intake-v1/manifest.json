@@ -92,7 +92,7 @@
     "specific_stage": null,
     "specific_cause": null
   },
-  "missing_reason": "The sole launcher returned1 before any frozen transport/controller/postcheck receipt existed. All missing data stay null; raw stdout/stderr were discarded as planned. No duplicate postcheck, service/proc/host/network probes, retry, alternate URL or reset followed. Cleanup and actual network activity are unknown, not zero.",
+  "missing_reason": "After the sole launcher returned1, all fixed frozen transport/controller/postcheck receipts were absent. Missing data stay null; raw stdout/stderr were discarded as planned. Source sequencing supports early failure, not an observed kernel trace. No duplicate postcheck, service/proc/host/network probes, retry, alternate URL or reset followed. Cleanup and actual network activity are unknown, not zero.",
   "static_preservation": {
     "source_count": 178,
     "source_manifest_sha256": "536f4a3c8945f88df57061dc67235440784ae386c81c703433f69cfd1b0489d3",
@@ -117,7 +117,26 @@
       "log_path": "/tmp/rwsp-source-intake-v1-evidence-fullsuite.log",
       "size_bytes": 941,
       "sha256": "60eab036d13a01c942fb1d99d8d920a25504a876ff29256b919b6c4f276c3eea"
+    },
+    "final_metadata_ontology": "PASS: 353 typed nodes, 483 edges",
+    "final_metadata_ontology_tests": "10 PASS in 0.281s",
+    "final_metadata_full_suite": {
+      "status": "PASS",
+      "tests": 786,
+      "wall_seconds": 62.159,
+      "log_path": "/tmp/rwsp-source-intake-v1-final-fullsuite.log",
+      "size_bytes": 941,
+      "sha256": "5c007c087ea1bb604e61e1cad387fcd9eccee0f1572382db6c25d55c371c9a9f"
     }
   },
-  "review": "Actual Claude AUTO EVIDENCE pending"
+  "review": {
+    "verdict": "GO",
+    "kind": "faithful negative evidence only",
+    "seal_path": "docs/phase4/rocm-source-intake-v1-evidence-review.json",
+    "reviewed_commit": "1cd687772703c13c3f3ff03d0c1ad5b3f0535201",
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/reviews/source-intake-v1-evidence-v1.jsonl",
+    "raw_size_bytes": 140661,
+    "raw_sha256": "bba1a7f5e8308bf5c5416c0366744eb6f57f498bdc45d321bd17f7706e17bd2b",
+    "postreview_metadata": "Seal/Finding and nonblocking clarity edits authored after audit; not mechanically rereviewed; source unchanged"
+  }
 }
