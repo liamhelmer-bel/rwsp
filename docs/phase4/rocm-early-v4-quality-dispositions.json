@@ -644,11 +644,12 @@
           "p": "rwsp/rocm_context_prepare.py:185"
         },
         "disposition": "accepted_with_reason",
-        "reason": "Explicit bounded invalid-clock matrix and pre-handoff fallback controls add fixture detail; production delta is a small clock guard. Tests verify no stderr write/no latch for all invalid clocks."
+        "reason": "Accepted four additional production lines implement the v4 original-clock guard before deriving deadlines; adjacent legacy close guards were merged without changing legacy behavior."
       }
     ],
     "gating": 3,
     "checker_exit": 2,
     "note": "Original Q1-Q47 refer to initial candidate and remain preserved; these seven individually assessed rows describe the substantive corrective delta."
-  }
+  },
+  "post_review_disposition": "Actual Claude accepted originalQ1-Q47 and correctiveD1-D7; D7 wording corrected as suggested, no source change. Redundant static bootstrap assignment retained harmlessly to keep reviewed source immutable; theoretical terminal signal degrades invalid stderr to external unknown."
 }
