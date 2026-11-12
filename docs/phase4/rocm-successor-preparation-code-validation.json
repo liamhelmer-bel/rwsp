@@ -7,7 +7,7 @@
     "path": "docs/phase4/rocm-narrow-preparation-accepted-source-manifest.json",
     "file_count": 150,
     "size_bytes": 30224,
-    "sha256": "70a30f2730d2fde954dd97d5bbb0666955d56b3e2bbc3fd10180b957d2b25c04",
+    "sha256": "33bd1160c12344dd5763cdc93113b7305f09a6e5f3b5d5b3de8b8e45721264f3",
     "cap_bytes": 65536
   },
   "preservation": {
@@ -32,16 +32,16 @@
   },
   "tests": {
     "focused": {
-      "count": 88,
+      "count": 90,
       "status": "PASS",
-      "log": "/tmp/rwsp-successor-focused.log",
-      "wall_seconds": 4.14
+      "wall_seconds": 3.754,
+      "log": "/tmp/rwsp-successor-focused-final.log"
     },
     "full": {
-      "count": 652,
+      "count": 654,
       "status": "PASS",
-      "log": "/tmp/rwsp-successor-full.log",
-      "wall_seconds": 41.669
+      "log": "/tmp/rwsp-successor-full-final.log",
+      "wall_seconds": 41.936
     }
   },
   "actual_runtime_attempt": false,
@@ -149,6 +149,41 @@
       "log": "/tmp/rwsp-successor-quality-tests.log"
     },
     "acknowledgements_changed": false,
-    "acceptance": "pending actual review; not a global pass"
-  }
+    "acceptance": "Root conditionally accepts deliberate fixed literals, fixed-role wrappers, lifecycle fixture duplication and required shared API/review churn subject to final wholeCODE no blockers; gates remain failed, no global quality pass."
+  },
+  "initial_candidate": "0182e14530a4f5b7c51a9cf12ea573371d3eea42",
+  "initial_candidate_tests": {
+    "focused": {
+      "count": 88,
+      "status": "PASS",
+      "log": "/tmp/rwsp-successor-focused.log",
+      "wall_seconds": 4.14
+    },
+    "full": {
+      "count": 652,
+      "status": "PASS",
+      "log": "/tmp/rwsp-successor-full.log",
+      "wall_seconds": 41.669
+    }
+  },
+  "final_review_fix_quality_delta": {
+    "base_commit": "0182e14530a4f5b7c51a9cf12ea573371d3eea42",
+    "exit_code": 2,
+    "header": "<quality-delta baseline=\"git-HEAD\" regressions=\"6\" minor=\"1\" acked=\"0\" preexisting-worse=\"3\" new-symbol=\"3\" gating=\"2\" at=\"0182e1453+dirty\">",
+    "major_gates": [
+      "<r kind=\"short-horizon-churn\" sym=\"_run\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_context_prepare.py:145\" gating=\"1\"/>",
+      "<r kind=\"verbosity\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::AdmissionTests\" was=\"80\" now=\"90\" p=\"tests/test_rocm_prepare_successor.py:214\" gating=\"1\"/>"
+    ],
+    "log": "/tmp/rwsp-successor-quality-final-delta.log",
+    "assessment": "new docstring-move churn and required admission regression classLOC80to90; root acceptance pending final review"
+  },
+  "snapshot_limitations": [
+    "Source file read and subsequent lstat are separate; same-user source may change between checks. Re-admission and clean-source checks reduce drift but are not an atomic snapshot.",
+    "Python frozen binding prevents ordinary mutations; trusted in-process code could bypass using object.__setattr__. It is not a hostile in-process security boundary."
+  ],
+  "review_fix_trace": [
+    "A1/B cosmetic: _run docstring before _require",
+    "A2: exact reviews keyset; existing exact omissions schema now extra-key-before-latch test",
+    "A4: explicit ValueError on non-object manifest/complete, synthetic non-object test"
+  ]
 }

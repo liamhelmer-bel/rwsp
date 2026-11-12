@@ -157,6 +157,13 @@ class SourceTests(existing.SourceAdmissionTests):
 
 
 class CompletionMutationTests(existing.ApiReceiptTests):
+    def test_nonobject_manifest_and_receipt_refuse_explicitly(self):
+        admitted = {'execution_head': 'a' * 40, 'omissions': existing.synthetic_omissions()}
+        for invalid in (None, [], 'invented', 1):
+            for receipt, manifest in ((self.complete, invalid), (invalid, self.manifest)):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    completion.validate(receipt, manifest, b'{}', admitted, c, p.sha)
+
     def test_every_omission_field_and_stat_component_mutation_refuses(self):
         original = deepcopy(self.manifest)
         rows = [('schema_version', 1)]
@@ -244,6 +251,16 @@ class AdmissionTests(existing.SourceAdmissionTests):
         literal = '[preparation]\n' + ''.join(key + ' = ' + json.dumps(value) + '\n' for key, value in c.fixed_protocol().items())
         self.assertEqual(_REAL_TOML_LOADS(literal)['preparation'], c.fixed_protocol())
         self.assertNotIn('accepted_manifest_sha256', c.fixed_protocol())
+
+    def test_extra_review_and_omission_keys_refuse_before_latch(self):
+        protocol, _, _ = self.arrange_admission()
+        for name in ('reviews', 'omissions'):
+            protocol[name]['unrecognized'] = 'invented'
+            with self.subTest(table=name), patch.object(controller, '_bootstrap'), patch.object(controller, '_latch') as latch:
+                with self.assertRaises(ValueError):
+                    controller._run(c)
+                latch.assert_not_called()
+            del protocol[name]['unrecognized']
 
     def test_cross_protocol_old_bytes_at_new_path_before_latch(self):
         protocol, _, _ = self.arrange_admission()

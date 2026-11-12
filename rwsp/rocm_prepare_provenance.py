@@ -125,6 +125,11 @@ def source_files(c, protocol, deadline):
 def _code_review(c, protocol, deadline):
     # Check every path before following any protocol-supplied evidence reference.
     reviews = protocol['reviews']
+    required = {'supervisor_seal_sha256', 'supervisor_seal_size_bytes', 'supervisor_reviewed_commit'}
+    required.update(prefix + suffix for prefix in c.RAW_REVIEWS
+                    for suffix in ('_raw_path', '_raw_sha256', '_raw_size_bytes'))
+    if not isinstance(reviews, dict) or set(reviews) != required:
+        raise ValueError('review pin schema')
     for prefix, fixed in c.RAW_REVIEWS.items():
         if reviews[prefix + '_raw_path'] != fixed:
             raise ValueError('fixed raw review location differs')

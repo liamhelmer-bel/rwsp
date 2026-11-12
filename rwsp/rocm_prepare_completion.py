@@ -28,6 +28,8 @@ def omission_contract(value):
 
 
 def validate(complete, manifest, manifest_bytes, admission, c, digest):
+    if not isinstance(complete, dict) or not isinstance(manifest, dict):
+        raise ValueError('API completion object schema')
     omission_contract(admission['omissions'])
     if (type(manifest.get('schema_version')) is not int or manifest['schema_version'] != 2
             or canonical_json(manifest.get('omissions')) != canonical_json(admission['omissions'])

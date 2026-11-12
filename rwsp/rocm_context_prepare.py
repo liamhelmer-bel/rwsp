@@ -143,9 +143,9 @@ def _evidence_size(c):
 
 
 def _run(c):
+    """One literal attempt; exceptions before latching create no experiment artifacts."""
     from .rocm_prepare_binding import _require
     _require(c)
-    """One literal attempt; exceptions before latching create no experiment artifacts."""
     started = getattr(sys, '_rwsp_prepare_started', time.monotonic())
     main_end = started + c.MAIN_SECONDS
     outer_end = main_end + c.CLEANUP_SECONDS

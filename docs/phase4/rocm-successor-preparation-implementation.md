@@ -2,7 +2,7 @@
 
 Bead `rwsp-8mu.5.4.4.5.2.1`. Implements sealed design
 `94b85e89df3eb9fe56bb1ef8ff05204670ede5c5`, whose actual design reviews bind
-`6a590b0` and `510fde2` with C1–C11 and R1. Independent code review is pending.
+`6a590b0` and `510fde2` with C1–C11 and R1. Initial actual scoped A/B code GOs bind 0182e145; final whole-code review is pending.
 This phase creates no protocol and performs no actual preparation or runtime
 inventory, report read, service, engine, GPU, model, dataset or paid job work.
 
@@ -31,8 +31,8 @@ manifest and 100 GiB free disk. Fixed unit mutations and supplementary groups
 Bootstrap clocks include startup in the main bound. Partial failure cannot
 become success merely because completion exists or a cleanup command returns.
 
-Author validation: pinned Python CPU full suite **652 tests passed in 41.669s**;
-focused lifecycle/successor suite **88 passed in 4.140s**. All 42 frozen protocol
+Author validation: pinned Python CPU full suite **654 tests passed in 41.936s**;
+focused lifecycle/successor suite **90 passed in 3.754s**. All 42 frozen protocol
 files, the old literal contract and seven accepted narrow source/test files are
 byte-identical to main. Both merge parents' ontology records are preserved.
 The validation JSON records the manifest and gate details. Initial pre-successor
@@ -51,7 +51,7 @@ expired client spawn (47 tokens). Root additionally flags the synthetic omission
 fixture's literal metadata duplication and reused-helper clone. New-symbol
 complexities remain visible for child admission18, service receipt sanitizer17
 and evidence review18, with dynamic attribute/unittest dead-code flags. These
-tradeoffs require independent review; root has not accepted them. No baseline
+tradeoffs require independent review; root conditionally accepts these specific tradeoffs subject to final whole-code review without blockers. Gates remain failed; this is no global quality pass. No baseline
 was changed. The bounded helper split removed the avoidable source inventory
 and admission complexity regressions without weakening check order.
 
@@ -61,3 +61,19 @@ normalization/omission-conflict preflight before any protocol freeze. That
 preflight is pending and was not attempted here. Unknown omitted descendants,
 runtime necessity, useful context, ABI/GPU function and portability remain
 unknown. The accepted bounded fatal cross-root behavior is unchanged.
+
+The actual scoped reviews at 0182e145 passed 30 A and 58 B synthetic tests.
+Their exact raw identities remain in the scoped review receipt; neither is a
+whole-code GO. Final changes add exact review-table keys, explicit dictionary
+schema refusal, regression tests for extra review/omission keys and non-object
+metadata, and move the controller docstring. Final delta against 0182e145 adds
+two gates: docstring-move churn and admission test class length80→90. These are
+reported separately from original root67/source4/test2, without suppression.
+The final whole-code review must close B's client-record stream retention and
+accepted packager incomplete.json audit gaps and assess complete composition.
+
+File-byte reading and subsequent lstat do not form an atomic source snapshot;
+clean HEAD and repeated admission narrow this local same-user drift window.
+Python freezing also does not defend against trusted in-process code deliberately
+using object.__setattr__. Neither limitation is presented as a new security
+boundary, and no broad framework was added to address them.

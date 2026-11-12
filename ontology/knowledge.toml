@@ -4864,3 +4864,17 @@ object = "decision-rocm-successor-preparation-builder-handoff-20261112"
 subject = "decision-rocm-successor-preparation-code-candidate-20261112"
 predicate = "supports"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "finding-rocm-successor-preparation-code-scoped-go-20261112"
+type = "Finding"
+label = "Actual scoped Claude code reviews accept separate successor boundaries"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 scoped A and B GO bind exact0182e14530a4f5b7c51a9cf12ea573371d3eea42 only, NOT wholeCODE/protocol/runtime GO. A30synthetic tests PASS; raw142965bytes SHA41f2ccb82d4c04622c96c7876ce254b8ecff6adea156746298c9fd0167c9d707 wrapper80.76619739405578s. B58synthetic tests PASS3.27s; raw183137bytes SHA309235790944665f336855e47983e9c9ba07e86a9c703c89c2608f029aba8a93 wrapper57.92264622997027s. Minor review fixes now enforce exact reviewkeys and explicitnonobjectcompletion ValueError, test extra review/omission keys beforelatch and movedocstring. Final654full/90focused author tests pass; manifest150files30224bytes refreshed. Source read/lstat nonatomic and Pythonfrozenobject nothostileinprocessboundary documented. Root conditionallyaccepts deliberatefixedliteral/fixedentry/fixtureduplicate andmandatoryAPIchurn subjectfinalwholeCODEreview; actualgatesremainfailed/noacks/globalpass. Finaldelta two moregates docstringchurn andAdmissionTestsLOC80to90 remainvisible. WholeCODEreview mustclose B clientrecords/incomplete.json auditgaps and assesscomposition/exactfinalsource. No protocol/runtime/reportread/preflight."
+sources = ["docs/phase4/rocm-successor-preparation-code-reviews-scoped.json", "docs/phase4/rocm-successor-preparation-code-validation.json", "docs/phase4/rocm-successor-preparation-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-successor-preparation-code-scoped-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-successor-preparation-code-candidate-20261112"

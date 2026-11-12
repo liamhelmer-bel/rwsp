@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "scoped code reviews only; no whole CODE GO",
+  "reviewed_commit": "0182e14530a4f5b7c51a9cf12ea573371d3eea42",
+  "reviews": [
+    {
+      "scope": "A",
+      "status": "SCOPED_GO",
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-builder/runs/reviews/rocm-successor-preparation-code-a-v1.jsonl",
+      "raw_size_bytes": 142965,
+      "raw_sha256": "41f2ccb82d4c04622c96c7876ce254b8ecff6adea156746298c9fd0167c9d707",
+      "wrapper_wall_seconds": 80.76619739405578,
+      "tests": 30,
+      "limitations": [
+        "Source read/lstat are not atomic",
+        "Python immutability is not a hostile in-process boundary",
+        "Quality gates not globally passed"
+      ]
+    },
+    {
+      "scope": "B",
+      "status": "SCOPED_GO",
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-builder/runs/reviews/rocm-successor-preparation-code-b-v1.jsonl",
+      "raw_size_bytes": 183137,
+      "raw_sha256": "309235790944665f336855e47983e9c9ba07e86a9c703c89c2608f029aba8a93",
+      "wrapper_wall_seconds": 57.92264622997027,
+      "tests": 58,
+      "limitations": [
+        "B did not completely audit client records or accepted packager incomplete.json; final wholeCODE review must close these gaps",
+        "Scoped reviews do not accept future source delta or final metadata seal"
+      ]
+    }
+  ]
+}
