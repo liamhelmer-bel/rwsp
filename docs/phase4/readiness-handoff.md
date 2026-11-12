@@ -119,6 +119,24 @@ by this code merge. None of these source preparations proves GPU-container
 execution or portability. Independent review of the combined increment is
 pending.
 
+The bounded remote stage/collect transport is integrated from seal
+`0911ebbbe66261a78af5a777e4cf0ef98ce4228b`, with actual Claude code acceptance
+at `dd04d83f699ec3a4ec309fc4a27c9e7668dae9fd`. Acceptance covers synthetic
+CPU fixtures and fake local processes only; see the
+[transport review](remote-transport-code-review.json). Real connections remain
+literally disabled and public `execute_remote` still denies execution. There
+is no execution opcode, provider adapter or independently installed receiver
+provenance. Source transfer is a bounded allowlisted subset, not a complete
+source-closure claim. Local receipts do not establish remote CPU, billing or
+termination. Cooperative filesystem deadlines and collection's private-parent,
+no-same-UID-writer assumption remain explicit. No SSH connection was attempted.
+
+The combined increment passes 458 pinned CPU tests in 34.639 seconds and the
+ontology validates at 246 nodes and 333 edges. Independent integration review
+of this increment is pending. Provider-specific execution, independent hard
+preparation supervision and actual GPU-container validation remain separate
+work; neither the transport nor packager acceptance completes Phase 4.
+
 ## Provider-specific paid-run gate
 
 A provider-specific GPU proposal needs the provider and exact resource/hardware,

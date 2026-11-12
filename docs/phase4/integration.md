@@ -157,6 +157,40 @@ CPU/host-ROCm execution evidence, source identities, negative v2 result and
 consumed CPU reference stay unchanged. Trusted-runtime context budgets do not
 widen CPU packaging, remote transport or artifact ingress limits. Conditional
 packager-design requirements and unresolved alias/base ABI/dynamic/kernel/driver
-build gates remain explicit. Integration acceptance is pending the accepted
-transport seal and independent actual Claude delta review. No real preparation,
+build gates remain explicit. Integration acceptance is pending independent actual Claude delta review. No real preparation,
 copy, build, engine, service, network, provider or experiment was invoked.
+
+
+The accepted transport seal `0911ebbbe66261a78af5a777e4cf0ef98ce4228b`
+(code reviewed at `dd04d83f699ec3a4ec309fc4a27c9e7668dae9fd`) is now merged.
+Again only ontology append placement conflicted: newer main entries and all
+branch-specific findings are retained, yielding 246 nodes and 333 edges.
+All 40 main protocols and each accepted parent's 39 protocols remain
+byte-identical. Production and test files were merged without manual edits.
+Both initial and revised transport reviews remain in their separate seal;
+previous integration reviews and positive/negative execution evidence remain
+unchanged. Real connections and public execution remain denied. Transport
+acceptance is fake-local stage/collect only, with no provider, installed
+receiver provenance, execution opcode or remote billing/termination proof.
+The separate supervisor proposal is excluded.
+
+Validation at the coherent combined milestone: all 458 pinned CPU tests pass
+in 34.639 seconds; ontology and whitespace validation pass. No actual runtime
+copy, preparation, build, image, GPU import, experiment, protected row, network
+connection, engine or service was used. The consumed CPU reference remains
+unchanged. Independent actual Claude integration review is pending; this code
+milestone does not complete Phase 4 or establish rental readiness.
+
+A production-only quality comparison was run in a detached scratch worktree
+with HEAD at premerge main `3fbe660`, copying only the merged tracked `rwsp/`
+files. No baseline or suppression was changed. `ripwire rwsp --quality-delta`
+returns exit 2 with 32 rows: 29 new-symbol rows inherited from the independently
+reviewed branches and three apparent preexisting-worse rows. The latter are
+name-resolution collisions: `_selected` is newly introduced in
+`rocm_context_resolve.py`, and `collect` is newly introduced in
+`remote_transport.py`; neither path existed at the base. They do not change
+those existing same-named functions. The 29 rows include complexity, helper
+arity, constructor/public-entry dead-code reports, short-write duplication,
+cleanup/error handling and class-body verbosity. These remain visible review
+inputs and are not a zero-debt result. No unsolicited refactor of accepted
+code was made. The earlier 21 historical findings remain recorded separately.
