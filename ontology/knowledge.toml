@@ -4455,3 +4455,17 @@ sources = ["docs/phase4/rocm-input-diagnostic-code-review-v1.json", "docs/phase4
 subject = "finding-rocm-input-diagnostic-code-v1-20261112"
 predicate = "evaluates"
 object = "decision-rocm-input-diagnostic-implementation-20261112"
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-code-final-20261112"
+type = "Finding"
+label = "Actual Claude accepts corrected fixed metadata diagnostic code"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO code-only at exact5785e42b978da472794278650285e266595e575c versus9688ebd: raw111156bytes SHAe9049f54620055c3089a6115bc084daf49ef297e3e3a5fda27bc52935e8cf644 wrapper65.63706945395097s. Final fixed seal retains full141rwsp/tests SHA256/size map and prior GO/blocker. Real TOML admission regression verifies representable exact map without weakening admission; JSON image_id remains null. Cleanup failures preserve incomplete receipts when publication possible; unknown policy errors and report overhead retain explicit incomplete evidence. Reviewer42new plus179legacy/ontology tests pass; builder fresh checkout576tests39.379s, ontology269/371 before final metadata Finding; logs/failures hashed. Quality delta versus prior candidate exits0 with3minor rows; original four structural tradeoffs remain disclosed. Nonblocking overhead fallback loses original stop detail and relies on worker final cap. Metadata-only seal does not change reviewed source, freeze a protocol, authorize execution or establish runtime/scientific results. No actual diagnostic executed; protocol GO and external binding remain required."
+sources = ["docs/phase4/rocm-input-diagnostic-code-review.json", "docs/phase4/rocm-input-diagnostic-validation-final.json", "docs/phase4/rocm-input-diagnostic-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-code-final-20261112"
+predicate = "evaluates"
+object = "decision-rocm-input-diagnostic-implementation-20261112"
