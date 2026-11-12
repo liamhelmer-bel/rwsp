@@ -1,0 +1,274 @@
+{
+  "container": {
+    "accounting_scope": "Outer wall includes identity checks, inspect, launch, collection and cleanup. Supervisor self CPU and reaped client CPU are separate; engine-service CPU unknown. Final record construction, formatting and serialization excluded.",
+    "argv": [
+      "/opt/podman5/bin/podman",
+      "--runtime",
+      "/opt/podman5/bin/crun",
+      "run",
+      "--cidfile",
+      "/home/openclaw/repos/rwsp-phase4-containerfix/runs/phase4-container-accounting-v1/container.cid",
+      "--sysctl=net.ipv4.ping_group_range=65534 65534",
+      "--rm",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--userns=keep-id:uid=65534,gid=65534",
+      "--user=65534:65534",
+      "--cpus=1",
+      "--memory=8589934592",
+      "--pids-limit=128",
+      "--ulimit=cpu=1200:1200",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=67108864",
+      "--env=OMP_NUM_THREADS=1",
+      "--env=MKL_NUM_THREADS=1",
+      "--env=OPENBLAS_NUM_THREADS=1",
+      "--env=NUMEXPR_NUM_THREADS=1",
+      "--env=BLIS_NUM_THREADS=1",
+      "--env=VECLIB_MAXIMUM_THREADS=1",
+      "--env=PYTHONDONTWRITEBYTECODE=1",
+      "--workdir=/workspace",
+      "--mount",
+      "type=bind,src=/home/openclaw/repos/rwsp-phase4-containerfix/artifacts/phase4-accounting-source-v1,dst=/workspace,ro=true",
+      "--mount",
+      "type=bind,src=/home/openclaw/repos/rwsp-phase4-containerfix/runs/phase4-container-accounting-v1,dst=/workspace/runs,rw=true",
+      "--mount",
+      "type=bind,src=/home/openclaw/repos/rwsp-phase4-containerfix/runs/phase4-surgeon-accounting-v1/ledger.json,dst=/inputs/host-ledger.json,ro=true",
+      "sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d",
+      "-m",
+      "rwsp.training_smoke",
+      "run",
+      "--output",
+      "/workspace/runs/phase4-container-accounting-v1",
+      "--source-manifest",
+      "/workspace/sourcebundle.json",
+      "--host-ledger",
+      "/inputs/host-ledger.json",
+      "--followup-accounting"
+    ],
+    "container_cleanup_confirmed": true,
+    "container_id": "783331f299a804dd592ed24aaddf9ac843b9c8cdf58d0868046baed091dbc738",
+    "engine_service_cpu_seconds": null,
+    "exit_code": 126,
+    "failure": "RuntimeError: container client exit 126",
+    "finished_utc": "2026-11-12T07:36:43.225429+00:00",
+    "host_ledger_sha256": "7b21b60e8b2392c14264f5418b9ec8b2c5a9f75fd179def2e1f858b79306a815",
+    "image_id": "sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d",
+    "inner_ledger": null,
+    "launch_status": "failed_before_python",
+    "protocol_sha256": "c2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65",
+    "reaped_client_cpu_seconds": 0.140238,
+    "retry": false,
+    "source": {
+      "commit": "456755c549ccb0c260e0b6685af7f87c5c3f9f28",
+      "tracked_sha256": "2d0f105bc8ac81470360a05d078144234cb9fe838a0db8bc5ee19c9ff160f3e7"
+    },
+    "sourcebundle_sha256": "664f3ed2f367fc02fd37e51577eb325fbbc366340e40d99e0cb3d2a8d973d840",
+    "started_utc": "2026-11-12T07:36:42.825546+00:00",
+    "status": "error",
+    "supervisor_self_cpu_seconds": 0.035810999999999996,
+    "supervisor_sha256": "3b35cc18d16c62c8d837138ffe26171195e15640fbb03c688f78ea6ed4390911",
+    "training_status": "unmeasured",
+    "wall_seconds": 0.3999302739975974
+  },
+  "dataset_manifest_sha256": "66960606cbbef5fe8a049c874c7f8d5d811db6caf7923a2f141b1b776a39289a",
+  "executed_code_commit": "456755c549ccb0c260e0b6685af7f87c5c3f9f28",
+  "experiment_id": "exp-surgeon-accounting-smoke-v1",
+  "files": {
+    "artifacts/phase4-accounting-source-v1/sourcebundle.json": {
+      "sha256": "664f3ed2f367fc02fd37e51577eb325fbbc366340e40d99e0cb3d2a8d973d840",
+      "size_bytes": 32430
+    },
+    "experiments/20261112-surgeon-accounting-smoke-v1/protocol.toml": {
+      "sha256": "c2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65",
+      "size_bytes": 10339
+    },
+    "runs/phase4-accounting-packaging/cleanup-check.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-accounting-packaging/cleanup-check.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-accounting-packaging/container-inspect.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-accounting-packaging/container-inspect.stdout": {
+      "sha256": "b02594611d9184653ca25a76bb70b9e942f8a37c9e4912ef7daf7648a22c0722",
+      "size_bytes": 18902
+    },
+    "runs/phase4-accounting-packaging/container-remove.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-accounting-packaging/container-remove.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-accounting-packaging/container.json": {
+      "sha256": "9c80a1830385405c6998da7e21c9d273c1cab05aea0d2e60f20a9464379dd9bd",
+      "size_bytes": 3077
+    },
+    "runs/phase4-accounting-packaging/container.stderr": {
+      "sha256": "bfc822818dbc01ac75ead8679b0179590d6c9071bdfcf955ebcdb6b3b5590995",
+      "size_bytes": 95
+    },
+    "runs/phase4-accounting-packaging/container.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-accounting-packaging/host-consistency.json": {
+      "sha256": "80b363dd7531351bc8823893b0a2e7fce4b50ca345525b7978f0f9eeee544c6d",
+      "size_bytes": 360
+    },
+    "runs/phase4-accounting-packaging/image-inspect.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-accounting-packaging/image-inspect.stdout": {
+      "sha256": "6194827342b9f7998e019ca7380c6c8e9b4e9859adb03d2b0947c6aabc7c3c3a",
+      "size_bytes": 65
+    },
+    "runs/phase4-accounting-packaging/saved-artifact-audit.json": {
+      "sha256": "95a3be64611be84e75c860d9069c1e5005557decc1f2c0f89dc6bc7eeffa78d4",
+      "size_bytes": 654
+    },
+    "runs/phase4-accounting-packaging/source-prepare.json": {
+      "sha256": "e0fe50a13ab420250ef237954e12df0c54c08b1abc7099c17be35af70059aba6",
+      "size_bytes": 263
+    },
+    "runs/phase4-accounting-supervisor/container.py": {
+      "sha256": "3b35cc18d16c62c8d837138ffe26171195e15640fbb03c688f78ea6ed4390911",
+      "size_bytes": 12462
+    },
+    "runs/phase4-accounting-supervisor/test_supervisor.py": {
+      "sha256": "7ed593367d4772e4fb5804b916c13ed4daa3e02f5d963f8058beec496b165934",
+      "size_bytes": 6754
+    },
+    "runs/phase4-surgeon-accounting-v1/artifact-manifest.json": {
+      "sha256": "dde379aad63334d77cb0ac24190d61b093ededa4e7972821c8bdd89a009feea9",
+      "size_bytes": 2413
+    },
+    "runs/phase4-surgeon-accounting-v1/candidates/505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a.safetensors": {
+      "sha256": "505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-accounting-v1/candidates/a9be91c164a19977cdcf68aa96b55555a2dd82bfb0738cc776bfc3167d459f46.safetensors": {
+      "sha256": "a9be91c164a19977cdcf68aa96b55555a2dd82bfb0738cc776bfc3167d459f46",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-accounting-v1/candidates/e30ee6a7d49e228f4c44bf6cb2f89e68c25f2ae65d5f86ce55d01015ad58ec89.safetensors": {
+      "sha256": "e30ee6a7d49e228f4c44bf6cb2f89e68c25f2ae65d5f86ce55d01015ad58ec89",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-accounting-v1/grpo.safetensors": {
+      "sha256": "06c6570b53cfc3b404fddb3fe9dd3a7f4b2ce46324e712c6022e2aaa457f9b61",
+      "size_bytes": 2612
+    },
+    "runs/phase4-surgeon-accounting-v1/ledger.json": {
+      "sha256": "7b21b60e8b2392c14264f5418b9ec8b2c5a9f75fd179def2e1f858b79306a815",
+      "size_bytes": 7115
+    },
+    "runs/phase4-surgeon-accounting-v1/provenance.json": {
+      "sha256": "2da92e566a32e1330687d2ea475ccd019d100ef491fe0c7e4f98a7bee8446645",
+      "size_bytes": 32942
+    },
+    "runs/phase4-surgeon-accounting-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/envelope.json": {
+      "sha256": "440d029e65462144bce1e3822a7ddd8f0f77516209bebdd322138d3c55bb8a2b",
+      "size_bytes": 196
+    },
+    "runs/phase4-surgeon-accounting-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/manifest.json": {
+      "sha256": "49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435",
+      "size_bytes": 288
+    },
+    "runs/phase4-surgeon-accounting-v1/registry/objects/49dcf820b9e3b54e43434d8630cf0ff5e5dafc49f0573a48f67fe559aa609435/payload.safetensors": {
+      "sha256": "505f181bf323cb59174bd788f96cd567a934b8f6b724df66e80472d95b45bc9a",
+      "size_bytes": 90
+    },
+    "runs/phase4-surgeon-accounting-v1/runtime.json": {
+      "sha256": "25e240bb54e5cf7a975a771a44d1ce0dc656994213badeb40b0499ec3201e4ee",
+      "size_bytes": 344
+    },
+    "runs/phase4-surgeon-accounting-v1/sft.safetensors": {
+      "sha256": "2ee1c5445b0966e8f9fce5c7f6bb53198d4c807b82df4598be91dc720002ef45",
+      "size_bytes": 2612
+    },
+    "runs/phase4-surgeon-accounting-v1/stage.json": {
+      "sha256": "fdd867d64f8a5a9850d5750bf57abff5c1c18dff02634f8d1df487861b56590a",
+      "size_bytes": 71
+    },
+    "runs/phase4-surgeon-accounting-v1/trajectories.jsonl": {
+      "sha256": "7c49e5bf30fd20a00c712957e06b9e1dece44623c1b2277e5fe5a9d0395c7b32",
+      "size_bytes": 13695
+    },
+    "runs/phase4-surgeon-accounting-v1/verifier-evidence.json": {
+      "sha256": "46e9fb915aef800aa5aadcc571415245e239ed86499d40e8336ec924a797941a",
+      "size_bytes": 18163
+    },
+    "runs/phase4-surgeon-accounting-v1/worker-result.json": {
+      "sha256": "b79eb58a60b106d9f1178aa4ca33bd72c1a6eb6f67f5308f41bda3c14ca9ed90",
+      "size_bytes": 6186
+    },
+    "runs/phase4-surgeon-accounting-v1/worker.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/phase4-surgeon-accounting-v1/worker.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "runs/reviews/phase4-accounting-code-v1-summary.json": {
+      "sha256": "fa1926215a0b458b22b9a421aae647aa21595d7e848d9b33cecfc3bc30ae9bee",
+      "size_bytes": 9438
+    },
+    "runs/reviews/phase4-accounting-code-v1.jsonl": {
+      "sha256": "9c6235926ad6f8ca5d4f256d39f66e345d0fc88954d065e64a8a7881bb1585de",
+      "size_bytes": 270277
+    },
+    "runs/reviews/phase4-accounting-design-v1-summary.json": {
+      "sha256": "8fd5910494946eacbaabc7caf16d6e684ac9e7fab52c415143006ded993cf0b4",
+      "size_bytes": 7055
+    },
+    "runs/reviews/phase4-accounting-design-v1.jsonl": {
+      "sha256": "467c4de8d085463ec83ac2a664ee7cad45922b0dac8f02086b92ed5a54961c10",
+      "size_bytes": 179152
+    },
+    "runs/reviews/phase4-accounting-supervisor-v2-summary.json": {
+      "sha256": "5c9095416c360be6e64dfabe8293d2e0dde3fe21eef326e93a2ce9dd27c001d5",
+      "size_bytes": 7743
+    },
+    "runs/reviews/phase4-accounting-supervisor-v2.jsonl": {
+      "sha256": "60e0e031427e940f2f6d60becf1f487c550ffaf7c9c65d8e2257276ce6392fa6",
+      "size_bytes": 170416
+    }
+  },
+  "hardware_platform": "Linux-6.17.0-1033-oem-x86_64-with-glibc2.39",
+  "host": {
+    "accounting_complete": true,
+    "accounting_exclusion": "final ledger/manifest construction and serialization, hashing the newly written ledger, and CLI response formatting after timing snapshot",
+    "charged_cpu_seconds": 22.742444999999996,
+    "peak_child_rss_kib": 293672,
+    "wall_seconds": 15.412338537047617
+  },
+  "model_init_manifest_sha256": "53313d60270cb953e21888844f8be8a4d843888aeb1fd6be8914db88d040c2a6",
+  "phase4_acceptance": false,
+  "protocol_sha256": "c2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65",
+  "runtime": {
+    "files": {
+      "python": "6759dcc6aa5a3fe3377349092f92f6700f1f79017294c1d0085009eb8802cb1e",
+      "safetensors_python": "92c988289b8c225a92f25e487ad5d7a1eb7e326eec0fedfc6b75e6f04d85e32f",
+      "torch_python": "51c90fe34a7cf869517d1bab4cd114498790e169ec668f1a154c35ec64117a5e"
+    },
+    "python_version": "3.11.15",
+    "safetensors_version": "0.8.0",
+    "torch_version": "2.10.0+cpu"
+  },
+  "seeds": {
+    "initialization": 0,
+    "sampling": 11
+  }
+}

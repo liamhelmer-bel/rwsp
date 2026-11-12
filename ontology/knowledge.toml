@@ -3165,11 +3165,11 @@ sources = ["docs/phase4/surgeon-accounting-design.md", "rwsp/training_smoke.py"]
 id = "exp-surgeon-accounting-smoke-v1"
 type = "Experiment"
 label = "Separate tiny offline surgeon training with corrected full-runtime accounting"
-evidence = "planned"
-status = "planned"
+evidence = "measured_local"
+status = "complete"
 recorded = "2026-11-12"
-detail = "Freeze same synthetic split/model manifest hashes, exact523parameter initialization, one SFT and one seed11 GRPO update,16 existing trusted verifier calls,losses/restores and600wall/1200chargedCPU limits. Explicit fixed --followup-accounting selector chooses new immutable protocol/latches; final result/source-integrity checks precede CPU/wall snapshots, including Git children. Missing/malformed results/source failures produce error/incomplete ledgers. New host must pass corrected accounting and preserve retained-host numerical hashes; only then one isolated CPU container attempt with same newly accepted source and immutable existing image plus mapped-GID sysctl. New container must match new host hashes. Distinct physical outputs/latches,first failure stops,no adaptive retry. Supersedes accounting-unverified original host and failed container branch,also unexecuted launcher-only design; preserves old evidence. Engine-service CPU unknown,all scientific/GPU/remote/provider claims remain unverified."
-sources = ["experiments/20261112-surgeon-accounting-smoke-v1/protocol.toml", "docs/phase4/surgeon-accounting-design.md"]
+detail = "Freeze same synthetic split/model manifest hashes, exact523parameter initialization, one SFT and one seed11 GRPO update,16 existing trusted verifier calls,losses/restores and600wall/1200chargedCPU limits. Explicit fixed --followup-accounting selector chooses new immutable protocol/latches; final result/source-integrity checks precede CPU/wall snapshots, including Git children. Missing/malformed results/source failures produce error/incomplete ledgers. New host must pass corrected accounting and preserve retained-host numerical hashes; only then one isolated CPU container attempt with same newly accepted source and immutable existing image plus mapped-GID sysctl. New container must match new host hashes. Distinct physical outputs/latches,first failure stops,no adaptive retry. Supersedes accounting-unverified original host and failed container branch,also unexecuted launcher-only design; preserves old evidence. Finished host corrected inner accounting and numerical consistency passed; separate container OCI devpts mount failed before Python with confirmed cleanup and no retry. Complete means finished attempt, not accepted Phase 4. Engine-service CPU unknown,all scientific/GPU/remote/provider claims remain unverified."
+sources = ["experiments/20261112-surgeon-accounting-smoke-v1/REPORT.md", "experiments/20261112-surgeon-accounting-smoke-v1/manifest.json", "experiments/20261112-surgeon-accounting-smoke-v1/protocol.toml", "docs/phase4/surgeon-accounting-design.md"]
 
 [[edges]]
 subject = "exp-surgeon-accounting-smoke-v1"
@@ -3312,4 +3312,93 @@ sources = ["docs/phase4/accounting-review.md", "runs/reviews/phase4-accounting-d
 [[edges]]
 subject = "finding-surgeon-accounting-design-review-20261112"
 predicate = "evaluates"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[nodes]]
+id = "finding-surgeon-accounting-code-review-20261112"
+type = "Finding"
+label = "Corrected accounting source receives host GO; initial supervisor rejected"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude code review accepted456755c,311tests/196nodes264edges. Final worker/artifact/source checks precede snapshots; precise metadata exclusion. Initial supervisor NO GO before engine due CID lifecycle/import/source binding; corrected separately. Review is not experiment measurement."
+sources = ["experiments/20261112-surgeon-accounting-smoke-v1/REPORT.md", "experiments/20261112-surgeon-accounting-smoke-v1/manifest.json"]
+
+[[nodes]]
+id = "finding-surgeon-accounting-supervisor-review-20261112"
+type = "Finding"
+label = "Corrected private supervisor receives single-container GO"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude reviewed exact private supervisor3b35cc18d16c62c8d837138ffe26171195e15640fbb03c688f78ea6ed4390911;4 fakeprocess tests pass. GO one attempt, identity/CID/import blockers fixed. Raw170416bytes SHA60e0e031427e940f2f6d60becf1f487c550ffaf7c9c65d8e2257276ce6392fa6,wrapper99.00345056701917. No readiness or success inferred."
+sources = ["experiments/20261112-surgeon-accounting-smoke-v1/REPORT.md", "experiments/20261112-surgeon-accounting-smoke-v1/manifest.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-accounting-v1-host"
+type = "Run"
+label = "Single corrected-accounting CPU host attempt"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Clean456755c549ccb0c260e0b6685af7f87c5c3f9f28;protocolc2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65. Wall15.412338537047617,reapedtreeCPU22.742444999999996,peakchildRSS293672KiB,accountingcomplete,no survivors. Final result/artifact/source/Git checks precede snapshots; final ledger/manifest construction/serialization,newledgerhash andCLI excluded.16verifiers,exact model/patch/base restores; separate seed11 synthetic engineering attempt."
+sources = ["experiments/20261112-surgeon-accounting-smoke-v1/REPORT.md", "experiments/20261112-surgeon-accounting-smoke-v1/manifest.json"]
+
+[[nodes]]
+id = "result-surgeon-accounting-v1-host"
+type = "Result"
+label = "Corrected inner accounting and retained numerical consistency pass"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Saved SFT/GRPO sevenparameter hashes and greedy[2,2,2,2] match original.17artifacts84584bytes independently hashed;16rewards equal negative savedKL,16distinctPIDs; safetensors parameterbytes reproduce ledger. Nonzero gradient norms producer values not recomputed by auditor. Stale stage15/pending preserved; completed verifier/worker evidence contains16. No policyquality/LoRA/WSP/scientific claim; original accounting failure unchanged."
+sources = ["experiments/20261112-surgeon-accounting-smoke-v1/REPORT.md", "experiments/20261112-surgeon-accounting-smoke-v1/manifest.json"]
+
+[[nodes]]
+id = "run-20261112-surgeon-accounting-v1-container"
+type = "Run"
+label = "Single corrected container launch fails at devpts before Python"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Accepted supervisor and source456755c;immutableimagef7311c49. Single launch2026-11-12T07:36:42.825546UTC exit126 crun devpts mount Invalidargument. Outerwall0.3999302739975974,clientCPU0.140238,selfCPU0.035810999999999996;engineCPUunknown. Saved CID783331f299a804dd592ed24aaddf9ac843b9c8cdf58d0868046baed091dbc738 inspected/removed,cleanupconfirmedtrue. No innerlatch/ledger/training;no retry."
+sources = ["experiments/20261112-surgeon-accounting-smoke-v1/REPORT.md", "experiments/20261112-surgeon-accounting-smoke-v1/manifest.json"]
+
+[[nodes]]
+id = "result-surgeon-accounting-v1-container-stop"
+type = "Result"
+label = "Container training unmeasured after devpts launch failure"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "MappedGID correction did not establish launchability: OCI devpts failed before Python. Container consistency/readiness remains unmet;hostpass cannot substitute. Preserve original ping_group_range/accounting negatives and unexecuted superseded design. EngineCPU,GPU Phase4 validation,remoteprovider/rate/cap/termination remain missing;no paidapproval or Phase4/sciencepass."
+sources = ["experiments/20261112-surgeon-accounting-smoke-v1/REPORT.md", "experiments/20261112-surgeon-accounting-smoke-v1/manifest.json"]
+
+[[edges]]
+subject = "finding-surgeon-accounting-code-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "finding-surgeon-accounting-supervisor-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "run-20261112-surgeon-accounting-v1-host"
+predicate = "part_of"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "result-surgeon-accounting-v1-host"
+predicate = "derived_from"
+object = "run-20261112-surgeon-accounting-v1-host"
+
+[[edges]]
+subject = "run-20261112-surgeon-accounting-v1-container"
+predicate = "part_of"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "result-surgeon-accounting-v1-container-stop"
+predicate = "derived_from"
+object = "run-20261112-surgeon-accounting-v1-container"
+
+[[edges]]
+subject = "result-surgeon-accounting-v1-host"
+predicate = "derived_from"
 object = "exp-surgeon-accounting-smoke-v1"
