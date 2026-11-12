@@ -3506,3 +3506,43 @@ object = "exp-surgeon-rocm-smoke-v2"
 subject = "finding-surgeon-rocm-v2-static-failure-hypothesis-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-rocm-smoke-v2"
+
+
+[[nodes]]
+id = "decision-surgeon-rocm-v3-20261112"
+type = "Decision"
+label = "Design a distinct bounded ROCm successor after preserving failed v2 evidence"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Standing offline local authorization permits a distinct engineering protocol after negative v2 evidence is sealed. Test the unproven worker file-limit hypothesis with global trusted-worker hard/soft RLIMIT_FSIZE128MiB, retaining private1GiB scratch and16MiB retained artifacts. Separate valid CPU/memory counters from unset TasksCurrent with independent task-absence proof; preserve numerical failures and measured counters separately. Exact-owned post-stop failed units require reset-failed before strict notfound. No numerical/dependency/service-state changes; actual Claude evidence audit and v3 design/code GO required before sole execution."
+sources = ["docs/phase4/surgeon-rocm-design-v3.md", "experiments/20261112-surgeon-rocm-smoke-v2/REPORT.md"]
+
+[[nodes]]
+id = "exp-surgeon-rocm-smoke-v3"
+type = "Experiment"
+label = "Distinct offline host ROCm compiler-file and terminal-accounting successor"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "One new fixed v3 output/latch/unit/scratch; v2 failure remains immutable. Same523FP32parameters, manifests,seeds0/11,one SFT/GRPO,16 unchanged CPU-verifier calls,GPU sampling/logp boundary and exact restore. Trusted worker global128MiB regular-file limit tests an unproven LLVM File too large hypothesis;1GiB private tmpfs,16MiB retained artifacts and original IPC/verifier caps preserved. Independent strict terminal CPU/memory fields plus raw nullable TasksCurrent and bounded task-absence proof; preserve usable measurements on failure. Exact-owned state-specific stop/reset with post-stop failed reset and notfound. Worker deadline550/outerreserve95,terminalgrace5,boundedpoll11101;outer650wall/1200chargedCPU/unit600 unchanged. Actual Claude evidence/design/code review and accepted corrected CPU-host evidence prerequisite. No code/workload yet; no retry,CPU fallback,container/CUDA/rental/scientific claim."
+sources = ["experiments/20261112-surgeon-rocm-smoke-v3/protocol.toml", "docs/phase4/surgeon-rocm-design-v3.md"]
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v3"
+predicate = "supersedes"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v3"
+predicate = "depends_on"
+object = "exp-surgeon-accounting-smoke-v1"
+
+[[edges]]
+subject = "exp-surgeon-rocm-smoke-v3"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-surgeon-rocm-v3-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v3"

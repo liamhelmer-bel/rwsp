@@ -1,0 +1,42 @@
+# Distinct host ROCm successor, design v3
+
+V2 failed once and will not be retried. Its report and manifest at evidence commit `2d27ad871761b9f9e84f7ecd9480fba35b51b20b` preserve the LLVM `File too large` failure, saved SFT checkpoint and 16 verifier/trajectory records, absent GRPO/restore results, and original incomplete accounting/cleanup. Raw unit CPU was 34.807904 seconds and MemoryPeak was 1688866816 bytes; TasksCurrent was unset. The original coupled validator discarded the usable counters, conservatively charging 600 unknown unit CPU seconds. Later exact-owned reset-failed cleanup is separate evidence, not a repaired ledger. The negative evidence requires its own actual Claude audit verdict.
+
+Static source sets the GPU worker's hard and soft RLIMIT_FSIZE to 16 MiB. The reward bridge does not change that limit; relays and verifiers are separate processes. A compiler/runtime regular-file write exceeding the limit is consistent with the journal, but no filename, stack or preserved scratch establishes the cause. V3 tests that engineering hypothesis with a distinct frozen protocol, Experiment, unit, output, scratch and latch. It changes no model, data, seeds, sampling, rewards or numerical gates. Design GO, code GO and one host attempt are separate gates; no implementation or execution is authorized by this document alone.
+
+## Fixed file and memory bounds
+
+Set the trusted GPU worker's hard and soft RLIMIT_FSIZE to 134217728 bytes before imports. This limit applies globally to that worker and inherited children; RLIMIT_FSIZE cannot restrict the allowance to tmpfs. Keep existing CPU relay/verifier contracts, including address-space, CPU, wall, IPC, strict input and ownership checks. They do not get a new interpreter or numerical path. No generated policy code is executed.
+
+Keep the existing private `/tmp` tmpfs at exactly 1073741824 bytes, verified before imports through canonical mountinfo super-option `size=1048576k`. All HOME, TMPDIR and XDG/Torch/MIOpen cache paths remain under `/tmp/rwsp-phase4-surgeon-rocm-v3`. Retained output remains bounded to 16777216 total bytes, IPC to 1048576 bytes, trajectories to 65536 bytes. Controller polling and final output validation reject overflow; they do not atomically prevent a trusted worker from briefly writing more retained bytes. The increased global file allowance is that explicit tradeoff. Tmpfs bounds aggregate scratch and overlaps MemoryMax; it is not additional GPU isolation.
+
+Keep MemoryMax 16 GiB, MemorySwapMax zero, allocator fraction `8 GiB / total_device_memory`, available-RAM floor 32 GiB and disk floor 40 GiB. Driver/GTT, RSS, allocator and cgroup memory observations overlap and are not summed. Qwen remains running; admission failure stops rather than changing services. No dependency, wheel, runtime pin, container ingress limit or paid resource changes.
+
+## Independent counters and exact cleanup
+
+Retain RemainAfterExit=yes, no wait/pipe/collect, and terminal inspection before cleanup. Capture the exact owned unit's raw Result, CPUUsageNSec, MemoryPeak and TasksCurrent. Validate CPU and memory independently as ASCII decimal integers below unsigned-64 maximum. Preserve their valid measured values even when execution or another field fails. Charge valid unit CPU plus disjoint outer self/reaped-client CPU; inner process ledgers remain cross-checks. Unknown unit CPU remains null with conservative 600-second charging. Never fabricate a measurement.
+
+TasksCurrent missing, empty, `[not set]`, infinity or unsigned-64 maximum stays null with its original raw value and reason. Numeric positive or otherwise malformed values fail. Regardless of its value, prove no unit tasks using existing empty cgroup.procs, or the existing bounded proof that the exact cgroup path is absent and a `/proc` membership scan finds no exact-path or descendant member (at most 4096 PIDs and 32 MiB read). The inactive removed-cgroup case does not fabricate TasksCurrent=0. Read counters before any operation that discards cached systemd statistics. A complete resource record may accompany numerical failure; successful engineering still requires all numerical, identity and cleanup gates.
+
+Freeze this state machine, with exact Id, Description containing the absolute job path, and ControlGroup ownership rechecked before each mutation:
+
+1. Refuse an existing fixed unit before launch. At terminal state capture raw counters and independent task-absence proof.
+2. Exited: stop. Failed and proven empty: reset-failed. Nonterminal, live or unknown: stop the owned unit and use owned control-group kill only if needed.
+3. After stop/kill inspect the same exact unit. If it remains failed, require task absence and reset-failed. Verify strict LoadState=not-found and task absence. Unknown ownership never authorizes mutation.
+
+Preserve the first execution failure and any cleanup failure. No new sudo mechanism or historical allowlist widening. Commands have bounded streams, process-group reaping and at most 30-second timeouts (launch 10, inspect 5, stop 20, kill/reset 5). Worker deadline remains `min(start+550, outer_deadline-95)`. Poll every 0.05 seconds, at most 11101 times, with at most five seconds after the worker deadline solely to capture terminal timeout evidence. This does not extend worker execution, unit RuntimeMaxSec=600, outer 650 wall seconds or 1200 charged CPU seconds. Final source/artifact validation and confirmed cleanup precede final outer snapshots; only final serialization is excluded.
+
+## Reuse and implementation boundary
+
+Make the smallest operational change after design GO:
+
+- `rwsp/surgeon_rocm.py`: fixed v3 identities and protocol/review gate; worker file limit; preserve independently measured counters in final ledger while keeping execution failure separate. Keep the exact accepted raw-review-byte hash check, exclusive latch, corrected CPU-host prerequisite and final integrity/cap ordering.
+- `rwsp/surgeon_rocm_runtime.py`: fixed unit/scratch selectors and matching existing service property/preimport checks only. Reuse both venv Python/libpython/RECORD/version sealing, every `_C*.so` and regular torch/lib `.so` root plus resolved dependencies. Keep original installed distribution/runtime identities, lock and wheel hashes. No fresh Torch/GPU import during implementation tests.
+- `rwsp/surgeon_rocm_lifecycle.py`: separate counter parsing from task proof, bounded terminal grace and post-stop failed-unit reset with exact ownership checks. Reuse bounded clients, cgroup scan and process accounting.
+- Focused mocked tests: unset/valid/malformed/u64-max counters, independent CPU retention on failed execution, empty/removed cgroup proofs and extra PID, exited/failed/post-stop-failed/timeout/cleanup-failure transitions, deadline grace, fixed v3 identities and unchanged output/scratch bounds. Full pinned CPU suite and ontology validation before actual code review.
+
+No changes to `training_smoke.py`, `surgeon_training.py`, `operational.py`, `verifier.py`, scoring, sandbox, target/registry contracts or the GPU/CPU numerical boundary are intended. Genuine HIP native ATen GRU forward/backward and GPU Adam remain required, cudnn disabled before each forward and no Miopen grad_fn. Seed-11 CPU sampling uses unchanged copied GPU probabilities; old/reference log-probabilities remain on GPU. CPU snapshots restore exact tensor bits and backend-consistent greedy outputs. No CPU fallback, cross-backend numerical equality claim or model retuning.
+
+The controller accepts only the fixed v3 run path and identities, with no v2 fallback or generic protocol selector. Its new exclusive review gate is `runs/reviews/phase4-rocm-v3-code-approval.json`; actual accepted raw code-review bytes live at `runs/reviews/phase4-rocm-v3-code-review.jsonl`, and the tracked design-review seal is `docs/phase4/rocm-v3-design-review.json`. Earlier v2 gate files remain untouched.
+
+Before the sole attempt, actual Claude must accept the exact clean v3 code commit and frozen design, and the controller must hash the actual raw review bytes. Seal protocol, source/tracked digest, corrected CPU-host ledger/source and installed runtime/library identities into the exclusive attempt record. V2 evidence remains byte-identical. First failed gate consumes v3; no adaptive retry. Host ROCm engineering, container portability, CUDA, rental readiness and scientific efficacy remain separate conclusions; only the first can potentially pass here.
