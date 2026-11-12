@@ -108,3 +108,38 @@ Visible new-symbol rows include source/IPC validation complexity, stateful class
 size, dynamic-constructor reachability and a seven-parameter private pipe driver.
 Permission errors are explicitly retained as cleanup ambiguity. No quality
 suppression or baseline change was made. Actual Claude must assess these tradeoffs.
+
+## Actual Claude NO GO and targeted correction
+
+Actual Claude rejected candidate `0aa9ab1` for success-path cleanup on an unloaded
+transient unit. The immutable rejection record is
+`rocm-supervisor-code-rejected-0aa9ab1.json`; it is a code/design finding and
+contains no measured systemd observation. The six mandatory design conditions
+were otherwise statically accepted. The original verdict remains NO GO.
+
+The correction accepts canonical `not-found`/`inactive`/`dead` defaults after a
+successful stop only when `mutate(stop)` freshly verified the owned identity
+immediately before the fixed command. That identity is retained in the cleanup
+receipt. Missing-unit state requires fixed Id, not-found/inactive/dead, zero MainPID
+and empty ControlGroup. Unloaded Description, InvocationID and prior execution
+metadata are ignored: their default representation is not independently observed
+and they no longer establish ownership. Read-only show accepts
+exit0, or exit1 only with these complete defaults; all other exit codes refuse.
+No ownership lookup or further mutation is attempted on the unloaded unit.
+Independent task and client absence proofs remain mandatory, sticky client
+ambiguity blocks confirmation, and a final read-only show rejects reappearance.
+Retained-unit identity/state is also rechecked after proofs. Successful failed-unit
+reset uses the same strict disappearance/final checks.
+
+Synthetic regressions cover canonical post-stop defaults, show exit codes,
+changed identity before stop, foreign identity after stop, unit reappearance,
+failed stop, live tasks and ambiguous clients. The 4096-PID task scan cap and
+an ESRCH membership-read race still conservatively refuse; no vanished-process
+exception was broadened. No actual systemd, sudo or preparation was run. This
+corrected candidate requires another actual Claude review before acceptance.
+
+The correction's production quality delta against the rejected candidate reports
+two visible gating rows: cleanup cyclomatic complexity10→23 and Service size92→106
+lines. These arise from explicit retained/unloaded/reset and final-proof branches;
+no baseline or suppression was changed. They remain review tradeoffs rather than
+claims that a passing unittest suite proves real systemd behavior.

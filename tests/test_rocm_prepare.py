@@ -439,10 +439,64 @@ class ServiceTests(unittest.TestCase):
             service.bind(self.raw(), hello, [123, c.UID, c.GID], admission)
             self.assertIsNotNone(service.owned)
 
+    def gone(self):
+        return {'Id': c.UNIT, 'Description': c.UNIT, 'LoadState': 'not-found',
+                'ActiveState': 'inactive', 'SubState': 'dead', 'ControlGroup': '',
+                'InvocationID': '', 'MainPID': '0', 'ExecMainPID': '0',
+                'ExecMainStartTimestampMonotonic': '0'}
+
+    def test_not_found_show_exit_status_and_defaults(self):
+        fake = unittest.mock.Mock()
+        service = service_module.Service(fake)
+        payload = lambda raw: ''.join(key + '=' + value + '\n' for key, value in raw.items()).encode()
+        for code in (0, 1):
+            fake.run.return_value = (code, payload(self.gone()), b'')
+            self.assertEqual(service.show(time.monotonic() + 1), self.gone())
+        # Unloaded metadata has no ownership meaning; only absence-state fields matter.
+        fake.run.return_value = (1, payload({**self.gone(), 'Description': 'unverified default',
+                                           'InvocationID': 'unverified default',
+                                           'ExecMainStartTimestampMonotonic': ''}), b'')
+        self.assertEqual(service.show(time.monotonic() + 1)['LoadState'], 'not-found')
+        for code, raw in ((2, self.gone()), (1, {**self.gone(), 'MainPID': '123'}),
+                          (1, {'LoadState': 'not-found', 'ActiveState': 'inactive'})):
+            fake.run.return_value = (code, payload(raw), b'')
+            with self.assertRaises(ValueError):
+                service.show(time.monotonic() + 1)
+
+    def test_successful_stop_unloaded_unit_requires_proofs_and_no_reappearance(self):
+        for failure in ('none', 'identity-before-stop', 'reappeared', 'changed-after-stop',
+                        'live-task', 'client-ambiguity', 'stop-failed'):
+            with self.subTest(failure=failure):
+                fake = unittest.mock.Mock()
+                fake.run.return_value = (1 if failure == 'stop-failed' else 0, b'', b'')
+                fake.cleanup.return_value = {'confirmed_absent': True}
+                fake.ambiguous = failure == 'client-ambiguity'
+                service = service_module.Service(fake)
+                raw = self.raw()
+                service.owned = service_module._identity(raw)
+                before = {**raw, 'InvocationID': 'b' * 32} if failure == 'identity-before-stop' else raw
+                after = {**raw, 'InvocationID': 'b' * 32} if failure == 'changed-after-stop' else self.gone()
+                final = raw if failure == 'reappeared' else self.gone()
+                sequence = [raw, before, after, final]
+                proof = unittest.mock.Mock(return_value={'proof': 'independent test-empty'})
+                if failure == 'live-task':
+                    proof.side_effect = ValueError('live task')
+                with patch.object(service, 'show', side_effect=sequence), patch.object(service_module, 'task_absence', proof):
+                    result = service.cleanup(time.monotonic() + 10)
+                self.assertEqual(result['confirmed'], failure == 'none')
+                if failure == 'none':
+                    self.assertFalse(result['unit_retained'])
+                    self.assertEqual(result['stopped_identity'], service.owned)
+                    proof.assert_called_once()
+                    self.assertEqual(fake.run.call_args_list, [unittest.mock.call(c.MUTATIONS['stop'], unittest.mock.ANY, seconds=3)])
+                if failure == 'identity-before-stop':
+                    fake.run.assert_not_called()
+
     def test_retained_inactive_empty_unit_cleanup(self):
         fake = unittest.mock.Mock()
         fake.run.return_value = (0, b'', b'')
         fake.cleanup.return_value = {'confirmed_absent': True}
+        fake.ambiguous = False
         service = service_module.Service(fake)
         raw = {**self.raw(), 'ActiveState': 'inactive', 'SubState': 'dead'}
         service.owned = service_module._identity(raw)

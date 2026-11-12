@@ -59,6 +59,13 @@ def _identity(raw):
     return {key: raw[key] for key in ('Id', 'Description', 'InvocationID', 'ExecMainStartTimestampMonotonic')}
 
 
+def _gone(raw):
+    """Canonical unloaded unit defaults, not merely an inactive state."""
+    expected = {'Id': c.UNIT, 'LoadState': 'not-found', 'ActiveState': 'inactive',
+                'SubState': 'dead', 'ControlGroup': '', 'MainPID': '0'}
+    return all(raw.get(key) == value for key, value in expected.items())
+
+
 def effective(raw):
     for key, value in _EFFECTIVE.items():
         if raw.get(key) != value:
@@ -109,14 +116,14 @@ class Service:
     def show(self, deadline):
         code, stdout, _ = self.clients.run(c.SHOW, deadline, seconds=1, cap=256 * 1024)
         raw = parse_show(stdout)
-        if code and raw.get('LoadState') != 'not-found':
+        if code not in (0, 1) or (code and not _gone(raw)):
             raise ValueError('service show failed')
         self.last = raw
         return raw
 
     def absent(self, deadline):
         raw = self.show(deadline)
-        if raw.get('LoadState') != 'not-found' or raw.get('ActiveState') != 'inactive':
+        if not _gone(raw):
             raise ValueError('fixed unit already exists')
 
     def bind(self, raw, hello, credentials, admission):
@@ -170,25 +177,39 @@ class Service:
             if code:
                 self.mutate('kill', deadline)
             raw = self.show(deadline)
-            self.verify_owned(raw)
-            result['after'] = counters(raw)
-            if raw.get('ActiveState') not in ('inactive', 'failed'):
-                raise ValueError('owned service remains active')
-            if raw.get('ActiveState') == 'failed':
-                # Only an owned failed unit may be reset, after counters and task proof.
-                result['pre_reset_absence'] = task_absence(min(deadline - 2, time.monotonic() + 1))
-                code, _, _ = self.mutate('reset-failed', deadline)
+            gone = _gone(raw)
+            if gone:
                 if code:
-                    raise ValueError('owned failed-unit reset failed')
-                raw = self.show(deadline)
-                if raw.get('LoadState') != 'not-found' or raw.get('ActiveState') != 'inactive':
-                    raise ValueError('owned failed unit not absent after reset')
+                    raise ValueError('unit disappeared without successful owned stop')
+                # mutate(stop) verified this exact identity immediately before its command.
+                result['stopped_identity'] = dict(self.owned)
                 result['unit_retained'] = False
             else:
-                result['unit_retained'] = True
+                self.verify_owned(raw)
+                if raw.get('ActiveState') not in ('inactive', 'failed'):
+                    raise ValueError('owned service remains active')
+                if raw.get('ActiveState') == 'failed':
+                    result['pre_reset_absence'] = task_absence(min(deadline - 2, time.monotonic() + 1))
+                    code, _, _ = self.mutate('reset-failed', deadline)
+                    if code:
+                        raise ValueError('owned failed-unit reset failed')
+                    raw = self.show(deadline)
+                    if not _gone(raw):
+                        raise ValueError('owned failed unit not absent after reset')
+                    gone = True
+                result['unit_retained'] = not gone
+            result['after'] = counters(raw)
             result['task_absence'] = task_absence(min(deadline, time.monotonic() + 1))
             result['clients'] = self.clients.cleanup(min(deadline, time.monotonic() + .3))
-            result['confirmed'] = result['clients']['confirmed_absent']
+            final = self.show(deadline)
+            if gone:
+                if not _gone(final):
+                    raise ValueError('unit reappeared after disappearance')
+            else:
+                self.verify_owned(final)
+                if final.get('ActiveState') != 'inactive':
+                    raise ValueError('retained unit changed after task proof')
+            result['confirmed'] = result['clients']['confirmed_absent'] and not self.clients.ambiguous
         except (OSError, ValueError, TimeoutError, RuntimeError) as error:
             result['errors'].append({'type': type(error).__name__, 'reason': str(error)[:512]})
         return result
