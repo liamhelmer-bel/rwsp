@@ -5772,3 +5772,18 @@ sources = ["docs/phase4/rocm-source-intake-code-review.json", "docs/phase4/rocm-
 subject = "finding-rocm-source-intake-code-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-source-provenance-intake-20261112"
+
+[[nodes]]
+id = "finding-rocm-early-preparation-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts fixed early diagnostic code and original-clock handoff correction"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude AUTO original CODE GO78a4978 independently33focusedPASS4.262s/full807PASS63.241s/184sourceinventory/46protocols/all47qualityrows; raw456095bytes SHA019c06cf0de2163b54971d13f76a8414a842ee3242b7449e63975e2657cba0fc299.659777s. Root required correcting reviewer-nonblocking invented missing-clock allowance and possible second stubfallback. Corrective actual CODE GO5efa215 independently35focusedPASS5.549s plus real isolated -I-B-S production-entry clock/fallback/handoff probes including absent/None/int/NaN/infinities/future/expired/valid boundaries; raw244251bytes SHA1373a4dfbe46a220b1b028869a5f21fde8e46663082986ebcbe11e348443960c125.601733s. V4 requires original float elapsed0to600 before deadlines; pre-handoff fallback elapsed0to610; invalid leaves channel unavailable, no latch. Local stub handoff flag prohibits secondfallback aftersharedcall, even replacement KeyboardInterrupt/MemoryError/ValueError. Oldbinding behavior,175untouchedsourcefiles and46protocols byteexact; three narrow existing edits approved. Full184 map exact; all47original plus7corrective quality rows accepted reasonedexceptions, checker notclean. Fixed supervisor-v2 raw predeclared byroot beforecandidate; originalraw preserved, no frozenprotocol/consumedattempt retarget. Synthetic missingparent reproduction does not establish historical v3cause, which remainsunknown. Author initial807PASS65.138s and corrective35PASS5.250s; final full gate recorded in seal. No target/future/consumedROOT/runtime/service/source/private/model/GPU/network/paid operation. Externaldrivercapture/receipt, actualprotocolreview andseparaterootrelease remain open. Finalseal/Finding/D7wording authoredafterreview, source unchanged5efa215; rootacceptance pending."
+sources = ["docs/phase4/rocm-early-v4-code-review.json", "docs/phase4/rocm-early-v4-code-review-details.json", "docs/phase4/rocm-early-v4-code.md", "docs/phase4/rocm-early-v4-quality-dispositions.json"]
+
+
+[[edges]]
+subject = "finding-rocm-early-preparation-code-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-early-preparation-v4-20261112"

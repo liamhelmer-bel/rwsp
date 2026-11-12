@@ -57,6 +57,10 @@ def _interpreter(c, deadline):
 
 
 def _disk(c):
+    from .rocm_prepare_binding import _EARLY_V4
+    if c is _EARLY_V4:
+        from .rocm_prepare_early_parents import admit
+        admit(sys._rwsp_prepare_started + c.MAIN_SECONDS)
     with p.fs.open_absolute(str(c.ROOT / 'artifacts')) as fd:
         info = os.fstatvfs(fd)
         if info.f_bavail * info.f_frsize < 100 * 1024**3:
@@ -67,8 +71,11 @@ def _latch(c, admission, deadline):
     if os.path.lexists(c.OUTPUT) or os.path.lexists(c.EVIDENCE):
         raise FileExistsError('sole preparation attempt already consumed')
     for parent in (c.ROOT / 'runs', c.ROOT / 'artifacts'):
-        with p.fs.open_absolute(str(parent), p.fs.Budget(deadline)):
-            pass
+        with p.fs.open_absolute(str(parent), p.fs.Budget(deadline)) as fd:
+            from .rocm_prepare_binding import _EARLY_V4
+            if c is _EARLY_V4:
+                from .rocm_prepare_early_parents import _private
+                _private(os.fstat(fd))
     os.mkdir(c.EVIDENCE, 0o700)
     p.private(c, c.EVIDENCE, 'directory')
     p.exclusive(c, c.EVIDENCE / 'consumed', b'one attempt; no retry\n', deadline)
@@ -177,96 +184,143 @@ def _evidence_size(c):
 
 def _run(c):
     """One literal attempt; exceptions before latching create no experiment artifacts."""
-    from .rocm_prepare_binding import _require
+    from .rocm_prepare_binding import _require, _EARLY_V4
     _require(c)
-    started = getattr(sys, '_rwsp_prepare_started', time.monotonic())
-    main_end = started + c.MAIN_SECONDS
-    outer_end = main_end + c.CLEANUP_SECONDS
-    before = resource.getrusage(resource.RUSAGE_SELF)
-    _bootstrap(c)
-    admission = p.admission(c, main_end)
-    clients = Clients()
-    logs = server = None
-    service = Service(c, clients)
-    record = {'status': 'failed', 'started_utc': _utc(), 'started_monotonic': started,
-              'source_admission': admission, 'controller_groups': sorted(os.getgroups()), 'scientific_acceptance': False, 'image_id': None,
-              'build_executable': False, 'retry_authorized': False, 'error': None,
-              'cleanup': {'confirmed': False}, 'api': None, 'samples': [],
-              'api_failure_diagnostic': {'state': 'unknown', 'stage': None, 'category': None}}
-    latched = False
+    from .rocm_prepare_early import _Early, _Reported
+    early = _Early()
+    early.enabled = c is _EARLY_V4
+    clients = logs = server = None
+    outer_end = None
     try:
-        _clean(c, clients, main_end, admission)
-        _disk(c)
-        _interpreter(c, main_end)
-        service.absent(main_end)
-        _latch(c, admission, main_end)
-        latched = True
-        logs = ipc.Logs(c)
-        clients.drain = logs.drain
-        server = ipc.setup_socket(c, main_end)
-        nonce = secrets.token_hex(32)
-        p.exclusive(c, c.EVIDENCE / 'admission-nonce', nonce.encode(), main_end)
-        p.write(c, 'admission-identity.json', {'controller': ipc.process_identity(os.getpid()),
-                'main_deadline': main_end, 'source_admission': admission,
-                'fifo': {name: p.private(c, c.EVIDENCE / (name + '.fifo'), 'fifo') for name in ('stdout', 'stderr')}}, main_end)
-        record['launch_utc'] = _utc()
-        code, _, _ = clients.run(c.LAUNCH, main_end)
-        if code:
-            raise ValueError('service launch failed; ownership ambiguous')
-        record['release'] = _accept(c, server, logs, service, {**admission, 'nonce': nonce}, main_end)
-        raw, record['samples'] = _monitor(c, service, logs, main_end)
-        record['terminal'] = counters(c, raw)
-        if raw.get('Result') != 'success' or raw.get('ExecMainCode') != '1' or raw.get('ExecMainStatus') != '0':
-            raise ValueError('service API exit failed')
-        record['api'] = _api_receipts(c, admission, main_end)
-        if p.admission(c, main_end) != admission:
-            raise ValueError('source/protocol drift after preparation')
-        _clean(c, clients, main_end, admission)
-        record['status'] = 'success'
-    except BaseException as error:
-        record['error'] = {'type': failure_category(error), 'reason': 'preparation failed'}
-    finally:
-        if latched:
-            # Earlier failures get a bounded cleanup window too, never more than610s total.
-            cleanup_end = min(outer_end, time.monotonic() + c.CLEANUP_SECONDS)
-            if logs is not None:
+        started = (getattr(sys, '_rwsp_prepare_started', None) if early.enabled
+                   else getattr(sys, '_rwsp_prepare_started', time.monotonic()))
+        early.stage = 'bootstrap'
+        if early.enabled and (type(started) is not float
+                or not 0 <= time.monotonic() - started < c.MAIN_SECONDS):
+            raise PermissionError('fixed controller clock missing or expired')
+        main_end = started + c.MAIN_SECONDS
+        outer_end = main_end + c.CLEANUP_SECONDS
+        before = resource.getrusage(resource.RUSAGE_SELF)
+        early.stage = 'bootstrap'
+        _bootstrap(c)
+        early.stage = 'source_admission'
+        admission = p.admission(c, main_end)
+        early.stage = 'clients_init'
+        if not early.enabled:
+            clients = Clients()
+        else:
+            clients = Clients.__new__(Clients)
+            clients.__init__()
+        logs = server = None
+        early.stage = 'service_init'
+        service = Service(c, clients)
+        record = {'status': 'failed', 'started_utc': _utc(), 'started_monotonic': started,
+                  'source_admission': admission, 'controller_groups': sorted(os.getgroups()), 'scientific_acceptance': False, 'image_id': None,
+                  'build_executable': False, 'retry_authorized': False, 'error': None,
+                  'cleanup': {'confirmed': False}, 'api': None, 'samples': [],
+                  'api_failure_diagnostic': {'state': 'unknown', 'stage': None, 'category': None}}
+        latched = False
+        try:
+            early.stage = 'source_clean'
+            _clean(c, clients, main_end, admission)
+            early.stage = 'disk_floor'
+            _disk(c)
+            early.stage = 'interpreter'
+            _interpreter(c, main_end)
+            early.stage = 'service_absence'
+            service.absent(main_end)
+            early.stage = 'latch'
+            _latch(c, admission, main_end)
+            latched = True
+            early.stage = 'logs_init'
+            logs = ipc.Logs(c)
+            clients.drain = logs.drain
+            early.stage = 'socket_setup'
+            server = ipc.setup_socket(c, main_end)
+            early.stage = 'admission_identity'
+            nonce = secrets.token_hex(32)
+            p.exclusive(c, c.EVIDENCE / 'admission-nonce', nonce.encode(), main_end)
+            p.write(c, 'admission-identity.json', {'controller': ipc.process_identity(os.getpid()),
+                    'main_deadline': main_end, 'source_admission': admission,
+                    'fifo': {name: p.private(c, c.EVIDENCE / (name + '.fifo'), 'fifo') for name in ('stdout', 'stderr')}}, main_end)
+            record['launch_utc'] = _utc()
+            early.stage = 'child_launch'
+            code, _, _ = clients.run(c.LAUNCH, main_end)
+            if code:
+                raise ValueError('service launch failed; ownership ambiguous')
+            early.stage = 'release_accept'
+            record['release'] = _accept(c, server, logs, service, {**admission, 'nonce': nonce}, main_end)
+            early.stage = 'monitor'
+            raw, record['samples'] = _monitor(c, service, logs, main_end)
+            early.stage = 'terminal_counters'
+            record['terminal'] = counters(c, raw)
+            if raw.get('Result') != 'success' or raw.get('ExecMainCode') != '1' or raw.get('ExecMainStatus') != '0':
+                raise ValueError('service API exit failed')
+            early.stage = 'api_receipts'
+            record['api'] = _api_receipts(c, admission, main_end)
+            early.stage = 'source_postadmission'
+            if p.admission(c, main_end) != admission:
+                raise ValueError('source/protocol drift after preparation')
+            early.stage = 'source_postclean'
+            _clean(c, clients, main_end, admission)
+            record['status'] = 'success'
+        except BaseException as error:
+            early.capture(error)
+            record['error'] = {'type': failure_category(error), 'reason': 'preparation failed'}
+        finally:
+            if latched:
+                early.stage = 'unknown'
+                # Earlier failures get a bounded cleanup window too, never more than610s total.
+                cleanup_end = min(outer_end, time.monotonic() + c.CLEANUP_SECONDS)
+                if logs is not None:
+                    try:
+                        logs.drain()
+                    except (OSError, ValueError) as error:
+                        early.capture(error)
+                        record['status'] = 'failed'
+                        record['log_error'] = failure_category(error)
+                clients.drain = lambda: None
+                record['cleanup'] = service.cleanup(cleanup_end - .5)
+                if not record['cleanup']['confirmed'] or clients.ambiguous:
+                    record['status'] = 'cleanup_incomplete'
+                record['api_states'] = {name: os.path.lexists(c.OUTPUT / name) for name in ('consumed', 'started.json', 'complete.json', 'incomplete.json')}
+                record['api_failure_diagnostic'] = _api_failure_diagnostic(
+                    c, record['cleanup']['confirmed'] and not clients.ambiguous, record['api_states'], outer_end)
+                record['clients'] = clients.records
+                record['cleanup_monotonic'] = time.monotonic()
+                record['wall_seconds'] = time.monotonic() - started
+                after = resource.getrusage(resource.RUSAGE_SELF)
+                record['accounting'] = {'controller_cpu_seconds': after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime,
+                                        'manager_cpu_seconds': None, 'aggregate_cpu_seconds': None,
+                                        'controller_inblock': after.ru_inblock - before.ru_inblock,
+                                        'controller_oublock': after.ru_oublock - before.ru_oublock,
+                                        'scope': 'overlapping counters; IO blocks are not bytes; final receipt tail excluded'}
                 try:
-                    logs.drain()
-                except (OSError, ValueError) as error:
-                    record['status'] = 'failed'
-                    record['log_error'] = failure_category(error)
-            clients.drain = lambda: None
-            record['cleanup'] = service.cleanup(cleanup_end - .5)
-            if not record['cleanup']['confirmed'] or clients.ambiguous:
-                record['status'] = 'cleanup_incomplete'
-            record['api_states'] = {name: os.path.lexists(c.OUTPUT / name) for name in ('consumed', 'started.json', 'complete.json', 'incomplete.json')}
-            record['api_failure_diagnostic'] = _api_failure_diagnostic(
-                c, record['cleanup']['confirmed'] and not clients.ambiguous, record['api_states'], outer_end)
-            record['clients'] = clients.records
-            record['cleanup_monotonic'] = time.monotonic()
-            record['wall_seconds'] = time.monotonic() - started
-            after = resource.getrusage(resource.RUSAGE_SELF)
-            record['accounting'] = {'controller_cpu_seconds': after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime,
-                                    'manager_cpu_seconds': None, 'aggregate_cpu_seconds': None,
-                                    'controller_inblock': after.ru_inblock - before.ru_inblock,
-                                    'controller_oublock': after.ru_oublock - before.ru_oublock,
-                                    'scope': 'overlapping counters; IO blocks are not bytes; final receipt tail excluded'}
-            try:
-                retained = _evidence_size(c)
-                if retained + len(p.canonical_json(record)) > c.META_CAP:
-                    raise ValueError('final metadata exceeds aggregate cap')
-                p.write(c, 'controller-final.json', record, outer_end)
-            except (OSError, ValueError, TimeoutError, MemoryError):
-                # No fake receipt/success when the OS or remaining budget prevents publication.
-                record['status'] = 'cleanup_incomplete'
-        if server is not None:
-            server.close()
-        if logs is not None:
-            logs.close()
-        clients.close()
-    if record['status'] != 'success':
-        raise RuntimeError('preparation ' + record['status'] + '; preserve exclusive attempt, no retry')
-    return record
+                    early.stage = 'final_receipt'
+                    retained = _evidence_size(c)
+                    if retained + len(p.canonical_json(record)) > c.META_CAP:
+                        raise ValueError('final metadata exceeds aggregate cap')
+                    p.write(c, 'controller-final.json', record, outer_end)
+                except (OSError, ValueError, TimeoutError, MemoryError) as error:
+                    early.capture(error)
+                    # No fake receipt/success when the OS or remaining budget prevents publication.
+                    record['status'] = 'cleanup_incomplete'
+            if not early.enabled:
+                if server is not None:
+                    server.close()
+                if logs is not None:
+                    logs.close()
+                clients.close()
+        if record['status'] != 'success':
+            early.stage = 'unknown'
+            raise RuntimeError('preparation ' + record['status'] + '; preserve exclusive attempt, no retry')
+        return record
+    except BaseException as error:
+        early.capture(error)
+        raise
+    finally:
+        if early.enabled:
+            early.finish(clients, server, logs, outer_end)
 
 
 def run():
