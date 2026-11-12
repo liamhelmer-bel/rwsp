@@ -3665,3 +3665,22 @@ object = "exp-surgeon-rocm-smoke-v2"
 subject = "finding-surgeon-rocm-v2-static-failure-hypothesis-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "finding-phase4-integration-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts combined Phase 4 engineering milestone"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO at clean 5ee1ac94c162cc647ba1840786e54ee35e3854d8. Raw 364787 bytes SHA256 415ead7d7e2513348040b2ff9c2d518e35c4ffae0b128702c151e46be9c99fc4, wrapper 192.70748447999358 seconds. All 348 pinned CPU tests passed in 21.08 seconds, ontology 225/302 valid; accepted branch protocols, ontology union, selection API and reference spec verified. No blockers. Nonblocking findings retained: 21 inherited ripwire findings; later ROCm evidence metadata/status seal; reviewed hook adds inner_verifier_launcher_threads and rewords OpenBLAS note in CPU accounting records without numerical changes. Accepted be6 evidence remains source-bound; any new experiment requires its own frozen protocol and exact source. GO covers milestone merge only, not full Phase4, GPU, rental or scientific readiness. No experiments or protected rows accessed."
+sources = ["docs/phase4/integration-review.json", "docs/phase4/integration.md", "docs/phase4/readiness-handoff.md"]
+
+[[edges]]
+subject = "finding-phase4-integration-go-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[edges]]
+subject = "finding-phase4-integration-go-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-rocm-smoke-v2"

@@ -102,6 +102,15 @@ human interface without assuming that inter-model communication must be prose.
 
 This handoff adds documentation and data-only validated references. It changes
 no numerical behavior, runtime, frozen protocol, experiment or service. The
-initial integrated implementation passed all 348 pinned CPU tests; final
-branch-evidence integration and independent actual Claude integration review
-are recorded separately in [the integration note](integration.md).
+initial integrated implementation passed all 348 pinned CPU tests. Actual
+Claude accepted the evidence-integrated milestone at `5ee1ac9`, with no
+blockers, 348 passing CPU tests and ontology 225/302 before sealing. Acceptance
+is limited to merging this engineering milestone. The 21 inherited quality
+findings remain. Review metadata and scope are recorded in
+[the integration note](integration.md) and [review record](integration-review.json).
+
+At the merged source, the reviewed ROCm hook adds
+`inner_verifier_launcher_threads` and rewords the OpenBLAS accounting note
+for CPU records without changing numerics. The accepted `be6f2ed` evidence
+remains bound to its own source; a new experiment must freeze its own protocol
+and source. This handoff does not authorize a replay.

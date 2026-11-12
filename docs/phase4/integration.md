@@ -55,3 +55,28 @@ quality findings remain, with no integration refactor to suppress them.
 Final evidence-integrated validation: all 348 pinned CPU unit tests passed in
 24.441 seconds; ontology validation and whitespace checks passed. No experiment,
 engine, service, GPU import or protected split row was accessed for this work.
+
+Actual Claude independently returned **GO to merge this engineering milestone**
+at clean `5ee1ac94c162cc647ba1840786e54ee35e3854d8`, with no blockers.
+The [review metadata and final text](integration-review.json) record raw
+364,787 bytes, SHA256
+`415ead7d7e2513348040b2ff9c2d518e35c4ffae0b128702c151e46be9c99fc4`,
+wrapper wall 192.70748447999358 seconds, 348 passing pinned CPU tests in
+21.08 seconds and ontology 225/302 before this seal. The reviewer checked
+protocol preservation, automatic code merge, ontology union and CPU reference
+spec, relying on the prior accepted artifact audits. This is milestone merge
+acceptance only; the 21 inherited quality findings remain open, as do broader
+Phase 4, GPU, rental and scientific gates. ROCm evidence metadata and its
+experiment-label refinement remain for the later ROCm-owned seal.
+
+The already-reviewed ROCm hook adds `inner_verifier_launcher_threads` to CPU
+accounting records and rewords the OpenBLAS note at the merged source. These
+record fields differ from accepted `be6f2ed` evidence; numerical behavior is
+unchanged. The accepted CPU evidence belongs to its exact executed source.
+Every new experiment requires a new frozen protocol, source identity and
+review; neither this merge nor its acceptance authorizes a replay.
+
+Seal validation: ontology is valid with 226 typed nodes and 304 edges; all 348
+pinned CPU tests passed in 22.181 seconds and whitespace checks passed. Existing
+ontology entries are unchanged; only the review finding and its two evaluation
+edges were appended. Runtime, tests and frozen protocols are unchanged.
