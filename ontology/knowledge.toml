@@ -4992,3 +4992,24 @@ sources = ["docs/phase4/rocm-omission-toml-repair-code-review.json", "docs/phase
 subject = "finding-rocm-omission-toml-repair-code-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-omission-toml-repair-design-20261112"
+
+[[nodes]]
+id = "exp-rocm-context-narrow-preparation-v2"
+type = "Experiment"
+label = "Sole offline omission-limited ROCm context preparation successor"
+evidence = "planned"
+recorded = "2026-11-12"
+status = "planned"
+detail = "Frozen full real-TOML protocol after accepted repair CODE70677fca and seal1e11d0a; source manifest150files30224bytes and fixed code/raw/design/diagnostic/packager evidence pinned. Both descendant wirefields exact unknown decode to unchanged runtime nulls. FinalROOT existing-records-only preflight154pins/fourlocks has zero normalization/omission conflicts; real full-tree parse and actual admission pass with only futureprotocol read substituted. Sole attempt600main+10cleanup clipped610, unchanged AS2GiB/TasksMax1/private network/devices and no engine/build/model/GPU/data/network/paidwork. Unknown omitted descendants/bytes remainnull. Exact sourcebound protocol and externaldriver review plus root coordination release still required; no runtimeGO/consumption or result claimed. Original prefreeze negative and42oldprotocols preserved."
+protocol = "experiments/20261112-rocm-context-narrow-preparation-v2/protocol.toml"
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v2/protocol.toml", "docs/phase4/rocm-successor-prefreeze-repair-manifest.json"]
+
+[[edges]]
+subject = "exp-rocm-context-narrow-preparation-v2"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-rocm-context-narrow-preparation-v2"
+predicate = "depends_on"
+object = "finding-rocm-omission-toml-repair-code-go-20261112"

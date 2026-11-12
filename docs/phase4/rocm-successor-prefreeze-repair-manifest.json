@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "PASS_BEFORE_FREEZE",
+  "reviewed_source_commit": "70677fca0753f1c554c0da39e90b2d5628f8d4de",
+  "accepted_seal_commit": "1e11d0ae5bba37d7070020e37214fcf7c4e8db72",
+  "artifacts": {
+    "counts.json": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-protocol/runs/rocm-successor-prefreeze-repair/counts.json",
+      "size_bytes": 484,
+      "sha256": "d1b1d07b9b6c85bab46a863219b3f70b18d0cb5ced98587df6dec743f5ac396a"
+    },
+    "admission.json": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-protocol/runs/rocm-successor-prefreeze-repair/admission.json",
+      "size_bytes": 888,
+      "sha256": "a3752d30c06d9129cbf69adc5e5eff3b694a221553dfa180a421ef74934664e2"
+    }
+  },
+  "counts": {
+    "host_pins": {
+      "count": 154,
+      "normalization_changes": 0,
+      "omission_conflicts": 0
+    },
+    "lock_paths": {
+      "count": 4,
+      "normalization_changes": 0,
+      "omission_conflicts": 0
+    },
+    "status": "PASS",
+    "scope": "existing records only; no runtime input I/O",
+    "root_matches_fixed": true,
+    "source_commit": "70677fca0753f1c554c0da39e90b2d5628f8d4de",
+    "report_bytes": 2135,
+    "report_sha256": "235b17bb01511e864ea19753c4dbbc018b3e94115067ece06db3a9ee0402f59e"
+  },
+  "runtime_input_io": false,
+  "attempt_consumed": false,
+  "method": "Accepted bounded existingseal/report readers; lexicalnormalize/guard all154existingpinstrings/fourlockvariants. Real completeTOML parse/tree equality and actual admission with only fixedfutureprotocol read substitution; full150source/reviews real. No inventory/stat/readlink/payload of runtime inputs.",
+  "preserved_negative": "docs/phase4/rocm-successor-prefreeze-stop-manifest.json",
+  "models_revisions": "not applicable",
+  "seeds": "not applicable",
+  "hardware": "metadata and CPU only; no model/GPU operation"
+}
