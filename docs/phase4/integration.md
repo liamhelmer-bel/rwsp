@@ -109,7 +109,7 @@ increase in `_removed_cgroup_absence` (19 to 21), already present in reviewed
 v3 source. No baseline or suppression was changed. The 21 findings from the
 earlier broad integration scan remain historical inherited findings; this
 production-scoped result does not erase them. Independent actual Claude review
-of this integration delta is pending.
+of this integration delta is accepted; the seal is recorded below.
 
 Validation for this v3 integration: all 370 pinned CPU tests passed in 22.506
 seconds; ontology 235/317 and whitespace checks passed. V2 negative report and
@@ -118,3 +118,25 @@ main-specific devpts implementation/test files remain byte-identical to main.
 The CPU reference spec, estimate and denied approval report reproduce exactly.
 No experiment, engine, service, GPU import, network or actual protected split
 row was accessed for this integration.
+
+Actual Claude returned **GO with no blockers** for v3 integration at clean
+`c9a9aae6c67f5c53c8b58bbb0c3d45ce05174852`. The separate
+[ROCm integration review record](rocm-integration-review.json) preserves the
+exact final text and raw identity: 115,571 bytes, SHA256
+`44191bf049b62b05dcc4b8c07867113c9aae40b7d05c4fac08f8829f9b50256e`,
+wrapper wall 84.02070146100596 seconds. The reviewer reconstructed the automatic
+source/test merge, verified ontology union and preserved protocols/evidence,
+and passed 370 pinned CPU tests in 22.130 seconds with ontology 235/317.
+The production quality result and prior raw artifact audits were not rerun by
+this reviewer. The earlier [integration audit](integration-review.json) is
+unchanged. Acceptance covers the combined CPU and local host ROCm engineering
+milestone only, with the 21 historical quality findings retained. The merged
+source has not itself been experimentally executed; all experiments remain
+bound to their accepted execution source. Phase 4, transport, GPU-container,
+CUDA, rental and scientific gates are not completed by this acceptance.
+
+V3 integration seal validation: all 370 pinned CPU tests passed in 21.432
+seconds, ontology validates with 236 typed nodes and 319 edges, and whitespace
+checks pass. Existing ontology entries and the earlier integration audit remain
+unchanged. This seal changes only review metadata, documentation and its new
+Finding/evaluation edges; runtime, tests and frozen protocols are unchanged.

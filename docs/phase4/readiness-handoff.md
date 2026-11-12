@@ -134,8 +134,12 @@ initial integrated implementation passed all 348 pinned CPU tests. Actual
 Claude accepted the evidence-integrated milestone at `5ee1ac9`, with no
 blockers, 348 passing CPU tests and ontology 225/302 before sealing. Acceptance
 covered that earlier milestone. The v3 integration adds the independently
-accepted lifecycle implementation, tests and host evidence; independent
-Claude review of this integration delta is pending. The 21 historical inherited
+accepted lifecycle implementation, tests and host evidence. Actual Claude
+accepted this integration at `c9a9aae`, with no blockers, 370 passing CPU tests
+and ontology 235/317 before sealing. The
+[separate ROCm integration audit](rocm-integration-review.json) preserves its
+exact final text and limited milestone scope. The merged source has not itself
+been experimentally executed. The 21 historical inherited
 quality findings remain documented. Review metadata and scope are recorded in
 [the integration note](integration.md) and [review record](integration-review.json).
 

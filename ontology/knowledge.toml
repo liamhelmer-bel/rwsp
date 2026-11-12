@@ -3831,3 +3831,22 @@ object = "exp-surgeon-rocm-smoke-v3"
 subject = "finding-surgeon-rocm-v3-evidence-go-20261112"
 predicate = "evaluates"
 object = "result-surgeon-rocm-v3-host-engineering"
+
+[[nodes]]
+id = "finding-phase4-rocm-v3-integration-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts CPU and local host ROCm v3 integration milestone"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO with no blockers at c9a9aae6c67f5c53c8b58bbb0c3d45ce05174852, exact parents f86a046 and 102f891. Raw 115571 bytes SHA256 44191bf049b62b05dcc4b8c07867113c9aae40b7d05c4fac08f8829f9b50256e, wrapper 84.02070146100596 seconds. All 370 pinned CPU tests passed in 22.130 seconds, ontology 235/317 valid. Reviewer reconstructed automatic source/test merge, exact ontology union, all 40 protocols and preserved v2 negative/devpts/CPU reference identities; author production quality report and prior artifact audits were not independently rerun. Earlier integration audit and 21 historical quality findings preserved. Milestone acceptance only; merged source not experimentally executed, exact execution source 1571ed4 retained. GPU container, CUDA, remote, rental and scientific gates remain open."
+sources = ["docs/phase4/rocm-integration-review.json", "docs/phase4/integration.md", "docs/phase4/readiness-handoff.md"]
+
+[[edges]]
+subject = "finding-phase4-rocm-v3-integration-go-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[edges]]
+subject = "finding-phase4-rocm-v3-integration-go-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"
