@@ -1,10 +1,11 @@
 # Bounded transport implementation
 
 This is the stage/collect-only implementation of the accepted
-[transport design](remote-transport-design.md). Actual Claude approved the prior
-source `4313061d9aedd702eaf7dd31e1ab01f19f0d9888` for fake-local stage/collect.
-The revisions described below await a targeted actual Claude review; the prior
-GO is not approval of changed source. Unit-test observations are engineering
+[transport design](remote-transport-design.md). Actual Claude approved revised
+source `dd04d83f699ec3a4ec309fc4a27c9e7668dae9fd` for fake-local stage/collect
+after the initial GO at `4313061d9aedd702eaf7dd31e1ab01f19f0d9888`.
+The [review manifest](remote-transport-code-review.json) preserves both exact
+final verdicts separately. Unit-test observations are engineering
 evidence, not an experiment result or a remote deployment claim.
 
 The original actual Claude auto review reran 400 tests successfully in 29.6
@@ -13,6 +14,20 @@ seconds. Its raw local record is
 `becca176398b709d6e28ab217ccdf8cf5bc9aada7a42899e4797af214ca231e6`;
 wrapper wall time was 162.04123069898924 seconds. This preserves the prior-source
 review identity separately from the revised-source decision.
+
+The targeted actual Claude auto review returned **GO**, with no new blockers.
+Its raw record is `runs/reviews/phase4-remote-transport-code-review-v2.jsonl`,
+131300 bytes, SHA256
+`4c8c731816355b31bdd450dd40adc68c89dc865f436ff3fc4000063a2b601ac7`;
+wrapper wall time was 123.43886320199817 seconds. The reviewer reported 408
+full-suite tests passing in 32.4 seconds, 38 focused transfer tests passing in
+10.0 seconds, the combined remote/transfer/process suite passing, ontology tests
+passing, and a clean diff and worktree before and after review. The reviewer
+made no edits and ran no SSH, network, GPU or service commands. Approval covers
+only synthetic stage/collect. Conservative interrupt uncertainty tagging and
+observable mutation checks under the same-UID trust assumption remain explicit
+nonblocking limitations. Real connections, remote training and paid launches
+remain denied. These are review observations, not scientific results.
 
 `remote_transport.prepare_stage` validates a private local bundle, the canonical
 CPU fixture spec, protocol/model/data/runtime/split/seed pins, and each selected
@@ -99,7 +114,10 @@ validation passed with 229 typed nodes and 308 edges. `git diff --check` passed.
 These observations belong to the original builder source. Revised-source
 validation passed all 408 tests in 40.957 seconds and the focused transport
 suite passed 60 tests in 11.631 seconds, including the review regression cases.
-Ontology validation again passed with 229 typed nodes and 308 edges.
+Ontology validation again passed with 229 typed nodes and 308 edges. After
+recording both code-review findings, the documentation/ontology seal passed
+all 408 tests in 31.802 seconds and ontology validation with 231 typed nodes
+and 310 edges; diff checks passed. The seal changes no production code.
 
 Ripwire's quality pass prompted splitting the original pipe loop into focused
 methods. The review revision also separates source byte verification from
@@ -117,4 +135,4 @@ unittest methods as dead code; these are recorded limitations, not a claim of a
 clean repository-wide quality gate. The short duplicate assertion shapes in
 independent consumed-stage and root-permission tests are retained because they
 verify different failures; combining them would hide those separate cases.
-No findings have been suppressed. The targeted review must assess these tradeoffs.
+No findings have been suppressed. The targeted actual review accepted these tradeoffs without new blockers.
