@@ -3,7 +3,7 @@
   "status": "GO",
   "review_kind": "DESIGN only",
   "reviewer": "Actual Claude Opus5.5 AUTO via cli --permission-mode auto --safe-mode; Read/Bash only; no MCP/hooks",
-  "reviewed_commit": "25c61b876",
+  "reviewed_commit": "25c61b87697b54e4cf18f21c6f1602beedd39667",
   "root_acceptance": "pending",
   "review_exit_code": 0,
   "review_wrapper_wall_seconds": 194.72231057600584,
