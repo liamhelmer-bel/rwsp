@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "tool": "ripwire . --quality-delta",
+  "exit_code": 2,
+  "baseline": "git-HEAD d416b1df38df2811f053d48fb01635f30261c1bc",
+  "status": "findings_disposed_pending_independent_review",
+  "counts": {
+    "baseline": "git-HEAD",
+    "regressions": "23",
+    "minor": "1",
+    "acked": "0",
+    "preexisting-worse": "13",
+    "new-symbol": "10",
+    "gating": "12",
+    "at": "d416b1df3+dirty"
+  },
+  "findings": [
+    {
+      "kind": "complexity",
+      "sym": "external_inputs",
+      "was": "0",
+      "now": "25",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/external-postcheck.py:111",
+      "disposition": "retained_with_reason",
+      "reason": "External trust admission keeps each fixed source, credential, root release, Git freeze, file pin and actual-review condition explicit. This standalone independent stdlib postcheck intentionally imports no repository helper."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::FakeClients::FakeClients",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py:38",
+      "disposition": "retained_with_reason",
+      "reason": "Synthetic unittest class or mock reached through unittest discovery or patch injection; the three guard tests passed. Static reachability cannot follow those calls."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::FakeService::FakeService",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py:45",
+      "disposition": "retained_with_reason",
+      "reason": "Synthetic unittest class or mock reached through unittest discovery or patch injection; the three guard tests passed. Static reachability cannot follow those calls."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::FakeService::__init__",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py:46",
+      "disposition": "retained_with_reason",
+      "reason": "Synthetic unittest class or mock reached through unittest discovery or patch injection; the three guard tests passed. Static reachability cannot follow those calls."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::FakeService::show",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py:48",
+      "disposition": "retained_with_reason",
+      "reason": "Synthetic unittest class or mock reached through unittest discovery or patch injection; the three guard tests passed. Static reachability cannot follow those calls."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::GuardTests::GuardTests",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py:18",
+      "disposition": "retained_with_reason",
+      "reason": "Synthetic unittest class or mock reached through unittest discovery or patch injection; the three guard tests passed. Static reachability cannot follow those calls."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::GuardTests::test_actual_source_check_and_expired_read_before_open",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py:19",
+      "disposition": "retained_with_reason",
+      "reason": "Synthetic unittest class or mock reached through unittest discovery or patch injection; the three guard tests passed. Static reachability cannot follow those calls."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::GuardTests::test_cleanup_and_close_exceptions_preserve_first_failure_and_receipt",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py:32",
+      "disposition": "retained_with_reason",
+      "reason": "Synthetic unittest class or mock reached through unittest discovery or patch injection; the three guard tests passed. Static reachability cannot follow those calls."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::GuardTests::test_optimize_refuses_before_source",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py:25",
+      "disposition": "retained_with_reason",
+      "reason": "Synthetic unittest class or mock reached through unittest discovery or patch injection; the three guard tests passed. Static reachability cannot follow those calls."
+    },
+    {
+      "kind": "duplication",
+      "members": "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py::GuardTests::test_actual_source_check_and_expired_read_before_open | experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::GuardTests::test_actual_source_check_and_expired_read_before_open",
+      "tokens": "61",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py:19",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "The v2 experiment is immutable. The v3 synthetic regression independently exercises its own driver with no runtime or service operations, retaining the reviewed assertions."
+    },
+    {
+      "kind": "duplication",
+      "members": "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py::GuardTests::test_cleanup_and_close_exceptions_preserve_first_failure_and_receipt | experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::GuardTests::test_cleanup_and_close_exceptions_preserve_first_failure_and_receipt",
+      "tokens": "456",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py:32",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "The v2 experiment is immutable. The v3 synthetic regression independently exercises its own driver with no runtime or service operations, retaining the reviewed assertions."
+    },
+    {
+      "kind": "duplication",
+      "members": "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py::GuardTests::test_optimize_refuses_before_source | experiments/20261112-rocm-context-narrow-preparation-v3/verify_launch.py::GuardTests::test_optimize_refuses_before_source",
+      "tokens": "67",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py:25",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "The v2 experiment is immutable. The v3 synthetic regression independently exercises its own driver with no runtime or service operations, retaining the reviewed assertions."
+    },
+    {
+      "kind": "duplication",
+      "members": "bounded | bounded | bounded",
+      "tokens": "232",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:29",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "Reviewed v2 experiment remains immutable. V3 launch and independent postcheck require self-contained stdlib admission before any repository import; these small local guards deliberately preserve the reviewed bounded-read/source and strict-JSON contracts."
+    },
+    {
+      "kind": "duplication",
+      "members": "check | check | check",
+      "tokens": "19",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:24",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "Reviewed v2 experiment remains immutable. V3 launch and independent postcheck require self-contained stdlib admission before any repository import; these small local guards deliberately preserve the reviewed bounded-read/source and strict-JSON contracts."
+    },
+    {
+      "kind": "duplication",
+      "members": "consume_external | exclusive",
+      "tokens": "112",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/launch.py:215",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "Distinct one-use admission and final receipt writers preserve different destinations, limits, encodings and timing. Two short exclusive0600 writes avoid broadening the callable final-receipt API; final serialization is excluded from the timed guarantee."
+    },
+    {
+      "kind": "duplication",
+      "members": "exclusive | exclusive",
+      "tokens": "103",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:96",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "Reviewed v2 experiment remains immutable. V3 launch and independent postcheck require self-contained stdlib admission before any repository import; these small local guards deliberately preserve the reviewed bounded-read/source and strict-JSON contracts."
+    },
+    {
+      "kind": "duplication",
+      "members": "external_inputs | external_inputs",
+      "tokens": "813",
+      "origin": "new-symbol",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/external-postcheck.py:111",
+      "disposition": "retained_with_reason",
+      "reason": "Independent postcheck repeats stdlib-only root release admission without importing or executing the driver or repository source; shared code would weaken that independence and introduce an unadmitted import."
+    },
+    {
+      "kind": "duplication",
+      "members": "pairs | pairs | unique",
+      "tokens": "33",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/external-postcheck.py:101",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "Reviewed v2 experiment remains immutable. V3 launch and independent postcheck require self-contained stdlib admission before any repository import; these small local guards deliberately preserve the reviewed bounded-read/source and strict-JSON contracts."
+    },
+    {
+      "kind": "duplication",
+      "members": "prelaunch | prelaunch",
+      "tokens": "669",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:107",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "Reviewed v2 experiment remains immutable. V3 launch and independent postcheck require self-contained stdlib admission before any repository import; these small local guards deliberately preserve the reviewed bounded-read/source and strict-JSON contracts."
+    },
+    {
+      "kind": "duplication",
+      "members": "source_before_imports | source_before_imports | source_before_imports",
+      "tokens": "496",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:55",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "Reviewed v2 experiment remains immutable. V3 launch and independent postcheck require self-contained stdlib admission before any repository import; these small local guards deliberately preserve the reviewed bounded-read/source and strict-JSON contracts."
+    },
+    {
+      "kind": "new-clone-of-reused-helper",
+      "sym": "bounded | bounded | bounded",
+      "was": "0",
+      "now": "4",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:29",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "Reviewed v2 experiment remains immutable. V3 launch and independent postcheck require self-contained stdlib admission before any repository import; these small local guards deliberately preserve the reviewed bounded-read/source and strict-JSON contracts."
+    },
+    {
+      "kind": "new-clone-of-reused-helper",
+      "sym": "check | check | check",
+      "was": "0",
+      "now": "7",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py:24",
+      "gating": "1",
+      "disposition": "retained_with_reason",
+      "reason": "Reviewed v2 experiment remains immutable. V3 launch and independent postcheck require self-contained stdlib admission before any repository import; these small local guards deliberately preserve the reviewed bounded-read/source and strict-JSON contracts."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "main",
+      "was": "108",
+      "now": "113",
+      "sev": "minor",
+      "p": "docs/phase4/rocm-preparation-evidence-union-review.json:8",
+      "disposition": "retained_with_reason",
+      "reason": "Additional root-release binding and one-use external admission are explicit guard conditions; scanner locator points into a historical review JSON rather than the new script. Existing historical content is unchanged."
+    }
+  ],
+  "production_source_changed": false,
+  "full_source_tests": "Reuse root accepted 755 PASS in 59.209s; no production source changes."
+}

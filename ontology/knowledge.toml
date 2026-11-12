@@ -5628,3 +5628,79 @@ sources = ["docs/phase4/rocm-source-provenance-intake-design-review.json", "docs
 subject = "finding-rocm-source-intake-design-go-20261112"
 predicate = "evaluates"
 object = "decision-rocm-source-provenance-intake-20261112"
+
+[[nodes]]
+id = "exp-rocm-context-narrow-preparation-v3"
+type = "Experiment"
+label = "Single offline omission-limited v3 preparation with static failure stages"
+evidence = "planned"
+recorded = "2026-11-12"
+status = "complete"
+detail = "Frozen exact v3 identity after accepted CODE14f37f03/seale787ce1d and root integrated171source. Existing-records-only154runtimepins/fourlockvariants plus hostseal normalization preflight has zero changes and zero selector-prefix intersections, no installedruntime/private report rows read. One600main+10cleanup clipped610 offline context preparation only after actual PROTOCOL/driverGO and separate rootrelease; external45prelaunch615controllerguard10cleanup30postcheck scopes do not extend productioncaps. Missing descendants remain unknown; static20stage/11category failure diagnostic or unknown. No engine/model/GPU/network/paid action, retry/reset or ABI/scientific/B1-B10/readiness authority. Prior v2 failed stage/cause remain unknown. At freeze this was planned only. Later actual PROTOCOL GO and separate rootrelease authorized one failed invocation; Run/Result record it. Complete means stopped attempt recorded, not preparation success."
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v3/protocol.toml", "experiments/20261112-rocm-context-narrow-preparation-v3/execution-recipe.json", "docs/phase4/rocm-diagnostic-v3-preflight.json"]
+
+[[edges]]
+subject = "exp-rocm-context-narrow-preparation-v3"
+predicate = "derived_from"
+object = "finding-rocm-diagnostic-v3-binding-code-go-20261112"
+
+[[nodes]]
+id = "finding-rocm-diagnostic-v3-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude approves frozen v3 protocol and independent external guards"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto PROTOCOL/driver GO no blockers at immutable394b4f1110466ab20c3754938349b10246cce5e2; raw445306bytes SHAd9d24b306f47baefe2b1d03f024ca49b594c48990391bfa09a312f5a184fac8e wrapper192.01125816302374seconds exit0. Full real TOML exact fixedv3 admission source171 PASS with both unknown descendant sentinels decodedNone,154pin/fourlock existingrecords preflight zero intersections,45historicalprotocols/source/tests unchanged. Reviewer independently3syntheticguardtests and10ontologytests PASS340nodes466edges valid. All23qualityfindings including12gating individually accepted for frozenv2/independent stdlib guards or tested mocks; no blanket quality PASS. Root independent read no concreteblocker. External45prelaunch excludesinitialstdlib; controller600main+10cleanup clipped610; external615clientguard10cleanup plus30postadmission and independent30postcheck have distinct scopes/tails, no wholehost CPU/time guarantee. Firstinvocation consumes authorization evenprelatchfailure; immediate independentpostcheck required beforetrackedwrites evenfailure. Committed seal/Finding metadata appended afterreview. No script/controller/service/target experiment executed and no engine/model/GPU/network/paid action. Separate rootrelease still required; priorv2 failedcauseunknown."
+sources = ["docs/phase4/rocm-diagnostic-v3-protocol-review.json", "experiments/20261112-rocm-context-narrow-preparation-v3/protocol.toml"]
+
+[[edges]]
+subject = "finding-rocm-diagnostic-v3-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-context-narrow-preparation-v3"
+
+[[nodes]]
+id = "run-20261112-rocm-context-narrow-preparation-v3"
+type = "Run"
+label = "Sole released offline diagnostic v3 controller invocation failed"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Sole rootreleased invocation at cleanff27e82f55e7e2a313e82fef708eae7c18fc641f protocol9976bytes SHAe8654e10523f284d2116a934cd307b084145066eb01f8410f663b680657a234c source171b724. Controller exit1 after clientwall0.22992148401681334s waitedCPU0.20427299999999998s;47stderrbytes textnotretained. Externaladmission consumed, EVIDENCE/OUTPUT absent atobservation; controllerfinal/cursor/unitidentity/ownedcleanup unavailable. Externalclients confirmedabsent, expectedcgroup absent and925proc37506bytes boundedtaskabsence; finalservice notfoundinactive. Sourcepostadmission matchestrue; separate immediate stdlibpostcheckPASS0.03807462000986561s beforetrackedwrites. Service/manager/aggregateCPU and contexttotalsnull; distinctcounters notsummed. Allraws/receipts preserved, no retry/reset/migration oradditionaltargetprobes. Actual evidenceaudit pending."
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v3/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v3/manifest.json"]
+
+[[edges]]
+subject = "run-20261112-rocm-context-narrow-preparation-v3"
+predicate = "part_of"
+object = "exp-rocm-context-narrow-preparation-v3"
+
+[[nodes]]
+id = "result-rocm-context-narrow-preparation-v3-20261112"
+type = "Result"
+label = "Preparation v3 failed without controller receipt; stage and cause unknown"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "External failed_or_cleanup_incomplete/controllerexit1. ExternalValueError isguardnonzero check, notcontrollercause. Missingcontrollerfinal means API failure diagnostic unavailable andstage/causeunknown;47stderrtext deliberate loss remainsunknown. No omission/input/runtime/rule attribution. No completedcontext/output; counts/bytesnull. Externaladmission consumes authorization despite absentcontroller evidence/output; no retry/reset/delete/migrate/reuse. Externalownedclients/taskabsence confirmed butcontrollercleanupreceipt remainsunknown. Immediateindependent source/protocol/HEAD/review postcheckPASS beforetrackedwrites. No engine/build/model/GPU/network/paid/ABI/scientific/B1-B10/readiness claim. Oldv2 failedcauseunknown. Actual independentClaude evidenceaudit pending."
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v3/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v3/manifest.json"]
+
+[[edges]]
+subject = "result-rocm-context-narrow-preparation-v3-20261112"
+predicate = "evaluates"
+object = "run-20261112-rocm-context-narrow-preparation-v3"
+
+[[edges]]
+subject = "result-rocm-context-narrow-preparation-v3-20261112"
+predicate = "derived_from"
+object = "exp-rocm-context-narrow-preparation-v3"
+
+[[nodes]]
+id = "finding-rocm-diagnostic-v3-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts faithful negative v3 evidence without cause attribution"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto EVIDENCE GO no blockers at immutable84907147a4f7a126a3b55b651e5c152286f37124; raw199381bytes SHAd14ff35936ff4b078a31d4771d4396c8c078bd0406933690d2d93539abb5a7b6 exit0 wrapper95.17297570302617s. Reviewer allsixmanifestpins and actualprotocolreview/raw verified,343nodes470edgesvalid10PASS0.249s, source/tests45protocols unchanged. Approval covers faithfulfailedrecord only, no preparationacceptance/targetaction. Singleinvocation and evidence/outputabsence areoperatorobservations supported byexclusiveadmission/singlecontrollerclient/clean immediatepostcheck, notindependentcontrollerreceipts; no reprobes. Accepted metadata suggestion changes onlynewRunedge to GUIDE part_of convention. Reviewer freeze/execution samehash wording explicitlycorrected in seal: freeze394b4f1110466ab20c3754938349b10246cce5e2 executionff27e82f55e7e2a313e82fef708eae7c18fc641f. Originalpinnedbytes unchanged. Stage/cause/stderrtext/controllercleanup unknown remainunknown. Final seal/reportnote/Finding/edge appended afterreview; no mechanicalrereview. No retry/reset/reuse/migrate, engine/model/GPU/network/paid or ABI/scientific/B1-B10/readinessauthority."
+sources = ["docs/phase4/rocm-diagnostic-v3-evidence-review.json", "experiments/20261112-rocm-context-narrow-preparation-v3/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v3/manifest.json"]
+
+[[edges]]
+subject = "finding-rocm-diagnostic-v3-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-context-narrow-preparation-v3-20261112"

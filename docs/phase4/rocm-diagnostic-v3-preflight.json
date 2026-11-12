@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "scope": "existing sealed runtime metadata and code literals only; no installed runtime/private report row reads",
+  "runtime_pin_count": 154,
+  "lock_path_variants": 4,
+  "normalization_changes": 0,
+  "omission_intersections": 0,
+  "host_seal_sha256": "07eaf908ce81e159342eefb956c03f6b1d045fd4e80eb73d6f28575c0b07ba0e",
+  "required_host_seal_checked": true,
+  "report_rows_read": false,
+  "target_metadata_reads": false
+}

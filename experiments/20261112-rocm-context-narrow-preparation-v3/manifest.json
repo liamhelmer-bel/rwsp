@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "experiment": "20261112-rocm-context-narrow-preparation-v3",
+  "attempt_id": "20261112-local-rocm-context-narrow-v3",
+  "execution_head": "ff27e82f55e7e2a313e82fef708eae7c18fc641f",
+  "protocol_freeze_commit": "394b4f1110466ab20c3754938349b10246cce5e2",
+  "protocol_sha256": "e8654e10523f284d2116a934cd307b084145066eb01f8410f663b680657a234c",
+  "source_sha256": "b724ec1b627eb0688992953ce216d297ef7e6cee81d1863f3671351c5c3afa56",
+  "model_revisions": null,
+  "datasets": null,
+  "seeds": null,
+  "hardware": "Local Linux x86_64 CPU controller; no service hardware counters available; GPU/model not used by external guard.",
+  "cost_cap_usd": 0,
+  "files": [
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/runs/rocm-context-narrow-v3-external.json",
+      "size_bytes": 54532,
+      "sha256": "308f9865569adca503a5a3485704ab4a20c828003faeb1947c6432ef64f2430c",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/runs/rocm-context-narrow-v3-external-admission.json",
+      "size_bytes": 162,
+      "sha256": "64bfb8e1cb709f81a6cf3268d0f0aa6796edd3ab3b73be266981f85363dd91c9",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/runs/rocm-context-narrow-v3-external-postcheck.json",
+      "size_bytes": 501,
+      "sha256": "25d80e8c978534aa1dc0157962e29698459f91ecfee2476828bd2ddc6947ed53",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/runs/reviews/diagnostic-v3-root-release.json",
+      "size_bytes": 755,
+      "sha256": "f3c105e319182231d938949415a1928fbb8fc516b997699c99697154011c08ca",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/runs/reviews/rocm-diagnostic-v3-protocol-accepted.jsonl",
+      "size_bytes": 445306,
+      "sha256": "d9d24b306f47baefe2b1d03f024ca49b594c48990391bfa09a312f5a184fac8e",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/runs/reviews/rocm-diagnostic-v3-code-accepted.jsonl",
+      "size_bytes": 144125,
+      "sha256": "25384d4a46103327de6b50670c384b088902c107a63ca4529f5afe0b7846a3c9",
+      "mode": "0o600"
+    }
+  ],
+  "observations": {
+    "launch_invocations": 1,
+    "launch_exit": 1,
+    "postcheck_exit": 0,
+    "status": "failed_or_cleanup_incomplete",
+    "controller_returncode": 1,
+    "external_first_failure": "ValueError",
+    "external_failure_meaning": "Guard raised on controller nonzero; not a controller cause or diagnostic.",
+    "controller_stdout_bytes": 0,
+    "controller_stderr_bytes": 47,
+    "controller_stderr_text": null,
+    "controller_stderr_retention": "External guard deliberately retains length only; text unavailable.",
+    "controller_final": null,
+    "controller_final_error": "FileNotFoundError",
+    "controller_api_failure_diagnostic": null,
+    "failure_stage": "unknown",
+    "failure_cause": "unknown",
+    "controller_evidence_directory_exists": false,
+    "context_output_directory_exists": false,
+    "external_admission_exists": true,
+    "external_clients_confirmed_absent": true,
+    "service_tasks_absent": {
+      "proof": "absent cgroup and bounded proc membership scan",
+      "pids_scanned": 925,
+      "bytes_scanned": 37506
+    },
+    "final_service": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "ControlGroup": ""
+    },
+    "controller_owned_unit_cleanup": null,
+    "unit_identity": null,
+    "post_admission_matches": true,
+    "independent_postcheck": {
+      "cap_seconds": 30,
+      "execution_head": "ff27e82f55e7e2a313e82fef708eae7c18fc641f",
+      "failure": null,
+      "protocol_sha256": "e8654e10523f284d2116a934cd307b084145066eb01f8410f663b680657a234c",
+      "schema_version": 1,
+      "scope": "separate stdlib-only source/protocol/review/HEAD postcheck; initial stdlib and final serialization/write excluded, kernel IO not preemptible",
+      "source_files": 171,
+      "source_sha256": "b724ec1b627eb0688992953ce216d297ef7e6cee81d1863f3671351c5c3afa56",
+      "status": "PASS",
+      "wall_seconds": 0.03807462000986561
+    },
+    "context_entries": null,
+    "context_payload_bytes": null,
+    "omitted_descendant_count": null,
+    "omitted_descendant_bytes": null,
+    "service_cpu_usage_nsec": null,
+    "service_memory_peak_bytes": null,
+    "service_io_read_bytes": null,
+    "service_io_write_bytes": null,
+    "manager_cpu_seconds": null,
+    "aggregate_cpu_seconds": null
+  },
+  "timing": {
+    "external_prelaunch_wall_seconds": 0.3875056299730204,
+    "controller_client_wall_seconds": 0.22992148401681334,
+    "waited_controller_cpu_seconds": 0.20427299999999998,
+    "external_cleanup_wall_seconds": 0.074777596979402,
+    "external_post_admission_wall_seconds": 0.0197339269798249,
+    "independent_postcheck_wall_seconds": 0.03807462000986561,
+    "scope": "Distinct overlapping counters, not additive. Controller client CPU is waited process usage, not wholehost/service/manager CPU. External clocks exclude initial stdlib and final serialization; kernel blocking not preemptible. Controller600main+10cleanup clipped610 unchanged; external615client+10cleanup,30postadmission and30immediate postcheck separate."
+  },
+  "acceptance": {
+    "preparation": false,
+    "scientific": false,
+    "retry_authorized": false,
+    "authorization_consumed": true,
+    "immediate_postcheck_before_tracked_writes": true,
+    "source_changed_during_run": false
+  },
+  "limitations": [
+    "No controller receipt or failure cursor: exact stage, category and cause unknown.",
+    "Absent evidence/output do not authorize retry or prove no earlier controller action.",
+    "Final service not-found/task-absence observation is not a controller-owned cleanup receipt.",
+    "No runtime payload reinventory or private report reads performed for this evidence record.",
+    "No engine/build/image/ABI/model/GPU/network/scientific/B1-B10/readiness closure.",
+    "Independent Claude evidence audit pending."
+  ]
+}
