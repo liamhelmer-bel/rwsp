@@ -176,7 +176,7 @@ def capture(index, sink, deadline):
     host, path, accept, cap, seconds = c.REQUESTS[index]
     expires = min(deadline, time.monotonic() + seconds)
     request = (f'GET {path} HTTP/1.1\r\nHost: {host}\r\n'
-               'User-Agent: rwsp-source-intake-v1\r\n'
+               'User-Agent: rwsp-source-intake-v2\r\n'
                f'Accept: {accept}\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n').encode('ascii')
     with _connect(host, expires) as connection:
         connection.settimeout(max(.001, expires - time.monotonic()))

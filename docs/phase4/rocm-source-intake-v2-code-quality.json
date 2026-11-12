@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "WARNINGS_RETAINED",
+  "exit_code": 2,
+  "gating": 26,
+  "new_symbol": 13,
+  "raw": {
+    "path": "runs/reviews/source-intake-v2-code-quality.txt",
+    "size_bytes": 10029,
+    "sha256": "3e853a23cee222d2fc0a4e57b5af49bd42854df163ae7095ec12293f12c3650a"
+  },
+  "dispositions": [
+    "Four unchanged frozen v4/v5 fixture classes remain discovery false positives previously accepted; no historical file changed.",
+    "Twenty-two added gate rows arise from deliberately copied authenticated v2 bootstrap/guard: clone groups/helpers and name-aggregated error masking. Sharing a new dependency before guard authentication or modifying historical v1 would violate the accepted bounded successor design. Copies retain the preexisting handlers; no new swallowed error path introduced.",
+    "Eleven new-symbol discovery rows represent unittest classes/methods and in-memory callback; focused discovery executed all eight methods.",
+    "New-symbol helper parameter/verbosity rows cover the small synthetic matrix and fixture. No production API expansion."
+  ],
+  "limitations": [
+    "This is not a quality PASS; actual Claude CODE review must assess the retained copies and dispositions. No suppression or baseline reset."
+  ]
+}

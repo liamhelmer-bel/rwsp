@@ -66,7 +66,11 @@ def _reviews(protocol, payload, records, deadline):
     design = strict_json(_pin(c.DESIGN, reviews['design'], 65536, deadline))
     if (code.get('status') != 'GO' or code.get('source_files') != records
             or code.get('raw') != {'path': str(c.CODE_RAW), 'sha256': p.sha(raw), 'size_bytes': len(raw)}
-            or design.get('status') != 'GO'):
+            or design.get('status') != 'GO'
+            or design.get('review_kind') != 'DESIGN only'
+            or design.get('reviewed_commit') != c.DESIGN_COMMIT
+            or design.get('raw_sha256') != c.DESIGN_RAW_SHA256
+            or design.get('final_design', {}).get('sha256') != c.DESIGN_DOCUMENT_SHA256):
         raise ValueError('CODE_OR_DESIGN_REVIEW')
     review_data = p.read(c.PROTOCOL_REVIEW, 65536, deadline)
     review = strict_json(review_data)
