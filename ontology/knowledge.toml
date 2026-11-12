@@ -6189,3 +6189,17 @@ object = "run-20261112-rocm-podman-source-intake-v2"
 subject = "result-rocm-podman-source-intake-v2-20261112"
 predicate = "derived_from"
 object = "exp-rocm-podman-source-intake-v2"
+
+[[nodes]]
+id = "finding-rocm-source-intake-v2-evidence-approve-20261112"
+type = "Finding"
+label = "Actual Claude approves faithful final source-intake negative evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude AUTO APPROVE at bf92d0a, exit0 wall65.18378075695364s raw150892B SHA79d52b3e22aec042137a57f1232512179368fd8e816f5b160ca6897fcd3c38b2. Independent10pins, fixedreceipts/absence, frozenbindings/protocolcount,373oldnodes507edges preservation,375nodes510edges validator and10ontologytestsPASS. Full862tests67.530s and qualitydelta6frozenfindings author-only. Root human-response authentication external; JSON alone notproof. Seal/markers/Finding/wordingclarifications authorpostreview notrereviewed. Terminal noerrortraceexists narrowed: operator discarded stdout/stderr; elsewhere unknown. Consumed finalattempt service1, unknowncause/stage/prelude/network; postcheckPASS193 and scopedmembershipabsence only, nozero/noactivity inference. Faithful reporting only; no acquisition/provenance/B1-B10/science/readiness or futureauthorization. Sequence ends, no retry/successor; native parked."
+sources = ["docs/phase4/rocm-source-intake-v2-evidence-review.json", "experiments/20261112-rocm-podman-source-intake-v2/REPORT.md", "experiments/20261112-rocm-podman-source-intake-v2/manifest.json"]
+
+[[edges]]
+subject = "finding-rocm-source-intake-v2-evidence-approve-20261112"
+predicate = "evaluates"
+object = "exp-rocm-podman-source-intake-v2"

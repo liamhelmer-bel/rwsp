@@ -139,7 +139,7 @@
   "protocol_freeze_commit": "bd6ea91f95fd4c1d850b4ca724d004ed973b8655",
   "reason": "SERVICE_FAILURE",
   "retry": false,
-  "review_status": "Actual Claude AUTO EVIDENCE review pending",
+  "review_status": "Actual Claude AUTO APPROVE: faithful negative reporting only; no future authorization",
   "schema_version": 1,
   "seeds": null,
   "status": "incomplete",
@@ -172,5 +172,28 @@
       "scope": "four frozen historical guard-test dead-code findings and two frozen historical launch duplication findings; all source bytes unchanged",
       "log_sha256": "ab415d780ba7a665d1c471bae412dc49aadec60a66334a2412f27b7c5afb71cf"
     }
+  },
+  "evidence_review": {
+    "seal": "docs/phase4/rocm-source-intake-v2-evidence-review.json",
+    "reviewed_commit": "bf92d0a93f251edc24921d63ad73b5d3c9855dc9",
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/reviews/source-intake-v2-evidence-v1.jsonl",
+    "raw_size_bytes": 150892,
+    "raw_sha256": "79d52b3e22aec042137a57f1232512179368fd8e816f5b160ca6897fcd3c38b2",
+    "exit_code": 0,
+    "wrapper_wall_seconds": 65.18378075695364,
+    "author_full_suite_and_quality_delta_not_independently_reproduced": true,
+    "postreview_metadata_not_rereviewed": true
+  },
+  "author_final_validation": {
+    "ontology_validate": "PASS: 376 typed nodes, 511 edges",
+    "full_suite": {
+      "tests": 862,
+      "seconds": 65.495,
+      "status": "PASS",
+      "log_path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2/runs/reviews/source-intake-v2-evidence-final-fullsuite.log",
+      "log_size_bytes": 1017,
+      "log_sha256": "8632e0a59807f94f8e6b11e050e0193036364e1a87b96c999e2951569aedf7cd"
+    },
+    "scope": "After review Finding and final metadata; reviewer did not rerun author full suite"
   }
 }
