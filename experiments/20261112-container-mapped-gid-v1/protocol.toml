@@ -1,0 +1,120 @@
+schema_version = 1
+experiment_id = "exp-container-mapped-gid-v1"
+recorded_utc = "2026-11-12"
+status = "design-pending-review"
+kind = "offline_cpu_container_engineering_consistency"
+hypothesis = "An explicit ping group range restricted to mapped container GID 65534 permits the already built non-root isolated CPU image to launch and reproduce the accepted host training checkpoint tensor hashes."
+user_authorization = "Standing approval for further local experiments; Phase4 engineering waiver. No paid, network-data-plus-tools or Phase5 authorization."
+supersedes = "Only the stopped pre-Python container branch of exp-surgeon-training-smoke-v1; preserves the successful host and original launch failure."
+execution_code = "New outer wrapper at exact clean committed HEAD accepted by actual Claude auto code review; record full HEAD and tracked-file pins in exclusive outer latch before engine use. Inner training source remains accepted ac57a7d."
+retry_policy = "Exactly one outer attempt; exclusive durable outer latch before engine invocation. First preflight/launch/resource/identity/accounting/restore/consistency failure stops, no retry or adaptive fallback."
+
+[inputs]
+evidence_root = "/home/openclaw/repos/rwsp-phase4"
+source_commit = "ac57a7d9bb56e467c1b3af38df3a39c06bd79924"
+source_bundle = "artifacts/phase4-source-v1"
+source_manifest = "artifacts/phase4-source-v1/sourcebundle.json"
+source_manifest_sha256 = "8d99fdee5d986b3b794db8b8f96559dd52eb18bb2d6c6de545c4bcf42c8289b9"
+training_protocol = "experiments/20261111-surgeon-training-smoke-v1/protocol.toml"
+training_protocol_sha256 = "72aa562d47294a0c1ba5358172a603e1836444bf7531fcfb30bc39aaec0c7c74"
+host_ledger = "runs/phase4-surgeon-smoke-v1/ledger.json"
+host_ledger_sha256 = "e2763f303067b751a042c3ed77310ae8eff0858e7de8beb6a0817e3912c06581"
+host_provenance = "runs/phase4-surgeon-smoke-v1/provenance.json"
+host_provenance_sha256 = "718e0c40c9e6532860ae7968d916a14b6d766ca1ae2691cb05d53b35abf42dd6"
+runtime_manifest = "artifacts/phase4-runtime-v1/runtime-manifest.json"
+runtime_manifest_sha256 = "795aefc1d61f5915770113f3f1e80f0255bc7d0f40b143678fd1c06be6f25b84"
+runtime_lock_sha256 = "170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad"
+model_manifest_sha256 = "53313d60270cb953e21888844f8be8a4d843888aeb1fd6be8914db88d040c2a6"
+data_manifest_sha256 = "66960606cbbef5fe8a049c874c7f8d5d811db6caf7923a2f141b1b776a39289a"
+reward_sha256 = "c5bc81c3d4f1ac2d80d25ed7e72874b6096beea77b943ce5ac2ede53da4b86b6"
+original_container_record = "runs/phase4-packaging/container.json"
+original_container_record_sha256 = "740d5719b4184c0ff2c1d9e4614f556aba1a0749801e1abedffa04cb6fab6318"
+original_container_error = "runs/phase4-packaging/container.stderr"
+original_container_error_sha256 = "2ed2c654803dcd7208c0e0c6784f2c3a0db56345db093c527672341c7d578a25"
+image_id = "sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d"
+base_image_digest = "sha256:8d75b6c8177bf4ac840f5a9fefa6010f2527ae981922722c2b45517462405dc1"
+image_rebuild = false
+source_modification = false
+
+[execution]
+run_id = "phase4-container-mapped-gid-v1"
+outer_root = "runs/phase4-container-mapped-gid-v1"
+outer_latch = "runs/phase4-container-mapped-gid-v1.attempt.json"
+physical_output = "runs/phase4-container-mapped-gid-v1/output"
+inner_output = "/workspace/runs/phase4-container-mapped-gid-v1"
+inner_latch_relative_to_output = "phase4-surgeon-smoke-v1.container.attempt.json"
+network = false
+policy_tools = false
+paid_resources = false
+host_training = false
+actual_held_out_final_access = false
+argv = [
+  "/opt/podman5/bin/podman",
+  "--runtime",
+  "/opt/podman5/bin/crun",
+  "run",
+  "--cidfile",
+  "/home/openclaw/repos/rwsp-phase4/runs/phase4-container-mapped-gid-v1/container.cid",
+  "--sysctl=net.ipv4.ping_group_range=65534 65534",
+  "--rm",
+  "--pull=never",
+  "--network=none",
+  "--read-only",
+  "--cap-drop=ALL",
+  "--security-opt=no-new-privileges",
+  "--userns=keep-id:uid=65534,gid=65534",
+  "--user=65534:65534",
+  "--cpus=1",
+  "--memory=8589934592",
+  "--pids-limit=128",
+  "--ulimit=cpu=1200:1200",
+  "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=67108864",
+  "--env=OMP_NUM_THREADS=1",
+  "--env=MKL_NUM_THREADS=1",
+  "--env=OPENBLAS_NUM_THREADS=1",
+  "--env=NUMEXPR_NUM_THREADS=1",
+  "--env=BLIS_NUM_THREADS=1",
+  "--env=VECLIB_MAXIMUM_THREADS=1",
+  "--env=PYTHONDONTWRITEBYTECODE=1",
+  "--workdir=/workspace",
+  "--mount",
+  "type=bind,src=/home/openclaw/repos/rwsp-phase4/artifacts/phase4-source-v1,dst=/workspace,ro=true",
+  "--mount",
+  "type=bind,src=/home/openclaw/repos/rwsp-phase4/runs/phase4-container-mapped-gid-v1/output,dst=/workspace/runs,rw=true",
+  "--mount",
+  "type=bind,src=/home/openclaw/repos/rwsp-phase4/runs/phase4-surgeon-smoke-v1/ledger.json,dst=/inputs/host-ledger.json,ro=true",
+  "sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d",
+  "-m",
+  "rwsp.training_smoke",
+  "run",
+  "--output",
+  "/workspace/runs/phase4-container-mapped-gid-v1",
+  "--source-manifest",
+  "/workspace/sourcebundle.json",
+  "--host-ledger",
+  "/inputs/host-ledger.json"
+]
+
+[limits]
+minimum_available_ram_bytes = 8589934592
+outer_wall_seconds = 650
+outer_cleanup_wall_seconds = 15
+engine_inspect_wall_seconds = 15
+inner_wall_seconds = 600
+inner_charged_cpu_seconds = 1200
+container_memory_bytes = 8589934592
+container_cpus = 1
+container_pids = 128
+inner_worker_address_space_bytes = 8589934592
+inner_worker_cpu_seconds = 600
+inner_verifier_wall_seconds = 15
+inner_verifier_cpu_seconds = 10
+inner_artifact_bytes = 16777216
+outer_stream_bytes = 1048576
+outer_artifact_bytes = 20971520
+accounting = "Outer wall starts before latch/preflight and includes inspect/launch/collection/cleanup except explicit final evidence serialization. Inner ledger is authoritative for training and reaped verifier CPU. Record outer client RUSAGE separately; engine-service CPU unknown, no aggregate CPU completeness claim. No unknown-as-zero."
+
+[acceptance]
+required = "Zero engine exit; exact image/source/protocol/model/data/runtime pins; successful complete inner ledger; 16 verifier calls; one SFT/one GRPO; exact model/patch/base restores; no remaining descendants; all SFT and GRPO parameter hashes plus greedy action IDs match retained host. Original training semantics and seeds unchanged."
+stop = "First failure leaves latch and partial artifacts, records error and missing ledger/outputs; no second launch, new flags, model/source/image changes or retry under this protocol."
+scope = "CPU synthetic engineering consistency only; no efficacy/generalization/LoRA/WSP/scientific gate/TRL or GPU/remote/provider readiness claim."

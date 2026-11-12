@@ -3022,3 +3022,42 @@ sources = ["docs/phase4/design-review.md", "runs/reviews/phase4-design-v1.jsonl"
 subject = "finding-phase4-design-review-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-training-smoke-v1"
+
+[[nodes]]
+id = "decision-container-mapped-gid-followup-20261112"
+type = "Decision"
+label = "Preserve failed container launch and freeze a separate launch-only correction"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Original ac57a7d CPU host smoke succeeded; original container branch stopped before Python with OCI ping_group_range unmapped-ID error. Standing local experiment approval permits a separate engineering-only container attempt. Propose one explicit mapped-GID sysctl argument, same accepted source/image/model/data/training recipe, distinct physical output/latch namespace and one-attempt stop. This is a launch hypothesis, not a verified fix. Actual Claude design/code GO precede root execution; no host rerun, internet, paid resources, GPU or scientific pass."
+sources = ["docs/phase4/container-mapped-gid-design.md", "runs/phase4-packaging/container.json", "runs/phase4-packaging/container.stderr"]
+
+[[nodes]]
+id = "exp-container-mapped-gid-v1"
+type = "Experiment"
+label = "Separate offline CPU container attempt with mapped ping group range"
+evidence = "planned"
+status = "planned"
+recorded = "2026-11-12"
+detail = "Freeze image sha256:f7311c497ab54e9f1e1177cfff20ba03caa1ed6b4c68fba7fb0088d910f8f56d and accepted ac57a7d source bundle plus host ledger and subordinate training protocol byte hashes. New reviewed trusted outer launcher changes only mapped-GID ping sysctl and run-output identities; immutable inner source retains old protocol/latch basename in a distinct physical namespace. One container attempt, no probe or host training. Require successful complete inner training accounting,16 verifier calls,exact restores and host-matching SFT/GRPO parameter hashes/greedy IDs. Outer engine CPU may remain missing; record separate timing and unknowns. Supersedes only failed container branch of the prior Experiment, preserving host success and original failure. Not GPU/remote/paid or scientific readiness."
+sources = ["experiments/20261112-container-mapped-gid-v1/protocol.toml", "docs/phase4/container-mapped-gid-design.md"]
+
+[[edges]]
+subject = "exp-container-mapped-gid-v1"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "exp-container-mapped-gid-v1"
+predicate = "constrained_by"
+object = "decision-container-mapped-gid-followup-20261112"
+
+[[edges]]
+subject = "exp-container-mapped-gid-v1"
+predicate = "constrained_by"
+object = "decision-phase4-engineering-waiver-20261111"
+
+[[edges]]
+subject = "exp-container-mapped-gid-v1"
+predicate = "supersedes"
+object = "exp-surgeon-training-smoke-v1"
