@@ -1,0 +1,36 @@
+{
+  "actual_claude_evidence_audit": "pending; Bead remains in progress",
+  "candidate_evidence_commit": "82941ad6cdb3966a8411673d19319e8aec20906d",
+  "diff_check": {
+    "command": "git diff --check",
+    "exit_status": 0
+  },
+  "manifest_identity_check": {
+    "result": "passed",
+    "scope": "Existing small regular output files, protocol, tracked review seals, source-manifest SHA256 and byte lengths. Raw review and interpreter pins inherited from prior frozen/review evidence, not rehashed."
+  },
+  "ontology": {
+    "command": "python3 -m ontology.validate",
+    "edges": 327,
+    "exit_status": 0,
+    "typed_nodes": 237
+  },
+  "recorded_utc_date": "2026-11-12",
+  "ripwire": {
+    "baseline": "git-HEAD at82941ad6c",
+    "command": "ripwire . --quality-delta",
+    "exit_status": 0,
+    "gating": 0,
+    "scope": "No code edits in evidence increment; raw ignored review-summary.json new-symbol verbosity89 was only diagnostic, not evidence-package code."
+  },
+  "schema_version": 1,
+  "scope": "Evidence packaging validation only; no preparation rerun or installed-runtime inventory. Commands observed directly by builder; raw tool output not persisted or hashed.",
+  "source_execution_commit": "95206c69ed7fee200b934809974770e315890042",
+  "unittest": {
+    "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -m unittest discover -s tests",
+    "exit_status": 0,
+    "reported_wall_seconds": 27.902,
+    "result": "OK",
+    "tests": 440
+  }
+}
