@@ -6,6 +6,8 @@ import posixpath
 import stat
 import time
 
+from . import rocm_context_omission as omission
+
 _CHUNK = 1024 * 1024
 _MAX_FILE = 3 * 1024**3
 _MAX_TOTAL = 32 * 1024**3
@@ -24,6 +26,12 @@ class Budget:
     def check(self):
         if time.monotonic() >= self.deadline:
             raise TimeoutError('runtime preparation deadline')
+
+    def omitted_entry(self):
+        self.check()
+        self.entries += 1
+        if self.entries > _MAX_ENTRIES:
+            raise ValueError('runtime inventory budget exceeded')
 
     def entry(self, path, size=0):
         self.check()
@@ -56,7 +64,7 @@ def identity(st):
 @contextmanager
 def open_absolute(path, budget=None):
     """Open every absolute directory component without following links."""
-    value = str(path)
+    value = omission.guard(path)
     if not value.startswith('/') or posixpath.normpath(value) != value:
         raise ValueError('noncanonical absolute directory')
     fd = os.open('/', _DIRECTORY)
@@ -77,13 +85,16 @@ def open_absolute(path, budget=None):
                 raise
             os.close(fd)
             fd = child
+        omission.register(fd, value)
         yield fd
     finally:
+        omission.unregister(fd)
         os.close(fd)
 
 
 @contextmanager
 def parent_fd(root_fd, path, create=False, budget=None):
+    absolute = omission.descriptor_path(root_fd, path)
     parts = relative(path).split('/')
     fd = os.dup(root_fd)
     try:
@@ -103,8 +114,11 @@ def parent_fd(root_fd, path, create=False, budget=None):
                 raise
             os.close(fd)
             fd = child
+        if absolute is not None:
+            omission.register(fd, posixpath.dirname(absolute))
         yield fd, parts[-1]
     finally:
+        omission.unregister(fd)
         os.close(fd)
 
 
@@ -113,13 +127,19 @@ def regular_fd(root_fd, path, budget=None):
     with parent_fd(root_fd, path, budget=budget) as (directory, name):
         if budget:
             budget.check()
+        omission.check_identity(os.stat(name, dir_fd=directory, follow_symlinks=False))
         fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK, dir_fd=directory)
         try:
             st = os.fstat(fd)
+            omission.check_identity(st)
             if not stat.S_ISREG(st.st_mode) or st.st_uid not in (0, os.geteuid()):
                 raise ValueError('unsafe runtime file')
+            absolute = omission.descriptor_path(root_fd, path)
+            if absolute is not None:
+                omission.register(fd, absolute)
             yield fd
         finally:
+            omission.unregister(fd)
             os.close(fd)
 
 
@@ -134,11 +154,19 @@ def _names(fd, budget):
     return sorted(names)
 
 
-def _walk(fd, prefix, records, budget):
+def _source_names(fd, prefix, budget):
+    """Prune exact stat-pinned omissions before ordinary name admission."""
     for name in _names(fd, budget):
         path = name if not prefix else prefix + '/' + name
+        if not omission.prune(fd, name, path, budget):
+            yield name, path
+
+
+def _walk(fd, prefix, records, budget):
+    for name, path in _source_names(fd, prefix, budget):
         relative(path)
         st = os.stat(name, dir_fd=fd, follow_symlinks=False)
+        omission.check_identity(st)
         size = st.st_size if stat.S_ISREG(st.st_mode) else 0
         budget.entry(path, size)
         row = {'identity': identity(st)}
@@ -153,15 +181,18 @@ def _walk(fd, prefix, records, budget):
             try:
                 if identity(os.fstat(child)) != row['identity']:
                     raise ValueError('runtime directory changed before traversal')
+                omission.register_child(fd, child, name)
                 _walk(child, path, records, budget)
                 if identity(os.fstat(child)) != row['identity']:
                     raise ValueError('runtime directory changed during traversal')
             finally:
+                omission.unregister(child)
                 os.close(child)
         elif stat.S_ISREG(st.st_mode) and st.st_uid in (0, os.geteuid()):
             row['kind'] = 'file'
         else:
             raise ValueError('special or foreign-owned runtime input')
+        omission.guard_entry(omission.descriptor_path(fd) or '/', name, row)
         records[path] = row
 
 
@@ -169,7 +200,8 @@ def inventory(path, budget):
     with open_absolute(path, budget) as fd:
         root_identity = identity(os.fstat(fd))
         records = {}
-        _walk(fd, '', records, budget)
+        with omission.source_pass(str(path)):
+            _walk(fd, '', records, budget)
         if identity(os.fstat(fd)) != root_identity:
             raise ValueError('runtime root changed during inventory')
         return {'root_identity': root_identity, 'entries': dict(sorted(records.items()))}
@@ -177,6 +209,7 @@ def inventory(path, budget):
 
 def _resolve_components(path, entries, root, seen):
     """Resolve using inventoried strings only; never follow an OS symlink."""
+    omission.guard(path)
     if path == root:
         return path
     if not path.startswith(root + '/'):
@@ -202,6 +235,7 @@ def _resolve_components(path, entries, root, seen):
 
 
 def resolve_link(root, path, entries):
+    omission.guard(posixpath.join(root, path))
     relative(path)
     return _resolve_components(posixpath.join(root, path), entries, root, set())
 
@@ -220,6 +254,8 @@ def validate_links(root, inv, cross_aliases):
 
 
 def hash_fd(fd, budget):
+    omission.descriptor_path(fd)
+    omission.check_identity(os.fstat(fd))
     before = identity(os.fstat(fd))
     size, digest = 0, hashlib.sha256()
     while True:
@@ -280,6 +316,7 @@ def copy_tree(source, inv, destination, budget):
             raise ValueError('runtime root changed before copy')
         for path, row in inv['entries'].items():
             budget.check()
+            omission.guard_entry(source, path, row)
             if row['kind'] == 'file':
                 result[path] = copy_file(src, path, row, dst, budget)
                 continue

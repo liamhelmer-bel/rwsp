@@ -4703,3 +4703,17 @@ object = "finding-rocm-narrow-packaging-design-final-20261112"
 subject = "decision-rocm-narrow-packaging-builder-handoff-20261112"
 predicate = "supersedes"
 object = "decision-rocm-narrow-packaging-amendments-20261112"
+
+[[nodes]]
+id = "artifact-rocm-narrow-packaging-implementation-candidate-20261112"
+type = "Artifact"
+label = "Source-only omission packaging candidate awaiting independent code review"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "Fresh implementation worktree based on final design seal37b11cb, accepted incomplete diagnostic evidence integrated first atb604b8c. Implements fixed metadata-only report admission, exact digest selectors, explicit9to8stat mapping plus GID/type, stat-before-prune zero-payload accounting, immutable nonreentrant selection scope, descriptor path and known-file identity guards, required-pin conflicts, alias/ELF resolution without omission fallback, same-selection source rewalks and unfiltered destination verification. Version2 omission manifest preserves unknown descendant metrics and incomplete coverage. Source/protocol binding remains external successor-controller responsibility; no circular future-protocol hash in source. Only synthetic local fixtures executed; no actual report read, installed-runtime inventory/stat/readlink/payload, preparation, protocol, engine/GPU/model/data/network or paid activity. Actual Claude code review and later frozen successor protocol review remain pending; implementation Bead stays open. No full-context/ABI/scientific success."
+sources = ["docs/phase4/rocm-narrow-packaging-implementation.md", "docs/phase4/rocm-narrow-packaging-validation.json", "rwsp/rocm_context_omission.py", "tests/test_rocm_omission.py"]
+
+[[edges]]
+subject = "artifact-rocm-narrow-packaging-implementation-candidate-20261112"
+predicate = "supports"
+object = "decision-rocm-narrow-packaging-builder-handoff-20261112"

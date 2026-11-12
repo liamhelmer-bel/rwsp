@@ -1,0 +1,61 @@
+{
+  "evidence": "author_validation_not_independent_review",
+  "base_commit": "faa4763d6",
+  "scope": "code and synthetic fixtures only",
+  "unittest": {
+    "command": "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -m unittest discover -s tests",
+    "tests": 606,
+    "seconds": 38.232,
+    "result": "PASS"
+  },
+  "ontology": {
+    "nodes": 285,
+    "edges": 393,
+    "result": "PASS"
+  },
+  "quality_delta": {
+    "baseline": "git-HEAD faa4763d6",
+    "regressions": 44,
+    "minor": 3,
+    "preexisting_worse": 3,
+    "new_symbol": 41,
+    "gating": 0,
+    "acked": 0
+  },
+  "files": {
+    "rwsp/rocm_context_omission.py": {
+      "size": 12486,
+      "sha256": "7a5aee02f369c8ccd7d1cfc14db9829606930ca4b6d5eec7649970f5d819dd9a"
+    },
+    "rwsp/rocm_context_fs.py": {
+      "size": 15568,
+      "sha256": "34be0998e5ea38d936bf4d7c1f47e54a7529ce6c64b7131bc8bcc2a2c6371833"
+    },
+    "rwsp/rocm_context_resolve.py": {
+      "size": 10697,
+      "sha256": "144b57d620ce9024f370852020051202017c69952854f4154733c8e6cd1fff77"
+    },
+    "rwsp/rocm_container_bundle.py": {
+      "size": 21337,
+      "sha256": "3bd6acc4bb24e815a8d9f97e8f3e8562a4f7efaa526ff480b69db738ebd6da05"
+    },
+    "tests/test_rocm_context.py": {
+      "size": 22532,
+      "sha256": "88d9c7d1eabd0bf21a0ca79e3d1967ca6f694fb1aa0663ea2d911b15aca7f5a7"
+    },
+    "tests/test_rocm_omission.py": {
+      "size": 24126,
+      "sha256": "bfb8f18a284d257632fed3f37d05f605554a9dca9a7f161ad29cc0408bec579b"
+    },
+    "runs/narrow-builder-unittest-final.log": {
+      "size": 761,
+      "sha256": "66fc6a68c73685159cf4d9d1021ae84bc6a1a465ec18a3fab1c245d94bb27b67"
+    },
+    "runs/narrow-builder-quality-final.xml": {
+      "size": 10626,
+      "sha256": "52c9359b86211aedad5d49cccc12853ad1e3d231224d778501a8165a35bf54d4"
+    }
+  },
+  "independent_code_review": "pending root actual Claude",
+  "runtime_preparation": "not performed"
+}

@@ -5,6 +5,7 @@ import re
 import stat
 
 from . import rocm_context_fs as fs
+from . import rocm_context_omission as omission
 from .rocm_context_elf import inspect_elf
 
 _SYSTEM = ('/usr/lib/x86_64-linux-gnu', '/usr/lib64')
@@ -24,29 +25,47 @@ def _canonical(path):
 
 
 def _selected(path, inventories):
-    for root, inv in inventories.items():
-        if path.startswith(root + '/'):
-            relative = path[len(root) + 1:]
-            try:
-                resolved = fs.resolve_link(root, relative, inv['entries'])
-            except ValueError as error:
-                if str(error) == 'runtime link target missing from inventory':
-                    return None
-                raise
-            if not resolved.startswith(root + '/'):
-                return None
-            row = inv['entries'].get(resolved[len(root) + 1:])
-            if row and row['kind'] == 'file':
-                return resolved
-    return None
+    return _selected_target(path, inventories, set())
+
+
+def _selected_target(path, inventories, seen):
+    path = omission.guard(path)
+    if path in seen or len(seen) >= 128:
+        raise ValueError('runtime symlink cycle')
+    seen.add(path)
+    root = next((root for root in inventories if path.startswith(root + '/')), None)
+    if root is None:
+        return None
+    return _selected_in_root(root, path, inventories, seen)
+
+
+def _selected_in_root(root, path, inventories, seen):
+    inv = inventories[root]
+    relative = path[len(root) + 1:]
+    try:
+        resolved = fs.resolve_link(root, relative, inv['entries'])
+    except ValueError as error:
+        if str(error) == 'runtime link target missing from inventory':
+            return None
+        raise
+    if resolved.startswith(root + '/'):
+        row = inv['entries'].get(resolved[len(root) + 1:])
+        return resolved if row and row['kind'] == 'file' else None
+    if omission.current() is None:
+        return None
+    canonical = omission.guard(resolved)
+    if not any(canonical.startswith(r + '/') for r in inventories):
+        raise omission.OmissionContractError()
+    return _selected_target(canonical, inventories, seen)
 
 
 def _system(path, budget):
     """Inspect one allowlisted basename chain using no-follow descriptors."""
     links, seen = [], set()
-    path = _canonical(path)
+    path = _canonical(omission.guard(path))
     while True:
         budget.check()
+        path = omission.guard(path)
         root, name = posixpath.dirname(path), posixpath.basename(path)
         if root not in _SYSTEM or not name or name in seen or len(seen) >= 128:
             raise ValueError('external library escapes literal system directories or cycles')
@@ -54,6 +73,7 @@ def _system(path, budget):
         try:
             with fs.open_absolute(root, budget) as fd:
                 st = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                omission.check_identity(st)
                 row = {'identity': fs.identity(st)}
                 if stat.S_ISREG(st.st_mode):
                     row['kind'] = 'file'
@@ -84,6 +104,10 @@ def _paths(origin, report):
 def _dependency(needed, origin, report, inventories, budget):
     if not needed or '/' in needed or '\\' in needed:
         return {'needed': needed, 'status': 'unresolved', 'reason': 'non-basename dependency'}
+    # Even a core dependency's explicit candidates must not touch an omission.
+    paths, unknown = _paths(origin, report)
+    for directory in paths:
+        omission.guard(posixpath.join(directory, needed))
     if core(needed):
         return {'needed': needed, 'status': 'base-ABI-unverified'}
     paths, unknown = _paths(origin, report)
@@ -107,6 +131,7 @@ def _dependency(needed, origin, report, inventories, budget):
 
 
 def _inspect(root, name, expected, budget):
+    omission.guard(root + '/' + name)
     with fs.open_absolute(root, budget) as fd, fs.regular_fd(fd, name, budget) as stream:
         if fs.identity(os.fstat(stream)) != expected:
             raise ValueError('ELF input changed before inspection')
@@ -162,6 +187,8 @@ class _Resolution:
         self.reports[path] = report
         report['dependencies'] = []
         loader = report['interpreter']
+        if loader:
+            omission.guard(loader)
         if loader:
             report['dependencies'].append({'needed': loader, 'status': 'base-ABI-unverified' if core(loader) else 'unresolved',
                                            'reason': 'interpreter requires independent base validation'})

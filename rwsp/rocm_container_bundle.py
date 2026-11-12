@@ -6,6 +6,7 @@ import resource
 import time
 
 from . import rocm_context_fs as fs
+from . import rocm_context_omission as omission
 from . import rocm_context_identity as identity
 from . import rocm_context_resolve as resolver
 
@@ -71,6 +72,9 @@ def _cross_aliases(inventories):
     for root in (_ROCM_VENV, _CPU_VENV):
         for name, literal in (('python', _HOME_ALIAS + '/bin/python3.11'), ('python3', 'python'), ('python3.11', 'python')):
             path = 'bin/' + name
+            omission.guard(root + '/' + path)
+            omission.guard(_PYTHON + '/bin/python3.11')
+            omission.guard(literal if literal.startswith('/') else root + '/bin/' + literal)
             row = inventories[root]['entries'].get(path)
             if row is None or row['kind'] != 'link' or row['target'] != literal:
                 raise ValueError('one of six literal interpreter aliases is missing or changed')
@@ -83,6 +87,7 @@ def _cross_aliases(inventories):
 def _lock_pins(budget):
     pins = []
     for path, expected in _LOCKS:
+        omission.guard(_ROOT / path)
         payload = identity.bounded_read(_ROOT / path, 1024 * 1024, budget)
         if identity.digest(payload) != expected:
             raise ValueError('fixed environment lock changed')
@@ -92,6 +97,7 @@ def _lock_pins(budget):
 
 def _pins(inventories, budget):
     pins = _lock_pins(budget)
+    omission.guard(_HOST_SEAL)
     seal_bytes = identity.bounded_read(_HOST_SEAL, 1024 * 1024, budget)
     if identity.digest(seal_bytes) != _HOST_SEAL_SHA:
         raise ValueError('accepted host v3 seal changed')
@@ -100,7 +106,7 @@ def _pins(inventories, budget):
         raise ValueError('accepted host v3 seal must contain 154 pins')
     for pin in seal['files']:
         budget.check()
-        path = pin['path']
+        path = omission.guard(pin['path'])
         selected = resolver._selected(path, inventories)
         lock_paths = [str(base / item[0]) for base in (_ROOT, _HOST_SEAL.parents[2]) for item in _LOCKS]
         if selected != path and resolver._canonical(str(Path(path).parent)) not in resolver._SYSTEM and path not in lock_paths:
@@ -114,6 +120,7 @@ def _pins(inventories, budget):
 
 
 def _interpreter(output):
+    omission.guard(_PYTHON + '/bin/python3.11')
     row = output['cpython'].get('bin/python3.11')
     if row is None or any(row.get(key) != _INTERPRETER[key] for key in ('size_bytes', 'sha256')) or row['mode'] != (_INTERPRETER['mode'] & 0o555) or row['source_identity'][6] != _INTERPRETER['mode']:
         raise ValueError('final pinned interpreter changed')
@@ -123,6 +130,8 @@ def _stage_aliases(destination, budget):
     expected = {}
     with fs.open_absolute(str(destination), budget) as fd:
         for path, target in _ALIASES:
+            omission.guard(path)
+            omission.guard(str(Path(path).parent / target))
             name = path[1:]
             with fs.parent_fd(fd, name, create=True, budget=budget) as (parent, leaf):
                 budget.entry(name)
@@ -161,10 +170,12 @@ def _stage_external(closure, destination, budget):
             resolver.verify_external(candidate, budget)
             with fs.open_absolute(candidate['root'], budget) as src:
                 name = candidate['name']
+                omission.guard('/opt/rwsp-syslibs/' + name)
                 if name in expected:
                     raise ValueError('private canonical name collision')
                 expected[name] = fs.copy_file(src, name, candidate['row'], dst, budget)
             for alias in candidate['aliases']:
+                omission.guard('/opt/rwsp-syslibs/' + alias)
                 budget.entry(alias)
                 if alias in expected:
                     raise ValueError('private alias collision')
@@ -249,7 +260,16 @@ def _context_records(output, recipe):
                'Containerfile': {'kind': 'file', 'mode': 0o400, 'size_bytes': len(recipe), 'sha256': identity.digest(recipe)}}
     for stage, entries in output.items():
         records['runtime/' + stage] = {'kind': 'directory', 'mode': 0o555}
-        records.update({'runtime/' + stage + '/' + name: row for name, row in entries.items()})
+        mapped = dict((label, root) for root, label in _ROOTS)
+        mapped.update(aliases='', syslibs='/opt/rwsp-syslibs')
+        if stage not in mapped:
+            raise ValueError('unexpected context stage')
+        for name, row in entries.items():
+            omission.guard(mapped[stage] + '/' + name)
+            if row['kind'] == 'link':
+                target = row['target']
+                omission.guard(target if target.startswith('/') else str(Path(mapped[stage] + '/' + name).parent / target))
+            records['runtime/' + stage + '/' + name] = row
     return dict(sorted(records.items()))
 
 
@@ -265,8 +285,8 @@ def _prepare(attempt, attempt_id, budget):
     _verify_sources(inventories, closure, budget)
     if identity.source_commit(_ROOT, budget) != source:
         raise ValueError('preparation source commit changed')
-    manifest = {'schema_version': 1, 'attempt_id': attempt_id, 'preparation_source_commit': source,
-                'base': _BASE, 'pins': pins,
+    manifest = {'schema_version': 2, 'attempt_id': attempt_id, 'preparation_source_commit': source,
+                'base': _BASE, 'pins': pins, 'omissions': omission.current().manifest(),
                 'selected_roots': {root: {'stage': stage, 'root_identity': inventories[root]['root_identity']} for root, stage in _ROOTS},
                 'source_identity_fields': ['device', 'inode', 'size_bytes', 'mtime_ns', 'ctime_ns', 'uid', 'mode', 'nlink'],
                 'context_entries': records,
@@ -286,6 +306,17 @@ def _prepare(attempt, attempt_id, budget):
             'manifest_size_bytes': len(payload), 'image_id': None, 'build_executable': False}
 
 
+def _redacted_failure(error):
+    if isinstance(error, (omission.OmittedInputError, omission.OmissionContractError)):
+        return SystemExit('fatal redacted omission failure')
+    # Classes come from this trusted list, never from type(error) or its text.
+    for kind in (TimeoutError, PermissionError, FileNotFoundError, FileExistsError, OSError,
+                 ValueError, MemoryError, KeyboardInterrupt):
+        if isinstance(error, kind):
+            return kind('runtime preparation failed')
+    return RuntimeError('runtime preparation failed')
+
+
 def prepare_runtime_context(attempt_id):
     """Consume one local attempt; caller must first freeze the reviewed protocol."""
     started = time.monotonic()
@@ -298,7 +329,8 @@ def prepare_runtime_context(attempt_id):
         if hard != resource.RLIM_INFINITY and hard < _ADDRESS_SPACE:
             raise ValueError('existing address space limit below fixed preparation cap')
         resource.setrlimit(resource.RLIMIT_AS, (_ADDRESS_SPACE, hard))
-        receipt = _prepare(attempt, attempt_id, budget)
+        with omission.activate(omission.load(budget)):
+            receipt = _prepare(attempt, attempt_id, budget)
         after = resource.getrusage(resource.RUSAGE_SELF)
         receipt['accounting'] = {'wall_seconds': time.monotonic() - started,
                                  'self_cpu_seconds': after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime,
@@ -309,18 +341,21 @@ def prepare_runtime_context(attempt_id):
         identity.write_exclusive(attempt, 'complete.json', identity.json_bytes(receipt, budget), budget)
         return receipt
     except BaseException as error:
+        redacted = _redacted_failure(error)
+        category = ('OmittedInputError' if isinstance(error, omission.OmittedInputError) else
+                    'OmissionContractError' if isinstance(error, omission.OmissionContractError) else type(redacted).__name__)
         failure_budget = fs.Budget(time.monotonic() + _CLEANUP_SECONDS)
         try:
-            identity.write_exclusive(attempt, 'incomplete.json', identity.json_bytes({'status': 'incomplete', 'error_type': type(error).__name__,
-                                     'reason': str(error)[:2048]}, failure_budget, 8192), failure_budget)
+            identity.write_exclusive(attempt, 'incomplete.json', identity.json_bytes({'status': 'incomplete', 'error_type': category,
+                                     'reason': 'fatal omitted runtime input' if isinstance(error, omission.OmittedInputError) else 'runtime preparation failed'}, failure_budget, 8192), failure_budget)
         except (OSError, ValueError, TimeoutError, MemoryError):
             pass  # Missing complete is authoritative even if failure reporting itself failed.
-        raise
+        raise redacted from None
     finally:
         resource.setrlimit(resource.RLIMIT_AS, previous)
 
 
-def verify_context(attempt_id):
+def _verify_context(attempt_id, selection):
     """Rehash a completed fixed context; a verified proposal still cannot build."""
     attempt = _attempt_path(attempt_id)
     budget = fs.Budget(time.monotonic() + _SECONDS)
@@ -330,6 +365,16 @@ def verify_context(attempt_id):
     if receipt.get('status') != 'complete' or receipt.get('attempt_id') != attempt_id or identity.digest(payload) != receipt.get('manifest_sha256') or len(payload) != receipt.get('manifest_size_bytes'):
         raise ValueError('context completion receipt mismatch')
     manifest = identity.strict_json(payload)
+    if manifest.get('schema_version') != 2 or manifest.get('omissions') != selection.manifest():
+        raise omission.OmissionContractError()
+    output = {stage: {} for _, stage in _ROOTS}
+    output.update(aliases={}, syslibs={})
+    for path, row in manifest['context_entries'].items():
+        if path.startswith('runtime/') and path.count('/') >= 2:
+            _, stage, name = path.split('/', 2)
+            output.setdefault(stage, {})[name] = row
+    if _context_records(output, _recipe()) != manifest['context_entries']:
+        raise omission.OmissionContractError()
     if manifest['attempt_id'] != attempt_id or manifest['base'] != _BASE or manifest['recipe_sha256'] != identity.digest(_recipe()):
         raise ValueError('fixed context identity mismatch')
     if identity.bounded_read(attempt / 'context/Containerfile', 16384, budget) != _recipe():
@@ -339,3 +384,14 @@ def verify_context(attempt_id):
     if manifest['build_plan'] != plan or receipt['image_id'] is not None or receipt['build_executable'] is not False:
         raise ValueError('dry build plan changed')
     return plan
+
+
+def verify_context(attempt_id):
+    """Rehash an omission-limited completed context with unfiltered output inventory."""
+    budget = fs.Budget(time.monotonic() + _SECONDS)
+    try:
+        selection = omission.load(budget)
+        with omission.activate(selection):
+            return _verify_context(attempt_id, selection)
+    except BaseException as error:
+        raise _redacted_failure(error) from None

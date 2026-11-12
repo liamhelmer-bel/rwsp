@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from rwsp import rocm_context_fs as fs
+from rwsp import rocm_context_omission as omission
 from rwsp import rocm_context_elf as elf
 from rwsp import rocm_context_identity as ident
 from rwsp import rocm_context_resolve as resolve
@@ -328,6 +329,7 @@ class BundleTests(ContextCase):
                   '_ALIASES': (('/fixed/python-home', 'cpython'), ('/opt/rocm', 'rocm-7.2.4'))}
         for key, value in values.items():
             stack.enter_context(patch.object(bundle, key, value))
+        stack.enter_context(patch.object(omission, 'load', return_value=omission._Selection((), ())))
         stack.enter_context(patch.object(bundle, '_pins', return_value={'synthetic': True}))
         stack.enter_context(patch.object(ident, 'source_commit', return_value='a' * 40))
         stack.enter_context(patch.object(bundle.resource, 'setrlimit'))
