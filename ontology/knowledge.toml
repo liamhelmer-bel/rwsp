@@ -4509,3 +4509,18 @@ object = "decision-rocm-input-diagnostic-protocol-proposal-20261112"
 subject = "exp-rocm-input-diagnostic-v1"
 predicate = "depends_on"
 object = "finding-rocm-input-diagnostic-code-final-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-protocol-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts frozen names and stat diagnostic protocol with execution conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO with conditions at exact freeze86fcd89695674920d9e9a068e6b5f313d62adb41. Raw178369bytes SHAb5d6712a22f4b889fa046209e3fc6b35737eede40d3d4fefdfa91d43eed98304 wrapper79.66517559398199s. Reviewer verifies fixed protocol30820bytes SHA4efc4e0e7b094071cd6f864dc4a343d3c7ac136d64727aa046e23649f42042f8, unchanged full141source map and literal fixed launch argv. Explicitly accepts historical interpreter pin and unverified stdlib limitation without fresh hash. Conditions: strict committed GO seal outside source/tests, unchanged protocol/source, external trusted clean-HEAD admission receipt exclusively0600 with canonical parsed seal hash, absent attempt directory, fixed inherited credentials and exact launch once, preserve partial evidence/no retry, names/stat scope only. Reviewer did not rerun tests and relies on existing fresh576PASS. Experiment remains planned; no admission/bootstrap/diagnostic or external receipt created during seal preparation."
+sources = ["docs/phase4/rocm-input-diagnostic-protocol-review.json", "experiments/20261112-rocm-input-diagnostic-v1/protocol.toml"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-rocm-input-diagnostic-v1"
