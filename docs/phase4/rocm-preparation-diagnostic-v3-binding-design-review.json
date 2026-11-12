@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "scope": "DESIGN only; root acceptance pending; no CODE/protocol/runtime authority",
+  "reviewed_commit": "0cefccc6826b623709488ca7457eff50443dc4eb",
+  "base_commit": "8a15c8e",
+  "design": {
+    "path": "docs/phase4/rocm-preparation-diagnostic-v3-binding-design.md",
+    "sha256": "3276ab022ecd13d80d534fd5c93a23c866275d4644fd31b6d48f2dd3712d9aac",
+    "size_bytes": 10785
+  },
+  "review": {
+    "model": "claude-opus-5-5",
+    "permission_mode": "auto",
+    "tools": [
+      "Read",
+      "Bash"
+    ],
+    "hooks_disabled": true,
+    "mcp_servers": {},
+    "hard_timeout_seconds": 300,
+    "requested_final_before_seconds": 120,
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-diagnostic-v3-binding-design/runs/reviews/rocm-diagnostic-v3-binding-design-v1.jsonl",
+    "raw_sha256": "07c68f066b20091230115101df54518a536cd8714f2a46c16a72614faa84b44b",
+    "raw_size_bytes": 71195,
+    "wrapper_wall_seconds": 31.323462684988044,
+    "exit_code": 0,
+    "verdict": "GO",
+    "blockers": [],
+    "result": "**Verdict: GO** for DESIGN at `0cefccc6826b623709488ca7457eff50443dc4eb` (base `8a15c8e`). I found no blockers.\n\n**Diff scope:** The change is only the new design doc (158 lines) and 19 lines added to `ontology/knowledge.toml`: one Decision node plus `part_of` and `depends_on` edges. There are no changes under `rwsp/`, `tests/`, `experiments/` or `protocols`. No ontology lines were removed, so the old nodes and edges are kept.\n\n**Checks run:**\n- `python -B -m ontology.validate` passed: \"Ontology valid: 328 typed nodes, 452 edges\".\n- `unittest discover -s tests -p test_ontology.py` passed: 10 tests OK.\n\n**Source claims checked against base code:**\n- **`_ALLOWED`:** it is currently `(_SUCCESSOR,)` and the guard checks by identity (`binding is allowed`, `rocm_prepare_binding.py:39-43`). Extending it to exactly `(_SUCCESSOR, _DIAGNOSTIC_V3)` keeps \"equal copies fail\".\n- **Old stubs:** `rocm_context_prepare_narrow.py` and `_narrow_child.py` check `Path(__file__) != _SUCCESSOR.ROOT / ...` before calling `_run`/`_main`. Run from the v3 ROOT, they are rejected before any shared work. The fixed v3 stubs, built the same way on `_DIAGNOSTIC_V3`, would select only the new object.\n- **Packager:** `rocm_container_bundle._ROOT` is derived from the module's own location (`Path(__file__).absolute().parent.parent`, line 14), so no API, path or argv injection is needed.\n- **`provenance.exclusive`:** its body (lines 33-50) reads only `c.UID`. The path comes from the caller's attempt. The packager's only binding use is `exclusive(_SUCCESSOR, ...)` at lines 412-417. Since UID is 1001 in both contracts, leaving this unchanged is safe, as the design says.\n- **Size caps:** ACCEPTED, REVIEW and PROTOCOL reads use a 65536-byte cap and raw reviews use 2 MiB (`provenance.py:62,136,149,176`). These match the design's \"fit or stop, never raise caps\" rule.\n- **File count:** `git ls-files rwsp tests` gives 157, matching the design. The stale 150-file inventory is explicitly rejected and the full union must be re-enumerated after the composed CODE commit.\n\n**Design requirements confirmed present in the doc:**\n- The supervisor raw path is fixed in RAW_REVIEWS before the CODE commit, and the acceptance chain has no self-hash cycle.\n- Before CODE acceptance, a whole-TOML `tomllib` decode must run through actual `p.admission`, with the read/review/source-file/decoder/admission functions unmocked, `unknown` decoding to None, and stale or partial maps rejected.\n- The future 154-record pin and 4-lock preflight are deferred, with no private names or report-row reads.\n- The CODE, protocol and root-release gates are kept separate, and no runtime success or failure cause is claimed.\n\n**Not done, as instructed:** I made no edits, ran no full suite, touched no service, controller, installed runtime or consumed worktree, and read no payloads or report rows."
+  },
+  "validation": {
+    "author_preservation": "327oldnodes450oldedges exact; rwsp/tests/44protocols unchanged",
+    "reviewer_ontology": "328typednodes452edges valid",
+    "reviewer_ontology_tests": "10tests OK",
+    "full_suite": "not run: design-only",
+    "quality_delta": "not run: no code changed; no blanket quality PASS"
+  },
+  "limits": [
+    "No installed target/private payload/report rows read",
+    "No source/test/frozen protocol changes",
+    "No runtime/service/controller/API action",
+    "No retry/reset/consumed worktree mutation",
+    "Metadata seal appended after review; not independently rereviewed"
+  ]
+}

@@ -5471,3 +5471,37 @@ sources = ["docs/phase4/rocm-go-metadata-code-review.json", "docs/phase4/rocm-go
 subject = "finding-rocm-go-metadata-code-go-20261112"
 predicate = "evaluates"
 object = "finding-rocm-go-metadata-code-candidate-20261112"
+
+
+[[nodes]]
+id = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
+type = "Decision"
+label = "Propose one fresh literal v3 diagnostic preparation binding"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design only at accepted main8a15c8e: preserve consumed v2 and old literal values; one fixed v3 immutable binding and zero-argument controller/child entries, old entries retain fixed-location refusal from v3, no configurable profiles. Existing UID-only incomplete writer reused unchanged. Full current composed source map, fixed raw paths and acyclic new CODE/protocol admission required; synthetic whole-TOML admission and existing-records preflight are future gates. No code/protocol/runtime/target/service action or failure-cause inference. Independent design GO and root acceptance pending."
+sources = ["docs/phase4/rocm-preparation-diagnostic-v3-binding-design.md"]
+
+[[edges]]
+subject = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
+predicate = "depends_on"
+object = "finding-rocm-preparation-static-diagnostic-code-go-20261112"
+
+[[nodes]]
+id = "finding-rocm-diagnostic-v3-binding-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves minimal fixed v3 binding design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto DESIGN GO no blockers exact0cefccc6826b623709488ca7457eff50443dc4eb, immutable raw71195bytes SHA25607c68f066b20091230115101df54518a536cd8714f2a46c16a72614faa84b44b, wrapper31.323462684988044s exit0. Independently checked identity allowlist extension, unchanged old fixed entries rejecting v3 location, packager module-derived ROOT and UID-only exclusive reuse, full source acyclic admission/caps/whole-TOML tests and separate later gates. Ontology328nodes452edges and10ontologytests pass. Existing327nodes450edges/source/tests44protocols preserved; no fullsuite or codequality measurement for design-only. Final metadata seal/finding not independently rereviewed; root acceptance pending. No target/private payload/report reads, runtime/service/API or retry, and v2 cause remains unknown."
+sources = ["docs/phase4/rocm-preparation-diagnostic-v3-binding-design-review.json"]
+
+[[edges]]
+subject = "finding-rocm-diagnostic-v3-binding-design-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-diagnostic-v3-fixed-binding-20261112"
