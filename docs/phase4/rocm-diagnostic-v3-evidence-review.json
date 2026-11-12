@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "scope": "Faithful negative EVIDENCE only; preparation failed; no retry or new target action",
+  "reviewed_commit": "84907147a4f7a126a3b55b651e5c152286f37124",
+  "execution_head": "ff27e82f55e7e2a313e82fef708eae7c18fc641f",
+  "protocol_freeze_commit": "394b4f1110466ab20c3754938349b10246cce5e2",
+  "reviewed_report": {
+    "sha256": "81143233134b8703e5dfd7a916cbc30f6b137bc9c0b99ee7bf06106bd47569f8",
+    "size_bytes": 3680
+  },
+  "reviewed_manifest": {
+    "sha256": "41fecbce36028c78fa1b4e45a1abb021ee5e00a3931575d7dc49645a610aacd8",
+    "size_bytes": 6162
+  },
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-context-diagnostic-v3/runs/reviews/rocm-diagnostic-v3-evidence-accepted.jsonl",
+  "raw_sha256": "d14ff35936ff4b078a31d4771d4396c8c078bd0406933690d2d93539abb5a7b6",
+  "raw_size_bytes": 199381,
+  "review": {
+    "model": "claude-opus-5-5",
+    "permission_mode": "auto",
+    "tools": [
+      "Read",
+      "Bash"
+    ],
+    "hooks_disabled": true,
+    "mcp_servers": {},
+    "hard_timeout_seconds": 300,
+    "wrapper_wall_seconds": 95.17297570302617,
+    "exit_code": 0,
+    "verdict": "GO for faithful negative evidence",
+    "blockers": [],
+    "result": "**Verdict: GO for faithful negative evidence.** This only means the record at `8490714` faithfully reports a failed invocation. It does not mean preparation succeeded, and it doesn't authorize a retry, reset, deletion, reuse or any new action against the target.\n\n## Blockers\nNone.\n\n## What I verified\n**Commits are separate and nothing changed that shouldn't have**\n- The protocol freeze commit `394b4f1110466ab20c3754938349b10246cce5e2` comes before execution commit `ff27e82f55e7e2a313e82fef708eae7c18fc641f`, which comes before evidence commit `84907147a4f7a126a3b55b651e5c152286f37124`. The tree is clean.\n- From `394b4f1` to HEAD, only four files changed, all metadata: the review seal, `REPORT.md`, `manifest.json` and `ontology/knowledge.toml`.\n- `git diff 14f37f03..HEAD -- rwsp tests` is empty, so production source and tests are unchanged.\n- All 45 `old_protocols` pins in the recipe match their blobs at HEAD.\n- The four frozen files have the same bytes and SHA at `394b4f1`, `ff27e82` and HEAD:\n\n  | File | Bytes | SHA256 starts |\n  |---|---|---|\n  | `protocol.toml` | 9976 | `e8654e10` |\n  | `launch.py` | 18418 | `856c81b4` |\n  | `external-postcheck.py` | 9040 | `adb0b100` |\n  | `execution-recipe.json` | 6760 | `e990a7c1` |\n\n**Pins all agree**\n- The protocol-review seal hashes to `f67118f8\u2026` at both `ff27e82` and HEAD. It matches the root release's `protocol_review_sha256` and the external receipt's `protocol_review_sha256`.\n- The seal's raw pin (`d9d24b30\u2026`, 445306 bytes) matches the file on disk.\n- The root release pins `freeze_commit` and `execution_head` (both `ff27e82`), the three released files and source `b724ec1b\u2026`. All match.\n- All six manifest file entries match exactly in size, SHA256 and mode 0600, and all are ignored under `/runs/`.\n\n**The external receipt supports what the report says**\n- It records status `failed_or_cleanup_incomplete`, `controller_returncode` 1 and `first_failure` `ValueError`.\n- There is no controller-final receipt (`FileNotFoundError`), `unit_identity` is null, and there is no API diagnostic or cursor. So stage and cause are unknown, as the report says.\n- There is exactly one `env -i` controller client. Its wait status is 256, and it wrote 0 stdout bytes and 47 stderr bytes. Only the stderr length is stored, not the text.\n- Its client wall time is 0.22992148401681334 s and its waited CPU is 0.20427299999999998 s. That CPU figure is the waited process's usage, not whole-host CPU.\n- All 8 external clients are confirmed absent with no errors.\n- The bounded task-absence scan covered 925 pids and 37506 bytes, with the expected cgroup absent.\n- The final service state is `not-found` / `inactive` / `dead`. Service CPU, memory, IO and task counters are null, each with a recorded reason.\n- `post_admission_matches` is true. The prelaunch (0.3875 s), cleanup (0.0748 s) and post-admission (0.0197 s) timings match the manifest.\n- Omission descendant count and bytes are null.\n- The admission receipt pins `ff27e82` and the protocol SHA with `released: true`. Its presence alone consumes the authorization.\n\n**The postcheck ran before any tracked write**\n- The receipt reads PASS, 171 files, source `b724ec1b\u2026`, HEAD `ff27e82`, 0.03807462000986561 s.\n- That PASS can only happen with a clean porcelain status and HEAD still at `ff27e82`. So it proves the postcheck finished before any tracked write and before the evidence commit.\n\n**The report doesn't overclaim**\n- It treats the `ValueError` as the guard's check on a nonzero exit, not as the controller's cause.\n- It doesn't attribute the failure to omissions, inputs or any rule, and it doesn't reconstruct the stderr text.\n- It doesn't present task absence as a controller cleanup receipt.\n- It doesn't add the timings together, and it keeps the 600 + 10 s production budget clipped at 610 s.\n- The v2 cause stays unknown. No engine, build, ABI, model, GPU, network, scientific, B1\u2013B10 or readiness acceptance is claimed.\n\n## Tests run\nI ran only the permitted ontology checks, with `/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python -B`:\n- `-m ontology.validate`: valid, 343 typed nodes and 470 edges.\n- `-m unittest discover -s tests -p test_ontology.py`: 10 tests, OK (0.249 s).\n\nThe tree was clean before and after. I agree the ontology correction you described changes the metadata schema only, not the experimental data. Replacing `instance_of` with `derived_from` and adding the direct Result\u2192Experiment edge changes no receipt or number.\n\n## Observations (none block)\n1. **Two facts rest on root's word, not on a receipt.** That `launch.py` was invoked exactly once by the execution command can't be read from Git. What supports it is the single O_EXCL admission, the single controller client, and the postcheck having run at clean `ff27e82`. Likewise, \"EVIDENCE/OUTPUT absent at post-run observation\" appears in no hashed receipt; it is root's own observation. Neither changes the conclusion, since both are already recorded as non-authorizing. I did not re-probe either path.\n2. **The Run's ontology edge differs from the other 39 Runs.** This Run links to the Experiment with `derived_from`; every other Run uses `part_of`, which is also what `GUIDE.txt` says to use. The validator accepts both (`LINEAGE_PREDICATES`). The difference is in how the metadata is linked, not in the evidence.\n3. **The Experiment node still says `evidence = \"planned\"` alongside `status = \"complete\"`.** Its detail text says \"complete\" means the stopped attempt is recorded, not that preparation succeeded. That is accurate.\n\n## Limitations\n- I did not run `launch.py`, `external-postcheck.py`, the controller, the service, systemctl, admission, runtime inventory, the private report, the engine, the model, the GPU, the network or any installs.\n- I didn't stat or probe the evidence or output directories.\n- I didn't read the raw review contents, only their hash and size.\n- I didn't rerun the source suite; the accepted 755-test result is reused.\n- I made no inference about what the 47 stderr bytes say or what caused the failure. Whether to design a separate static or synthetic early-controller diagnostic is root's call."
+  },
+  "dispositions": [
+    {
+      "finding": "One invocation and observed EVIDENCE/OUTPUT absence are operator observations, not themselves persisted in a hashed controller receipt.",
+      "action": "Retain observation classification and limitations. Single exclusive admission/controller client and clean immediate postcheck support the account; no extra probe or cause inference."
+    },
+    {
+      "finding": "Run-to-Experiment edge should follow GUIDE part_of convention, though derived_from was schema-valid.",
+      "action": "Change only this Run edge to part_of. No receipt, experimental datum or prior run changed."
+    },
+    {
+      "finding": "Planned evidence class alongside complete Experiment status.",
+      "action": "Retain correct typed planned protocol evidence; measured Run/Result carry actual outcome. Complete means stopped attempt recorded."
+    },
+    {
+      "finding": "Reviewer wording says freeze_commit and execution_head are both ff27e82.",
+      "action": "Correct metadata transcription explicitly: actual root release freeze_commit394b4f1110466ab20c3754938349b10246cce5e2, execution_headff27e82f55e7e2a313e82fef708eae7c18fc641f. Actual pins and frozen bytes are unchanged; result and manifest already distinguish these identities."
+    }
+  ],
+  "validation": {
+    "reviewer_ontology": "343nodes470edgesvalid;10testsPASS0.249s",
+    "source_tests": "Accepted755 reused, source unchanged",
+    "runtime_reprobes": "None during evidence review; no admission or script rerun",
+    "candidate_metadata_initial_failure": "Unsupported instance_of and missing direct Result->Experiment edge corrected before immutable reviewed candidate; no changed observations."
+  },
+  "limits": [
+    "Unknown controller stage/cause and missing47B stderrtext remain unknown.",
+    "Controller-owned cleanup/unitidentity unavailable despite externalclients/taskabsence.",
+    "Original execution source/protocol/drivers, all45historicalprotocols and raw receipts preserved.",
+    "Candidate report/manifest pending-audit wording is historical; this seal records completed audit.",
+    "Final report audit note, Finding, Run edge and seal appended after actual review without mechanical rereview.",
+    "No new experiment/target/model/GPU/engine/network/paid authority."
+  ]
+}

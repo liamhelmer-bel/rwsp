@@ -5669,7 +5669,7 @@ sources = ["experiments/20261112-rocm-context-narrow-preparation-v3/REPORT.md", 
 
 [[edges]]
 subject = "run-20261112-rocm-context-narrow-preparation-v3"
-predicate = "derived_from"
+predicate = "part_of"
 object = "exp-rocm-context-narrow-preparation-v3"
 
 [[nodes]]
@@ -5690,3 +5690,17 @@ object = "run-20261112-rocm-context-narrow-preparation-v3"
 subject = "result-rocm-context-narrow-preparation-v3-20261112"
 predicate = "derived_from"
 object = "exp-rocm-context-narrow-preparation-v3"
+
+[[nodes]]
+id = "finding-rocm-diagnostic-v3-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts faithful negative v3 evidence without cause attribution"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto EVIDENCE GO no blockers at immutable84907147a4f7a126a3b55b651e5c152286f37124; raw199381bytes SHAd14ff35936ff4b078a31d4771d4396c8c078bd0406933690d2d93539abb5a7b6 exit0 wrapper95.17297570302617s. Reviewer allsixmanifestpins and actualprotocolreview/raw verified,343nodes470edgesvalid10PASS0.249s, source/tests45protocols unchanged. Approval covers faithfulfailedrecord only, no preparationacceptance/targetaction. Singleinvocation and evidence/outputabsence areoperatorobservations supported byexclusiveadmission/singlecontrollerclient/clean immediatepostcheck, notindependentcontrollerreceipts; no reprobes. Accepted metadata suggestion changes onlynewRunedge to GUIDE part_of convention. Reviewer freeze/execution samehash wording explicitlycorrected in seal: freeze394b4f1110466ab20c3754938349b10246cce5e2 executionff27e82f55e7e2a313e82fef708eae7c18fc641f. Originalpinnedbytes unchanged. Stage/cause/stderrtext/controllercleanup unknown remainunknown. Final seal/reportnote/Finding/edge appended afterreview; no mechanicalrereview. No retry/reset/reuse/migrate, engine/model/GPU/network/paid or ABI/scientific/B1-B10/readinessauthority."
+sources = ["docs/phase4/rocm-diagnostic-v3-evidence-review.json", "experiments/20261112-rocm-context-narrow-preparation-v3/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v3/manifest.json"]
+
+[[edges]]
+subject = "finding-rocm-diagnostic-v3-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-context-narrow-preparation-v3-20261112"
