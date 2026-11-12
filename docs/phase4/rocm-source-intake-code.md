@@ -21,6 +21,16 @@ bootstrap check before target I/O. The exact attempt directory is exclusively
 created once; any later attempt refuses. Failed partial artifacts stay quarantined
 and are never returned as accepted artifacts.
 
+The future launcher must create `ROOT/runs` before launching: a no-follow safe
+owner/root directory with no group/world write, and no consumed attempt directory.
+The intake does not create parent directories before admission. Pre-latch failures
+emit one bounded canonical static JSON stderr record with stage/category and
+`detail_unknown=true`; no exception text or private paths are emitted. If the
+private final receipt cannot be written, the same static fallback marks
+`receipt_unavailable`. The trusted external launcher must exclusively capture
+stderr, exit/timeout, EOF, process identity and absence in its own bounded receipt.
+No intake-owned receipt is promised when admission or parent creation fails.
+
 The future launcher must be independent of the B2 engine launcher. Before
 execution it must create the exact named service, verify its ownership/User UID
 1001, Group GID 1004, supplementary groups, process identity, clean execution head,
@@ -48,6 +58,8 @@ redirects. The stdlib resolver/TLS stack is borrowed, not reimplemented or claim
 to have bounded kernel I/O latency. The worker's owned process can be terminated
 by the controller; time/resource bounds and confirmed descendant cleanup are hard
 acceptance requirements, not a total-host/kernel-latency guarantee.
+The remaining socket timeout is refreshed after connect/context setup before the
+TLS handshake; ragged TLS EOFs are errors rather than silent EOF framing.
 
 The archive inspector incrementally decodes a single gzip member, verifies its
 trailer through zlib and rejects concatenation/trailing bytes. It reuses strict
@@ -78,7 +90,18 @@ Tests are offline and synthetic. They generate private JSON/gzip/tar bytes,
 private files and fake socket/property records; they never fetch downloaded
 source/code or probe the selected host/store/directory. The initial full pinned
 CPU suite passed 777 tests in 59.603 seconds; expanded focused tests pass 26.
-The final review seal records the final full-suite run. Quality findings and
+The immutable candidate's final full run passed 781 tests in 59.894 seconds.
+The later static-failure/TLS delta passes 30 focused synthetic tests; the full
+suite was not repeated for that bounded delta or metadata seal. The final review
+seal records both actual review candidates and scope. Quality findings and
 individual dispositions are in `rocm-source-intake-quality-dispositions.json`.
 All pre-existing 171 source files, 45 protocols and 339 nodes/465 edges remain
 unchanged pending an additive code-review Finding.
+
+Actual Claude CODE GO on `7931b32` independently passed all 26 original focused
+tests and accepted all 60 original quality dispositions. Its review lacked the
+intake-specific manifest (generated afterward). The reviewer disclosed one
+unintended `ls` of the future ROOT with output discarded, no inspection or writes;
+this violated the no-directory-probe instruction. It is retained as a review
+scope limitation, never authorized observation or source/provenance evidence.
+No network, downloaded source/code, or selected-host/store probe was reported.

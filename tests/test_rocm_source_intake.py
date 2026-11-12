@@ -204,6 +204,77 @@ class HttpTests(unittest.TestCase):
         with self.assertRaises(http.IntakeError):
             http.capture('https://evil', MemorySink(), deadline())
 
+    def test_tls_requires_close_notify_and_verified_context(self):
+        raw, context, connection = Mock(), Mock(), Mock()
+        context.wrap_socket.return_value = connection
+        with patch.object(http.socket, 'getaddrinfo', return_value=[(2, 1, 6, '', ('synthetic', 443))]), patch.object(http.socket, 'socket', return_value=raw), patch.object(http.ssl, 'create_default_context', return_value=context):
+            self.assertIs(http._connect('api.github.com', deadline()), connection)
+        context.wrap_socket.assert_called_once_with(raw, server_hostname='api.github.com', suppress_ragged_eofs=False)
+        self.assertEqual(context.minimum_version, http.ssl.TLSVersion.TLSv1_2)
+
+    def test_tls_timeout_uses_remaining_budget_after_connect(self):
+        raw, context = Mock(), Mock()
+        context.wrap_socket.return_value = Mock()
+        # Advancing only when the connect consumes its synthetic allowance.
+        clock = [100.0]
+        raw.connect.side_effect = lambda address: clock.__setitem__(0, 107.0)
+        with patch.object(http.socket, 'getaddrinfo', return_value=[(2, 1, 6, '', ('synthetic', 443))]), patch.object(http.socket, 'socket', return_value=raw), patch.object(http.ssl, 'create_default_context', return_value=context), patch.object(http.time, 'monotonic', side_effect=lambda: clock[0]):
+            http._connect('api.github.com', 110.0)
+        self.assertEqual([call.args[0] for call in raw.settimeout.call_args_list], [10.0, 3.0])
+        raw.connect.side_effect = lambda address: clock.__setitem__(0, 111.0)
+        clock[0] = 100.0
+        context.reset_mock()
+        with patch.object(http.socket, 'getaddrinfo', return_value=[(2, 1, 6, '', ('synthetic', 443))]), patch.object(http.socket, 'socket', return_value=raw), patch.object(http.ssl, 'create_default_context', return_value=context), patch.object(http.time, 'monotonic', side_effect=lambda: clock[0]), self.assertRaises(Exception):
+            http._connect('api.github.com', 110.0)
+        context.wrap_socket.assert_not_called()
+
+
+class ControllerFailureTests(unittest.TestCase):
+    def test_private_parent_prerequisite_and_latch_order(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
+            root = Path(directory)
+            evidence = root / 'runs' / 'attempt'
+            stats = SimpleNamespace(f_bavail=3 * 1024**3, f_frsize=1)
+            actual_write = os.write
+            with patch.object(c, 'ROOT', root), patch.object(c, 'EVIDENCE', evidence), patch.object(c, 'UID', os.getuid()), patch.object(controller, 'limits'), patch.object(controller, 'admission', return_value={}), patch.object(controller.os, 'statvfs', return_value=stats), patch.object(controller.os, 'write', wraps=os.write) as write, patch.object(controller, 'Clients', side_effect=RuntimeError('private reason')) as clients:
+                # Capture only the static stderr; real exclusive receipt writes
+                # remain real. No selected ROOT or host directories are used.
+                captured = []
+                def output(fd, data):
+                    if fd == 2:
+                        captured.append(data)
+                        return len(data)
+                    return actual_write(fd, data)
+                write.side_effect = output
+                self.assertEqual(controller.main(), 1)
+                clients.assert_not_called()
+                self.assertFalse(evidence.exists())
+                value = json.loads(captured[-1])
+                self.assertEqual((value['stage'], value['category']), ('ATTEMPT_CREATE', 'before_latch'))
+                (root / 'runs').mkdir(mode=0o700)
+                captured.clear()
+                self.assertEqual(controller.main(), 1)
+                clients.assert_called_once()
+                self.assertEqual((evidence / 'consumed').read_bytes(), b'one attempt; no retry\n')
+                self.assertTrue((evidence / 'release.json').is_file())
+                final = json.loads((evidence / 'controller-final.json').read_bytes())
+                self.assertEqual(final['first_failure'], 'WORKER')
+                self.assertNotIn('private reason', json.dumps(final))
+                self.assertEqual(captured, [])
+                # Mock admission deliberately stays GO: exclusive mkdir still
+                # prevents another worker and emits a bounded static category.
+                self.assertEqual(controller.main(), 1)
+                clients.assert_called_once()
+                self.assertEqual(json.loads(captured[-1])['stage'], 'ATTEMPT_CREATE')
+
+    def test_missing_admission_static_unknown_and_no_output_creation(self):
+        with patch.object(controller, 'limits'), patch.object(controller, 'admission', side_effect=PermissionError('private reason')), patch.object(controller.os, 'write', return_value=1) as output, patch.object(controller.os, 'mkdir') as mkdir, patch.object(http, '_connect') as connect:
+            self.assertEqual(controller.main(), 1)
+            mkdir.assert_not_called()
+            connect.assert_not_called()
+            value = json.loads(output.call_args.args[1])
+            self.assertEqual(value, {'status': 'incomplete', 'stage': 'ADMISSION', 'category': 'before_latch', 'detail_unknown': True})
+
 
 class WorkerTests(unittest.TestCase):
     def test_complete_synthetic_capture_and_exclusive_retry(self):

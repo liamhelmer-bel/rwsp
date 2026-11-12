@@ -158,7 +158,9 @@ def _connect(host, deadline):
         raw.connect(address)
         context = ssl.create_default_context()
         context.minimum_version = ssl.TLSVersion.TLSv1_2
-        connection = context.wrap_socket(raw, server_hostname=host)
+        check(deadline)
+        raw.settimeout(max(.001, deadline - time.monotonic()))
+        connection = context.wrap_socket(raw, server_hostname=host, suppress_ragged_eofs=False)
         check(deadline)
         return connection
     except BaseException:

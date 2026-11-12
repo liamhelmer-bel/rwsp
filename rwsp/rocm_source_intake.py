@@ -91,25 +91,44 @@ def _result(code, stdout, stderr, record, known, admitted):
     return value
 
 
+def _static_failure(stage, category):
+    """External launcher captures this when no private final receipt can exist."""
+    stages = ('LIMITS', 'ADMISSION', 'FREE_DISK', 'ATTEMPT_CREATE', 'LATCH', 'RELEASE',
+              'WORKER', 'SOURCE_POST', 'COMPLETE', 'WORKER_INCOMPLETE')
+    if stage not in stages or category not in ('before_latch', 'receipt_unavailable'):
+        stage, category = 'ADMISSION', 'receipt_unavailable'
+    payload = canonical_json({'status': 'incomplete', 'stage': stage, 'category': category,
+                              'detail_unknown': True}) + b'\n'
+    try:
+        os.write(2, payload)  # bounded static single write; partial capture is not success
+    except OSError:
+        pass
+
+
 def main():
     started = getattr(sys, '_rwsp_source_started', time.monotonic())
     deadline, outer = started + c.MAIN_SECONDS, started + c.MAIN_SECONDS + c.CLEANUP_SECONDS
     clients, consumed = None, False
-    final = {'status': 'incomplete', 'stage': 'ADMISSION', 'worker': None, 'cleanup': None,
+    final = {'status': 'incomplete', 'stage': 'LIMITS', 'worker': None, 'cleanup': None,
              'first_failure': None, 'subsequent_failures': [], 'aggregate_cpu_seconds': None,
              'aggregate_cpu_reason': 'overlapping process/wait scopes are never summed', 'retry': False}
     try:
         limits()
+        final['stage'] = 'ADMISSION'
         admitted = admission(deadline)
+        final['stage'] = 'FREE_DISK'
         if os.statvfs(c.ROOT).f_bavail * os.statvfs(c.ROOT).f_frsize < 2 * 1024**3:
             raise ValueError('FREE_DISK')
+        final['stage'] = 'ATTEMPT_CREATE'
         with p.fs.open_absolute(str(c.ROOT / 'runs'), p.fs.Budget(deadline)) as parent:
             os.mkdir(c.EVIDENCE.name, 0o700, dir_fd=parent)
         consumed = True
+        final['stage'] = 'LATCH'
         p.exclusive(c, c.EVIDENCE / 'consumed', b'one attempt; no retry\n', deadline)
+        final['stage'] = 'RELEASE'
         p.exclusive(c, c.EVIDENCE / 'release.json', canonical_json({'admission': admitted, 'main_deadline': deadline}), deadline)
-        clients = Clients()
         final['stage'] = 'WORKER'
+        clients = Clients()
         code, stdout, stderr = clients.run(c.bootstrap(True), outer, seconds=outer - time.monotonic(),
                                           cap=2 * c.META_CAP, observe=_observe)
         record = clients.records[-1]
@@ -121,6 +140,8 @@ def main():
             raise ValueError('SOURCE_POST')
         p.exclusive(c, c.EVIDENCE / 'worker-report.json', stdout, deadline)
         final.update(status=result['report']['status'], stage='COMPLETE' if result['report']['status'] == 'complete' else 'WORKER_INCOMPLETE')
+        if final['status'] == 'incomplete':
+            final['first_failure'] = result['report']['stage']
     except BaseException:
         final['first_failure'] = final['stage']
     finally:
@@ -146,5 +167,8 @@ def main():
             try:
                 p.write(c, 'controller-final.json', final, outer)
             except BaseException:
+                _static_failure(final['stage'], 'receipt_unavailable')
                 return 1
+        else:
+            _static_failure(final['stage'], 'before_latch')
     return 0 if final['status'] == 'complete' else 1
