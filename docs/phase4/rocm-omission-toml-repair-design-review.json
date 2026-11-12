@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "scope": "DESIGN ONLY; no implementation, protocol or runtime GO",
+  "reviewed_commit": "3c21cc629e0d9801d914c6280f8aa725d42b99b3",
+  "baseline_commit": "41585e079f8336d5b7365f40729cb4cbe39c81a6",
+  "reviewer": "claude-opus-5-5",
+  "reviews": [
+    {
+      "reviewed_commit": "aa19a4d26d9cb0108382b93bff572db0ff37cf21",
+      "status": "GO_WITH_CONDITIONS",
+      "exit_code": 0,
+      "wrapper_wall_seconds": 88.41733318998013,
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-omission-toml-repair-design/runs/reviews/rocm-omission-toml-design-review.jsonl",
+      "bytes": 72453,
+      "sha256": "3c03c133d1214399575894b531e43a9c190a54318d9792f1abcfd8ab1ef011ab",
+      "final_result": "**Verdict: GO_WITH_CONDITIONS (design only).** This does not authorize code, a protocol freeze or any runtime action.\n\n**Candidate commit:** `aa19a4d26d9cb0108382b93bff572db0ff37cf21`, compared against baseline `41585e079f8336d5b7365f40729cb4cbe39c81a6`. The commit changes only two files: it adds the design doc (121 lines) and appends one node and two edges to `ontology/knowledge.toml` (19 lines). No source, test or protocol bytes changed, so the 42 old protocols and consumed v1 are untouched.\n\n**The blocker is real and the design fixes it.**\n- In `rwsp/rocm_prepare_provenance.py:177-187`, admission parses the protocol with `tomllib.loads` and passes `protocol['omissions']` straight to the existing omission check.\n- That check, in `rwsp/rocm_prepare_completion.py:9-27`, requires `descendant_count` and `descendant_bytes` to be present and set to `None`. TOML has no way to write null, so a real protocol file can never pass.\n- The design adds one small decoder. It requires exactly the existing key set, and both fields must be the exact string `\"unknown\"` (checked with `type(...) is str`). It copies the object, sets only those two fields to `None`, then runs the unchanged existing check.\n- The protocol hash still covers the original TOML bytes. The schema-2 JSON output still reports these values as null. Nothing else changes: strict int/bool/float handling, selectors, stat checks, caps, paths, APIs and latch ordering all stay as they are.\n- The design is clear about what it is not: no alternate spellings, no nullable compatibility mode, no optional fields, and no in-memory `None` accepted as wire input.\n\n**Validation I ran (synthetic CPU only, nothing touched on the host):**\n- I used the existing pinned interpreter, `/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python`. pytest isn't installed there, so I ran unittest instead. All 654 tests passed in about 45s, including `tests/test_ontology.py`.\n- `tomllib` rejects `x=null`, `x=None` and duplicate keys. A synthetic sentinel tree with nested selector tables parses with `\"unknown\"` as a `str`.\n\n**Proposed tests vs. tests that exist:** All of the following is proposed and none of it is implemented yet:\n- a full real TOML expected-tree check\n- real admission plus controller flow up to a latch spy, with no mocked parser or validators\n- the invalid-input mutation set\n- a JSON round-trip through completion\n\nThe existing `AdmissionTests.arrange_admission` replaces the whole parser, which is how the current 654 tests missed this boundary.\n\n**Binding conditions:**\n1. **Raw review paths must be new.** The protocol pins only the SHA and size of each raw review; the paths are fixed constants in source (`provenance.py:129-134`). Keeping old evidence is therefore possible only if every new raw review path is a fresh, non-existing path, distinct from every earlier one. Those paths must be fixed in source before the candidate commit. Before the freeze, existing raw review files must be shown byte-identical by hash or git diff. If any path would be reused or overwritten, stop and get a scoped design resolution, as the design itself says.\n2. **Overwritten receipt and inventory must keep their old bytes.** The design refreshes the code-review receipt (`c.REVIEW`) and the accepted inventory at their existing paths. Their prior bytes must already be committed and recoverable from a named commit before the overwrite, and no old seal may depend on the working-tree copy.\n3. **No cycles.** Source keeps only paths, never seal or protocol hashes. The code review must bind the exact candidate commit and the full source map. After the code GO, commits may change only the seal and ontology, with identical source bytes.\n4. **Decoder strictness.** It may copy shallowly, but tests must show its input is unchanged and that selectors stay identical. The existing omission check must not be relaxed.\n5. **Mocking limits.** Only fixed file I/O, identity/account boundaries and the latch spy may be stubbed. The implementation must touch only this boundary and its tests, keep the 65536-byte caps, and regenerate the full 150-file source inventory.\n\n**Blockers:** None at the design level. An independent code review is still required, followed by a separate protocol serialization review and freeze before v2's first consumption."
+    },
+    {
+      "reviewed_commit": "3c21cc629e0d9801d914c6280f8aa725d42b99b3",
+      "status": "GO",
+      "exit_code": 0,
+      "wrapper_wall_seconds": 90.63987031503348,
+      "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-omission-toml-repair-design/runs/reviews/rocm-omission-toml-design-review-v2.jsonl",
+      "bytes": 104500,
+      "sha256": "229415d804f02650265f1881f796a6aed40d9512be42612e463b7e0cde070278",
+      "final_result": "**Verdict at `3c21cc629e0d9801d914c6280f8aa725d42b99b3`: GO (design only).** No further design change is needed before root dispatches a fresh code builder. This approves the design wording only. It does not approve implementation, protocol freeze or any runtime action.\n\n**What the delta changes (from `aa19a4d`):** only two files. The design doc gains a 42-line \"Binding independent-review amendments\" section, and the ontology gains one Finding node and one `evaluates` edge. Between `41585e0` and `3c21cc6`, the only changed files are those two, so rwsp/tests (150 files) and all 42 protocols are byte-identical.\n\n**How each of the 5 conditions closes:**\n1. **Fresh supervisor raw path: closed.** The design reserves one new, never-used path in a separate `-repair-builder` worktree, `.../rocm-omission-toml-repair-code-accepted.jsonl`. It is the only change to `RAW_REVIEWS`, and it must be set in source before the candidate commit. That avoids a cycle: the source fixes the path, and the review writes the raw file there later. Admission checks `_raw_path` against the constant (`rwsp/rocm_prepare_provenance.py:133-135`) and checks hash and size (`:148-152`), so the packager, diagnostic and design raws keep their original paths and hashes unchanged. The repair design review is extra metadata and does not replace the original design seal, which matters because `_evidence_reviews` checks `seal['reviews'][-1]` against `GO_WITH_CONDITIONS` (`:164`). No path may change after code GO, and older raws, including the old supervisor accepted raw, are kept.\n2. **Old receipt and inventory recoverable from git: closed.** I confirmed with `git cat-file` that both `ACCEPTED` and `REVIEW` exist at named commit `41585e0`. Only the unfrozen v2 successor checkout (`ROOT`) gets updated. The design says to stop if any frozen or consumed admission would end up depending on a replaced file.\n3. **Exact candidate and full-source sealing with an acyclic path-only seal: closed.** After code GO, only metadata may change, and source bytes must stay identical to what was reviewed.\n4. **Decoder strictness and non-mutation: closed.** Tests must assert the decoder leaves its input unchanged and selectors unchanged. A shallow copy is allowed and `omission_contract` stays as it is. The earlier design already requires `type is str`, the exact string `\"unknown\"`, an exact key set, and rejection of Python `None`.\n5. **Full TOML test with no critical mocks: closed.** Only fixed I/O, identity/account boundaries, unrelated controller bootstrap and the latch spy may be stubbed. The parser, decoder, `omission_contract`, admission, `source_files` and review checks must not be mocked. The 65536-byte caps and the full inventory are kept.\n\n**Notes for the builder (not design changes):**\n- Keep the `-repair-builder` worktree's supervisor raw in place, unmodified, until v2 is consumed, because admission reads it at run time.\n- Don't append anything to the existing `design` evidence-seal file. Its last review entry is checked.\n- The code-GO receipt's `reviewed_commit` must be the exact candidate commit.\n\n**Design review vs. implementation tests:** this was a review of design and metadata wording only. The pinned unittest run passed 654 tests in 43.2s, including the ontology tests, but that only shows unchanged code still passes. None of the proposed TOML, decoder or integration regression tests exist yet; the builder still has to write them and get them independently reviewed. I did not read or check any reports, runtime inputs or the reserved raw path, and I did no service, GPU or network work."
+    }
+  ],
+  "conditions": "All five closed by actual targeted rereview; builder obligations remain mandatory.",
+  "code_child": "rwsp-8mu.5.4.4.5.2.3.1",
+  "design_bead_left_open": true,
+  "attempt_consumed": false,
+  "protocol_created": false,
+  "source_test_files_preserved": 150,
+  "frozen_protocols_preserved": 42,
+  "old_nodes_preserved": 297,
+  "old_edges_preserved": 413,
+  "validation": {
+    "author_pinned_cpu_tests": 654,
+    "author_pinned_cpu_status": "PASS",
+    "author_pinned_cpu_wall_seconds": 47.501,
+    "reviewer_first_pinned_cpu_status": "654PASSabout45s",
+    "reviewer_targeted_pinned_cpu_status": "654PASS43.2s",
+    "author_host_python": "Unsuitable environment:632tests4failures19errors30skips; retained failure, no pass inferred",
+    "diff_check": "PASS",
+    "quality_delta": "Metadata-only current HEAD comparison0regressions0gates; source unchanged",
+    "pinned_cpu_log": {
+      "path": "/tmp/rwsp-omission-design-pinned-tests.log",
+      "size_bytes": 809,
+      "sha256": "b6853fc49dd7a3a447b3e723a11ccc0df087e955e125811c9038613c57ba5ad5"
+    },
+    "host_python_failure_log": {
+      "path": "/tmp/rwsp-omission-design-tests.log",
+      "size_bytes": 16698,
+      "sha256": "55fcbbce20c4c3d45a35c484cc0d03e4dd6790d744d0d9481549fbb8bdc15ce5"
+    },
+    "final_pinned_cpu_tests": 654,
+    "final_pinned_cpu_status": "PASS",
+    "final_pinned_cpu_wall_seconds": 40.74,
+    "final_pinned_cpu_log": {
+      "path": "/tmp/rwsp-omission-design-final-tests.log",
+      "size_bytes": 809,
+      "sha256": "fb27728063b2cd45689534776b53f95318e89bdea76a6b6d84291abc22f51fa0"
+    },
+    "ontology_nodes": 300,
+    "ontology_edges": 418,
+    "ontology_status": "PASS"
+  }
+}

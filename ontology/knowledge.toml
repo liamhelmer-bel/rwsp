@@ -4959,3 +4959,22 @@ sources = ["docs/phase4/rocm-omission-toml-repair-design.md"]
 subject = "finding-rocm-omission-toml-design-conditional-20261112"
 predicate = "evaluates"
 object = "decision-rocm-omission-toml-repair-design-20261112"
+
+[[nodes]]
+id = "finding-rocm-omission-toml-design-final-go-20261112"
+type = "Finding"
+label = "Actual targeted Claude closes all five TOML repair design conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "ActualClaudeOpus5.5 GO DESIGN ONLY at3c21cc629e0d9801d914c6280f8aa725d42b99b3; raw104500bytes SHA229415d804f02650265f1881f796a6aed40d9512be42612e463b7e0cde070278 wrapper90.63987031503348seconds exit0. Allfiveconditionsclosed: solefreshsupervisorraw fixed before sourcecommit, unchanged priorrawpaths/seals, oldreceipt/inventory named41585e0 recoverability, acyclicexactcandidatefullsourceGO, strictdecoderinput/selectors/nonmutation and no-critical-mock fullTOML regressions. Independent654pinnedCPUtestsPASS43.2seconds includingontology; unchangedsource150/tests42protocols, proposedregressionsunimplemented. Builder mustpreservenewrawuntiladmission and notappend originaldesignseal. Logicalcodechild rwsp-8mu.5.4.4.5.2.3.1 explicitly blockedondesign, protocol .5.2.2 blockedoncode; rootacceptance/dispatchrequired. No code/protocol/runtimeGO, plannedExperiment, reportread orattemptconsumption. Finalsealwording not independentlyrereviewed."
+sources = ["docs/phase4/rocm-omission-toml-repair-design.md", "docs/phase4/rocm-omission-toml-repair-design-review.json"]
+
+[[edges]]
+subject = "finding-rocm-omission-toml-design-final-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-omission-toml-repair-design-20261112"
+
+[[edges]]
+subject = "finding-rocm-omission-toml-design-final-go-20261112"
+predicate = "derived_from"
+object = "finding-rocm-omission-toml-design-conditional-20261112"
