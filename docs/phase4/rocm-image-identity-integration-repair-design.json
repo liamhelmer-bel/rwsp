@@ -1,0 +1,24 @@
+{
+  "status": "design only; actual Claude review and root approval required before source edit",
+  "blocked_candidate": "41da862a2403262fe0a95612cbefed569ea7e5b2",
+  "problem": "Four passive calls use historical p.private/exclusive signatures; main now requires explicit contract first. Existing mocks hide mismatch.",
+  "source_edits": {
+    "rwsp/rocm_image_identity_admission.py": [
+      "p.private(c, c.EXTERNAL, file)",
+      "p.private(c, c.EVIDENCE / consumed, file)",
+      "p.exclusive(c, c.EVIDENCE / name, payload, self.deadline)"
+    ],
+    "rwsp/rocm_image_identity_worker.py": [
+      "p.private(c, c.EVIDENCE / source-admission.json, file)"
+    ]
+  },
+  "contract": "Both current helpers read c.UID; fixed passive c already supplies UID1001 matching original consumed helper default. No GID/environment/runtime field added; main helper implementation byte-preserved. No shared IPC functions called by passive modules (only unchanged process_identity); audit all imported shared call signatures.",
+  "tests": [
+    "Update existing private call assertion and use autospec on publication mock so incorrect arity cannot reach mocked side effect.",
+    "Add regression using real p.private and p.read for _external_admission and _released_deadline against synthetic owner0600 files in temporary directory under tests (safe ancestors, never /tmp traversal or historical ROOT). Verify wrong file mode fails and fixed contract is honored.",
+    "Add regression exercising real _Publisher -> current p.exclusive -> durable descriptor writer in synthetic0700 directory; assert0600 payload, duplicate exclusive refusal, ownerUID mismatch refusal. Only patch c.EVIDENCE/EXTERNAL and synthetic test inputs, never p.private/p.exclusive; preserve fixed production constants.",
+    "Audit every p.function and ipc.function call in passive modules by inspect.signature binding without executing production functions; ensure all four adapted calls covered. Run complete pinned suite and ontology plus honest quality after changes."
+  ],
+  "preservation": "All150mainfiles byte-exact; adapt only2passive modules+test. Other3passive modules and all historical protocol/docs/manifests/reviewJSON remain byte-exact. Original147fixedconsumed source never touched. Update union receipt with exact current pins and explicit adaptation, not historical admission. No runtime/model/engine/GPU/network or production entrypoint execution.",
+  "review_gate": "Actual Claude quick design GO then root design acceptance before implementation; exact new committed code candidate receives actual Claude integration code review + full pinned tests before metadata-only seal."
+}
