@@ -3315,14 +3315,14 @@ type = "Decision"
 label = "Preserve failed launches and freeze a distinct private-devpts hypothesis"
 evidence = "design_decision"
 recorded = "2026-11-12"
-detail = "Standing local engineering authorization permits a separately frozen same-fixture host/container study after the prior devpts failure is recorded. Choose one private devpts mount owned by mapped65534:65534,mode0600,max16 plus successor-only http-proxy=false; retain mapped ping sysctl and all isolation/resource/accounting limits. No host device passthrough, privileged mode, host namespace/configuration change or runtime fallback. Actual Claude design/code GO and exact operational-supervisor review precede root sole new host then eligible sole container. Prior protocols/results and accepted corrected host pass remain unchanged."
+detail = "Standing local engineering authorization permits a separately frozen same-fixture host/container study after the prior devpts failure is recorded. Choose one private devpts mount owned by mapped65534:65534,mode0600,max16 plus successor-only http-proxy=false; retain mapped ping sysctl and all isolation/resource/accounting limits. No host device passthrough, privileged mode, host namespace/configuration change or runtime fallback. Actual Claude design/code GO and exact operational-supervisor review precede root sole new host then eligible sole container. Only the failed accounting-container branch is superseded as the next engineering direction. The accepted corrected accounting host remains accepted, and all prior protocols/results remain unchanged."
 sources = ["docs/phase4/private-devpts-design.md", "experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml"]
 
 [[nodes]]
 id = "exp-surgeon-devpts-smoke-v1"
 type = "Experiment"
 label = "Separate tiny CPU host/container study with private mapped-owner devpts"
-evidence = "planned"
+evidence = "measured_local"
 status = "complete"
 recorded = "2026-11-12"
 detail = "Freeze original data/model/target/training/runtime/decision sections byte-equivalent in parsed values to accounting protocolc2e9ad686613a311bca24673ff648aa91239c96beaf4b2a4b37ed13014f2ac65. Fixed --followup-devpts selects new protocol/latches/source pins, one new host then matching-source/protocol container only after host complete accounting and retained corrected-host parameter/greedy consistency. Reuse immutable offline CPU image f7311c49; explicit private devpts uid/gid65534 mode0600 max16 and http-proxy=false are launch hypotheses. 523FP32 parameters,oneSFT/oneGRPO,16freshverifiers,seeds0/11,600wall1200CPU,noheldout/final/network/tools/GPU/paid work. First failure stops,no adaptive retry. Sole host and sole CPU container completed at acceptedbe6f2ed; results below. No Phase4/scientific readiness claim."
@@ -3337,11 +3337,6 @@ object = "result-surgeon-accounting-v1-container-stop"
 subject = "decision-private-devpts-followup-20261112"
 predicate = "uses"
 object = "artifact-private-devpts-static-observation-20261112"
-
-[[edges]]
-subject = "exp-surgeon-devpts-smoke-v1"
-predicate = "supersedes"
-object = "exp-surgeon-accounting-smoke-v1"
 
 [[edges]]
 subject = "exp-surgeon-devpts-smoke-v1"
@@ -3462,4 +3457,18 @@ object = "run-20261112-surgeon-devpts-v1-container"
 [[edges]]
 subject = "result-surgeon-devpts-v1-container"
 predicate = "derived_from"
+object = "exp-surgeon-devpts-smoke-v1"
+
+[[nodes]]
+id = "finding-private-devpts-evidence-review-20261112"
+type = "Finding"
+label = "Actual Claude accepts sole CPU host and container evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto evidence GO at clean 0024c5730c758858879e1e14602abaa9cb2f4bc2. All 68 current manifest files and the original 40/40 and accounting 42/42 preserved files verified; saved parameter bytes, 16 rewards and distinct verifier PIDs per run, latches, source bundle and approval identities matched. Pinned CPU 316 tests passed in 21.139 seconds; ontology 213 nodes/284 edges before this seal. Raw 444329 bytes SHA256 d73ecea3d35874312f51b6d04d2a6855bf35b654bb72ad9ce6dff3b668e7e65d, wrapper 254.352843976 seconds. Nonblocking seal refinements change completed experiment evidence to measured_local, remove broad experiment supersedes edge while explicitly preserving accepted prior host, and replace pending review text. No workload rerun or readiness/scientific claim."
+sources = ["docs/phase4/devpts-evidence-review.json", "experiments/20261112-surgeon-devpts-smoke-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-private-devpts-evidence-review-20261112"
+predicate = "evaluates"
 object = "exp-surgeon-devpts-smoke-v1"
