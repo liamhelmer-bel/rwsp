@@ -219,3 +219,59 @@ connections remain untested. The supervisor is excluded. Bead `.5.11` stays
 open for separately reviewed supervisor and preparation work; Phase 4 and
 scientific gates remain open. This seal changes metadata, documentation and
 one design-review Finding only, with no runtime, test or protocol changes.
+
+## Preparation supervisor, negative evidence and pure image planner integration
+
+This subsequent increment starts at main `13cb242` and merges accepted preparation
+seal `6f6d3a6b63b44eb7949d714aa9dff22a302ccfca` and pure planner seal
+`5b63c06adb41f9b7cc35a1e7090b4d7511671c94`. It now includes the supervisor
+that the preceding milestone excluded. Its fixed worktree/unit/attempt literals
+remain historical execution bindings, not a new launcher for this integration.
+The sole preparation attempt failed the input policy before runtime copying;
+cleanup is confirmed, the rejected input remains unknown, and its consumed
+latches and partial evidence are preserved. No complete context or image exists.
+Both actual Claude evidence GO records accept this negative result only.
+
+All existing production files remain base-identical. The thirteen added
+production files match the respective accepted parent bytes exactly. All 41
+combined frozen protocols preserve their parents' bytes; each parent has 40.
+The ontology is an exact union of 263 nodes and 363 edges, with every common
+node body identical and every parent edge retained. Earlier negative evidence,
+including host ROCm v2, remains unchanged. The pure image planner has no engine
+runner or operational enablement; B1–B10 remain open.
+
+Combined testing exposed two fixture assumptions. The first fresh full run
+failed 31 tests because the ignored `runs/` parent did not exist for 26 supervisor
+fixtures and five strict Clients setups encountered preexisting children. A
+fresh rerun with the parent created still failed the five Clients setups. A
+test-only diagnostic observed exactly two adopted zombie children; the remote
+transport orphan adversaries killed their fixture PIDs but assumed the host
+reaper would collect them. Earlier suite work can make the runner a subreaper.
+The correction waits at most one second for only each known fixture PID after
+its existing kill; a nonchild is left to its owning reaper. It neither ignores
+startup children nor weakens production ownership/absence checks. Supervisor
+fixtures now create their ignored output parent themselves. These are the only
+two test files that differ from accepted source parents.
+
+After those corrections, a fresh combined run passed all 534 CPU tests in
+39.000 seconds; ontology validation passes. The three failed validation runs
+and final success remain separately manifested, rather than replacing failures.
+The [integration manifest](preparation-planner-integration.json) records exact
+source identities, protocol comparisons, logs, quality results and limitations.
+No actual preparation retry, runtime walk, model/data/GPU/service/engine/network
+experiment occurred. No source or protocol at the consumed attempt changed.
+
+Production quality against main reports 34 visible rows: 31 inherited new-symbol
+rows and three reported existing-symbol gates whose flat symbol names refer to
+added files (`task_absence`, and the `effective`/`verify_sources` clone/reuse
+pair). Existing production bytes are unchanged. The two test corrections produce
+three additional gates against merge `8a00f0b`: two short-horizon churn rows and
+class-body verbosity 333 to 349 lines for the bounded orphan cleanup. These are
+explicit review tradeoffs, not a clean-quality claim; nothing is suppressed.
+The full whitespace check also retains the frozen preparation protocol's blank
+line at EOF as an inherited exception. All other whitespace checks pass.
+
+Actual Claude integration audit is pending for this precise combined candidate,
+including the two test-only corrections. Previous component reviews do not
+substitute for that audit. Phase 4, real image/ABI, CUDA/provider billing and
+scientific gates remain open; this milestone does not establish rental readiness.

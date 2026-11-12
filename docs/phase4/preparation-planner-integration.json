@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "status": "pending_actual_claude_integration_review",
+  "merge_source_commit": "8a00f0b99c2eb9917c8da99b7cbddf4acccca0be",
+  "parents": {
+    "base": "13cb242e1e5aadd780fa2588c9040706185f70b5",
+    "preparation": "6f6d3a6b63b44eb7949d714aa9dff22a302ccfca",
+    "planner": "5b63c06adb41f9b7cc35a1e7090b4d7511671c94"
+  },
+  "scope": "Integration of accepted fixed supervisor, completed negative preparation evidence and pure inert image planner; no actual preparation retry or engine/GPU/runtime/model/data/network experiment.",
+  "immutable_protocols": {
+    "parents": {
+      "base": {
+        "commit": "13cb242e1e5aadd780fa2588c9040706185f70b5",
+        "protocol_count": 40,
+        "all_byte_identical": true
+      },
+      "preparation": {
+        "commit": "6f6d3a6b63b44eb7949d714aa9dff22a302ccfca",
+        "protocol_count": 40,
+        "all_byte_identical": true
+      },
+      "planner": {
+        "commit": "5b63c06adb41f9b7cc35a1e7090b4d7511671c94",
+        "protocol_count": 40,
+        "all_byte_identical": true
+      }
+    },
+    "combined_count": 41,
+    "all_parent_bytes_preserved": true,
+    "preparation_v1": {
+      "bytes": 9058,
+      "sha256": "8d4d72848adc690b511b4ad28650ff99c61c649ca3917a51e39a76bf5184e77d"
+    }
+  },
+  "source_identity": {
+    "existing_production_base_identical": true,
+    "changed_production_and_tests": [
+      {
+        "path": "rwsp/rocm_context_prepare.py",
+        "accepted_parent": "6f6d3a6b63b44eb7949d714aa9dff22a302ccfca",
+        "exact_parent_bytes": true,
+        "bytes": 10880,
+        "sha256": "dd100411058a32063a1ce40bed0964fa65d8393349d65ad615ca9650d60c8002"
+      },
+      {
+        "path": "rwsp/rocm_context_prepare_child.py",
+        "accepted_parent": "6f6d3a6b63b44eb7949d714aa9dff22a302ccfca",
+        "exact_parent_bytes": true,
+        "bytes": 4001,
+        "sha256": "e55e5921eebcc76e8260c9ae2c69d96bec7d885e87c1e82cff159d64145bff8d"
+      },
+      {
+        "path": "rwsp/rocm_image_alias.py",
+        "accepted_parent": "5b63c06adb41f9b7cc35a1e7090b4d7511671c94",
+        "exact_parent_bytes": true,
+        "bytes": 2347,
+        "sha256": "d3bb40c4d56968dbf4058a37bb83318f882815537763896a16935b78c2ab37e8"
+      },
+      {
+        "path": "rwsp/rocm_image_export.py",
+        "accepted_parent": "5b63c06adb41f9b7cc35a1e7090b4d7511671c94",
+        "exact_parent_bytes": true,
+        "bytes": 10071,
+        "sha256": "86a829578a188762d7caffb2ddb70a1d9cefd92fea2d0f2d0a67fc552ffd58e5"
+      },
+      {
+        "path": "rwsp/rocm_image_fixture.py",
+        "accepted_parent": "5b63c06adb41f9b7cc35a1e7090b4d7511671c94",
+        "exact_parent_bytes": true,
+        "bytes": 4128,
+        "sha256": "97ed185b2410ac0efadc08457ad4640386bc11c8867d8bf2ed1ec2672a7792c8"
+      },
+      {
+        "path": "rwsp/rocm_image_plan.py",
+        "accepted_parent": "5b63c06adb41f9b7cc35a1e7090b4d7511671c94",
+        "exact_parent_bytes": true,
+        "bytes": 2472,
+        "sha256": "0fee35b605952098c1ba8d0d51143f7fc430b6483f043576a26ca9579423b55d"
+      },
+      {
+        "path": "rwsp/rocm_image_state.py",
+        "accepted_parent": "5b63c06adb41f9b7cc35a1e7090b4d7511671c94",
+        "exact_parent_bytes": true,
+        "bytes": 6698,
+        "sha256": "5732c52397dfb966b4e2ec37a23cc6d5c2b09460f23ae57c5e2e20d4eb9e0db2"
+      },
+      {
+        "path": "rwsp/rocm_image_tar.py",
+        "accepted_parent": "5b63c06adb41f9b7cc35a1e7090b4d7511671c94",
+        "exact_parent_bytes": true,
+        "bytes": 4539,
+        "sha256": "37e6b00577d47efa53c5f886b117f6a872dc9ed3dcc18d1ae5736624b8e9cbb3"
+      },
+      {
+        "path": "rwsp/rocm_prepare_clients.py",
+        "accepted_parent": "6f6d3a6b63b44eb7949d714aa9dff22a302ccfca",
+        "exact_parent_bytes": true,
+        "bytes": 8028,
+        "sha256": "c2137b8c25eb34aa4ec5eeba6961419843e788e4109a97577aa3ab272c59c4dd"
+      },
+      {
+        "path": "rwsp/rocm_prepare_contract.py",
+        "accepted_parent": "6f6d3a6b63b44eb7949d714aa9dff22a302ccfca",
+        "exact_parent_bytes": true,
+        "bytes": 4299,
+        "sha256": "8c26c55e19652acd41ea3303ac4e2e01bc553e784fb067cdeffd748e9ae916e3"
+      },
+      {
+        "path": "rwsp/rocm_prepare_ipc.py",
+        "accepted_parent": "6f6d3a6b63b44eb7949d714aa9dff22a302ccfca",
+        "exact_parent_bytes": true,
+        "bytes": 6158,
+        "sha256": "ba0163057c4931388e501909de2c905d51ccb5bff9170ed08815e652e44e6e52"
+      },
+      {
+        "path": "rwsp/rocm_prepare_provenance.py",
+        "accepted_parent": "6f6d3a6b63b44eb7949d714aa9dff22a302ccfca",
+        "exact_parent_bytes": true,
+        "bytes": 6461,
+        "sha256": "54d960f5825ff0624694f3f97e83d4d57ce930ccf422da4f7d0069969d7cfd3c"
+      },
+      {
+        "path": "rwsp/rocm_prepare_service.py",
+        "accepted_parent": "6f6d3a6b63b44eb7949d714aa9dff22a302ccfca",
+        "exact_parent_bytes": true,
+        "bytes": 10245,
+        "sha256": "683900479809938a4b649709a8e7cea3cef0b054b85071e45666d9aef939189d"
+      },
+      {
+        "path": "tests/test_rocm_image_planner.py",
+        "accepted_parent": "5b63c06adb41f9b7cc35a1e7090b4d7511671c94",
+        "exact_parent_bytes": true,
+        "bytes": 21063,
+        "sha256": "1c3ae2da7cbb30d9d3b07a08d1863944001038e74649e5f66113fd30d43d27a4"
+      },
+      {
+        "path": "tests/test_rocm_prepare.py",
+        "accepted_parent": "6f6d3a6b63b44eb7949d714aa9dff22a302ccfca",
+        "exact_parent_bytes": false,
+        "bytes": 32323,
+        "sha256": "d8064e0f8faafb6db0d9b07b36815f57496ee996cfd06c0148b18925a6e378a2"
+      },
+      {
+        "path": "tests/test_remote_transport_process.py",
+        "accepted_parent": "13cb242e1e5aadd780fa2588c9040706185f70b5",
+        "exact_parent_bytes": false,
+        "bytes": 17914,
+        "sha256": "4806a3317808638847572fb9ebf4dec6d4f096f9708be8bf99a0ff6397d68012"
+      }
+    ],
+    "test_only_exceptions": [
+      "tests/test_remote_transport_process.py",
+      "tests/test_rocm_prepare.py"
+    ],
+    "reason": "Reap only known synthetic orphan PIDs when this test runner is their subreaper; create ignored runs fixture parent. Production admission unchanged."
+  },
+  "ontology": {
+    "nodes": 263,
+    "edges": 363,
+    "union_preserves_all_parent_node_bodies": true,
+    "all_parent_edges_preserved": true,
+    "validator_exit": 0
+  },
+  "cpu_validation": [
+    {
+      "name": "cpu-initial.log",
+      "tests": 534,
+      "seconds": 36.864,
+      "errors": 31,
+      "exit_code": 1,
+      "reason": "Ignored runs parent absent (26 fixture errors); five dedicated Clients startups refused preexisting children."
+    },
+    {
+      "name": "cpu-parent-created.log",
+      "tests": 534,
+      "seconds": 38.905,
+      "errors": 5,
+      "exit_code": 1,
+      "reason": "Fresh process with runs parent still held adopted zombie children from earlier synthetic orphan fixtures."
+    },
+    {
+      "name": "cpu-child-diagnostic.log",
+      "tests": 534,
+      "seconds": 36.382,
+      "errors": 5,
+      "exit_code": 1,
+      "reason": "Test-only diagnostic wrapper observed exactly two direct children state Z and empty command lines; source review locates two remote orphan fixtures that killed without reaping adopted children."
+    },
+    {
+      "name": "cpu-corrected.log",
+      "tests": 534,
+      "seconds": 39.0,
+      "errors": 0,
+      "exit_code": 0,
+      "reason": "Fresh full suite after two test-only corrections; strict production child admission remains unchanged."
+    }
+  ],
+  "quality": {
+    "production": {
+      "baseline": "13cb242e1e5aadd780fa2588c9040706185f70b5",
+      "scope": "rwsp only, detached scratch worktree, sidecar pinned at base before copying merged production",
+      "exit_code": 2,
+      "rows": 34,
+      "new_symbol_rows": 31,
+      "reported_preexisting_gating_rows": 3,
+      "interpretation": "All existing production bytes equal base. Reported task_absence complexity and effective/verify_sources clone/reuse rows use flat symbol names across newly added files; no existing production body worsened. New-symbol complexity/arity/cleanup/verbosity/dead-code/clone rows remain visible and inherited from accepted parents; inert public functions intentionally have no production runner."
+    },
+    "test_corrections": {
+      "baseline": "8a00f0b99",
+      "exit_code": 2,
+      "rows": 3,
+      "gating": 3,
+      "interpretation": "Two short-horizon churn rows for the necessary supervisor Fixture parent creation; one ProcessTransportTests class-body verbosity row333->349 for bounded fixture PID reaping. Explicit accepted-for-review tradeoffs; no suppression or structural refactor to game metrics."
+    }
+  },
+  "whitespace": {
+    "full_base_diff_exit": 2,
+    "inherited_exception": "Frozen preparation protocol.toml line85 has a blank line at EOF. Retained immutable bytes; all other changes pass diff --check.",
+    "test_delta_exit": 0
+  },
+  "evidence_files": [
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-preparation-planner-integration/runs/preparation-planner-integration-validation/cpu-child-diagnostic.log",
+      "bytes": 6560,
+      "sha256": "80c7b55d0a87564c1539cda8aef59be24621171ecaabb3ecde4e710faac57120"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-preparation-planner-integration/runs/preparation-planner-integration-validation/cpu-corrected.log",
+      "bytes": 689,
+      "sha256": "e152292a555f695dd656dba8c115007c777863174a9f08c250b961506f01e8fa"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-preparation-planner-integration/runs/preparation-planner-integration-validation/cpu-initial.log",
+      "bytes": 36425,
+      "sha256": "6b462ab1c8737c5f4a0ab27385c6ebfe9379afb04ec7595ed92c9c3951e21b87"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-preparation-planner-integration/runs/preparation-planner-integration-validation/cpu-parent-created.log",
+      "bytes": 4530,
+      "sha256": "302e7abd6a630bbe6442dd1bbd09a10801a92768fc99f205818b7a0b9ae55224"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-preparation-planner-integration/runs/preparation-planner-integration-validation/production-quality.xml",
+      "bytes": 7286,
+      "sha256": "c08759a39b1f361d9b426c586331dfb50be497cf245ebba25eed23d2776ae5ba"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-preparation-planner-integration/runs/preparation-planner-integration-validation/test-correction-quality.xml",
+      "bytes": 3655,
+      "sha256": "0268130ee6270cf62483309e89c34712f227f1d1a56239b004181958e0f14d95"
+    }
+  ],
+  "open_gates": [
+    "Exact rejected input remains unknown; original failed attempt consumed and no complete context.",
+    "B1-B10 real image/engine/base metadata/ABI gates open; image planner is pure code only.",
+    "No merged-source experiment or GPU container run.",
+    "Provider, rate, hard cap, billing termination and specific paid approval absent.",
+    "Phase3 scientific gate unpassed; no WSP efficacy or rental readiness."
+  ]
+}

@@ -18,6 +18,20 @@ from rwsp.remote_wire import CONTROL_BYTES, Reader, REMOTE_COMMAND, frame
 
 
 class ProcessTransportTests(unittest.TestCase):
+    def reap_fixture_orphan(self, pid):
+        # Earlier tests can make this runner a subreaper. Reap only this
+        # fixture's adopted child; otherwise its zombie breaks later admission.
+        deadline = time.monotonic() + 1
+        while time.monotonic() < deadline:
+            try:
+                waited, _ = os.waitpid(pid, os.WNOHANG)
+            except ChildProcessError:
+                return  # The host reaper, rather than this runner, owns it.
+            if waited == pid:
+                return
+            time.sleep(0.005)
+        self.fail('known fixture orphan did not exit within cleanup deadline')
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -187,6 +201,7 @@ class ProcessTransportTests(unittest.TestCase):
                 os.kill(pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
+            self.reap_fixture_orphan(pid)
 
     def test_setsid_escape_is_reported_unverified_and_fixture_cleans_it(self):
         pid_path = self.root / 'escaped.pid'
@@ -211,6 +226,7 @@ class ProcessTransportTests(unittest.TestCase):
                     os.kill(int(pid_path.read_text()), signal.SIGKILL)
                 except ProcessLookupError:
                     pass
+                self.reap_fixture_orphan(int(pid_path.read_text()))
 
     def test_spawn_environment_excludes_home_agent_and_injected_variables(self):
         header = frame({'ok': True})

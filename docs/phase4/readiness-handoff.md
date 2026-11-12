@@ -192,3 +192,22 @@ At the merged source, the reviewed ROCm hook adds
 for CPU records without changing numerics. The accepted `be6f2ed` evidence
 remains bound to its own source; a new experiment must freeze its own protocol
 and source. This handoff does not authorize a replay.
+
+## Subsequent preparation and planner integration candidate
+
+The later isolated candidate includes the independently accepted preparation
+supervisor and the audited negative preparation v1 evidence, plus the accepted
+pure image planner. Its sole preparation failed the name policy before copying;
+the exact rejected input is unknown and cleanup is confirmed. No complete ROCm
+context, image build or GPU-container run is available. The original attempt
+remains consumed, and no retry is authorized by this integration.
+
+The combined source passes 534 CPU tests in 39.000 seconds and ontology validation
+at 263 nodes / 363 edges after two test-only fixture corrections. Existing
+production bytes and all accepted added production bytes are unchanged, and all
+41 frozen protocols are preserved. Failed validation runs, the two test deltas
+and nonzero quality findings are explicitly recorded in the
+[integration manifest](preparation-planner-integration.json) and
+[integration note](integration.md). Actual Claude integration review remains
+pending. B1–B10 image operational gates, exact-input diagnosis, scientific gates
+and the provider-specific paid-run gate remain open.
