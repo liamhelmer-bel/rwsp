@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scope": "Existing sealed runtime metadata and reviewed source literals only; no installed runtime/private report row reads",
+  "runtime_pin_count": 154,
+  "lock_path_variants": 4,
+  "normalization_changes": 0,
+  "omission_intersections": 0,
+  "host_seal_sha256": "07eaf908ce81e159342eefb956c03f6b1d045fd4e80eb73d6f28575c0b07ba0e",
+  "required_host_seal_checked": true,
+  "report_rows_read": false,
+  "target_metadata_reads": false,
+  "execution_source_commit": "26161da",
+  "role_setup": "Reviewed fixed setup passed before freeze; empty private runs/artifacts only",
+  "preflight_source_commit": "e842e42",
+  "test_fixture_only_delta_preserves_runtime": true
+}

@@ -1,0 +1,152 @@
+# Frozen before the sole early v4 preparation attempt. Never edit after commit.
+
+[ "experiment" ]
+"id" = "20261112-rocm-context-early-preparation-v4"
+"phase" = 4
+"evidence" = "planned"
+"hypothesis" = "One offline omission-limited context attempt under fixed v4 admission; independently validate the static early failure channel when available. Missing remains unknown."
+"models_revisions" = "Not applicable; no model, weights, inference or training."
+"datasets_splits_hashes" = "Not applicable; no dataset, scoring, internet data or held-out/final access."
+"seeds_decoding" = "Not applicable; deterministic filesystem engineering."
+"baseline" = "Not applicable; no WSP efficacy claim."
+"cost_cap_usd" = 0
+"authorization" = "Standing user approval for local experiments; no internet-data/tool experiment or paid resource."
+"claim_scope" = "Omission-limited context only; no engine/build/image/GPU/ABI/scientific readiness claim."
+"stopping_rule" = "First gate failure stops; first target invocation consumes authorization even before latch. No retry, reset, deletion, partial reuse or protocol edit."
+"acceptance" = "Strict schema2 exact-null omissions, manifest SHA/size/attempt/execution HEAD, service exit0, all bounds, independent service tasks and clients absent, complete cleanup; partial completion never overrides failure."
+
+[ "preparation" ]
+"schema_version" = 1
+"attempt_id" = "20261112-local-rocm-context-early-v4"
+"worktree" = "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4"
+"evidence" = "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/rocm-context-preparation-20261112-local-rocm-context-early-v4"
+"output" = "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/artifacts/rocm-context-20261112-local-rocm-context-early-v4"
+"unit" = "rwsp-phase4-rocm-context-early-preparation-v4.service"
+"uid" = 1001
+"gid" = 1004
+"groups" = [4, 27, 44, 993, 1004]
+"main_seconds" = 600
+"cleanup_seconds" = 10
+"log_cap" = 1048576
+"metadata_cap" = 16777216
+"launch" = ["/usr/bin/sudo", "-n", "/usr/bin/systemd-run", "--system", "--no-ask-password", "--quiet", "--service-type=exec", "--unit=rwsp-phase4-rocm-context-early-preparation-v4.service", "--property=Description=rwsp local ROCm context preparation 20261112-local-rocm-context-early-v4", "--property=User=openclaw", "--property=Group=claws", "--property=SupplementaryGroups=", "--property=WorkingDirectory=/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4", "--property=LimitAS=2147483648:2147483648", "--property=LimitCPU=600:600", "--property=LimitFSIZE=3221225472:3221225472", "--property=LimitCORE=0", "--property=MemoryMax=2147483648", "--property=MemorySwapMax=0", "--property=TasksMax=1", "--property=CPUAccounting=yes", "--property=MemoryAccounting=yes", "--property=IOAccounting=yes", "--property=UMask=0077", "--property=NoNewPrivileges=yes", "--property=KillMode=control-group", "--property=SendSIGKILL=yes", "--property=RuntimeMaxSec=600", "--property=TimeoutStopSec=10", "--property=RemainAfterExit=yes", "--property=PrivateDevices=yes", "--property=DevicePolicy=closed", "--property=PrivateNetwork=yes", "--property=RestrictAddressFamilies=AF_UNIX", "--property=StandardOutput=null", "--property=StandardError=null", "--", "/usr/bin/env", "-i", "HOME=/home/openclaw", "LANG=C.UTF-8", "PATH=/usr/bin:/bin", "/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11", "-I", "-B", "-S", "-c", "import sys,time; sys._rwsp_prepare_started=time.monotonic(); sys.pycache_prefix='/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/rocm-context-preparation-20261112-local-rocm-context-early-v4/bytecode-disabled'; sys.path.append('/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4'); from rwsp.rocm_context_child_early_v4 import main; main()"]
+"controller" = ["/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11", "-I", "-B", "-S", "-c", "import sys,time; sys._rwsp_prepare_started=time.monotonic(); sys.pycache_prefix='/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/rocm-context-preparation-20261112-local-rocm-context-early-v4/bytecode-disabled'; sys.path.append('/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4'); from rwsp.rocm_context_prepare_early_v4 import run; run()"]
+"show" = ["/usr/bin/systemctl", "--system", "--no-ask-password", "show", "--all", "--no-pager", "rwsp-phase4-rocm-context-early-preparation-v4.service"]
+"stop" = ["/usr/bin/sudo", "-n", "/usr/bin/systemctl", "--system", "--no-ask-password", "stop", "rwsp-phase4-rocm-context-early-preparation-v4.service"]
+"kill" = ["/usr/bin/sudo", "-n", "/usr/bin/systemctl", "--system", "--no-ask-password", "kill", "--kill-whom=all", "--signal=SIGKILL", "rwsp-phase4-rocm-context-early-preparation-v4.service"]
+"reset_failed" = ["/usr/bin/sudo", "-n", "/usr/bin/systemctl", "--system", "--no-ask-password", "reset-failed", "rwsp-phase4-rocm-context-early-preparation-v4.service"]
+"execution_source_policy" = "clean committed protocol and accepted reviewed source"
+"network" = false
+"build" = false
+"training" = false
+"model_data" = "not applicable"
+
+[ "source_manifest" ]
+"path" = "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/docs/phase4/rocm-early-v4-accepted-source-manifest.json"
+"sha256" = "d1b5b597548566a291ae16a6ee30f0ed31bd419fa838ff04a269fff343486e22"
+"size_bytes" = 37352
+
+[ "reviews" ]
+"supervisor_seal_sha256" = "243dd87bd8762255b5daab6b990e98664652b51cb2fb7f05fca4dcfe1e5f72d7"
+"supervisor_seal_size_bytes" = 37889
+"supervisor_reviewed_commit" = "69560d9cfa2f7243c38b822b58c076880aad46bd"
+"packager_raw_path" = "/home/openclaw/repos/rwsp-phase4-rocm-narrow-packaging-builder/runs/reviews/rocm-narrow-packaging-code-v3.jsonl"
+"packager_raw_sha256" = "979bad475236f17bf82253afd2ef598c2a9528962b242412b0304f0556e40fcb"
+"packager_raw_size_bytes" = 299474
+"supervisor_raw_path" = "/home/openclaw/repos/rwsp-phase4-rocm-early-preparation-code/runs/reviews/rocm-early-v4-supervisor-code-v2.jsonl"
+"supervisor_raw_sha256" = "1373a4dfbe46a220b1b028869a5f21fde8e46663082986ebcbe11e348443960c"
+"supervisor_raw_size_bytes" = 244251
+"diagnostic_raw_path" = "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-protocol/runs/reviews/rocm-input-diagnostic-evidence-v2.jsonl"
+"diagnostic_raw_sha256" = "3643047f2549da6fa1c3929093f6e256ec68b594e11535f6174897df91d2ab26"
+"diagnostic_raw_size_bytes" = 90637
+"design_raw_path" = "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-design/runs/reviews/rocm-successor-preparation-design-v2.jsonl"
+"design_raw_sha256" = "c1cb44c902cd340bf693e1d87a203380ac02aec2d81be94076f6d0d805cc9c15"
+"design_raw_size_bytes" = 167112
+
+[ "evidence_seals" ]
+
+[ "evidence_seals"."packager" ]
+"sha256" = "768f782b97dccf06ca24ec604d92291ee0ff7b1abdc003be721e093d03d94f8a"
+"size_bytes" = 12737
+
+[ "evidence_seals"."design" ]
+"sha256" = "6ae5c0621702ab8caada32c8cba2ad41c72ecf458d7a3a3cc7c98b197e1c0124"
+"size_bytes" = 1707
+
+[ "evidence_seals"."diagnostic" ]
+"sha256" = "8e9fc36fed71114b19b1e59043d85101f47da13f005ff0386d09e1011a8ab69f"
+"size_bytes" = 3938
+
+[ "omissions" ]
+"version" = 1
+"scope" = "omission-limited"
+"report_sha256" = "235b17bb01511e864ea19753c4dbbc018b3e94115067ece06db3a9ee0402f59e"
+"report_size_bytes" = 2135
+"observed_omitted_entries" = 2
+"omitted_payload_bytes_charged" = 0
+"descendant_count" = "unknown"
+"descendant_bytes" = "unknown"
+"diagnostic_coverage" = "incomplete"
+
+[[ "omissions"."selectors" ]]
+"root" = "cpython"
+"action" = "file"
+"selector_sha256" = "274618a06b90791d8192f28560641faadaa749e951bdc16049f99100376628f7"
+"stat_only_identity" = [66308, 117461371, 33188, 1001, 1004, 272441, 1, 1779855355150114499, 1779855355150114499]
+
+[[ "omissions"."selectors" ]]
+"root" = "rocm"
+"action" = "directory"
+"selector_sha256" = "3b2bbe1a5c466e86197dde5e3328281cb05b507be3298538dbdc5ed59e3743f3"
+"stat_only_identity" = [66306, 36177525, 16893, 0, 0, 4096, 2, 1783201182481029560, 1783201182481029560]
+
+[ "execution" ]
+"controller_argv" = ["/usr/bin/env", "-i", "HOME=/home/openclaw", "LANG=C.UTF-8", "PATH=/usr/bin:/bin", "/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11", "-I", "-B", "-S", "-c", "import sys,time; sys._rwsp_prepare_started=time.monotonic(); sys.pycache_prefix='/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/rocm-context-preparation-20261112-local-rocm-context-early-v4/bytecode-disabled'; sys.path.append('/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4'); from rwsp.rocm_context_prepare_early_v4 import run; run()"]
+"controller_address_space_bytes" = 268435456
+"controller_cpu_seconds" = 30
+"main_seconds" = 600
+"cleanup_seconds" = 10
+"controller_outer_seconds" = 610
+"external_guard_main_seconds" = 615
+"external_guard_cleanup_seconds" = 10
+"external_guard_scope" = "Independent supervision; excludes prelaunch and postlaunch read-only admission/audit. Does not extend controller 600+10 clipped610."
+"included_payload_cap_bytes" = 34359738368
+"file_cap_bytes" = 3221225472
+"entry_cap" = 100000
+"relative_path_cap_bytes" = 512
+"manifest_cap_bytes" = 33554432
+"free_disk_floor_bytes" = 107374182400
+"accounting" = "Service counters, API counters, controller self CPU and waited clients have distinct overlapping scopes; manager and aggregate CPU remain null absent valid evidence. Final receipt tail and engineering/reviews excluded."
+"unknowns" = "Omitted subtree descendants and bytes remain null. No physical memory/termination guarantee, atomic snapshot, ELF/ABI/GPU or scientific inference."
+"output_policy" = "Bulk output and private raw evidence stay ignored. Track manifests, typed evidence and reports only; preserve all incomplete states."
+"diagnostic_scope" = "Reviewed early v4 decoder validates one static record after owned client exit/cleanup; unknown stays null; historical v3 stage and cause remain unknown."
+"external_prelaunch_seconds" = 45
+"external_postcheck_seconds" = 30
+"external_inherited_groups" = [1002, 1004, 1005]
+
+[ "early_diagnostic" ]
+"schema" = 1
+"prefix" = "RWSP_EARLY_V4 "
+"combined_stdout_stderr_cap_bytes" = 512
+"required_stdout_bytes" = 0
+"record_keys" = ["schema", "stage", "category"]
+"framing" = "Exactly one ASCII JSON record plus terminal newline, exact key set and types; key permutation allowed. Duplicate keys, nonfinite values, extra text/whitespace, invalid types/enums and exit zero rejected."
+"parse_after" = "Exact owned controller client exit/cleanup outcome known, after external cleanup and close. No raw stdout/stderr persists."
+"capture_failure" = "Unknown state; null stage/category and exact byte counts; static capture_failed. External exception never establishes cause."
+"clock_policy" = "Original finite float clock only, main admission elapsed<600 and emission originalelapsed<610; missing, invalid, future or exhausted clock adds no allowance. No second fallback after shared-runner handoff."
+"receipt" = "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/rocm-context-early-v4-external.json"
+"unknown_policy" = "Channel proves neither success nor cleanup nor authorization nor scientific acceptance. Missing stays null; historical v3 cause unknown."
+"stages" = ["unknown", "bootstrap", "source_admission", "clients_init", "service_init", "source_clean", "disk_floor", "interpreter", "service_absence", "latch", "logs_init", "socket_setup", "admission_identity", "child_launch", "release_accept", "monitor", "terminal_counters", "api_receipts", "source_postadmission", "source_postclean", "final_receipt", "client_close"]
+"categories" = ["unknown", "TimeoutError", "PermissionError", "FileNotFoundError", "FileExistsError", "OSError", "ValueError", "MemoryError", "KeyboardInterrupt", "RuntimeError"]
+"parse_statuses" = ["capture_failed", "over_cap", "stdout_nonempty", "absent", "exit_mismatch", "valid_unknown", "valid", "invalid"]
+
+[ "role_parents" ]
+"setup" = "Explicit reviewed fixed rocm_prepare_early_parents.setup before freeze after accepted CODE; never runtime setup or mutation of consumed ROOTs."
+"root" = "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4"
+"names" = ["runs", "artifacts"]
+"uid" = 1001
+"mode_octal" = "0700"
+"reviews_mode_octal" = "0700"
+"review_leaf_mode_octal" = "0600"
+"allowed_prelaunch_review_leaves" = ["rocm-early-v4-protocol-accepted.jsonl", "rocm-early-v4-protocol-accepted.stderr", "rocm-early-v4-protocol-accepted-summary.json", "diagnostic-v4-root-release.json", "diagnostic-v4-external-admission.json"]
+"admission" = "Descriptor-relative nofollow ownership/type/mode/link/content/identity checks. External free floor on actual opened artifacts; reviewed controller rechecks. No service/API action."
