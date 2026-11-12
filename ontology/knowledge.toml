@@ -4667,3 +4667,18 @@ sources = ["rwsp/rocm_image_identity_contract.py", "rwsp/rocm_image_identity_tar
 subject = "finding-rocm-image-passive-identity-code-candidate-20261112"
 predicate = "evaluates"
 object = "decision-rocm-image-passive-binary-identity-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-image-passive-identity-code-timeout-20261112"
+type = "Finding"
+label = "First actual passive identity code review timed out without approval"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto review of exact cfe65bb1a62147958293cb2309951d808d0b88ba hit hard300second wrapper limit: exit124,300.02424569497816seconds, raw470918bytes SHA256c8485791b159ea83f2d54ecbbcd925709e5e8d28645bef82b46207f8b6356d56, no final result and no approval. Retained synthetic probe output shows target ELF refusal lost to later controller postadmission failure and worker report lost to postadmission failure. Root source inspection additionally found descriptor-close errors can mask prior refusal and a false no-payload-read worker docstring. These are code findings, not installed target observations. Fixes and separate bounded actual target/admission reviews are required before any whole-code acceptance; no protocol or runtime authority."
+sources = ["docs/phase4/rocm-image-identity-code-review-v1.json"]
+
+[[edges]]
+subject = "finding-rocm-image-passive-identity-code-timeout-20261112"
+predicate = "evaluates"
+object = "finding-rocm-image-passive-identity-code-candidate-20261112"
