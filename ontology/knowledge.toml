@@ -4074,3 +4074,22 @@ object = "decision-rocm-image-build-gates-20261112"
 subject = "finding-rocm-image-gate-design-review-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "decision-rocm-image-pure-planner-candidate-20261112"
+type = "Decision"
+label = "Implement an inert image planner and synthetic validators for independent review"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Pure implementation candidate under conditional design conditions1-4: fixed executable/service/freeze false metadata plan, exact two-symlink canonical ustar constructor and independent validator, bounded streaming final-filesystem parser, exact metadata comparison and synthetic ownership reducer. No live dispatcher, subprocess/engine/service/network/model/runtime operation, extraction or protocol freeze. Protected hashing uses nine fixed schema paths only; unsupported legitimate tar forms may refuse. Narrower parser limits and evidence exclusions are explicit in implementation document. Independent actual Claude code review is pending; B1-B10 remain open. Synthetic success cannot establish engine compatibility, actual ownership/absence or scientific performance."
+sources = ["docs/phase4/rocm-image-planner-implementation.md", "docs/phase4/rocm-image-planner-contract.md"]
+
+[[edges]]
+subject = "decision-rocm-image-pure-planner-candidate-20261112"
+predicate = "derived_from"
+object = "decision-rocm-image-build-gates-20261112"
+
+[[edges]]
+subject = "decision-rocm-image-pure-planner-candidate-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"

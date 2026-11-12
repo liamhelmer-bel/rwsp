@@ -1,0 +1,78 @@
+# Pure image planner implementation candidate
+
+This increment implements only the pure scope conditionally permitted by the
+[design review](rocm-image-gate-design-review.json) and
+[contract](rocm-image-planner-contract.md). Independent code review is pending.
+All [B1–B10 operational gates](rocm-image-operational-gates.md) remain open.
+No engine, service, runtime, model, network or GPU was used by this increment.
+No protocol is frozen and no real image compatibility or scientific result is claimed.
+
+`metadata_fixture_plan()` takes no arguments and returns fresh inert data. Its
+execution, service and protocol flags remain false; unknown identities, commands
+and protocol hashes remain null. The historical base reference is separately
+labelled and never substituted for a verified config ID. There is no CLI,
+environment reader, runner injection or process dispatch.
+
+`alias_archive()` creates the exact proposed 10,240-byte, root-owned two-symlink
+ustar fixture. `validate_alias_archive()` independently checks every field,
+canonical checksum representation and all zero tail bytes. The accepted original
+packager recipe remains untouched.
+
+`parse_filesystem_export(stream)` consumes binary streams without extracting
+anything. Reads are at most 1 MiB; regular payloads are discarded incrementally,
+except that nine fixed protected paths receive streaming SHA256 hashes. Those
+paths are `etc/passwd`, `etc/group`, `etc/os-release` and the six fixed sentinel
+paths in the fixture. Hashing never follows host paths. Output retains lexical
+metadata only. The contract's stream, member, name, file, extension, PAX and
+metadata limits are enforced. Additional narrower limits are 256 path components
+and 64 MiB aggregate extension payloads; live global PAX metadata is at most
+64 KiB. All limits are private constants, not caller overrides.
+
+Supported PAX fields are `path`, `linkpath`, `size`, `uid`, `gid`, `mtime`,
+`atime`, `ctime`, `uname`, `gname` and `SCHILY.xattr.*`. Names, owners and xattrs
+are bounded and validated but not retained or compared as fixture evidence.
+Local PAX overrides GNU longname/longlink, which override global PAX and raw
+fields. Duplicate PAX keys, stacked local headers, global redefinitions,
+empty/deletion values, unknown fields, base-256 numbers, sparse forms and special
+files refuse. GNU names require exactly one terminal NUL. Only one leading `./`
+and a directory's trailing slash are normalized; absolute, traversal, empty
+components, control characters and whiteouts refuse. Link targets remain lexical
+data; symlinks are never followed. Hardlink chains permit forward references but
+reject cycles, missing/nonregular targets and inode metadata disagreement. A
+protected hardlink targeting an unprotected, unhashed member refuses honestly.
+
+`validate_fixture_metadata(base, result)` compares bounded parsed inventories.
+Existing entries must remain exact, including protected content hashes. Existing
+fixture leaves/subtrees and non-directory ancestors refuse. New ancestors,
+sentinels and alias entries must match the fixed schema exactly, with no extra
+paths. It proves only this metadata relation: unprotected contents, timestamps,
+xattrs and engine semantics are outside its evidence. Passing fabricated input
+dictionaries cannot establish real filesystem provenance.
+
+`reduce_fixture_events(events)` accepts ordered synthetic evidence only. Success
+requires the consumed attempt, fixed requested unit, ownership, clients, objects,
+image identity, terminal evidence and independent absence proof. Hazards remain
+sticky `cleanup_incomplete`; missing accounting remains null. Every outcome
+keeps execution, mutation and retry authorization false. Event assertions are
+test data, not proof that an engine produces them. Blocking stream reads also
+remain cooperative and require a future independently reviewed outer watchdog.
+
+Validation covers 26 synthetic tests, including a standard-library reader of the
+canonical alias archive, checksum-preserving forbidden-field mutations, bounded
+PAX/GNU/forward-hardlink forms, malformed archives, all principal resource caps,
+exact fixture deltas and conservative lifecycle outcomes. Tests read no installed
+runtime, real image, base filesystem or protected host data.
+
+The pinned phase3 CPU interpreter passes all 484 repository tests in 34.973 s;
+the 26 focused tests pass in 0.015 s. Ontology validation passes with 250 typed
+nodes and 342 edges, and `git diff --check` passes. These are engineering checks,
+not a measured experiment result.
+
+Production `ripwire rwsp --quality-delta` reports no preexisting regressions and
+no gating findings, with 20 visible new-symbol rows: 16 constructor/dynamic
+dispatch or unwired pure API reachability findings, two state-wrapper duplication
+groups, and two class-length findings. These are retained rather than suppressed;
+pure entry points intentionally have no live callers. A repository-wide pass
+also reports eight preexisting test `Fake.call` reachability regressions despite
+those files being unchanged, plus new-symbol rows; this graph limitation is not
+reported as a clean repository-wide quality verdict.
