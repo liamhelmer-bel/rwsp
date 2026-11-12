@@ -5211,3 +5211,18 @@ sources = ["docs/phase4/rocm-image-identity-evidence-review.json", "docs/phase4/
 subject = "finding-rocm-image-passive-identity-evidence-go-20261112"
 predicate = "evaluates"
 object = "result-rocm-image-path-identity-v1-20261112"
+
+
+[[nodes]]
+id = "decision-rocm-preparation-static-failure-diagnostics-20261112"
+type = "Decision"
+label = "Design static stage diagnostics for a future preparation boundary"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only smallest extension of existing bounded incomplete receipt with fixed stage/category and post-cleanup controller validation, preserving static redaction, first failure, missing evidence and consumed attempt immutability. Synthetic real API/helper/controller integration regressions are required before code acceptance. No source/test/protocol changes, target input or private evidence reads, service action or experiment; controller-reported v2 cause remains unknown and separate evidence seal is pending. Independent actual design GO and root acceptance remain required; no implementation, new run, retry, package or phase success authority."
+sources = ["docs/phase4/rocm-preparation-failure-diagnostic-design.md"]
+
+[[edges]]
+subject = "decision-rocm-preparation-static-failure-diagnostics-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
