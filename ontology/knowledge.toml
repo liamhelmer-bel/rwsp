@@ -4441,3 +4441,17 @@ sources = ["docs/phase4/rocm-input-diagnostic-implementation.md", "rwsp/rocm_inp
 subject = "decision-rocm-input-diagnostic-implementation-20261112"
 predicate = "depends_on"
 object = "decision-rocm-input-diagnostic-design-20261112"
+
+[[nodes]]
+id = "decision-rocm-input-diagnostic-protocol-proposal-20261112"
+type = "Decision"
+label = "Draft separate metadata diagnostic freeze and admission contract"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Draft-only protocol proposal at source candidate9688ebd2b43ea17db11e1fb39a4508c2da01076e. Exact source/review/raw-versus-canonical hash schemas and non-self-referential freeze/review/execution ordering documented. Inspection found fixed_protocol image_idNone cannot be represented by TOML while exact canonical equality is required; reviewed source correction needed before freeze. No protocol, latch, runtime root inspection, interpreter hash/stat, diagnostic execution, policy bypass or preparation retry. Historical interpreter payload provenance remains a disclosed limitation requiring explicit review. Code GO and committed protocol plus protocol GO remain required."
+sources = ["docs/phase4/rocm-input-diagnostic-protocol-proposal.md", "rwsp/rocm_input_contract.py", "rwsp/rocm_input_provenance.py"]
+
+[[edges]]
+subject = "decision-rocm-input-diagnostic-protocol-proposal-20261112"
+predicate = "depends_on"
+object = "decision-rocm-input-diagnostic-implementation-20261112"
