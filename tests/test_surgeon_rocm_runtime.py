@@ -138,7 +138,7 @@ class ControllerAccounting(unittest.TestCase):
             self.assertFalse(result['accounting_complete'])
             self.assertEqual(result['charged_cpu_seconds'], 1202)
             self.assertEqual(result['wall_seconds'], 651)
-            self.assertIn('cap exceeded', result['failure'])
+            self.assertRegex(result['failure'], 'cap exceeded|outer deadline')
             self.assertTrue((output / 'ledger.json').exists())
             self.assertTrue((output / 'artifact-manifest.json').exists())
 

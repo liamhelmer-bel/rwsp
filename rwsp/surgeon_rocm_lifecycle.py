@@ -1,4 +1,4 @@
-"""Fixed ROCm v2 service lifecycle; no service or torch work on import."""
+"""Fixed ROCm v3 service lifecycle; no service or torch work on import."""
 import os
 from pathlib import Path
 import resource
@@ -16,6 +16,17 @@ CGROUP = '/system.slice/' + UNIT
 CGROOT = Path('/sys/fs/cgroup')
 PROC = Path('/proc')
 MAX_IPC = 1048576
+POLL_INTERVAL = .05
+MAX_POLLS = 11101
+TERMINAL_GRACE = 5
+WORKER_RESERVE = 95
+FINAL_RESERVE = 25
+CLEANUP_BUDGET = 65
+SCAN_BUDGET = 10
+SCAN_SECONDS = 5
+CLEANUP_SHOW_SECONDS = 3
+CLEANUP_STOP_SECONDS = 14
+CLEANUP_CLIENT_MAX = 7 * CLEANUP_SHOW_SECONDS + CLEANUP_STOP_SECONDS + 5 + 5 + 5
 PROPERTIES = ('Id', 'Description', 'LoadState', 'ActiveState', 'SubState', 'ControlGroup',
               'Result', 'CPUUsageNSec', 'MemoryPeak', 'TasksCurrent', 'IOReadBytes')
 
@@ -32,7 +43,7 @@ def service_command(job_path):
                   'NoNewPrivileges': 'yes', 'UMask': '0077', 'CPUAccounting': 'yes',
                   'MemoryAccounting': 'yes', 'RemainAfterExit': 'yes',
                   'TemporaryFileSystem': '/tmp:rw,size=1073741824,mode=1777',
-                  'Description': 'rwsp-rocm-v2:' + str(job_path)}
+                  'Description': 'rwsp-rocm-v3:' + str(job_path)}
     command = ['/usr/bin/sudo', '-n', '/usr/bin/systemd-run', '--quiet',
                '--service-type=exec', '--unit=' + UNIT]
     command.extend('--property=' + key + '=' + value for key, value in properties.items())
@@ -51,7 +62,7 @@ def service_command(job_path):
 
 def _client(command, deadline, seconds=5):
     """Same sudo/systemctl mechanism, with bounded streams, process group and reaping."""
-    expires = min(deadline, time.monotonic() + seconds)
+    expires = min(deadline, time.monotonic() + seconds) - 2
     if time.monotonic() >= expires:
         raise TimeoutError('service client deadline')
     with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
@@ -83,8 +94,8 @@ def _ctl(arguments, deadline, seconds=5):
     return _client(['/usr/bin/sudo', '-n', '/usr/bin/systemctl', *arguments], deadline, seconds)
 
 
-def _show(deadline):
-    code, stdout, _ = _ctl(['show', UNIT, '--property=' + ','.join(PROPERTIES)], deadline)
+def _show(deadline, seconds=5):
+    code, stdout, _ = _ctl(['show', UNIT, '--property=' + ','.join(PROPERTIES)], deadline, seconds)
     properties = {}
     for line in stdout.splitlines():
         key, separator, value = line.partition('=')
@@ -98,7 +109,7 @@ def _show(deadline):
 
 
 def _owned(properties, job_path):
-    if (properties.get('Id') != UNIT or properties.get('Description') != 'rwsp-rocm-v2:' + str(job_path)
+    if (properties.get('Id') != UNIT or properties.get('Description') != 'rwsp-rocm-v3:' + str(job_path)
             or properties.get('ControlGroup') not in ('', CGROUP)
             or (not properties.get('ControlGroup') and properties.get('SubState') not in ('exited', 'failed'))):
         raise ValueError('unit identity/cgroup differs from owned attempt')
@@ -115,24 +126,44 @@ def _uint(raw, name):
 
 
 def terminal_stats(raw):
+    """Parse each counter independently; missing values never become zero."""
+    result = {'raw': dict(raw), 'cpu_usage_nsec': None, 'cpu_seconds': None,
+              'memory_peak_bytes': None, 'tasks_current': None, 'tasks_current_reason': None,
+              'io_read_bytes': None, 'errors': {}}
     if raw.get('SubState') not in ('exited', 'failed') or not raw.get('Result'):
-        raise ValueError('unit has not reached inspectable terminal state')
-    cpu = _uint(raw, 'CPUUsageNSec')
-    memory = _uint(raw, 'MemoryPeak')
-    tasks = _uint(raw, 'TasksCurrent')
-    if tasks != 0:
-        raise ValueError('terminal unit still has tasks')
-    optional = raw.get('IOReadBytes')
-    io = None if optional in (None, '', '[not set]', '18446744073709551615', 'infinity') else _uint(raw, 'IOReadBytes')
-    return {'raw': raw, 'cpu_usage_nsec': cpu, 'cpu_seconds': cpu / 1e9,
-            'memory_peak_bytes': memory, 'tasks_current': tasks, 'io_read_bytes': io}
+        result['errors']['Result'] = 'missing/nonterminal service result'
+    for source, target in (('CPUUsageNSec', 'cpu_usage_nsec'), ('MemoryPeak', 'memory_peak_bytes')):
+        try:
+            result[target] = _uint(raw, source)
+        except ValueError as error:
+            result['errors'][source] = str(error)
+    if result['cpu_usage_nsec'] is not None:
+        result['cpu_seconds'] = result['cpu_usage_nsec'] / 1e9
+    unset = (None, '', '[not set]', 'infinity', '18446744073709551615')
+    if raw.get('TasksCurrent') in unset:
+        result['tasks_current_reason'] = 'unset terminal TasksCurrent'
+    else:
+        try:
+            result['tasks_current'] = _uint(raw, 'TasksCurrent')
+            if result['tasks_current'] != 0:
+                result['errors']['TasksCurrent'] = 'terminal unit still has tasks'
+        except ValueError as error:
+            result['errors']['TasksCurrent'] = str(error)
+    if raw.get('IOReadBytes') not in unset:
+        try:
+            result['io_read_bytes'] = _uint(raw, 'IOReadBytes')
+        except ValueError as error:
+            result['errors']['IOReadBytes'] = str(error)
+    return result
 
 
-def _removed_cgroup_absence(path):
+def _removed_cgroup_absence(path, deadline=float("inf")):
     """A disappeared kernel group requires a separate, bounded membership proof."""
     count, total = 0, 0
     with os.scandir(PROC) as entries:
         for entry in entries:
+            if time.monotonic() >= deadline:
+                raise TimeoutError("task membership scan deadline")
             if not entry.name.isascii() or not entry.name.isdecimal():
                 continue
             count += 1
@@ -157,14 +188,16 @@ def _removed_cgroup_absence(path):
     return {'proof': 'absent-exact-cgroup-and-bounded-proc-scan', 'path': str(path), 'pids_scanned': count, 'bytes_scanned': total}
 
 
-def task_absence():
+def task_absence(deadline=float("inf")):
+    if time.monotonic() >= deadline:
+        raise TimeoutError("task absence deadline")
     path = CGROOT / CGROUP.lstrip('/')
     try:
         text = read_pseudo(path / 'cgroup.procs')
     except FileNotFoundError:
         if path.exists():
             raise ValueError('existing cgroup lacks readable task membership')
-        return _removed_cgroup_absence(path)
+        return _removed_cgroup_absence(path, deadline)
     if text.strip():
         raise ValueError('owned cgroup still has tasks')
     return {'proof': 'existing-empty-cgroup.procs', 'path': str(path)}
@@ -186,105 +219,161 @@ def _artifact_bound(output):
                     raise ValueError('retained artifact byte cap')
 
 
-def _terminal_snapshot(raw, record):
-    """Gather counters and independent task absence before any stop/reset."""
-    record['terminal_raw'] = raw
+def _proof(record, deadline):
+    started = time.monotonic()
+    remaining = SCAN_BUDGET - record.get('task_proof_wall_seconds', 0)
+    if remaining <= 0:
+        raise TimeoutError('aggregate task-proof budget exhausted')
+    scan_deadline = min(deadline, started + min(SCAN_SECONDS, remaining))
+    try:
+        proof = task_absence(scan_deadline)
+        if time.monotonic() >= scan_deadline:
+            raise TimeoutError('task-proof deadline exceeded')
+        return proof
+    finally:
+        record['task_proof_wall_seconds'] = record.get('task_proof_wall_seconds', 0) + time.monotonic() - started
+
+
+def _merge_counters(raw, record):
+    capture = terminal_stats(raw)
+    record.setdefault('terminal_captures', []).append(capture)
+    record['terminal_raw'] = dict(raw)
+    stats = record.get('terminal_stats')
+    if stats is None:
+        stats = dict(capture)
+        record['terminal_stats'] = stats
+    else:
+        for field in ('cpu_usage_nsec', 'memory_peak_bytes'):
+            value = capture[field]
+            if value is not None and (stats[field] is None or value > stats[field]):
+                stats[field] = value
+        stats.update(raw=dict(raw), tasks_current=capture['tasks_current'],
+                     tasks_current_reason=capture['tasks_current_reason'], io_read_bytes=capture['io_read_bytes'])
+        stats['cpu_seconds'] = None if stats['cpu_usage_nsec'] is None else stats['cpu_usage_nsec'] / 1e9
+    if capture['errors']:
+        record['terminal_validation_failure'] = dict(capture['errors'])
+        record['status'] = 'error'
+    return capture
+
+
+def _terminal_snapshot(raw, record, deadline, capture=True):
+    """Counters and task proof are independent; neither failure erases the other."""
     record['transitions'].append('terminal-properties-before-stop')
-    record['terminal_stats'] = terminal_stats(raw)
-    record['task_absence'] = task_absence()
-    record['transitions'].append('terminal-task-absence-before-stop')
+    if capture:
+        _merge_counters(raw, record)
+    try:
+        record['task_absence'] = _proof(record, deadline)
+        record['transitions'].append('terminal-task-absence-before-stop')
+    except (OSError, ValueError, TimeoutError) as error:
+        record['task_absence_failure'] = str(error)
+        record['status'] = 'error'
 
 
 def _poll_terminal(job_path, output, deadline, worker_deadline, record):
-    for _ in range(11001):
-        raw = _show(min(deadline, worker_deadline + 5))
+    # Native HIP/LLVM may continue during grace despite the worker's timer signal.
+    cutoff = min(worker_deadline + TERMINAL_GRACE, deadline - 90)
+    for _ in range(MAX_POLLS):
+        if time.monotonic() >= cutoff:
+            raise TimeoutError('worker lifecycle deadline/grace exhausted')
+        raw = _show(cutoff)
         _owned(raw, job_path)
         record['owned_unit_confirmed'] = True
         _artifact_bound(output)
         if raw.get('SubState') in ('exited', 'failed'):
-            _terminal_snapshot(raw, record)
-            if raw['SubState'] != 'exited' or raw['Result'] != 'success':
-                raise ValueError('service worker failed: ' + raw['Result'])
+            _terminal_snapshot(raw, record, cutoff)
+            if raw['SubState'] != 'exited' or raw.get('Result') != 'success':
+                raise ValueError('service worker failed: ' + raw.get('Result', ''))
+            if record.get('terminal_validation_failure') or record.get('task_absence_failure'):
+                raise ValueError('terminal accounting validation failed')
             record['status'] = 'ok'
             return
-        if time.monotonic() >= worker_deadline:
-            raise TimeoutError('worker lifecycle deadline')
-        time.sleep(.05)
+        time.sleep(min(POLL_INTERVAL, max(0, cutoff - time.monotonic())))
     raise TimeoutError('worker lifecycle polling count cap')
 
 
-def _refresh_terminal(raw, record):
-    """Close the exited-to-timeout race immediately before destructive cleanup."""
+def _refresh_terminal(raw, record, deadline):
+    _merge_counters(raw, record)
     if raw.get('SubState') not in ('exited', 'failed'):
-        record.update(terminal_stats=None, status='error')
+        record['status'] = 'error'
         return
-    try:
-        _terminal_snapshot(raw, record)
-    except (OSError, ValueError) as error:
-        record.update(terminal_stats=None, status='error', terminal_validation_failure=str(error))
+    _terminal_snapshot(raw, record, deadline, capture=False)
     if raw['SubState'] != 'exited' or raw.get('Result') != 'success':
         record['status'] = 'error'
         record['failure'] = record['failure'] or 'terminal service failure: ' + raw.get('Result', '')
 
 
 def _failed_empty(raw, record):
-    if raw.get('SubState') != 'failed':
+    if raw.get('SubState') != 'failed' or not record.get('task_absence'):
         return False
-    try:
-        if _uint(raw, 'TasksCurrent') != 0:
-            return False
-        record['failed_task_absence_before_reset'] = task_absence()
-        return True
-    except (OSError, ValueError):
-        # Unknown/live tasks require control-group stop, never reset alone.
-        return False
+    capture = terminal_stats(raw)
+    return 'TasksCurrent' not in capture['errors'] and not record.get('task_absence_failure')
+
+
+def _mutate(arguments, job_path, deadline, seconds, record):
+    """Refresh exact ownership immediately before every destructive command."""
+    raw = _show(deadline, CLEANUP_SHOW_SECONDS)
+    _owned(raw, job_path)
+    _merge_counters(raw, record)
+    if arguments[0] == 'reset-failed' and not _failed_empty(raw, record):
+        raise ValueError('reset requires exact failed empty unit')
+    if time.monotonic() >= deadline:
+        raise TimeoutError('cleanup mutation deadline')
+    return _ctl(arguments, deadline, seconds)
 
 
 def _stop_owned(job_path, deadline, record):
     try:
-        code, _, _ = _ctl(['stop', UNIT], deadline, 20)
+        code, _, _ = _mutate(['stop', UNIT], job_path, deadline, CLEANUP_STOP_SECONDS, record)
     except (OSError, TimeoutError, subprocess.TimeoutExpired):
         code = -1
     record['transitions'].append('stop-owned-unit')
     if not code:
         return
-    _owned(_show(deadline), job_path)
-    killed, _, _ = _ctl(['kill', '--kill-whom=all', '--signal=SIGKILL', UNIT], deadline, 5)
+    killed, _, _ = _mutate(['kill', '--kill-whom=all', '--signal=SIGKILL', UNIT], job_path, deadline, 5, record)
     if killed:
         raise ValueError('owned unit kill failed')
-    stopped, _, _ = _ctl(['stop', UNIT], deadline, 5)
+    stopped, _, _ = _mutate(['stop', UNIT], job_path, deadline, 5, record)
     if stopped:
         raise ValueError('owned unit stop after kill failed')
 
 
+def _reset_owned(job_path, deadline, record):
+    code, _, _ = _mutate(['reset-failed', UNIT], job_path, deadline, 5, record)
+    record['transitions'].append('reset-owned-failed-unit')
+    if code:
+        raise ValueError('owned failed unit reset failed')
+
+
 def _cleanup_owned(job_path, deadline, record):
-    # Reconfirm exact ownership and refresh terminal counters before changing state.
-    raw = _show(deadline)
+    raw = _show(deadline, CLEANUP_SHOW_SECONDS)
     _owned(raw, job_path)
     record['owned_unit_confirmed'] = True
-    _refresh_terminal(raw, record)
+    _refresh_terminal(raw, record, deadline)
     if _failed_empty(raw, record):
-        code, _, _ = _ctl(['reset-failed', UNIT], deadline, 5)
-        record['transitions'].append('reset-owned-failed-unit')
-        if code:
-            raise ValueError('owned failed unit reset failed')
+        _reset_owned(job_path, deadline, record)
     else:
         _stop_owned(job_path, deadline, record)
-    record['cleanup_task_absence'] = task_absence()
-    if _show(deadline).get('LoadState') != 'not-found':
+        raw = _show(deadline, CLEANUP_SHOW_SECONDS)
+        if raw.get('LoadState') != 'not-found':
+            _owned(raw, job_path)
+            _refresh_terminal(raw, record, deadline)
+            if _failed_empty(raw, record):
+                _reset_owned(job_path, deadline, record)
+    record['cleanup_task_absence'] = _proof(record, deadline)
+    if _show(deadline, CLEANUP_SHOW_SECONDS).get('LoadState') != 'not-found':
         raise ValueError('owned transient unit not collected')
     record['transitions'].append('confirmed-not-found-after-cleanup')
     record['cleanup_confirmed'] = True
 
 
 def _worker_deadline(job_path, output, deadline):
-    if output != ROOT / 'runs/phase4-surgeon-rocm-v2' or job_path != output / 'job.json' or output.is_symlink():
+    if output != ROOT / 'runs/phase4-surgeon-rocm-v3' or job_path != output / 'job.json' or output.is_symlink():
         raise ValueError('fixed owned job/output required')
     job = strict_json(read_regular(job_path, 65536))
     if set(job) != {'output', 'source', 'protocol_sha256', 'runtime_seal_sha256', 'deadline_monotonic'} or job['output'] != str(output):
         raise ValueError('invalid worker job contract')
     worker_deadline = job['deadline_monotonic']
-    if type(worker_deadline) not in (int, float) or not time.monotonic() < worker_deadline <= deadline - 65:
+    if type(worker_deadline) not in (int, float) or not time.monotonic() < worker_deadline <= deadline - WORKER_RESERVE:
         raise ValueError('invalid worker deadline/reserve')
     return worker_deadline
 
@@ -293,7 +382,12 @@ def service_run(job_path, output, deadline):
     """One fixed unit; terminal evidence precedes stop, including on failed workers."""
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     record = {'status': 'error', 'failure': None, 'terminal_stats': None,
-              'cleanup_confirmed': False, 'owned_unit_confirmed': False, 'transitions': []}
+              'cleanup_confirmed': False, 'owned_unit_confirmed': False, 'transitions': [],
+              'timing_budget': {'worker_reserve_seconds': WORKER_RESERVE, 'terminal_grace_seconds': TERMINAL_GRACE,
+                                'cleanup_seconds': CLEANUP_BUDGET, 'cleanup_clients_max_seconds': CLEANUP_CLIENT_MAX,
+                                'cleanup_inspect_seconds': CLEANUP_SHOW_SECONDS, 'cleanup_initial_stop_seconds': CLEANUP_STOP_SECONDS,
+                                'task_scans_total_seconds': SCAN_BUDGET,
+                                'final_validation_seconds': FINAL_RESERVE}, 'resource_accounting_complete': False}
     attempted = False
     try:
         job_path, output = Path(job_path), Path(output)
@@ -312,10 +406,16 @@ def service_run(job_path, output, deadline):
     finally:
         if attempted:
             try:
-                _cleanup_owned(job_path, deadline, record)
+                _cleanup_owned(job_path, deadline - FINAL_RESERVE, record)
             except Exception as error:
                 record.update(status='error', cleanup_failure=type(error).__name__ + ': ' + str(error)[:2000])
-        if record['terminal_stats'] is None or not record['cleanup_confirmed']:
+        stats = record['terminal_stats'] or {}
+        record['resource_accounting_complete'] = bool(
+            stats.get('cpu_usage_nsec') is not None and stats.get('memory_peak_bytes') is not None
+            and record.get('task_absence') and record.get('cleanup_task_absence')
+            and record['cleanup_confirmed'] and not record.get('terminal_validation_failure')
+            and not record.get('task_absence_failure'))
+        if not record['resource_accounting_complete']:
             record['status'] = 'error'
         after = resource.getrusage(resource.RUSAGE_CHILDREN)
         record['reaped_client_cpu_seconds'] = (after.ru_utime - before.ru_utime) + (after.ru_stime - before.ru_stime)

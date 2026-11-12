@@ -3264,7 +3264,7 @@ sources = ["docs/phase4/rocm-design-v1-review.json", "runs/reviews/phase4-rocm-d
 id = "exp-surgeon-rocm-smoke-v2"
 type = "Experiment"
 label = "Revised offline host ROCm surgeon with inspect-before-stop accounting"
-evidence = "planned"
+evidence = "measured_local"
 status = "complete"
 recorded = "2026-11-12"
 detail = "Supersedes unexecuted v1 after actual Claude design NO GO, preserving its frozen protocol and no invented Run/Result. RemainAfterExit yes without wait/pipe/collect; poll exited/failed, require cached CPUUsageNSec/MemoryPeak/Result/TasksCurrent0 and empty cgroup or bounded proof of absent membership BEFORE stop/reset/not-found. Missing cached stats or cleanup is incomplete. All eight Claude conditions frozen, same numerical fixture and bounded host-only GPU engineering scope. Accepted CPU implementation required before code review and accepted corrected host evidence before execution. Actual Claude design and corrected code GO preceded the sole attempt; it failed with LLVM File too large and incomplete accounting. No retry or readiness claim."
@@ -3544,5 +3544,47 @@ object = "phase-4-rental-ready"
 
 [[edges]]
 subject = "decision-surgeon-rocm-v3-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v2-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts failed v2 evidence without readiness claims"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO at9b0e758 for negative evidence only; all27identities and324sourceblobs verified, original incomplete accounting and external cleanup preserved. Raw215206bytes SHA256fd4505e87feb8c12f63ad8754d29cd5524fc6646f62835544e373740334f9593,wrapper134.166479068seconds."
+sources = ["docs/phase4/rocm-v2-evidence-review.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v2-evidence-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v2"
+
+[[nodes]]
+id = "finding-surgeon-rocm-v3-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves v3 implementation with seven required conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO FOR IMPLEMENTATION at9b0e758, not code/launch approval. Raw291252bytes SHA25693664ee62122ba330760cdfc3d61894f21c6de1d28dd0bdb9655e8e25203610d,wrapper131.972723826seconds. Seal carries prior relay/escaped-verifier/removed-scan contracts with frozenv3 taskcounter precedence. ExactDescription, independent retained counters, worstcase deadline reserves, honest native grace, unknownCPU convention and regression tests required."
+sources = ["docs/phase4/rocm-v3-design-review.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-v3-design-go-20261112"
+predicate = "gates"
+object = "exp-surgeon-rocm-smoke-v3"
+
+[[nodes]]
+id = "finding-surgeon-rocm-combined-review-incomplete-20261112"
+type = "Finding"
+label = "Combined evidence/design review timed out without verdict"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Hard300second wrapper stopped combined review; no final verdict and no acceptance. Raw451104bytes SHA256bbc2aa8be4afb08f99e81a8665d70542626246893273102382a0250fe5cf6561,wrapper300.025113383seconds. Subsequent separate reviews supply their own verdicts."
+sources = ["docs/phase4/rocm-combined-review-incomplete.json"]
+
+[[edges]]
+subject = "finding-surgeon-rocm-combined-review-incomplete-20261112"
 predicate = "gates"
 object = "exp-surgeon-rocm-smoke-v3"
