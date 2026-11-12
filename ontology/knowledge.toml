@@ -5929,3 +5929,17 @@ object = "result-rocm-context-early-preparation-v4-20261112"
 subject = "decision-rocm-closure-reason-v5-20261112"
 predicate = "depends_on"
 object = "finding-rocm-closure-reason-gap-20261112"
+
+[[nodes]]
+id = "finding-rocm-closure-reason-design-go-20261112"
+type = "Finding"
+label = "Actual Claude approves bounded closure-reason design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO DESIGN GO at immutable42507d5, exit0, wrapper94.169611s, raw196317bytes SHA2267c2052c96d1cd835ce6dc46d2525226ae89bd2dc9548de137c741ad0cebee. Independent ontology358/489 and10tests PASS; append-only source-free diff and source contracts inspected. No blockers; five nonblocking clarifications incorporated: trusted omission-class versus identity lookup and actual Budget.check deadline tag, second recovered FileNotFoundError test, whole-statement encoding catches, retained-frame memory under unchanged AS cap, all explicit early identity sites in CODE map. Both unchanged frozen Clients/Service quality warnings separately accepted; quality delta exit2 not clean, no suppression. Clarifications/seal/this Finding postreview not independently re-reviewed. Catalog completeness remains future CODE acceptance obligation, not executed coverage. Fresh CODE/PROTOCOL/sole RUNTIME-EVIDENCE phases retain Beads/actual Claude/root gates and all old bytes/caps/consumed state. No runtime/target/network/private payload/model/GPU probe, cause attribution or readiness/scientific acceptance."
+sources = ["docs/phase4/rocm-closure-reason-design.md", "docs/phase4/rocm-closure-reason-design-review.json"]
+
+[[edges]]
+subject = "finding-rocm-closure-reason-design-go-20261112"
+predicate = "evaluates"
+object = "decision-rocm-closure-reason-v5-20261112"
