@@ -3360,3 +3360,17 @@ sources = ["docs/phase4/accounting-evidence-review.json", "experiments/20261112-
 subject = "finding-surgeon-accounting-evidence-review-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-accounting-smoke-v1"
+
+[[nodes]]
+id = "finding-private-devpts-design-review-20261112"
+type = "Finding"
+label = "Actual Claude approves private-devpts design with eight code conditions"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto design GO at ffe8725 requires fixed three-way mutually exclusive selection, exact matching CPU host at both gates, strict JSON, exact successor mount/proxy argv and unchanged legacy argv, distinct latches/outputs, saved owned-CID cleanup despite corruption/reap errors, and absolute pinned prior evidence. Correct manual attribution: distro4.9.3 documentation differs from selected5.x binary; syntax remains an untested hypothesis. Raw review207902B SHA2566b9dcd30972a0abefff2f1dedd9fd69105dd5656d176c89500441dc9007bbca6,wrapper87.340863719s. Implementation and exact supervisor still require code review before any successor run."
+sources = ["docs/phase4/devpts-review.md", "docs/phase4/private-devpts-design.md"]
+
+[[edges]]
+subject = "finding-private-devpts-design-review-20261112"
+predicate = "evaluates"
+object = "exp-surgeon-devpts-smoke-v1"

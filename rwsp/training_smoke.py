@@ -17,14 +17,25 @@ from .targets import canonical_json, read_regular, strict_json
 ROOT = Path(__file__).resolve().parent.parent
 PROTOCOL = Path('experiments/20261111-surgeon-training-smoke-v1/protocol.toml')
 FOLLOWUP_PROTOCOL = Path('experiments/20261112-surgeon-accounting-smoke-v1/protocol.toml')
+DEVPTS_PROTOCOL = Path('experiments/20261112-surgeon-devpts-smoke-v1/protocol.toml')
+_SELECTIONS = {'original': (PROTOCOL, 'exp-surgeon-training-smoke-v1', 'phase4-surgeon-smoke-v1'),
+               'accounting': (FOLLOWUP_PROTOCOL, 'exp-surgeon-accounting-smoke-v1', 'phase4-surgeon-accounting-v1'),
+               'devpts': (DEVPTS_PROTOCOL, 'exp-surgeon-devpts-smoke-v1', 'phase4-surgeon-devpts-v1')}
 
 
-def _protocol_path(followup_accounting):
-    return FOLLOWUP_PROTOCOL if followup_accounting else PROTOCOL
+def _selected(selection):
+    try:
+        return _SELECTIONS[selection]
+    except (KeyError, TypeError) as error:
+        raise ValueError('unknown fixed smoke selection') from error
 
 
-def _experiment_id(followup_accounting):
-    return 'exp-surgeon-accounting-smoke-v1' if followup_accounting else 'exp-surgeon-training-smoke-v1'
+def _protocol_path(selection):
+    return _selected(selection)[0]
+
+
+def _experiment_id(selection):
+    return _selected(selection)[1]
 
 
 def digest(payload):
@@ -77,14 +88,14 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-def _validate_bundle_files(root, manifest, followup_accounting=False):
+def _validate_bundle_files(root, manifest, selection='original'):
     files = manifest["files"]
     if not isinstance(files, dict) or len(files) > 4096:
         raise ValueError('invalid source file map')
     package_files = {str(path.relative_to(root)) for path in (root / 'rwsp').rglob('*.py')}
     if not package_files <= set(files):
         raise ValueError('unaccounted package source file')
-    required = {str(_protocol_path(followup_accounting)), "docs/phase4/model-init-manifest.json", "docs/phase4/synthetic-data-manifest.json", "environments/phase3-cpu/uv.lock"}
+    required = {str(_protocol_path(selection)), "docs/phase4/model-init-manifest.json", "docs/phase4/synthetic-data-manifest.json", "environments/phase3-cpu/uv.lock"}
     if not required <= set(files) or "rwsp/training_smoke.py" not in files:
         raise ValueError("incomplete source bundle")
     for name, expected in files.items():
@@ -97,19 +108,20 @@ def _validate_bundle_files(root, manifest, followup_accounting=False):
         raise ValueError("source bundle aggregate mismatch")
 
 
-def _bundle_identity(root, manifest_path, followup_accounting=False):
+def _bundle_identity(root, manifest_path, selection='original'):
     manifest = strict_json(read_regular(Path(manifest_path), 1048576))
     if set(manifest) != {"schema_version", "commit", "tracked_sha256", "files"} or type(manifest["schema_version"]) is not int or manifest["schema_version"] != 1:
         raise ValueError("invalid source bundle manifest")
     if len(manifest["commit"]) != 40 or any(c not in "0123456789abcdef" for c in manifest["commit"]):
         raise ValueError("invalid source commit")
-    _validate_bundle_files(root, manifest, followup_accounting)
+    _validate_bundle_files(root, manifest, selection)
     return {key: manifest[key] for key in ("commit", "tracked_sha256", "files")}
 
 
-def source_identity(root=ROOT, manifest_path=None, followup_accounting=False):
+def source_identity(root=ROOT, manifest_path=None, selection='original'):
+    _selected(selection)
     if manifest_path is not None:
-        return _bundle_identity(root, manifest_path, followup_accounting)
+        return _bundle_identity(root, manifest_path, selection)
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
     if subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=normal'], cwd=root):
         raise ValueError('execution requires clean committed source')
@@ -286,22 +298,23 @@ def descendants(pid):
         found |= children
 
 
-def require_followup_host(host, source, protocol):
+def require_followup_host(host, source, protocol, selection):
     """A corrected container can consume only its matching corrected host ledger."""
     expected_source = {key: source[key] for key in ('commit', 'tracked_sha256')}
     if (not isinstance(host, dict) or host.get('status') != 'ok'
             or host.get('accounting_complete') is not True or host.get('backend') != 'cpu'
-            or host.get('experiment_id') != _experiment_id(True)
-            or host.get('protocol_sha256') != digest(protocol) or host.get('source') != expected_source):
+            or host.get('experiment_id') != _experiment_id(selection)
+            or host.get('protocol_sha256') != digest(protocol) or host.get('source') != expected_source
+            or (selection == 'devpts' and host.get('remaining_descendants') != [])):
         raise ValueError('follow-up host protocol/source identity mismatch')
 
 
-def _verify_protocol(source_manifest, host_ledger, followup_accounting=False, source=None):
-    protocol_path = _protocol_path(followup_accounting)
+def _verify_protocol(source_manifest, host_ledger, selection='original', source=None):
+    protocol_path = _protocol_path(selection)
     protocol = read_regular(ROOT / protocol_path, 65536)
     import tomllib
     frozen = tomllib.loads(protocol.decode())
-    if frozen.get('experiment_id') != _experiment_id(followup_accounting):
+    if frozen.get('experiment_id') != _experiment_id(selection):
         raise ValueError('selected experiment identity mismatch')
     for section, path_key, hash_key in [('data', 'manifest', 'manifest_sha256'), ('model', 'manifest', 'revision_sha256'), ('runtime', 'lock', 'lock_sha256')]:
         if digest(read_regular(ROOT / frozen[section][path_key], 2**20)) != frozen[section][hash_key]:
@@ -317,14 +330,14 @@ def _verify_protocol(source_manifest, host_ledger, followup_accounting=False, so
         host = strict_json(read_regular(Path(host_ledger), 1048576))
         if not isinstance(host, dict) or host.get('status') != 'ok' or host.get('accounting_complete') is not True or host.get('backend') != 'cpu':
             raise ValueError('container cannot retry failed or unknown host attempt')
-        if followup_accounting:
-            require_followup_host(host, source, protocol)
+        if selection != 'original':
+            require_followup_host(host, source, protocol, selection)
     return protocol
 
 
-def _preflight(output, source_manifest, host_ledger, followup_accounting=False):
-    source = source_identity(manifest_path=source_manifest, followup_accounting=followup_accounting)
-    protocol = _verify_protocol(source_manifest, host_ledger, followup_accounting, source)
+def _preflight(output, source_manifest, host_ledger, selection='original'):
+    source = source_identity(manifest_path=source_manifest, selection=selection)
+    protocol = _verify_protocol(source_manifest, host_ledger, selection, source)
     if int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))) * 1024 < 8 * 1024**3:
         raise ValueError('insufficient available memory')
     output = output.resolve()
@@ -332,15 +345,15 @@ def _preflight(output, source_manifest, host_ledger, followup_accounting=False):
         output.relative_to(ROOT / 'runs')
     except ValueError as error:
         raise ValueError('output must be inside ignored runs/') from error
-    run_name = 'phase4-surgeon-accounting-v1' if followup_accounting else 'phase4-surgeon-smoke-v1'
+    run_name = _selected(selection)[2]
     latch = ROOT / 'runs' / (run_name + ('.container.attempt.json' if source_manifest else '.attempt.json'))
     latch.parent.mkdir(exist_ok=True)
     with latch.open('xb') as stream:
         stream.write(canonical_json({'source': source['commit'], 'protocol_sha256': digest(protocol),
-                                     'experiment_id': _experiment_id(followup_accounting)}))
+                                     'experiment_id': _experiment_id(selection)}))
     output.mkdir(parents=True, exist_ok=False)
     provenance = {'started_utc': datetime.now(timezone.utc).isoformat(), 'source': source, 'protocol_sha256': digest(protocol),
-                  'experiment_id': _experiment_id(followup_accounting), 'python': sys.version, 'executable': sys.executable,
+                  'experiment_id': _experiment_id(selection), 'python': sys.version, 'executable': sys.executable,
                   'source_mode': 'offline_verified_bundle' if source_manifest else 'clean_git',
                   'host_ledger_sha256': digest(read_regular(Path(host_ledger), 1048576)) if host_ledger else None,
                   'platform': platform.platform(), 'network': False, 'tools': False, 'backend': 'cpu', 'frozen_sampling_seed': 11}
@@ -474,16 +487,16 @@ def _hash_worker_artifacts(output):
             for path in output.rglob('*') if path.is_file()}
 
 
-def _finish(output, source, source_manifest, timing, execution, followup_accounting=False):
+def _finish(output, source, source_manifest, timing, execution, selection='original'):
     started, cpu_started, child_started = timing
     failure, alive = execution
     worker_result, descendant_cpu, result_failure = _read_worker_result(output)
     failure = failure or result_failure
     protocol_sha256, artifacts = None, {}
     try:
-        protocol_sha256 = digest(read_regular(ROOT / _protocol_path(followup_accounting), 65536))
+        protocol_sha256 = digest(read_regular(ROOT / _protocol_path(selection), 65536))
         artifacts = _hash_worker_artifacts(output)
-        if source_identity(manifest_path=source_manifest, followup_accounting=followup_accounting) != source:
+        if source_identity(manifest_path=source_manifest, selection=selection) != source:
             raise ValueError('source changed during execution')
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         failure = failure or f'final integrity validation failed: {error}'
@@ -501,7 +514,7 @@ def _finish(output, source, source_manifest, timing, execution, followup_account
         failure = failure or 'total resource cap exceeded'
         complete = False
     ledger = {'finished_utc': finished_utc, 'schema_version': 1, 'backend': 'container_cpu' if source_manifest else 'cpu', 'status': 'ok' if complete else 'error', 'failure': failure,
-              'experiment_id': _experiment_id(followup_accounting), 'protocol_sha256': protocol_sha256,
+              'experiment_id': _experiment_id(selection), 'protocol_sha256': protocol_sha256,
               'source': {key: source[key] for key in ('commit', 'tracked_sha256')},
               'accounting_complete': complete, 'wall_seconds': wall, 'charged_cpu_seconds': charged_cpu,
               'reaped_tree_cpu_seconds': measured_cpu, 'descendant_cpu_seconds': descendant_cpu,
@@ -517,26 +530,33 @@ def _finish(output, source, source_manifest, timing, execution, followup_account
 
 
 
-def run(output, source_manifest=None, host_ledger=None, followup_accounting=False):
+def run(output, source_manifest=None, host_ledger=None, selection='original'):
     import ctypes
     if ctypes.CDLL(None, use_errno=True).prctl(36, 1, 0, 0, 0) != 0:
         raise OSError('could not enable child subreaper')
     timing = (time.monotonic(), resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN))
-    output, source = _preflight(output, source_manifest, host_ledger, followup_accounting)
+    output, source = _preflight(output, source_manifest, host_ledger, selection)
     execution = _execute_worker(output, timing[0])
-    return _finish(output, source, source_manifest, timing, execution, followup_accounting)
+    return _finish(output, source, source_manifest, timing, execution, selection)
+
+
+def add_selection_arguments(parser):
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--followup-accounting', dest='selection', action='store_const', const='accounting')
+    group.add_argument('--followup-devpts', dest='selection', action='store_const', const='devpts')
+    parser.set_defaults(selection='original')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['prepare', 'run', 'summarize', '_worker'])
     parser.add_argument('--output', type=Path)
-    parser.add_argument('--followup-accounting', action='store_true')
+    add_selection_arguments(parser)
     parser.add_argument('--source-manifest', type=Path)
     parser.add_argument('--host-ledger', type=Path)
     args = parser.parse_args()
     if args.output is None:
-        args.output = ROOT / 'runs' / ('phase4-surgeon-accounting-v1' if args.followup_accounting else 'phase4-surgeon-smoke-v1')
+        args.output = ROOT / 'runs' / _selected(args.selection)[2]
     if args.command == '_worker':
         resource.setrlimit(resource.RLIMIT_AS, (8 * 1024**3, 8 * 1024**3))
         resource.setrlimit(resource.RLIMIT_CPU, (600, 600))
@@ -550,7 +570,7 @@ def main():
             write_json(args.output / 'worker-failure.json', {'error': str(error), 'type': type(error).__name__})
             raise
         return 0
-    result = prepare() if args.command == 'prepare' else run(args.output, args.source_manifest, args.host_ledger, args.followup_accounting) if args.command == 'run' else strict_json(read_regular(args.output / 'ledger.json', 1048576))
+    result = prepare() if args.command == 'prepare' else run(args.output, args.source_manifest, args.host_ledger, args.selection) if args.command == 'run' else strict_json(read_regular(args.output / 'ledger.json', 1048576))
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     return 0 if result.get('status', 'ok') == 'ok' else 1
 

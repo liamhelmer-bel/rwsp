@@ -34,7 +34,7 @@ class FinalAccountingTests(unittest.TestCase):
                 patch.object(smoke, 'source_identity', return_value=self.source, side_effect=source_error), \
                 patch.object(smoke.resource, 'getrusage', return_value=usage), \
                 patch.object(smoke.time, 'monotonic', return_value=2.):
-            return smoke._finish(self.output, self.source, None, (0., self.zero, self.zero), (None, []), True)
+            return smoke._finish(self.output, self.source, None, (0., self.zero, self.zero), (None, []), 'accounting')
 
     def test_final_validation_cost_and_git_children_precede_snapshots(self):
         events, usage = [], [0., 0., 0.]
@@ -49,7 +49,7 @@ class FinalAccountingTests(unittest.TestCase):
             usage[:] = [usage[0] + 5, usage[1] + 7, usage[2] + 11]
             return real_hash(output)
         def identity(**kwargs):
-            self.assertTrue(kwargs['followup_accounting'])
+            self.assertEqual(kwargs['selection'], 'accounting')
             events.append('source-check')
             usage[:] = [usage[0] + 11, usage[1] + 13, usage[2] + 17]
             return self.source
@@ -61,7 +61,7 @@ class FinalAccountingTests(unittest.TestCase):
                 patch.object(smoke, 'source_identity', side_effect=identity), \
                 patch.object(smoke.resource, 'getrusage', side_effect=get_usage), \
                 patch.object(smoke.time, 'monotonic', side_effect=lambda: usage[2]):
-            ledger = smoke._finish(self.output, self.source, None, (0., self.zero, self.zero), (None, []), True)
+            ledger = smoke._finish(self.output, self.source, None, (0., self.zero, self.zero), (None, []), 'accounting')
         self.assertEqual(events[:5], ['worker-read', 'artifact-hash', 'source-check', 'snapshot', 'snapshot'])
         self.assertEqual(ledger['charged_cpu_seconds'], 41)
         self.assertEqual(ledger['wall_seconds'], 32)
@@ -83,7 +83,7 @@ class FinalAccountingTests(unittest.TestCase):
                 with patch.object(smoke, 'ROOT', self.root), patch.object(smoke, 'source_identity', side_effect=identity), \
                         patch.object(smoke.resource, 'getrusage', side_effect=get_usage), \
                         patch.object(smoke.time, 'monotonic', side_effect=lambda: usage[1]):
-                    ledger = smoke._finish(self.output, self.source, None, (0., self.zero, self.zero), (None, []), True)
+                    ledger = smoke._finish(self.output, self.source, None, (0., self.zero, self.zero), (None, []), 'accounting')
                 self.assertEqual(ledger['status'], 'error')
                 self.assertFalse(ledger['accounting_complete'])
                 self.assertIn('resource cap', ledger['failure'])
@@ -118,17 +118,17 @@ class FinalAccountingTests(unittest.TestCase):
 
 
 class FollowupIdentityTests(unittest.TestCase):
-    def fixture(self, root):
+    def fixture(self, root, selection='accounting'):
         source, output = root / 'source', root / 'output'
         source.mkdir(); output.mkdir()
         image = 'sha256:' + 'f' * 64
         pin = smoke.digest(b'alternate pinned metadata')
-        protocol = ('experiment_id="exp-surgeon-accounting-smoke-v1"\n'
+        protocol = ('experiment_id="' + smoke._experiment_id(selection) + '"\n'
                     '[data]\nmanifest="pin"\nmanifest_sha256="' + pin + '"\n'
                     '[model]\nmanifest="pin"\nrevision_sha256="' + pin + '"\n'
                     '[runtime]\nlock="pin"\nlock_sha256="' + pin + '"\n'
                     '[followup]\nimage_id="' + image + '"\n').encode()
-        files = {str(smoke.FOLLOWUP_PROTOCOL): protocol,
+        files = {str(smoke._protocol_path(selection)): protocol,
                  'rwsp/training_smoke.py': b'# alternate source',
                  'docs/phase4/model-init-manifest.json': b'alternate model',
                  'docs/phase4/synthetic-data-manifest.json': b'alternate data',
@@ -139,8 +139,8 @@ class FollowupIdentityTests(unittest.TestCase):
             pins[name] = smoke.digest(payload)
         identity = {'commit': 'a' * 40, 'files': pins, 'tracked_sha256': smoke.digest(canonical_json(pins))}
         (source / 'sourcebundle.json').write_bytes(canonical_json({'schema_version': 1, **identity}))
-        host = {'status': 'ok', 'backend': 'cpu', 'accounting_complete': True,
-                'experiment_id': 'exp-surgeon-accounting-smoke-v1', 'protocol_sha256': smoke.digest(protocol),
+        host = {'status': 'ok', 'backend': 'cpu', 'accounting_complete': True, 'remaining_descendants': [],
+                'experiment_id': smoke._experiment_id(selection), 'protocol_sha256': smoke.digest(protocol),
                 'source': {key: identity[key] for key in ('commit', 'tracked_sha256')}}
         ledger = root / 'host.json'; ledger.write_bytes(canonical_json(host))
         return source, output, image, ledger, host, identity, protocol
@@ -157,14 +157,14 @@ class FollowupIdentityTests(unittest.TestCase):
                 with self.subTest(invalid=invalid):
                     ledger.write_bytes(canonical_json(invalid))
                     with self.assertRaisesRegex(ValueError, 'host protocol/source identity'):
-                        run_argv(image, source, output, ledger, True)
+                        run_argv(image, source, output, ledger, 'accounting')
                     with patch.object(smoke, 'ROOT', source), self.assertRaisesRegex(ValueError, 'host protocol/source identity'):
-                        smoke._verify_protocol(source / 'sourcebundle.json', ledger, True, identity)
+                        smoke._verify_protocol(source / 'sourcebundle.json', ledger, 'accounting', identity)
             ledger.write_bytes(canonical_json(host))
             with patch.object(smoke, 'ROOT', source):
-                self.assertEqual(smoke._verify_protocol(source / 'sourcebundle.json', ledger, True, identity), protocol)
+                self.assertEqual(smoke._verify_protocol(source / 'sourcebundle.json', ledger, 'accounting', identity), protocol)
             with self.assertRaisesRegex(ValueError, 'image identity'):
-                run_argv('sha256:' + '0' * 64, source, output, ledger, True)
+                run_argv('sha256:' + '0' * 64, source, output, ledger, 'accounting')
 
     def test_exact_old_and_followup_launch_argv(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -188,38 +188,38 @@ class FollowupIdentityTests(unittest.TestCase):
             expected[4:4] = ['--cidfile', str(output / 'container.cid'), '--sysctl=net.ipv4.ping_group_range=65534 65534']
             expected[expected.index('--output') + 1] = '/workspace/runs/phase4-container-accounting-v1'
             expected.append('--followup-accounting')
-            self.assertEqual(run_argv(image, source, output, ledger, True), expected)
+            self.assertEqual(run_argv(image, source, output, ledger, 'accounting'), expected)
             self.assertFalse(list(output.iterdir()))
 
     def test_selected_protocol_required_in_source_bundle(self):
         with tempfile.TemporaryDirectory() as temporary:
             source, _, _, _, _, _, _ = self.fixture(Path(temporary))
-            self.assertEqual(smoke.source_identity(source, source / 'sourcebundle.json', True)['commit'], 'a' * 40)
+            self.assertEqual(smoke.source_identity(source, source / 'sourcebundle.json', 'accounting')['commit'], 'a' * 40)
             with self.assertRaisesRegex(ValueError, 'incomplete source bundle'):
                 smoke.source_identity(source, source / 'sourcebundle.json')
             (source / smoke.FOLLOWUP_PROTOCOL).write_bytes(b'changed protocol')
             with self.assertRaisesRegex(ValueError, 'file mismatch'):
-                smoke.source_identity(source, source / 'sourcebundle.json', True)
+                smoke.source_identity(source, source / 'sourcebundle.json', 'accounting')
 
     def test_selector_reaches_git_show_latch_provenance_and_default_cli_output(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             source, _, _, _, _, identity, protocol = self.fixture(root)
             with patch.object(smoke, 'ROOT', source), patch.object(smoke.subprocess, 'check_output', return_value=protocol) as git:
-                smoke._verify_protocol(None, None, True, identity)
+                smoke._verify_protocol(None, None, 'accounting', identity)
                 self.assertEqual(git.call_args.args[0], ['git', 'show', f'HEAD:{smoke.FOLLOWUP_PROTOCOL}'])
             output = source / 'runs' / 'alternate-accounting-output'
             with patch.object(smoke, 'ROOT', source), patch.object(smoke, 'source_identity', return_value=identity), \
                     patch.object(smoke, '_verify_protocol', return_value=protocol), \
                     patch.object(Path, 'read_text', return_value='MemAvailable: 99999999 kB\n'):
-                smoke._preflight(output, None, None, True)
+                smoke._preflight(output, None, None, 'accounting')
             provenance = json.loads((output / 'provenance.json').read_text())
             latch = json.loads((source / 'runs/phase4-surgeon-accounting-v1.attempt.json').read_text())
             self.assertEqual(provenance['experiment_id'], 'exp-surgeon-accounting-smoke-v1')
             self.assertEqual(latch['experiment_id'], provenance['experiment_id'])
             self.assertEqual(latch['protocol_sha256'], smoke.digest(protocol))
-        for selected, name in [(False, 'phase4-surgeon-smoke-v1'), (True, 'phase4-surgeon-accounting-v1')]:
-            argv = ['rwsp.training_smoke', 'run'] + (['--followup-accounting'] if selected else [])
+        for selected, name in [('original', 'phase4-surgeon-smoke-v1'), ('accounting', 'phase4-surgeon-accounting-v1')]:
+            argv = ['rwsp.training_smoke', 'run'] + (['--followup-accounting'] if selected == 'accounting' else [])
             with patch.object(smoke.sys, 'argv', argv), patch.object(smoke, 'run', return_value={}) as run, patch('builtins.print'):
                 smoke.main()
             self.assertEqual(run.call_args.args, (smoke.ROOT / 'runs' / name, None, None, selected))
