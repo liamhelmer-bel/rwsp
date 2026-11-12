@@ -1,0 +1,982 @@
+{
+  "at": {
+    "acked": "0",
+    "at": "26594e8b3+dirty",
+    "baseline": "git-HEAD",
+    "gating": "46",
+    "minor": "6",
+    "new-symbol": "68",
+    "preexisting-worse": "52",
+    "regressions": "120"
+  },
+  "clean": false,
+  "exit_code": 2,
+  "reviewer_status": "pending actual Claude AUTO challenge",
+  "rows": [
+    {
+      "author_disposition": "Added narrow exception boundaries or explicit fixed-v5 identity routing required by accepted design; original combined expressions, check order and recovery unchanged. Covered by focused throw-site or binding tests; ask reviewer to challenge avoidable complexity.",
+      "kind": "complexity",
+      "now": "20",
+      "p": "rwsp/rocm_context_prepare_child.py:24",
+      "sev": "minor",
+      "sym": "_main",
+      "was": "18"
+    },
+    {
+      "author_disposition": "Added narrow exception boundaries or explicit fixed-v5 identity routing required by accepted design; original combined expressions, check order and recovery unchanged. Covered by focused throw-site or binding tests; ask reviewer to challenge avoidable complexity.",
+      "gating": "1",
+      "kind": "complexity",
+      "now": "37",
+      "p": "rwsp/rocm_context_prepare.py:227",
+      "sym": "_run",
+      "was": "33"
+    },
+    {
+      "author_disposition": "Added narrow exception boundaries or explicit fixed-v5 identity routing required by accepted design; original combined expressions, check order and recovery unchanged. Covered by focused throw-site or binding tests; ask reviewer to challenge avoidable complexity.",
+      "gating": "1",
+      "kind": "complexity",
+      "now": "21",
+      "p": "rwsp/rocm_context_resolve.py:63",
+      "sym": "_system",
+      "was": "14"
+    },
+    {
+      "author_disposition": "Added narrow exception boundaries or explicit fixed-v5 identity routing required by accepted design; original combined expressions, check order and recovery unchanged. Covered by focused throw-site or binding tests; ask reviewer to challenge avoidable complexity.",
+      "gating": "1",
+      "kind": "complexity",
+      "now": "24",
+      "p": "rwsp/rocm_context_elf.py:86",
+      "sym": "_versions",
+      "was": "19"
+    },
+    {
+      "author_disposition": "Added narrow exception boundaries or explicit fixed-v5 identity routing required by accepted design; original combined expressions, check order and recovery unchanged. Covered by focused throw-site or binding tests; ask reviewer to challenge avoidable complexity.",
+      "kind": "complexity",
+      "now": "17",
+      "p": "rwsp/rocm_context_elf.py:131",
+      "sev": "minor",
+      "sym": "inspect_elf",
+      "was": "16"
+    },
+    {
+      "author_disposition": "Unchanged frozen v4 guard fixture; Clients/Service are passed by name into mocked modules and executed by that guard. Preserve frozen bytes.",
+      "gating": "1",
+      "kind": "dead-code",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:27",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::Clients"
+    },
+    {
+      "author_disposition": "Unchanged frozen v4 guard fixture; Clients/Service are passed by name into mocked modules and executed by that guard. Preserve frozen bytes.",
+      "gating": "1",
+      "kind": "dead-code",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:46",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Service::Service"
+    },
+    {
+      "author_disposition": "Context manager protocol invokes this exact method; hostile-attribute exception regression and nested/BaseException scope controls execute it. Static call graph does not model with-protocol dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "rwsp/rocm_closure_diagnostic.py:33",
+      "sym": "rwsp/rocm_closure_diagnostic.py::_Scope::__enter__"
+    },
+    {
+      "author_disposition": "Context manager protocol invokes this exact method; hostile-attribute exception regression and nested/BaseException scope controls execute it. Static call graph does not model with-protocol dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "rwsp/rocm_closure_diagnostic.py:38",
+      "sym": "rwsp/rocm_closure_diagnostic.py::_Scope::__exit__"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:24",
+      "sym": "tests/test_rocm_closure_binding.py::FixedBindingTests::FixedBindingTests"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:63",
+      "sym": "tests/test_rocm_closure_binding.py::FixedBindingTests::test_entries_have_one_shared_handoff_and_no_second_fallback"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:25",
+      "sym": "tests/test_rocm_closure_binding.py::FixedBindingTests::test_fixed_identity_and_deep_immutability"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:43",
+      "sym": "tests/test_rocm_closure_binding.py::FixedBindingTests::test_limits_bootstraps_and_review_roles"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:181",
+      "sym": "tests/test_rocm_closure_binding.py::IsolatedEntryTests::IsolatedEntryTests"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:211",
+      "sym": "tests/test_rocm_closure_binding.py::IsolatedEntryTests::test_exact_isolation_flags_quiet_failure_and_positive_shared_runner_control"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:182",
+      "sym": "tests/test_rocm_closure_binding.py::IsolatedEntryTests::test_pre_handoff_fallback_uses_only_original_clock_allowance"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:88",
+      "sym": "tests/test_rocm_closure_binding.py::RoleParentTests::RoleParentTests"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:89",
+      "sym": "tests/test_rocm_closure_binding.py::RoleParentTests::setUp"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:121",
+      "sym": "tests/test_rocm_closure_binding.py::RoleParentTests::test_original_role_identity_checks_reject_modes_links_owners_and_contents"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:99",
+      "sym": "tests/test_rocm_closure_binding.py::RoleParentTests::test_setup_admit_and_only_fixed_v5_review_names"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:150",
+      "sym": "tests/test_rocm_closure_binding.py::RoleParentTests::test_shared_disk_selects_v5_admission_and_real_latch_stays_exclusive"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:256",
+      "sym": "tests/test_rocm_closure_binding.py::SharedV5ControllerTests::SharedV5ControllerTests"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:259",
+      "sym": "tests/test_rocm_closure_binding.py::SharedV5ControllerTests::setUp"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:265",
+      "sym": "tests/test_rocm_closure_binding.py::SharedV5ControllerTests::test_missing_and_invalid_original_clock_refused_before_bootstrap"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:286",
+      "sym": "tests/test_rocm_closure_binding.py::SharedV5ControllerTests::test_v2_decoder_selected_after_confirmed_cleanup_with_original_outer_deadline"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:32",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::ClosureChecksTests"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:33",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::setUp"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:333",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::strings_read"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:72",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_directory_and_file_policy"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:170",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_input_identity_and_io"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:314",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inspect_header_and_post_header_checks"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:93",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inventory_budget_and_deadline"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:105",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_inventory_links"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:221",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_read_and_strings"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:60",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_relative_checks"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:236",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_segment_address_and_dynamic_checks"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:196",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_selected_core_and_private_names"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:115",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_selected_cycle_and_recovered_missing"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:346",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_specific_tag_survives_broader_catch_and_wrong_stage"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:295",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_struct_decode_boundaries"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:126",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_system_boundary"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:152",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_system_io_identity_recovery_and_timeout"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:136",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_system_kind_alias_and_positive"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:216",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_unresolved_remains_data"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:260",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_version_checks"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:283",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::test_version_cycle_guard_with_synthetic_offset_state"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:287",
+      "sym": "tests/test_rocm_closure_checks.py::StationaryAddress::__add__"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:163",
+      "sym": "tests/test_rocm_closure_diagnostic.py::ApiFailureTests::ApiFailureTests"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:178",
+      "sym": "tests/test_rocm_closure_diagnostic.py::ApiFailureTests::limit"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:164",
+      "sym": "tests/test_rocm_closure_diagnostic.py::ApiFailureTests::setUp"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:168",
+      "sym": "tests/test_rocm_closure_diagnostic.py::ApiFailureTests::test_real_api_catch_consumes_before_cleanup_and_preserves_first_receipt"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:27",
+      "sym": "tests/test_rocm_closure_diagnostic.py::CursorTests::CursorTests"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:28",
+      "sym": "tests/test_rocm_closure_diagnostic.py::CursorTests::test_exceptional_scope_does_not_assign_exception_attributes"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:48",
+      "sym": "tests/test_rocm_closure_diagnostic.py::CursorTests::test_helper_failure_keeps_error_and_reason_unknown"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:60",
+      "sym": "tests/test_rocm_closure_diagnostic.py::CursorTests::test_identity_specificity_consumption_and_private_text"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:82",
+      "sym": "tests/test_rocm_closure_diagnostic.py::CursorTests::test_nested_scope_success_and_baseexception_clear"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:96",
+      "sym": "tests/test_rocm_closure_diagnostic.py::CursorTests::test_omission_classification_clears_unrelated_pending"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:69",
+      "sym": "tests/test_rocm_closure_diagnostic.py::CursorTests::test_recovery_invalid_stage_category_and_code"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:106",
+      "sym": "tests/test_rocm_closure_diagnostic.py::CursorTests::test_v1_remains_coarse"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:30",
+      "sym": "tests/test_rocm_closure_diagnostic.py::Guarded::__getattribute__"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:33",
+      "sym": "tests/test_rocm_closure_diagnostic.py::Guarded::__setattr__"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:18",
+      "sym": "tests/test_rocm_closure_diagnostic.py::Hostile::__str__"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:23",
+      "sym": "tests/test_rocm_closure_diagnostic.py::HostileString::__hash__"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:195",
+      "sym": "tests/test_rocm_closure_diagnostic.py::ReleasedChildTests::ReleasedChildTests"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:196",
+      "sym": "tests/test_rocm_closure_diagnostic.py::ReleasedChildTests::test_scope_starts_after_authenticated_release_and_clears_on_failure"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:113",
+      "sym": "tests/test_rocm_closure_diagnostic.py::WireTests::WireTests"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:153",
+      "sym": "tests/test_rocm_closure_diagnostic.py::WireTests::test_cleanup_state_identity_and_malformed_fail_closed"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:119",
+      "sym": "tests/test_rocm_closure_diagnostic.py::WireTests::test_closed_schema_and_pairs"
+    },
+    {
+      "author_disposition": "Unittest discovery and patch callbacks execute this exact test class/method/helper; deterministic static call map does not model discovery or mocked callback dispatch.",
+      "kind": "dead-code",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:146",
+      "sym": "tests/test_rocm_closure_diagnostic.py::WireTests::test_single_read_cap_clipped_deadline"
+    },
+    {
+      "author_disposition": "Explicit future pre-freeze entry is executed by synthetic parent tests; it must remain separate and takes no caller-selected profile. No real future ROOT invocation in CODE.",
+      "gating": "1",
+      "kind": "dead-code",
+      "p": "rwsp/rocm_prepare_closure_parents.py:81",
+      "sym": "setup"
+    },
+    {
+      "author_disposition": "Explicit future pre-freeze entry is executed by synthetic parent tests; it must remain separate and takes no caller-selected profile. No real future ROOT invocation in CODE.",
+      "gating": "1",
+      "kind": "dead-code",
+      "p": "rwsp/rocm_prepare_early_parents.py:81",
+      "sym": "setup"
+    },
+    {
+      "author_disposition": "Independent fixture/control for new version or fixed binding; deliberate near-copy keeps old wire/binding tests unchanged and verifies new behavior separately. No third production helper abstraction is justified.",
+      "gating": "1",
+      "kind": "duplication",
+      "members": "tests/test_rocm_closure_binding.py::RoleParentTests::setUp | tests/test_rocm_prepare_early.py::ParentTests::setUp",
+      "p": "tests/test_rocm_closure_binding.py:89",
+      "tokens": "126"
+    },
+    {
+      "author_disposition": "Independent fixture/control for new version or fixed binding; deliberate near-copy keeps old wire/binding tests unchanged and verifies new behavior separately. No third production helper abstraction is justified.",
+      "gating": "1",
+      "kind": "duplication",
+      "members": "tests/test_rocm_closure_binding.py::RoleParentTests::test_original_role_identity_checks_reject_modes_links_owners_and_contents | tests/test_rocm_prepare_early.py::ParentTests::test_missing_links_wrong_modes_owner_content_and_hardlinks_refused",
+      "p": "tests/test_rocm_closure_binding.py:121",
+      "tokens": "268"
+    },
+    {
+      "author_disposition": "Independent fixture/control for new version or fixed binding; deliberate near-copy keeps old wire/binding tests unchanged and verifies new behavior separately. No third production helper abstraction is justified.",
+      "gating": "1",
+      "kind": "duplication",
+      "members": "tests/test_rocm_closure_diagnostic.py::ApiFailureTests::setUp | tests/test_rocm_preparation_diagnostic.py::DiagnosticTests::setUp",
+      "p": "tests/test_rocm_closure_diagnostic.py:164",
+      "tokens": "19"
+    },
+    {
+      "author_disposition": "Independent fixture/control for new version or fixed binding; deliberate near-copy keeps old wire/binding tests unchanged and verifies new behavior separately. No third production helper abstraction is justified.",
+      "gating": "1",
+      "kind": "duplication",
+      "members": "tests/test_rocm_closure_diagnostic.py::WireTests::receipt | tests/test_rocm_preparation_diagnostic.py::ControllerDiagnosticTests::receipt",
+      "p": "tests/test_rocm_closure_diagnostic.py:114",
+      "tokens": "62"
+    },
+    {
+      "author_disposition": "Second literal role adapter intentionally copies secure parent checks so v4 defaults/identity are byte-exact. Generalizing frozen v4 now would widen reviewed scope. New binding independently exercised.",
+      "gating": "1",
+      "kind": "duplication",
+      "members": "_contents | _contents",
+      "p": "rwsp/rocm_prepare_closure_parents.py:44",
+      "tokens": "67"
+    },
+    {
+      "author_disposition": "Second literal role adapter intentionally copies secure parent checks so v4 defaults/identity are byte-exact. Generalizing frozen v4 now would widen reviewed scope. New binding independently exercised.",
+      "gating": "1",
+      "kind": "duplication",
+      "members": "_parents | _parents",
+      "p": "rwsp/rocm_prepare_closure_parents.py:54",
+      "tokens": "259"
+    },
+    {
+      "author_disposition": "Second literal role adapter intentionally copies secure parent checks so v4 defaults/identity are byte-exact. Generalizing frozen v4 now would widen reviewed scope. New binding independently exercised.",
+      "gating": "1",
+      "kind": "duplication",
+      "members": "_private | _private",
+      "p": "rwsp/rocm_prepare_closure_parents.py:38",
+      "tokens": "49"
+    },
+    {
+      "author_disposition": "Second literal role adapter intentionally copies secure parent checks so v4 defaults/identity are byte-exact. Generalizing frozen v4 now would widen reviewed scope. New binding independently exercised.",
+      "gating": "1",
+      "kind": "duplication",
+      "members": "_reviews | _reviews",
+      "p": "rwsp/rocm_prepare_closure_parents.py:15",
+      "tokens": "248"
+    },
+    {
+      "author_disposition": "Separate fixed literal v5 contract required; reuse by runtime caller-selected profile would weaken identity boundary. All old literals unchanged.",
+      "gating": "1",
+      "kind": "duplication",
+      "members": "fixed_protocol | fixed_protocol | fixed_protocol | fixed_protocol",
+      "p": "rwsp/rocm_prepare_closure_v5_contract.py:49",
+      "tokens": "186"
+    },
+    {
+      "author_disposition": "Literal adapter retains existing FileExistsError recovery only to validate an existing parent without replacement; no new suppression semantics. Quiet stub catches preserve accepted design.",
+      "gating": "1",
+      "kind": "error-masking",
+      "now": "2",
+      "p": "rwsp/rocm_prepare_closure_parents.py:54",
+      "sym": "_parents",
+      "was": "1"
+    },
+    {
+      "author_disposition": "Unchanged adversarial_run.py bytes: name-based aggregation of duplicated run symbols attributes a new stub catch here. No adversarial_run change.",
+      "gating": "1",
+      "kind": "error-masking",
+      "now": "2",
+      "p": "rwsp/adversarial_run.py:169",
+      "sym": "run",
+      "was": "1"
+    },
+    {
+      "author_disposition": "Independent fixture/control for new version or fixed binding; deliberate near-copy keeps old wire/binding tests unchanged and verifies new behavior separately. No third production helper abstraction is justified.",
+      "gating": "1",
+      "kind": "new-clone-of-reused-helper",
+      "now": "4",
+      "p": "tests/test_rocm_closure_diagnostic.py:114",
+      "sym": "tests/test_rocm_closure_diagnostic.py::WireTests::receipt | tests/test_rocm_preparation_diagnostic.py::ControllerDiagnosticTests::receipt",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Second literal role adapter intentionally copies secure parent checks so v4 defaults/identity are byte-exact. Generalizing frozen v4 now would widen reviewed scope. New binding independently exercised.",
+      "gating": "1",
+      "kind": "new-clone-of-reused-helper",
+      "now": "4",
+      "p": "rwsp/rocm_prepare_closure_parents.py:38",
+      "sym": "_private | _private",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Separate fixed literal v5 contract required; reuse by runtime caller-selected profile would weaken identity boundary. All old literals unchanged.",
+      "gating": "1",
+      "kind": "new-clone-of-reused-helper",
+      "now": "6",
+      "p": "rwsp/rocm_prepare_closure_v5_contract.py:49",
+      "sym": "fixed_protocol | fixed_protocol | fixed_protocol | fixed_protocol",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Test assertion helper explicitly verifies original message, exact exception type/category and identity; parameters describe independent required assertions.",
+      "kind": "params",
+      "now": "6",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:36",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::failure",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_fs.py:21",
+      "sym": "rwsp/rocm_context_fs.py::Budget::Budget",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_fs.py:27",
+      "sym": "rwsp/rocm_context_fs.py::Budget::check",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_fs.py:37",
+      "sym": "rwsp/rocm_context_fs.py::Budget::entry",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_resolve.py:158",
+      "sym": "rwsp/rocm_context_resolve.py::_Resolution::_Resolution",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_resolve.py:160",
+      "sym": "rwsp/rocm_context_resolve.py::_Resolution::__init__",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_resolve.py:171",
+      "sym": "rwsp/rocm_context_resolve.py::_Resolution::_name",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_resolve.py:189",
+      "sym": "rwsp/rocm_context_resolve.py::_Resolution::record",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_resolve.py:216",
+      "sym": "rwsp/rocm_context_resolve.py::_Resolution::result",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "2",
+      "p": "tests/test_rocm_prepare_diagnostic_v3.py:37",
+      "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::BindingTests",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "2",
+      "p": "tests/test_rocm_prepare_diagnostic_v3.py:38",
+      "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::test_exact_identity_allowlist_and_deep_immutability",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_prepare_binding.py:48",
+      "sym": "_ALLOWED",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_fs.py:60",
+      "sym": "_directory",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "5",
+      "p": "rwsp/rocm_context_prepare.py:59",
+      "sym": "_disk",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_resolve.py:142",
+      "sym": "_inspect",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "5",
+      "p": "rwsp/rocm_context_prepare.py:73",
+      "sym": "_latch",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "2",
+      "p": "rwsp/rocm_context_prepare_child.py:24",
+      "sym": "_main",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_fs.py:221",
+      "sym": "_resolve_components",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "5",
+      "p": "rwsp/rocm_context_prepare.py:227",
+      "sym": "_run",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_resolve.py:32",
+      "sym": "_selected_target",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_resolve.py:63",
+      "sym": "_system",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_fs.py:70",
+      "sym": "open_absolute",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "4",
+      "p": "rwsp/rocm_container_bundle.py:370",
+      "sym": "prepare_runtime_context",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_fs.py:135",
+      "sym": "regular_fd",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Historical source churn signal; this exact symbol is changed only for accepted throw tagging or literal v5 identity wiring. No interface or original check is removed.",
+      "churn": "self",
+      "gating": "1",
+      "kind": "short-horizon-churn",
+      "now": "3",
+      "p": "rwsp/rocm_context_fs.py:46",
+      "sym": "relative",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Parallel synthetic positive/negative cases exercise distinct original checks and privacy boundaries; splitting would hide shared setup without reducing the tested surface.",
+      "kind": "verbosity",
+      "now": "62",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:24",
+      "sym": "tests/test_rocm_closure_binding.py::FixedBindingTests::FixedBindingTests",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Parallel synthetic positive/negative cases exercise distinct original checks and privacy boundaries; splitting would hide shared setup without reducing the tested surface.",
+      "kind": "verbosity",
+      "now": "70",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:181",
+      "sym": "tests/test_rocm_closure_binding.py::IsolatedEntryTests::IsolatedEntryTests",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Parallel synthetic positive/negative cases exercise distinct original checks and privacy boundaries; splitting would hide shared setup without reducing the tested surface.",
+      "kind": "verbosity",
+      "now": "91",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_binding.py:88",
+      "sym": "tests/test_rocm_closure_binding.py::RoleParentTests::RoleParentTests",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Parallel synthetic positive/negative cases exercise distinct original checks and privacy boundaries; splitting would hide shared setup without reducing the tested surface.",
+      "kind": "verbosity",
+      "now": "332",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_checks.py:32",
+      "sym": "tests/test_rocm_closure_checks.py::ClosureChecksTests::ClosureChecksTests",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Parallel synthetic positive/negative cases exercise distinct original checks and privacy boundaries; splitting would hide shared setup without reducing the tested surface.",
+      "kind": "verbosity",
+      "now": "84",
+      "origin": "new-symbol",
+      "p": "tests/test_rocm_closure_diagnostic.py:27",
+      "sym": "tests/test_rocm_closure_diagnostic.py::CursorTests::CursorTests",
+      "was": "0"
+    },
+    {
+      "author_disposition": "Parallel synthetic positive/negative cases exercise distinct original checks and privacy boundaries; splitting would hide shared setup without reducing the tested surface.",
+      "kind": "verbosity",
+      "now": "99",
+      "p": "tests/test_rocm_prepare_diagnostic_v3.py:37",
+      "sev": "minor",
+      "sym": "tests/test_rocm_prepare_diagnostic_v3.py::BindingTests::BindingTests",
+      "was": "98"
+    },
+    {
+      "author_disposition": "Small additive version/identity dispatch preserves old behavior and original clocks; extraction would move the authenticated or cleanup boundary for no semantic benefit.",
+      "kind": "verbosity",
+      "now": "73",
+      "p": "rwsp/rocm_context_prepare_child.py:24",
+      "sev": "minor",
+      "sym": "_main",
+      "was": "67"
+    },
+    {
+      "author_disposition": "Small additive version/identity dispatch preserves old behavior and original clocks; extraction would move the authenticated or cleanup boundary for no semantic benefit.",
+      "kind": "verbosity",
+      "now": "142",
+      "p": "rwsp/rocm_context_prepare.py:227",
+      "sev": "minor",
+      "sym": "_run",
+      "was": "139"
+    },
+    {
+      "author_disposition": "Small additive version/identity dispatch preserves old behavior and original clocks; extraction would move the authenticated or cleanup boundary for no semantic benefit.",
+      "gating": "1",
+      "kind": "verbosity",
+      "now": "686",
+      "p": "docs/phase4/rocm-closure-reason-check-coverage.json:3",
+      "sym": "checks",
+      "was": "8"
+    },
+    {
+      "author_disposition": "Small additive version/identity dispatch preserves old behavior and original clocks; extraction would move the authenticated or cleanup boundary for no semantic benefit.",
+      "kind": "verbosity",
+      "now": "67",
+      "p": "rwsp/rocm_container_bundle.py:370",
+      "sev": "minor",
+      "sym": "prepare_runtime_context",
+      "was": "65"
+    }
+  ],
+  "suppression_or_baseline_change": false,
+  "tool": "ripwire . --quality-delta"
+}

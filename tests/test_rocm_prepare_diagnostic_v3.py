@@ -36,7 +36,8 @@ from tests import test_rocm_context as context
 
 class BindingTests(unittest.TestCase):
     def test_exact_identity_allowlist_and_deep_immutability(self):
-        self.assertEqual(len(binding._ALLOWED), 3)
+        self.assertEqual(len(binding._ALLOWED), 4)
+        self.assertIs(binding._ALLOWED[3], binding._CLOSURE_V5)
         self.assertIs(binding._ALLOWED[2], binding._EARLY_V4)
         self.assertIs(binding._ALLOWED[0], binding._SUCCESSOR)
         self.assertIs(binding._ALLOWED[1], binding._DIAGNOSTIC_V3)

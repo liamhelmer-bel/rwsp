@@ -4,6 +4,7 @@ from types import MappingProxyType
 from . import rocm_prepare_narrow_contract as _literal
 from . import rocm_prepare_diagnostic_v3_contract as _diagnostic_v3_literal
 from . import rocm_prepare_early_v4_contract as _early_v4_literal
+from . import rocm_prepare_closure_v5_contract as _closure_v5_literal
 
 
 def _freeze(value):
@@ -42,7 +43,9 @@ _DIAGNOSTIC_V3 = _Binding(tuple((key, _freeze(value)) for key, value in vars(_di
                                if key.isupper()) + (('TABLE', _freeze(_diagnostic_v3_literal.fixed_protocol())),))
 _EARLY_V4 = _Binding(tuple((key, _freeze(value)) for key, value in vars(_early_v4_literal).items()
                           if key.isupper()) + (('TABLE', _freeze(_early_v4_literal.fixed_protocol())),))
-_ALLOWED = (_SUCCESSOR, _DIAGNOSTIC_V3, _EARLY_V4)
+_CLOSURE_V5 = _Binding(tuple((key, _freeze(value)) for key, value in vars(_closure_v5_literal).items()
+                            if key.isupper()) + (('TABLE', _freeze(_closure_v5_literal.fixed_protocol())),))
+_ALLOWED = (_SUCCESSOR, _DIAGNOSTIC_V3, _EARLY_V4, _CLOSURE_V5)
 
 
 def _require(binding):

@@ -355,6 +355,18 @@ def _redacted_failure(error):
     return RuntimeError('runtime preparation failed')
 
 
+def _failure_diagnostic_v2(stage, error):
+    from . import rocm_closure_diagnostic as diagnostic
+    result = _failure_diagnostic(stage, error)
+    reason = diagnostic.take(error, result['stage'], result['category'])
+    if result['stage'] == 'closure':
+        if isinstance(error, omission.OmittedInputError):
+            reason = 'omitted_input'
+        elif isinstance(error, omission.OmissionContractError):
+            reason = 'omission_contract'
+    return {**result, 'version': 2, 'reason': reason}
+
+
 def prepare_runtime_context(attempt_id):
     """Consume one local attempt; caller must first freeze the reviewed protocol."""
     started = time.monotonic()
@@ -394,7 +406,9 @@ def prepare_runtime_context(attempt_id):
         identity.write_exclusive(attempt, 'complete.json', identity.json_bytes(receipt, budget), budget)
         return receipt
     except BaseException as error:
-        diagnostic = _failure_diagnostic(cursor[0], error)
+        from . import rocm_closure_diagnostic as closure_diagnostic
+        diagnostic = (_failure_diagnostic_v2(cursor[0], error) if closure_diagnostic.active()
+                      else _failure_diagnostic(cursor[0], error))
         redacted = _redacted_failure(error)
     # Freeze first failure before cleanup. Never let cleanup/reporting replace it.
     try:

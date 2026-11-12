@@ -57,9 +57,12 @@ def _interpreter(c, deadline):
 
 
 def _disk(c):
-    from .rocm_prepare_binding import _EARLY_V4
+    from .rocm_prepare_binding import _EARLY_V4, _CLOSURE_V5
     if c is _EARLY_V4:
         from .rocm_prepare_early_parents import admit
+        admit(sys._rwsp_prepare_started + c.MAIN_SECONDS)
+    elif c is _CLOSURE_V5:
+        from .rocm_prepare_closure_parents import admit
         admit(sys._rwsp_prepare_started + c.MAIN_SECONDS)
     with p.fs.open_absolute(str(c.ROOT / 'artifacts')) as fd:
         info = os.fstatvfs(fd)
@@ -72,8 +75,8 @@ def _latch(c, admission, deadline):
         raise FileExistsError('sole preparation attempt already consumed')
     for parent in (c.ROOT / 'runs', c.ROOT / 'artifacts'):
         with p.fs.open_absolute(str(parent), p.fs.Budget(deadline)) as fd:
-            from .rocm_prepare_binding import _EARLY_V4
-            if c is _EARLY_V4:
+            from .rocm_prepare_binding import _EARLY_V4, _CLOSURE_V5
+            if c is _EARLY_V4 or c is _CLOSURE_V5:
                 from .rocm_prepare_early_parents import _private
                 _private(os.fstat(fd))
     os.mkdir(c.EVIDENCE, 0o700)
@@ -168,6 +171,45 @@ def _api_failure_diagnostic(c, cleanup, states, outer_end):
         return unknown
 
 
+def _validated_diagnostic_v2(receipt):
+    from .rocm_container_bundle import _DIAGNOSTIC_STAGES, _DIAGNOSTIC_CATEGORIES
+    from .rocm_closure_diagnostic import valid
+    if type(receipt) is not dict or set(receipt) != {'status', 'error_type', 'reason', 'diagnostic'}:
+        return None
+    diagnostic = receipt['diagnostic']
+    if type(diagnostic) is not dict or set(diagnostic) != {'version', 'stage', 'category', 'reason'}:
+        return None
+    stage, category, reason = diagnostic['stage'], diagnostic['category'], diagnostic['reason']
+    if (type(diagnostic['version']) is not int or diagnostic['version'] != 2
+            or type(stage) is not str or stage not in _DIAGNOSTIC_STAGES
+            or type(category) is not str or category not in _DIAGNOSTIC_CATEGORIES
+            or receipt['status'] != 'incomplete' or receipt['error_type'] != category
+            or receipt['reason'] != ('fatal omitted runtime input' if category == 'OmittedInputError' else 'runtime preparation failed')
+            or (reason is not None and not valid(reason, stage, category))):
+        return None
+    return {'state': 'available', 'stage': stage, 'category': category, 'reason': reason}
+
+
+def _api_failure_diagnostic_v2(c, cleanup, states, outer_end):
+    """Separate v5 decoder, with the original single-read and clock bounds."""
+    unknown = {'state': 'unknown', 'stage': None, 'category': None, 'reason': None}
+    try:
+        deadline = min(outer_end - .5, time.monotonic() + .25)
+        p.check(deadline)
+        if not cleanup or states != {'consumed': True, 'started.json': True,
+                                     'complete.json': False, 'incomplete.json': True}:
+            return unknown
+        path = c.OUTPUT / 'incomplete.json'
+        before = p.private(c, path, 'file')
+        receipt = strict_json(p.read(path, 8192, deadline))
+        if p.private(c, path, 'file') != before:
+            return unknown
+        p.check(deadline)
+        return _validated_diagnostic_v2(receipt) or unknown
+    except BaseException:
+        return unknown
+
+
 def _evidence_size(c):
     total = 0
     names = os.listdir(c.EVIDENCE)
@@ -184,11 +226,11 @@ def _evidence_size(c):
 
 def _run(c):
     """One literal attempt; exceptions before latching create no experiment artifacts."""
-    from .rocm_prepare_binding import _require, _EARLY_V4
+    from .rocm_prepare_binding import _require, _EARLY_V4, _CLOSURE_V5
     _require(c)
     from .rocm_prepare_early import _Early, _Reported
     early = _Early()
-    early.enabled = c is _EARLY_V4
+    early.enabled = c is _EARLY_V4 or c is _CLOSURE_V5
     clients = logs = server = None
     outer_end = None
     try:
@@ -219,6 +261,8 @@ def _run(c):
                   'build_executable': False, 'retry_authorized': False, 'error': None,
                   'cleanup': {'confirmed': False}, 'api': None, 'samples': [],
                   'api_failure_diagnostic': {'state': 'unknown', 'stage': None, 'category': None}}
+        if c is _CLOSURE_V5:
+            record['api_failure_diagnostic']['reason'] = None
         latched = False
         try:
             early.stage = 'source_clean'
@@ -284,7 +328,8 @@ def _run(c):
                 if not record['cleanup']['confirmed'] or clients.ambiguous:
                     record['status'] = 'cleanup_incomplete'
                 record['api_states'] = {name: os.path.lexists(c.OUTPUT / name) for name in ('consumed', 'started.json', 'complete.json', 'incomplete.json')}
-                record['api_failure_diagnostic'] = _api_failure_diagnostic(
+                read_diagnostic = _api_failure_diagnostic_v2 if c is _CLOSURE_V5 else _api_failure_diagnostic
+                record['api_failure_diagnostic'] = read_diagnostic(
                     c, record['cleanup']['confirmed'] and not clients.ambiguous, record['api_states'], outer_end)
                 record['clients'] = clients.records
                 record['cleanup_monotonic'] = time.monotonic()

@@ -7,6 +7,7 @@ import stat
 import time
 
 from . import rocm_context_omission as omission
+from . import rocm_closure_diagnostic as diagnostic
 
 _CHUNK = 1024 * 1024
 _MAX_FILE = 3 * 1024**3
@@ -25,7 +26,7 @@ class Budget:
 
     def check(self):
         if time.monotonic() >= self.deadline:
-            raise TimeoutError('runtime preparation deadline')
+            raise diagnostic.tag(TimeoutError('runtime preparation deadline'), 'deadline')
 
     def omitted_entry(self):
         self.check()
@@ -39,22 +40,26 @@ class Budget:
         self.entries += 1
         self.total += size
         if size > _MAX_FILE or self.entries > _MAX_ENTRIES or self.total > _MAX_TOTAL:
-            raise ValueError('runtime inventory budget exceeded')
+            raise diagnostic.tag(ValueError('runtime inventory budget exceeded'), 'inventory_budget')
 
 
 def relative(path):
-    if not isinstance(path, str) or len(path.encode('utf-8')) > _MAX_PATH or not path:
-        raise ValueError('invalid runtime relative path')
+    try:
+        if not isinstance(path, str) or len(path.encode('utf-8')) > _MAX_PATH or not path:
+            raise diagnostic.tag(ValueError('invalid runtime relative path'), 'path_shape')
+    except UnicodeError as error:
+        diagnostic.tag(error, 'path_encoding')
+        raise
     if path.startswith('/') or any(p in ('', '.', '..') for p in path.split('/')) or '\\' in path or '\x00' in path:
-        raise ValueError('invalid runtime relative path')
+        raise diagnostic.tag(ValueError('invalid runtime relative path'), 'path_shape')
     if any(p in ('.env', 'id_rsa', 'id_ed25519', '.containerignore') or p.endswith(('.key', '.pem')) for p in path.split('/')):
-        raise ValueError('unexpected secret-like or ignored runtime input')
+        raise diagnostic.tag(ValueError('unexpected secret-like or ignored runtime input'), 'path_name_policy')
     return path
 
 
 def _directory(st):
     if not stat.S_ISDIR(st.st_mode) or st.st_uid not in (0, os.geteuid()) or st.st_mode & 0o022:
-        raise ValueError('unsafe runtime directory ownership or mode')
+        raise diagnostic.tag(ValueError('unsafe runtime directory ownership or mode'), 'directory_policy')
 
 
 def identity(st):
@@ -66,7 +71,7 @@ def open_absolute(path, budget=None):
     """Open every absolute directory component without following links."""
     value = omission.guard(path)
     if not value.startswith('/') or posixpath.normpath(value) != value:
-        raise ValueError('noncanonical absolute directory')
+        raise diagnostic.tag(ValueError('noncanonical absolute directory'), 'directory_canonical')
     fd = os.open('/', _DIRECTORY)
     try:
         if budget:
@@ -137,7 +142,7 @@ def regular_fd(root_fd, path, budget=None):
             st = os.fstat(fd)
             omission.check_identity(st)
             if not stat.S_ISREG(st.st_mode) or st.st_uid not in (0, os.geteuid()):
-                raise ValueError('unsafe runtime file')
+                raise diagnostic.tag(ValueError('unsafe runtime file'), 'file_policy')
             absolute = omission.descriptor_path(root_fd, path)
             if absolute is not None:
                 omission.register(fd, absolute)
@@ -225,13 +230,13 @@ def _resolve_components(path, entries, root, seen):
         key = '/'.join(pieces[:index + 1])
         row = entries.get(key)
         if row is None:
-            raise ValueError('runtime link target missing from inventory')
+            raise diagnostic.tag(ValueError('runtime link target missing from inventory'), 'link_missing')
         if row['kind'] != 'link':
             if index + 1 < len(pieces) and row['kind'] != 'directory':
-                raise ValueError('runtime link traverses non-directory')
+                raise diagnostic.tag(ValueError('runtime link traverses non-directory'), 'link_traversal')
             continue
         if key in seen or len(seen) >= 128:
-            raise ValueError('runtime symlink cycle')
+            raise diagnostic.tag(ValueError('runtime symlink cycle'), 'link_cycle')
         seen.add(key)
         target = row['target']
         target = target if target.startswith('/') else posixpath.join(root, posixpath.dirname(key), target)
