@@ -2,7 +2,15 @@
 
 This increment implements only the pure scope conditionally permitted by the
 [design review](rocm-image-gate-design-review.json) and
-[contract](rocm-image-planner-contract.md). Independent code review is pending.
+[contract](rocm-image-planner-contract.md). Actual Claude gave pure-code GO for
+the original candidate `45830a9faf843890a7f5b27fb94a92afcba5072b`, running 26
+focused tests and ontology validation, plus one synthetic in-memory adversarial
+probe; it did not run the full CPU suite. That probe identified the GNU-header
+ambiguity corrected below. The original GO is source-bound and does not accept
+this revised candidate; targeted independent rereview is pending. Raw review
+evidence was 122,916 bytes, SHA256
+`96d05b69f22701d96a07a332d17298e6babf1190c235bb7c497b5402b0ca81af`,
+with wrapper duration 60.72277428902453 s.
 All [B1–B10 operational gates](rocm-image-operational-gates.md) remain open.
 No engine, service, runtime, model, network or GPU was used by this increment.
 No protocol is frozen and no real image compatibility or scientific result is claimed.
@@ -34,7 +42,13 @@ are bounded and validated but not retained or compared as fixture evidence.
 Local PAX overrides GNU longname/longlink, which override global PAX and raw
 fields. Duplicate PAX keys, stacked local headers, global redefinitions,
 empty/deletion values, unknown fields, base-256 numbers, sparse forms and special
-files refuse. GNU names require exactly one terminal NUL. Only one leading `./`
+files refuse. GNU names require exactly one terminal NUL. USTAR requires exact
+`ustar\0` magic plus `00` version. Old GNU requires exact `ustar ` magic plus
+space/NUL version and an entirely zero extended region at offsets 345–511;
+nonzero access/change times, sparse metadata and other extended GNU fields
+refuse. That region is never read as a GNU path prefix. Bounded longname/link
+records with those exact headers remain supported; full GNU extended metadata
+is not supported. Only one leading `./`
 and a directory's trailing slash are normalized; absolute, traversal, empty
 components, control characters and whiteouts refuse. Link targets remain lexical
 data; symlinks are never followed. Hardlink chains permit forward references but
@@ -57,16 +71,21 @@ keeps execution, mutation and retry authorization false. Event assertions are
 test data, not proof that an engine produces them. Blocking stream reads also
 remain cooperative and require a future independently reviewed outer watchdog.
 
-Validation covers 26 synthetic tests, including a standard-library reader of the
+Validation covers 28 synthetic tests, including a standard-library reader of the
 canonical alias archive, checksum-preserving forbidden-field mutations, bounded
 PAX/GNU/forward-hardlink forms, malformed archives, all principal resource caps,
 exact fixture deltas and conservative lifecycle outcomes. Tests read no installed
-runtime, real image, base filesystem or protected host data.
+runtime, real image, base filesystem or protected host data. GNU regression tests
+use checksum-correct synthetic atime/prefix/version mutations and do not invoke
+GNU tar or claim independent proof of its semantics.
 
-The pinned phase3 CPU interpreter passes all 484 repository tests in 34.973 s;
-the 26 focused tests pass in 0.015 s. Ontology validation passes with 250 typed
-nodes and 342 edges, and `git diff --check` passes. These are engineering checks,
-not a measured experiment result.
+The original candidate passed all 484 repository tests in 34.973 s and 26 focused
+tests in 0.015 s, with ontology validation at 250 typed nodes and 342 edges.
+After the GNU-header correction, the pinned phase3 CPU interpreter passes all
+486 tests in 36.534 s and 28 focused tests in 0.015 s. Ontology validation passes
+at 251 typed nodes and 343 edges; `git diff --check` passes. Revision-only
+production quality reports zero findings against the original candidate. These
+are engineering checks, not a measured experiment result.
 
 Production `ripwire rwsp --quality-delta` reports no preexisting regressions and
 no gating findings, with 20 visible new-symbol rows: 16 constructor/dynamic

@@ -89,10 +89,20 @@ def export_path(value, directory=False):
 
 def export_header(row):
     checksum = sum(row[:148]) + 8 * 32 + sum(row[156:])
-    if tar_number(row[148:156]) != checksum or row[257:263] not in (b'ustar\0', b'ustar '):
+    if tar_number(row[148:156]) != checksum:
         raise ValueError('invalid tar checksum or unsupported format')
+    if row[257:265] == b'ustar\0' + b'00':
+        prefix = tar_text(row[345:500])
+    elif row[257:265] == b'ustar  \0':
+        # Old GNU uses this region for timestamps/sparse metadata, never a prefix.
+        # Support only its empty extended region, including longname/link records.
+        if any(row[345:512]):
+            raise ValueError('unsupported GNU extended header metadata')
+        prefix = ''
+    else:
+        raise ValueError('unsupported tar magic/version')
     tar_number(row[136:148])  # Reject unsupported numeric timestamp encodings too.
-    prefix, name = tar_text(row[345:500]), tar_text(row[:100])
+    name = tar_text(row[:100])
     return {'path': prefix + '/' + name if prefix else name,
             'link': tar_text(row[157:257]), 'kind': row[156:157],
             'mode': tar_number(row[100:108]), 'uid': tar_number(row[108:116]),

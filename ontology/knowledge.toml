@@ -4093,3 +4093,17 @@ object = "decision-rocm-image-build-gates-20261112"
 subject = "decision-rocm-image-pure-planner-candidate-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "finding-rocm-image-pure-planner-code-v1-20261112"
+type = "Finding"
+label = "Actual Claude accepts original pure planner and identifies GNU header ambiguity"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude pure-code GO at45830a9faf843890a7f5b27fb94a92afcba5072b against design83936899370f2474ddc819c9c3aff6f7a85bcb8b, no essential blockers. Ran26 focused synthetic tests and ontology250/342 plus one adversarial in-memory old-GNU header probe, not full CPU suite. Probe placed etc atoffset345 under namepasswd; parser incorrectly treated GNU extended metadata as USTAR prefix and classified protected etc/passwd. Reviewer also noted unchecked GNU version, both nonblocking for pure-code GO but actionable before real exports. Subsequent revision rejects nonzero GNU extended region and noncanonical magic/version, with checksum-correct synthetic regressions; targeted rereview pending, original GO remains source-bound. Raw122916B SHA25696d05b69f22701d96a07a332d17298e6babf1190c235bb7c497b5402b0ca81af wrapper60.72277428902453s. No engine/service/runtime/network/GPU or actual GNUtar execution. Engineering review does not establish export semantics, image/ABI compatibility, B1-B10 acceptance or protocol freeze."
+sources = ["docs/phase4/rocm-image-planner-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-image-pure-planner-code-v1-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-pure-planner-candidate-20261112"

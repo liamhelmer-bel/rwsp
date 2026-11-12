@@ -151,6 +151,35 @@ class ExportTests(unittest.TestCase):
                             _member('././@LongLink', b'../target\0', b'K'), _member('raw', kind=b'2', link='raw'))
         self.assertEqual(result['entries'][name]['target'], '../target')
 
+    def test_exact_gnu_header_and_bounded_longname_without_extended_metadata(self):
+        extension = bytearray(_header('././@LongLink', b'L', size=111))
+        extension[257:265] = b'ustar  \0'
+        member = bytearray(_header('raw'))
+        member[257:265] = b'ustar  \0'
+        result = self.parse(_checksum(extension) + b'a' * 110 + b'\0' + bytes(401), _checksum(member))
+        self.assertEqual(set(result['entries']), {'a' * 110})
+        self.assertIsNone(next(iter(result['entries'].values()))['sha256'])
+
+    def test_gnu_atime_prefix_and_magic_version_ambiguity_refuse(self):
+        # These are checksum-correct synthetic bytes, not an extractor semantics test.
+        # GNU's offset345 must never be interpreted as USTAR's protected-path prefix.
+        for offset, value in ((345, b'etc'), (345, b'00000000001\0'),
+                              (357, b'00000000001\0'), (386, b'1'), (511, b'!'),
+                              (263, b'00'), (263, b' \x01'), (257, b'ustarX')):
+            row = bytearray(_header('passwd'))
+            row[257:265] = b'ustar  \0'
+            row[offset:offset + len(value)] = value
+            with self.subTest(offset=offset, value=value), self.assertRaises(ValueError):
+                self.parse(_checksum(row))
+        row = bytearray(_header('passwd'))
+        row[263:265] = b' \0'
+        with self.assertRaises(ValueError):
+            self.parse(_checksum(row))
+        # A canonical USTAR prefix is a distinct, supported representation.
+        row = bytearray(_header('passwd'))
+        row[345:348] = b'etc'
+        self.assertEqual(set(self.parse(_checksum(row))['entries']), {'etc/passwd'})
+
     def test_forward_protected_hardlink(self):
         result = self.parse(_member('etc/passwd', kind=b'1', link='etc/group'), _member('etc/group', b'accounts'))
         self.assertEqual(result['entries']['etc/passwd']['sha256'], hashlib.sha256(b'accounts').hexdigest())
