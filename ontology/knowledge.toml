@@ -4427,3 +4427,17 @@ sources = ["docs/phase4/rocm-input-diagnostic-design-review-v2.json", "docs/phas
 subject = "finding-rocm-input-diagnostic-design-code-conditions-20261112"
 predicate = "evaluates"
 object = "decision-rocm-input-diagnostic-design-20261112"
+
+[[nodes]]
+id = "decision-rocm-input-diagnostic-implementation-20261112"
+type = "Decision"
+label = "Build fixed metadata-only diagnostic candidate for independent code review"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Implements accepted design v2 six binding code conditions in a separate branch: fixed trusted nonforking metadata worker, closed bootstrap and limits, bounded nofollow names/stat traversal, credential sandwich and exclusive bounded evidence publication. Existing Clients gains optional observer and opt-in EOF evidence; default schema retained, original frozen preparation source admission deliberately no longer matches this new blob. Tests use synthetic directories/processes only. Retained fixture/import-command failures and nonzero structural quality tradeoffs are documented. This is a source candidate, not code GO, frozen protocol, runtime observation or measured result. No installed-runtime traversal, payload/readlink, service, engine, GPU, model/data or network experiment. Actual Claude code GO, committed distinct protocol and protocol GO remain prerequisites. Historical preparation failure stays consumed with unknown rejected input."
+sources = ["docs/phase4/rocm-input-diagnostic-implementation.md", "rwsp/rocm_input_contract.py", "rwsp/rocm_input_inventory.py", "rwsp/rocm_input_provenance.py", "rwsp/rocm_input_worker.py", "rwsp/rocm_input_diagnostic.py", "rwsp/rocm_prepare_clients.py", "tests/test_rocm_input_diagnostic.py"]
+
+[[edges]]
+subject = "decision-rocm-input-diagnostic-implementation-20261112"
+predicate = "depends_on"
+object = "decision-rocm-input-diagnostic-design-20261112"
