@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "review_kind": "EVIDENCE_NEGATIVE_RESULT_ONLY",
+  "reviewer": "actual Claude AUTO",
+  "reviewed_commit": "1cd687772703c13c3f3ff03d0c1ad5b3f0535201",
+  "verdict": "GO",
+  "execution_head": "9d74e595c87cdfb1c5c59e12766d658eded047c5",
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/reviews/source-intake-v1-evidence-v1.jsonl",
+  "raw_size_bytes": 140661,
+  "raw_sha256": "bba1a7f5e8308bf5c5416c0366744eb6f57f498bdc45d321bd17f7706e17bd2b",
+  "review_exit_code": 0,
+  "review_wrapper_wall_seconds": 82.01157435402274,
+  "independent_checks": [
+    "352 typed nodes / 482 edges valid",
+    "10 ontology tests PASS",
+    "350 old nodes preserved except own Experiment status/detail; original detail prefix and planned evidence retained",
+    "479 old edges unchanged in order; 40 old Results unchanged",
+    "7 fixed pins size/SHA/mode; raw historical reviews hash-only",
+    "6 fixed receipt paths lexists absent",
+    "approval/release/protocol/source pins and operator accounting",
+    "frozen released driver blobs unchanged"
+  ],
+  "limits": [
+    "Reviewer confirmed recorded approval reference and hash consistency; actual user authentication remains independently performed by root, not proved by JSON",
+    "Reviewer did not rerun786-test full suite; log size/SHA/tail matched",
+    "Reviewer did not reproduce178-source preservation audit; author static audit only, not independent runtime postcheck",
+    "No launcher/operator/guard/postcheck/controller/unit execution, service/proc/host/network/native probes, payload read or retry",
+    "No readiness/provenance/scientific finding or future authorization"
+  ],
+  "suggestions_and_author_dispositions": [
+    {
+      "finding": "Original Experiment preregistration text is now historical and could confuse readers",
+      "disposition": "Preserved original prefix unchanged; added explicit historical-text/supersession explanation in report and appended Experiment detail"
+    },
+    {
+      "finding": "Pre-INVOCATION launcher control flow includes host-side queries",
+      "disposition": "Report explicitly says absence of invocation is not proof that no prelaunch host-side action occurred; actual stage remains unknown"
+    },
+    {
+      "finding": "Postcheck not reached is source inference rather than observed trace",
+      "disposition": "Report and manifest state missing receipt as observation; source sequencing supports non-reach only as inference"
+    },
+    {
+      "finding": "Root human-response authentication cannot be verified from JSON alone",
+      "disposition": "Retained external root-authentication scope and added review limit"
+    },
+    {
+      "finding": "Review marker still pending",
+      "disposition": "Updated manifest/report and appended review Finding"
+    }
+  ],
+  "postreview_metadata_scope": "This seal, Finding and explicit nonblocking wording dispositions are author postreview metadata, not mechanically rereviewed. Reviewed source, protocol, recipe and drivers unchanged. Authorization consumed; no source fix/successor selected.",
+  "actual_terminal_result": "# Review: commit 1cd6877 (negative evidence record for source-intake v1)\n\n**Verdict: GO.** The record is faithful. This covers the evidence recording only. It is not a readiness judgment and does not authorize another attempt.\n\n## What I checked\n\n**Diff.** Compared with baseline `9d74e59`, the commit changes only the three candidate files: REPORT.md (+13), manifest.json (+123) and knowledge.toml (+35/\u22122).\n\n**Ontology.** I parsed both revisions with `tomllib`.\n- The counts go from 350 nodes and 479 edges to 352 and 482.\n- Every baseline node is identical except `exp-rocm-podman-source-intake-v1`. Only its `status` (planned \u2192 complete) and `detail` changed.\n- The new `detail` starts with the full original text and adds to it. The `evidence = \"planned\"` field is kept.\n- All 479 baseline edges are unchanged and in their original order. All 40 baseline Results are unchanged, so nothing was overwritten.\n- The two new nodes are linked correctly: Run `part_of` Experiment, Result `derived_from` Run, and a direct Result `derived_from` Experiment. That last link follows the existing convention (37 baseline examples). No edge points to a missing node.\n\n**The seven pinned files.** These were data-only checks; nothing was executed. Each is a regular file, and size, SHA256 and mode 0600 all match the manifest. The two raw JSONL files were hashed only.\n\n**Fixed receipt paths.** I checked them with `lexists` only. All six recorded as absent are absent: invocation, admission, postcheck, outcome, the attempt directory and controller-final.\n\n**Pins.** All of these match:\n- The SHA of `yes`.\n- The protocol SHA `e25aec7f\u2026`.\n- The source manifest SHA `536f4a3c\u2026`.\n- The approval record's SHA, which is pinned inside the root release.\n- The root release's head and freeze values: `9d74e59` and `8bc1d52`.\n- The git blobs for all five released files at both 9d74e59 and 1cd6877.\n- The two URLs in the approval record, which both appear in the frozen protocol.\n\nThe protocol, recipe and source manifest have no diff between 8bc1d52 and 1cd6877.\n\n**Operator accounting.** The result JSON matches what the manifest and report claim: return code 1, 0.03182016999926418 s wall time, 0.019390000000000004 s waited-child CPU, no timeout, no exception, `one_attempt`, no retry.\n\nI read the operator source without running it:\n- The consumed marker is written exclusively (`O_EXCL`) before the single `Popen`.\n- stdout and stderr go to DEVNULL, which matches \"raw output discarded\".\n- CPU is measured with `RUSAGE_CHILDREN`, which matches the waited child/descendants scope.\n- The SHA recorded in the consumed marker matches the source file.\n\n**Static sequencing.** Read as source only: `guard.py:352` writes INVOCATION before the service starts at `guard.py:360`. The postcheck (`guard.py:393`) can only be reached after that point. So \"absence supports a failure before service launch\" is a fair static inference, and the report correctly says it is not a kernel trace.\n\n**Honest reporting.**\n- Stage, cause, network activity, service state and cleanup are all recorded as unknown.\n- Every missing count, byte total and identity field is `null`, not zero.\n- The CPU scopes are marked as overlapping and not to be added together.\n- The known loader weakness is described as a possibility, not a cause.\n- The 178-source / 46+1-protocol preservation audit is explicitly described as not standing in for the missing postcheck or cleanup proof.\n- Approval is limited to this one attempt.\n- There are no claims about acquisition, provenance, B1\u2013B10, ABI, science or readiness, and no next step is chosen.\n\n## Informational cautions (none block GO)\n1. **The original Experiment text is now out of date.** It still says \"Actual Claude PROTOCOL/driver review pending; actual human internet+tools approval remains absent\" and \"No \u2026 human record/root release written\". It was kept on purpose and the added text supersedes it, but a reader could be confused.\n2. **The launcher did host-side work before INVOCATION.** That stretch includes a unit-absence query subprocess (`guard.py:345`) and `task_absence`. \"Before service launch\" does not mean the launcher did nothing on the host. The report doesn't claim it did, but readers shouldn't assume it.\n3. **\"Not reached\" is an inference.** The report's phrase \"postcheck \u2026 not reached\" is drawn from the source code, not observed.\n4. **I could not verify root's authentication of the user's `yes`.** I only confirmed the recorded reference and that the hashes are consistent. As you noted, the JSON alone doesn't prove it.\n5. **`manifest.review` still says \"pending\"** and should be updated after this audit.\n\n## Tests I ran\n- `python3 -m ontology.validate`: valid, 352 typed nodes, 482 edges.\n- `python3 -m unittest tests.test_ontology`: 10 tests OK.\n- The working tree is still clean.\n\n## Limits\n- I did not rerun the full CPU suite. I only matched the log's size and SHA against the manifest and read its tail (786 tests OK, 61.089 s).\n- I did not reproduce the author's 178-file preservation audit myself.\n- I did not read the raw JSONL transcripts.\n- I executed no launcher, guard, postcheck, controller, operator or unit gate, and ran no probes of any kind.\n\n**GO**: the negative evidence is recorded faithfully. This is not a readiness finding and does not authorize another attempt.",
+  "reviewer_wording_correction": "The actual terminal result caution2 says launcher DID host-side work before INVOCATION. That overstates source-only evidence: frozen source CAN query unit/task absence before INVOCATION, but actual host/service activity remains UNKNOWN. Original terminal result retained verbatim as review evidence, not adopted as operational observation."
+}

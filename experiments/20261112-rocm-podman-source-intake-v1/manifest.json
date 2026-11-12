@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "attempt": "20261112-rocm-podman-source-intake-v1",
+  "execution_head": "9d74e595c87cdfb1c5c59e12766d658eded047c5",
+  "protocol_freeze_commit": "8bc1d5213ab7f5695a0d1b388a0fbefe44319977",
+  "protocol_sha256": "e25aec7f17e38bda0cb01629241ef3edeffb11dff428f021381c7e44d107a1bc",
+  "status": "failed_consumed_before_durable_invocation_receipt",
+  "cost_cap_usd": 0,
+  "human_approval": {
+    "response_text": "yes",
+    "reference_scope": "Root verified actual current user response to exact prepared $0 source-intake approval question; JSON alone is not authentication",
+    "response_text_sha256": "8a798890fe93817163b10b5f7bd2ca4d25d84c52739a645a889c173eee7d9d3d"
+  },
+  "files": [
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/reviews/rocm-source-intake-operator-v1.py",
+      "size_bytes": 2907,
+      "sha256": "751a3597db87e911e359488116fbb8acdff7289b5a6c49b44d635d6723e7be9c",
+      "mode": "0600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/rocm-source-intake-operator-consumed.json",
+      "size_bytes": 475,
+      "sha256": "e2c8e62c3992566466a81e8143d303e6140c98e6b2eefad3c117b46f149d6b83",
+      "mode": "0600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/rocm-source-intake-operator-result.json",
+      "size_bytes": 412,
+      "sha256": "03a8b892c6b2a0dfb84d7fdfbacf58958d7fe0a17b18fcea4def52afb775ebfe",
+      "mode": "0600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/rocm-source-intake-human-approval.json",
+      "size_bytes": 726,
+      "sha256": "89416b3222bb9262a3e5a2483c64123fc9457e68ed1e1aba6d21dc440f008bf5",
+      "mode": "0600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/reviews/rocm-source-intake-root-release.json",
+      "size_bytes": 1524,
+      "sha256": "99356ca8b1f5322d955aecb53fce761a51a661c4efed00a3c06f8a334fde6073",
+      "mode": "0600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/reviews/rocm-source-intake-code-accepted.jsonl",
+      "size_bytes": 134065,
+      "sha256": "3b86f08460228023d2f4ffa7cdda4fbb556203c09f93d2ae9b6e1ed3f1027da5",
+      "mode": "0600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/reviews/rocm-source-intake-protocol-accepted.jsonl",
+      "size_bytes": 277822,
+      "sha256": "ed230bf13714ce35fe19f8b7e9d19a635f135badaf149af2cdcc858a3aedf571",
+      "mode": "0600"
+    }
+  ],
+  "operator": {
+    "cpu_scope": "waited operator child including its waited descendants; overlaps launcher/unit scopes and is not aggregate host CPU",
+    "exception_category": null,
+    "launcher_returncode": 1,
+    "one_attempt": true,
+    "operator_timeout": false,
+    "operator_wall_seconds": 0.03182016999926418,
+    "postcheck": "owned by frozen launcher; no external retry or duplicate postcheck",
+    "retry": false,
+    "waited_child_cpu_seconds": 0.019390000000000004
+  },
+  "fixed_path_presence": {
+    "runs/rocm-source-intake-invocation.json": false,
+    "runs/rocm-source-intake-external-admission.json": false,
+    "runs/rocm-source-intake-external-postcheck.json": false,
+    "runs/rocm-source-intake-external-outcome.json": false,
+    "runs/20261112-rocm-podman-source-intake-v1": false,
+    "runs/20261112-rocm-podman-source-intake-v1/controller-final.json": false
+  },
+  "observations": {
+    "independent_postcheck": null,
+    "service_launch": null,
+    "network_requests": null,
+    "commit_response_bytes": null,
+    "archive_response_bytes": null,
+    "retained_acquisition_bytes": null,
+    "parsed_commit": null,
+    "parsed_tree": null,
+    "archive_entries": null,
+    "cleanup_confirmed": null,
+    "unit_state": null,
+    "manager_cpu_seconds": null,
+    "aggregate_cpu_seconds": null,
+    "service_counters": null,
+    "specific_stage": null,
+    "specific_cause": null
+  },
+  "missing_reason": "After the sole launcher returned1, all fixed frozen transport/controller/postcheck receipts were absent. Missing data stay null; raw stdout/stderr were discarded as planned. Source sequencing supports early failure, not an observed kernel trace. No duplicate postcheck, service/proc/host/network probes, retry, alternate URL or reset followed. Cleanup and actual network activity are unknown, not zero.",
+  "static_preservation": {
+    "source_count": 178,
+    "source_manifest_sha256": "536f4a3c8945f88df57061dc67235440784ae386c81c703433f69cfd1b0489d3",
+    "historical_protocol_count": 46,
+    "current_protocol_count": 1,
+    "status": "PASS",
+    "scope": "Author postrun data-only size/SHA/blob/mode/source-tree/protocol comparison, not missing independent runtime postcheck or cleanup evidence"
+  },
+  "limits": [
+    "Source control flow writes INVOCATION before a service launch; its absence is static sequencing evidence, not kernel trace or proof of zero actual network.",
+    "Full-stat loader fragility is a known reviewed possibility, not an observed cause of this attempt.",
+    "One operator marker supports invocation count/accounting but is not authenticated process tracing.",
+    "Waited child CPU overlaps other scopes; do not sum or call aggregate host CPU.",
+    "No acquisition, source provenance, binary authentication, B1-B10, ABI, scientific or readiness result is established."
+  ],
+  "validation": {
+    "ontology": "PASS: 352 typed nodes, 482 edges",
+    "full_suite": {
+      "status": "PASS",
+      "tests": 786,
+      "wall_seconds": 61.089,
+      "log_path": "/tmp/rwsp-source-intake-v1-evidence-fullsuite.log",
+      "size_bytes": 941,
+      "sha256": "60eab036d13a01c942fb1d99d8d920a25504a876ff29256b919b6c4f276c3eea"
+    },
+    "final_metadata_ontology": "PASS: 353 typed nodes, 483 edges",
+    "final_metadata_ontology_tests": "10 PASS in 0.281s",
+    "final_metadata_full_suite": {
+      "status": "PASS",
+      "tests": 786,
+      "wall_seconds": 62.159,
+      "log_path": "/tmp/rwsp-source-intake-v1-final-fullsuite.log",
+      "size_bytes": 941,
+      "sha256": "5c007c087ea1bb604e61e1cad387fcd9eccee0f1572382db6c25d55c371c9a9f"
+    }
+  },
+  "review": {
+    "verdict": "GO",
+    "kind": "faithful negative evidence only",
+    "seal_path": "docs/phase4/rocm-source-intake-v1-evidence-review.json",
+    "reviewed_commit": "1cd687772703c13c3f3ff03d0c1ad5b3f0535201",
+    "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1/runs/reviews/source-intake-v1-evidence-v1.jsonl",
+    "raw_size_bytes": 140661,
+    "raw_sha256": "bba1a7f5e8308bf5c5416c0366744eb6f57f498bdc45d321bd17f7706e17bd2b",
+    "postreview_metadata": "Seal/Finding and nonblocking clarity edits authored after audit; not mechanically rereviewed; source unchanged"
+  }
+}
