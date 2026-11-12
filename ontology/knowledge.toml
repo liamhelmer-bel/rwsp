@@ -4652,3 +4652,18 @@ sources = ["docs/phase4/rocm-image-identity-design-review.json", "docs/phase4/ro
 subject = "finding-rocm-image-passive-identity-design-conditional-20261112"
 predicate = "evaluates"
 object = "decision-rocm-image-passive-binary-identity-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-image-passive-identity-code-candidate-20261112"
+type = "Finding"
+label = "Passive binary identity implementation candidate awaits independent review"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Source inspection and synthetic fixtures only: fixed zero-argument controller and nonforking worker, literal two-target descriptor-relative nofollow adapter, root-or-UID1001 ownership/no-group-other-write policy, bounded same-FD ELF-gated SHA256, pre/post metadata and name checks, no retained bytes. Target adapter separately counts six opens and at most32 metadata calls; source/import/receipt I/O are distinct bounded categories, not a six-open total-process claim. Four-byte ELF is accepted as a byte identity only, not ELF validity/version/provenance. Candidate reuses unchanged accepted Clients capture/observer/EOF/owned descendant cleanup. Source admission and review hashes remain acyclic and a later external clean-HEAD receipt is required. Controller clock starts after initial stdlib bootstrap imports, includes controller admission and cleanup/publication deadlines; external prelaunch preparation is outside that scope and must be separately timed. Atime may change, checks are not atomic and cannot exclude same-UID/root concurrent writers. No actual target/ancestor access, frozen protocol, Experiment, execution, engine/helper/config/store discovery, paid resource, model/data/GPU/service action or new phase result. Independent exact code review and later protocol preparation/review remain required."
+sources = ["rwsp/rocm_image_identity_contract.py", "rwsp/rocm_image_identity_target.py", "rwsp/rocm_image_identity_admission.py", "rwsp/rocm_image_identity_worker.py", "rwsp/rocm_image_identity.py", "tests/test_rocm_image_identity.py"]
+
+[[edges]]
+subject = "finding-rocm-image-passive-identity-code-candidate-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-passive-binary-identity-20261112"
