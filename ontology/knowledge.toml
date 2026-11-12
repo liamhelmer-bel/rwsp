@@ -4750,7 +4750,6 @@ object = "artifact-rocm-narrow-packaging-implementation-candidate-20261112"
 subject = "finding-rocm-narrow-packaging-code-final-go-20261112"
 predicate = "derived_from"
 object = "finding-rocm-narrow-packaging-code-scoped-go-20261112"
-object = "finding-rocm-input-diagnostic-evidence-go-20261112"
 
 [[nodes]]
 id = "decision-rocm-successor-preparation-design-20261112"
