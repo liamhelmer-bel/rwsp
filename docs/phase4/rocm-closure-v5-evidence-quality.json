@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "phase": "v5 runtime evidence metadata",
+  "command": "ripwire . --quality-delta",
+  "exit_code": 2,
+  "status": "nonclean; all indexed rows explicitly dispositioned for independent review",
+  "indexed": {
+    "baseline": "git-HEAD",
+    "regressions": "10",
+    "minor": "1",
+    "acked": "0",
+    "preexisting-worse": "7",
+    "new-symbol": "3",
+    "gating": "6",
+    "at": "04edfebc6+dirty"
+  },
+  "raw": {
+    "path": "/tmp/rwsp-closure-v5-evidence-quality.log",
+    "size_bytes": 5172,
+    "sha256": "070e950fdad27764e3f8a6940429e161d2787cd1e04e62d4f6b9a2117ef3320b"
+  },
+  "rows": [
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Clients::Clients",
+      "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:27",
+      "gating": "1",
+      "disposition": "retain; metadata-only evidence does not authorize modifying immutable reviewed source, fixture, or earlier metadata",
+      "rationale": "Frozen v5/v4 test fixtures unchanged byte-for-byte against execution HEAD; dynamic synthetic fixture use was previously reviewed. This pass still reports major dead-code gating; no suppression or code change."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py::Service::Service",
+      "p": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py:46",
+      "gating": "1",
+      "disposition": "retain; metadata-only evidence does not authorize modifying immutable reviewed source, fixture, or earlier metadata",
+      "rationale": "Frozen v5/v4 test fixtures unchanged byte-for-byte against execution HEAD; dynamic synthetic fixture use was previously reviewed. This pass still reports major dead-code gating; no suppression or code change."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Clients::Clients",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:27",
+      "gating": "1",
+      "disposition": "retain; metadata-only evidence does not authorize modifying immutable reviewed source, fixture, or earlier metadata",
+      "rationale": "Frozen v5/v4 test fixtures unchanged byte-for-byte against execution HEAD; dynamic synthetic fixture use was previously reviewed. This pass still reports major dead-code gating; no suppression or code change."
+    },
+    {
+      "kind": "dead-code",
+      "sym": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py::Service::Service",
+      "p": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py:46",
+      "gating": "1",
+      "disposition": "retain; metadata-only evidence does not authorize modifying immutable reviewed source, fixture, or earlier metadata",
+      "rationale": "Frozen v5/v4 test fixtures unchanged byte-for-byte against execution HEAD; dynamic synthetic fixture use was previously reviewed. This pass still reports major dead-code gating; no suppression or code change."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "controller_final",
+      "was": "1",
+      "now": "167",
+      "p": "experiments/20261112-rocm-context-narrow-preparation-v3/manifest.json:65",
+      "gating": "1",
+      "disposition": "retain; metadata-only evidence does not authorize modifying immutable reviewed source, fixture, or earlier metadata",
+      "rationale": "Generic JSON key canonical identity across existing and ignored receipt documents. Named historical file unchanged; metadata receipt expansion preserves audit evidence. Exact192 source/test bytes and49 protocols unchanged; do not suppress or call clean."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "external_clients",
+      "was": "0",
+      "now": "227",
+      "origin": "new-symbol",
+      "p": "runs/rocm-context-closure-v5-external.json:1417",
+      "disposition": "retain; metadata-only evidence does not authorize modifying immutable reviewed source, fixture, or earlier metadata",
+      "rationale": "New ignored bulk receipt structure, not a tracked implementation symbol. Preserve raw ignored evidence; tracked manifest contains bounded summaries and hashes. Do not trim or rewrite receipt to change metric."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "observations",
+      "was": "102",
+      "now": "104",
+      "sev": "minor",
+      "p": "docs/phase0/manifest.json:262",
+      "disposition": "retain; metadata-only evidence does not authorize modifying immutable reviewed source, fixture, or earlier metadata",
+      "rationale": "Generic JSON object canonical identity overlaps manifests; the historical docs/phase0 manifest is unchanged. New tracked v5 observations retain necessary negative-result metadata."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "post_service",
+      "was": "0",
+      "now": "65",
+      "origin": "new-symbol",
+      "p": "runs/rocm-context-closure-v5-external.json:1644",
+      "disposition": "retain; metadata-only evidence does not authorize modifying immutable reviewed source, fixture, or earlier metadata",
+      "rationale": "New ignored bulk receipt structure, not a tracked implementation symbol. Preserve raw ignored evidence; tracked manifest contains bounded summaries and hashes. Do not trim or rewrite receipt to change metric."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "prelaunch_admission",
+      "was": "0",
+      "now": "1206",
+      "origin": "new-symbol",
+      "p": "runs/rocm-context-closure-v5-external.json:209",
+      "disposition": "retain; metadata-only evidence does not authorize modifying immutable reviewed source, fixture, or earlier metadata",
+      "rationale": "New ignored bulk receipt structure, not a tracked implementation symbol. Preserve raw ignored evidence; tracked manifest contains bounded summaries and hashes. Do not trim or rewrite receipt to change metric."
+    },
+    {
+      "kind": "verbosity",
+      "sym": "source_files",
+      "was": "902",
+      "now": "1154",
+      "p": "docs/phase4/rocm-closure-v5-code-review.json:1",
+      "gating": "1",
+      "disposition": "retain; metadata-only evidence does not authorize modifying immutable reviewed source, fixture, or earlier metadata",
+      "rationale": "Generic JSON key canonical identity across existing and ignored receipt documents. Named historical file unchanged; metadata receipt expansion preserves audit evidence. Exact192 source/test bytes and49 protocols unchanged; do not suppress or call clean."
+    }
+  ],
+  "scope": "No source/test/driver/protocol changes. Quality index includes ignored bulk JSON and canonical JSON key overlap. Gate failure is retained; no suppression, baseline reset, simplification of frozen artifacts or scientific inference."
+}

@@ -5978,8 +5978,8 @@ type = "Experiment"
 label = "Single offline v5 preparation with bounded closure refusal reasons"
 evidence = "planned"
 recorded = "2026-11-12"
-status = "planned"
-detail = "Frozen protocol preparation only at accepted main544817e: literal fixed v5 checkout and attempt, all192 source files and48 historical protocols pinned, existing-records-only omission provenance, supplementary CODE quality receipt separately pinned. Explicit reviewed empty private role-parent setup passed before freeze. Main600 plus cleanup10 clipped610; separate external45/615+10/postread30/postcheck30 scopes, AS2GiB Tasks1 unchanged. Early legacy v1/512 transport retained; strict v2 API includes closed reason or null. Parent one-shot harness is pinned source-only and must launch then immediately independently postcheck before receipt reads or tracked writes. Actual Claude PROTOCOL GO plus separate exact clean execution HEAD root release required before any invocation; this phase grants no runtime authority. First target invocation consumes even pre-latch; no retry/reset/delete/reuse. No target/private payload/host/service/proc/engine/model/GPU/network/paid probe. Prior v4 specific check/cause unknown; no science, ABI, B1-B10 or readiness closure."
+status = "complete"
+detail = "Frozen protocol preparation only at accepted main544817e: literal fixed v5 checkout and attempt, all192 source files and48 historical protocols pinned, existing-records-only omission provenance, supplementary CODE quality receipt separately pinned. Explicit reviewed empty private role-parent setup passed before freeze. Main600 plus cleanup10 clipped610; separate external45/615+10/postread30/postcheck30 scopes, AS2GiB Tasks1 unchanged. Early legacy v1/512 transport retained; strict v2 API includes closed reason or null. Parent one-shot harness is pinned source-only and must launch then immediately independently postcheck before receipt reads or tracked writes. Actual Claude PROTOCOL GO plus separate exact clean execution HEAD root release required before any invocation; this phase grants no runtime authority. First target invocation consumes even pre-latch; no retry/reset/delete/reuse. No target/private payload/host/service/proc/engine/model/GPU/network/paid probe. Prior v4 specific check/cause unknown; no science, ABI, B1-B10 or readiness closure. Runtime completion metadata: sole released attempt failed and stopped; complete means stopped and recorded, never preparation success. Measured Run/Result record the negative outcome; original preregistration and planned evidence retained."
 sources = ["experiments/20261112-rocm-context-closure-preparation-v5/protocol.toml", "experiments/20261112-rocm-context-closure-preparation-v5/execution-recipe.json", "experiments/20261112-rocm-context-closure-preparation-v5/EXECUTION.md"]
 
 [[edges]]
@@ -6004,4 +6004,37 @@ sources = ["docs/phase4/rocm-closure-v5-protocol-review.json", "docs/phase4/rocm
 [[edges]]
 subject = "finding-rocm-closure-v5-protocol-go-20261112"
 predicate = "evaluates"
+object = "exp-rocm-context-closure-preparation-v5"
+
+[[nodes]]
+id = "run-20261112-rocm-context-closure-preparation-v5"
+type = "Run"
+label = "Sole offline v5 preparation fails with immediate integrity postcheck PASS"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "One root-released invocation at04edfebc62da1d53f90be3dd1a2841e2dac1362e under immutable9abc3f5; launch1 immediate independent stdlib postcheck0. Harness8.922530wall/5.920877waitedchildCPU; separate postcheck0.086680wall/0.065268CPU, overlapping scopes never summed. Controller8.294867wall/0.881622selfCPU; terminalservice6.660520CPU/83259392peakmemory/0read/8192write. TasksCurrent/manager/aggregate null. Local offline CPU-only; no model/data/seeds/GPU/network/paid action. No retry/reset/deletion/reuse."
+sources = ["experiments/20261112-rocm-context-closure-preparation-v5/REPORT.md", "experiments/20261112-rocm-context-closure-preparation-v5/manifest.json"]
+
+[[nodes]]
+id = "result-rocm-context-closure-preparation-v5-20261112"
+type = "Result"
+label = "Negative v5 preparation identifies bounded ELF range refusal check"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Early terminal_counters/ValueError valid stdout0 stderr79, separate APIclosure/ValueError/elf_range available. Reason identifies _read range guard only; triggering predicate/input/cause unknown. Historicalv4specificcheck/cause andv3stage/causeunknown. Controllercleanupconfirmed/errorsempty/unitnotretained; separate8externalclientrecordsallabsent/errorsempty, externalserviceabsence914records37103bytes versus owned915/37202, not additive. Outputconsumed/started/incomplete true completefalse manifestabsent; entry/payload/omitteddescendants null. Independentpostcheck192pinsPASS and sourcepostadmissionmatch. Experimentcomplete means stoppedrecorded retainsplanned/preregtext. No preparation/ABI/science/B1-B10/readiness acceptance."
+sources = ["experiments/20261112-rocm-context-closure-preparation-v5/REPORT.md", "experiments/20261112-rocm-context-closure-preparation-v5/manifest.json"]
+
+[[edges]]
+subject = "run-20261112-rocm-context-closure-preparation-v5"
+predicate = "part_of"
+object = "exp-rocm-context-closure-preparation-v5"
+
+[[edges]]
+subject = "result-rocm-context-closure-preparation-v5-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-context-closure-preparation-v5"
+
+[[edges]]
+subject = "result-rocm-context-closure-preparation-v5-20261112"
+predicate = "derived_from"
 object = "exp-rocm-context-closure-preparation-v5"
