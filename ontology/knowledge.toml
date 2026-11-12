@@ -4524,3 +4524,22 @@ sources = ["docs/phase4/rocm-input-diagnostic-protocol-review.json", "experiment
 subject = "finding-rocm-input-diagnostic-protocol-go-20261112"
 predicate = "evaluates"
 object = "exp-rocm-input-diagnostic-v1"
+
+[[nodes]]
+id = "decision-rocm-narrow-packaging-design-20261112"
+type = "Decision"
+label = "Propose fixed omission-limited ROCm packaging without runtime policy relaxation"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only at baseline7e383f8b8cb5f44717e32bcaeb3b8a9dc6331386. Parent-reported incomplete diagnostic and bounded existing private report parsing motivate exact digest-selected omission of one cpython regular file and one rocm directory subtree with unknown contents. No content or dispensability assumption; original preparation-v1 causal path remains unknown. Shared admission boundary must cover inventory, copies, required pins, all source rewalks, symlink/ELF/external resolution and independent unfiltered destination verification; omitted dependency or required pin fails, no fallback or policy weakening. Pin private report2135bytes SHA235b17bb01511e864ea19753c4dbbc018b3e94115067ece06db3a9ee0402f59e, selector schema, metadata, source and future distinct protocol. Names remain private; no new runtime inspection, payload, engine/service/GPU/network/model activity. Simpler stop remains viable; actual evidence audit, actual Claude design/code/protocol review and new immutable attempt are prerequisites. Unknown subtree aliases/content, atomic snapshot, dynamic loading and ABI validity remain limitations; no full-context or runtime success claimed. Bead rwsp-8mu.5.4.4.5."
+sources = ["docs/phase4/rocm-narrow-packaging-design.md", "rwsp/rocm_container_bundle.py", "rwsp/rocm_context_fs.py", "rwsp/rocm_context_resolve.py"]
+
+[[edges]]
+subject = "decision-rocm-narrow-packaging-design-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-narrow-packaging-design-20261112"
+predicate = "depends_on"
+object = "exp-rocm-input-diagnostic-v1"
