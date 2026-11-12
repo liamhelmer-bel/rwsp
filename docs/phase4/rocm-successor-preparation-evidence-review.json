@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "scope": "Evidence/report/typed ontology for failed sole attempt only; no future runtime or retry authorization",
+  "reviewed_commit": "993f57c02405c458c7f07174440a3ed336b8f7a4",
+  "execution_head": "909a3f9d316b5c40c893546246484713ddba621d",
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-protocol/runs/reviews/rocm-successor-narrow-evidence-v1.jsonl",
+  "raw_size_bytes": 104864,
+  "raw_sha256": "51f74fec699652371cff43d74a2cf5822b262c180e5490b4e71b04f32bbd5cae",
+  "wrapper_wall_seconds": 53.77440985501744,
+  "wrapper_exit_code": 0,
+  "evidence_manifest": {
+    "path": "experiments/20261112-rocm-context-narrow-preparation-v2/manifest.json",
+    "size_bytes": 7676,
+    "sha256": "3565eea01719445003315ff75babbdba388d98e4659d9b4618abc89e61615ded"
+  },
+  "final_report": {
+    "path": "experiments/20261112-rocm-context-narrow-preparation-v2/REPORT.md",
+    "size_bytes": 4005,
+    "sha256": "9a4087e7c132276cfb8f0c1108e4d2d3e343e829620ca04eaf2b60f4aabdf3f0"
+  },
+  "reviewer_checks": [
+    "19 fixed regular file SHA256/size identities",
+    "Exact API consumed/started/incomplete and absent completion/context/package",
+    "Controller/external error categories and redacted stderr; detailed cause unknown",
+    "Exact bound unit identity and pre/post admission agreement",
+    "Separate controller/external task absence and client cleanup proofs",
+    "Controller/service accounting with unknown manager and aggregate CPU",
+    "Unchanged accepted source diff and historical protocols/evidence",
+    "Ontology307nodes427edges valid; measured Run/Result and completed failed Experiment"
+  ],
+  "author_validation": {
+    "tests": 659,
+    "result": "PASS",
+    "wall_seconds": 42.358,
+    "log": "/tmp/rwsp-narrow-v2-evidence-tests-final.log",
+    "prior_metadata_gate_failure": "Missing direct Result-to-Experiment edge affected ontology and initial suite (1failure/2errors); corrected before final full pass and audited candidate."
+  },
+  "review_limits": [
+    "No full suite rerun by reviewer; author final log checked",
+    "No reread of all150source files; matching admissions and empty source diff",
+    "No runtime/payload/omitted report reads or inventory replay",
+    "Detailed failure substage/cause unknown; no input/omission/rule attribution",
+    "Trusted controller and expected cgroup/proc cleanup only; no hostile root or concurrent replacement guarantee",
+    "first_failure has limited supervisor scope, not global earliest error",
+    "No science/GPU/ABI/image/build/model success or quality pass",
+    "Main ontology union deferred to root"
+  ],
+  "metadata_after_review": "Optional report clarification names controller921records37416bytes separately from external920records37317bytes; final audit seal and ontology finding not independently rereviewed. Protocol/driver/recipe/accepted source and evidence bytes unchanged.",
+  "runtime_authorized": false,
+  "retry_authorized": false
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "Metadata union only; no runtime or readiness conclusion",
+  "main": "4edd69c0f53e104a924fa440d4967b4199e7d05b",
+  "successor": "1624b538dd59d1fc1320f38afa8cc4ab63bfb0b4",
+  "source_files": 156,
+  "protocol_files": 44,
+  "nodes": 323,
+  "edges": 446,
+  "source_and_existing_artifacts": "Exact bytes, modes and git blob identities preserved from both accepted trees; shared ontology IDs identical",
+  "ontology": "Exact parsed dictionary union; edges deduplicated by full dictionary identity",
+  "new_successor_files": [
+    "docs/phase4/rocm-successor-prefreeze-repair-manifest.json",
+    "docs/phase4/rocm-successor-preparation-evidence-review.json",
+    "docs/phase4/rocm-successor-preparation-protocol-review-v1.json",
+    "docs/phase4/rocm-successor-preparation-protocol-review-v2.json",
+    "docs/phase4/rocm-successor-preparation-protocol-review.json",
+    "experiments/20261112-rocm-context-narrow-preparation-v2/REPORT.md",
+    "experiments/20261112-rocm-context-narrow-preparation-v2/execution-recipe.json",
+    "experiments/20261112-rocm-context-narrow-preparation-v2/launch.py",
+    "experiments/20261112-rocm-context-narrow-preparation-v2/manifest.json",
+    "experiments/20261112-rocm-context-narrow-preparation-v2/protocol.toml",
+    "experiments/20261112-rocm-context-narrow-preparation-v2/verify_launch.py"
+  ],
+  "successor_manifest_pins_verified": 19,
+  "successor_evidence_review_raw_verified": true,
+  "beads_export": "Main committed export unchanged; successor export excluded",
+  "gitignore": "Main unchanged; successor only removes accepted main review-transcript ignores",
+  "runtime": "No rerun; original consumed worktree untouched; only fixed existing pin hashes read",
+  "validation": {
+    "ontology": "PASS:323 nodes/446 edges",
+    "ontology_tests": "PASS:10 tests in0.267s",
+    "diff_check": "PASS"
+  },
+  "quality": {
+    "status": "FAIL (exit2)",
+    "gating": 7,
+    "scope": "Accepted unchanged launch.py imported as44th experiment artifact creates clone/quality findings; rwsp/ and tests/ remain byte-identical. No fixes, baseline or acknowledgments made; no blanket quality PASS.",
+    "log": "/tmp/rwsp-preparation-union-quality.log"
+  },
+  "full_suite": "Not repeated: accepted unchanged main source694 tests and successor659 tests; only metadata changed",
+  "additional_fixed_raw_review_pins_verified": [
+    "/home/openclaw/repos/rwsp-phase4-rocm-narrow-packaging-builder/runs/reviews/rocm-narrow-packaging-code-v3.jsonl",
+    "/home/openclaw/repos/rwsp-phase4-rocm-omission-toml-repair-builder/runs/reviews/rocm-omission-toml-repair-code-accepted.jsonl",
+    "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-protocol/runs/reviews/rocm-input-diagnostic-evidence-v2.jsonl",
+    "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-design/runs/reviews/rocm-successor-preparation-design-v2.jsonl",
+    "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-protocol/runs/reviews/rocm-successor-narrow-evidence-v1.jsonl",
+    "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-protocol/runs/reviews/rocm-successor-narrow-protocol-v3.jsonl"
+  ]
+}
