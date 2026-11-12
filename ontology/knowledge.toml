@@ -3797,3 +3797,22 @@ object = "decision-rocm-context-preparation-supervisor-20261112"
 subject = "comp-rocm-context-preparation-supervisor"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "finding-rocm-supervisor-code-no-go-20261112"
+type = "Finding"
+label = "Actual Claude rejects supervisor candidate success cleanup"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "NO GO at0aa9ab1138285894a26ea5e68f8d7fb3dd6c6423: successful owned stop can unload transient unit, leaving not-found/inactive defaults, which existing identity verification rejects as cleanup_incomplete and consumes sole attempt. This is code/design reasoning, not an observed systemd behavior. Require fresh pre-stop ownership, independent task/client absence, reject reappearance or changed identity and regression coverage. Six design conditions otherwise statically accepted; quality tradeoffs nonblocking. Reviewer focused/full unittest passed without captured counts; ontology not run. Raw145153bytes SHA2562b093a5c46eba2b78f15bb93671606f76eb25762a2e51fb0ced20d77d8296cd0 wall89.02252893196419seconds. No services, sudo, runtime copy, network or GPU. Code GO and frozen protocol remain absent."
+sources = ["docs/phase4/rocm-supervisor-code-rejected-0aa9ab1.json"]
+
+[[edges]]
+subject = "finding-rocm-supervisor-code-no-go-20261112"
+predicate = "evaluates"
+object = "comp-rocm-context-preparation-supervisor"
+
+[[edges]]
+subject = "finding-rocm-supervisor-code-no-go-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
