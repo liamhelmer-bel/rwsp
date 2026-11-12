@@ -4030,3 +4030,27 @@ object = "decision-rocm-container-preparation-20261112"
 subject = "finding-phase4-transport-packager-integration-go-20261112"
 predicate = "evaluates"
 object = "decision-bounded-remote-transport-design-20261112"
+
+[[nodes]]
+id = "decision-rocm-image-build-gates-20261112"
+type = "Decision"
+label = "Propose separate offline metadata fixture, derived recipe and image compatibility gates"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design-only proposal from accepted main13cb242; pending actual Claude review. First propose a tiny no-RUN offline pinned-base metadata fixture independent of full runtime preparation. Candidate sparse two-symlink ADD archive and all directory COPY ancestor effects require actual engine evidence; sparse headers alone prove nothing. Original accepted context/recipe stay immutable; corrected derived context gets independent inode/content manifest and separate bounded stage. Full build depends on accepted successful preparation and fixture, pinned local base, exact offline engine profile, owned private graphroot/runroot, bounded logs/disk/clients, unit/object identities and engine-side cleanup proof. Rootless mappings/helpers/NNP compatibility, base ABI/versioned-symbol resolution, dynamic loading and GPU device/group access remain unresolved engineering gates, not human blockers or observed success. Proposed budgets and interfaces are not executable contracts; no frozen protocol, source implementation, runtime/engine/service/device/model/data/network action, image or scientific/rental claim."
+sources = ["docs/phase4/rocm-image-build-gate-design.md", "docs/phase4/rocm-context-code-review.json", "docs/phase4/transport-packager-integration-review.json"]
+
+[[edges]]
+subject = "decision-rocm-image-build-gates-20261112"
+predicate = "derived_from"
+object = "decision-rocm-container-preparation-20261112"
+
+[[edges]]
+subject = "decision-rocm-image-build-gates-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-image-build-gates-20261112"
+predicate = "constrained_by"
+object = "constraint-rental-needs-human-approval"
