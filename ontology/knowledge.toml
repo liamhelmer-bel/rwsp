@@ -3935,3 +3935,78 @@ object = "comp-rocm-offline-context"
 subject = "finding-rocm-context-code-go-20261112"
 predicate = "part_of"
 object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "decision-bounded-remote-transport-design-20261112"
+type = "Decision"
+label = "Propose bounded provider-independent transport before remote training enablement"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Actual Claude revised-design GO at df4d024 after NO GO at 5ed2d66; synthetic implementation subsequently accepted at dd04d83 after initial code GO at 4313061. Real connection and execution enablement remain denied. Pure manifest validators get public interfaces; receiver uses new dirfd no-follow opens, canonical manifest and whole control each <=64KiB, canonical spec precedes bodies, controller checks protocol semantics and per-path git blob claims for about70-file allowlisted subset (not full source identity). Fixed output stability checks do not prove process quiescence; server forced-command installation, exact minimal SSH options/environment and test-only temporary root seams are required. Reuse strict source/artifact validators for bounded SSH framing and fixed independently installed nonroot receiver stage/collect operations, tested only through local fake executables and synthetic fixtures. No execution opcode, actual endpoint, training, provider API or paid enablement. Public execute_remote stays denied. Consumed CPU reference and frozen protocols remain unchanged; a later unique reviewed CPU successor and separate GPU/provider termination contracts are still required. Transport integrity is distinct from source provenance, remote cleanup and billing enforcement."
+sources = ["docs/phase4/remote-transport-design.md"]
+
+[[edges]]
+subject = "decision-bounded-remote-transport-design-20261112"
+object = "comp-remote-runner"
+predicate = "supports"
+
+[[edges]]
+subject = "decision-bounded-remote-transport-design-20261112"
+object = "constraint-rental-needs-human-approval"
+predicate = "constrained_by"
+
+[[nodes]]
+id = "finding-bounded-remote-design-review-v1-20261112"
+type = "Finding"
+label = "Actual Claude rejects initial transport design with seven fixable gaps"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto NO GO at 5ed2d6653e9f195aa5dbed5cbe8146a0bf5856de: canonical manifest/control size feasibility; spec ordering and controller semantics; pure validator versus dirfd safety; allowlisted subset source claims; fixed collection output/stability semantics; forced SSH command and exact client controls; production root/nonroot and test-only injection seam. Smaller cleanup/watchdog/private publish/synthetic fixture/installed dependency requirements also recorded. Author revised proposal without implementation or workload; rereview pending. Raw126045B SHA256e39097e3aa24bd93e48d71f44722a209ca02de0ab10e81dc65480f8250b43642 wrapper81.0552339219721s. Review ran no tests or validator; not a measured result or code acceptance."
+sources = ["docs/phase4/remote-transport-design.md", "runs/reviews/phase4-remote-transport-design-review.jsonl"]
+
+[[edges]]
+subject = "finding-bounded-remote-design-review-v1-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
+
+[[nodes]]
+id = "finding-bounded-remote-design-review-v2-20261112"
+type = "Finding"
+label = "Actual Claude approves revised stage and collect transport design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude auto GO at df4d024f5378abc6223f7ca62b474a136c1e6116, no essential blockers. Seven initial blockers resolved; four nonblocking builder requirements sealed: full installed import chain including __init__/replay_patch, separate git-claims object counted within64KiB, ctime_ns stability, receiver-written manifest/reserved output paths. Raw159116B SHA25640d3cd24362f56a9df1e573fa7f888e4125d616e1faa1e498f22b11de9d03091 wrapper69.389949843s. Reviewer ran17remote/ontology tests and ontology228/307, clean diff/tree; no network/GPU/services or fullsuite. GO permits implementation and synthetic local tests only, not real connections, training or paid execution. Public execute_remote remains denied; fresh builder and actual independent code review required."
+sources = ["docs/phase4/remote-transport-design-review.json", "docs/phase4/remote-transport-design.md"]
+
+[[edges]]
+subject = "finding-bounded-remote-design-review-v2-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
+
+[[nodes]]
+id = "finding-bounded-remote-code-review-v1-20261112"
+type = "Finding"
+label = "Actual Claude accepts initial synthetic transport code at 4313061"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Initial actual Claude auto GO at clean 4313061d9aedd702eaf7dd31e1ab01f19f0d9888 for fake-local stage/collect only. Raw201329 bytes SHA256becca176398b709d6e28ab217ccdf8cf5bc9aada7a42899e4797af214ca231e6 wrapper162.04123069898924 seconds. Seven nonblocking findings prompted revisions to failure uncertainty, canonical typed comparisons, malformed structure classification, final verification deadlines, installation closure naming and quality; private-parent publication assumption retained explicitly. Prior GO is source-bound and retained separately from revised acceptance. No remote training, paid launch or real connection approval."
+sources = ["docs/phase4/remote-transport-code-review.json", "docs/phase4/remote-transport-implementation.md"]
+
+[[edges]]
+subject = "finding-bounded-remote-code-review-v1-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
+
+[[nodes]]
+id = "finding-bounded-remote-code-review-v2-20261112"
+type = "Finding"
+label = "Actual Claude accepts revised synthetic transport code at dd04d83"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Targeted actual Claude auto GO at clean dd04d83f699ec3a4ec309fc4a27c9e7668dae9fd, no new blockers, synthetic fake-local stage/collect only. Raw131300 bytes SHA2564c8c731816355b31bdd450dd40adc68c89dc865f436ff3fc4000063a2b601ac7 wrapper123.43886320199817 seconds. Reviewer reports 408 full tests in32.4s,38 transfer tests in10.0s, combined remote/transfer/process suite and ontology tests passed; clean before/after, no edits or SSH/network/GPU/service commands. Accepted all revised checks, deadline-aware descriptor artifact verification preserving public pure rules, explicit distribution union and quality tradeoffs. Cooperative filesystem calls cannot be interrupted in kernel; check/rename excludes concurrent same-UID writers; mutation checks describe only observable stability. Interrupts conservatively retain possible-consumed/no-retry receipts. Installation hash is not independent provenance. Literal connections gate and public execution denial retained; no real connection, training or paid launch approved. Exact verdict preserved in review manifest; engineering review is not an experiment result."
+sources = ["docs/phase4/remote-transport-code-review.json", "docs/phase4/remote-transport-implementation.md"]
+
+[[edges]]
+subject = "finding-bounded-remote-code-review-v2-20261112"
+predicate = "evaluates"
+object = "decision-bounded-remote-transport-design-20261112"
