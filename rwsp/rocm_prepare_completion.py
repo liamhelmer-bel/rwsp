@@ -27,6 +27,21 @@ def omission_contract(value):
             raise ValueError('omission stat identity')
 
 
+def decode_protocol_omissions(value):
+    """Decode the two literal TOML sentinels without changing runtime validation."""
+    keys = {'version', 'scope', 'report_sha256', 'report_size_bytes',
+            'observed_omitted_entries', 'omitted_payload_bytes_charged',
+            'descendant_count', 'descendant_bytes', 'diagnostic_coverage', 'selectors'}
+    if not isinstance(value, dict) or set(value) != keys:
+        raise ValueError('protocol omission schema')
+    for field in ('descendant_count', 'descendant_bytes'):
+        if type(value[field]) is not str or value[field] != 'unknown':
+            raise ValueError('protocol omission sentinel')
+    decoded = {**value, 'descendant_count': None, 'descendant_bytes': None}
+    omission_contract(decoded)
+    return decoded
+
+
 def validate(complete, manifest, manifest_bytes, admission, c, digest):
     if not isinstance(complete, dict) or not isinstance(manifest, dict):
         raise ValueError('API completion object schema')

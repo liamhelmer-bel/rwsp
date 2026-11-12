@@ -1,0 +1,79 @@
+{
+  "named_prior_commit": "41585e079f8336d5b7365f40729cb4cbe39c81a6",
+  "old_artifacts": {
+    "docs/phase4/rocm-narrow-preparation-accepted-source-manifest.json": {
+      "sha256": "33bd1160c12344dd5763cdc93113b7305f09a6e5f3b5d5b3de8b8e45721264f3",
+      "size_bytes": 30224
+    },
+    "docs/phase4/rocm-successor-preparation-code-review.json": {
+      "sha256": "96e76376b2b79f7832d8e0a396944e05ad830fcf378de4c306de1974362550f6",
+      "size_bytes": 39263
+    }
+  },
+  "preserved_raw_reviews": {
+    "packager": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-narrow-packaging-builder/runs/reviews/rocm-narrow-packaging-code-v3.jsonl",
+      "sha256": "979bad475236f17bf82253afd2ef598c2a9528962b242412b0304f0556e40fcb",
+      "size_bytes": 299474
+    },
+    "diagnostic": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-protocol/runs/reviews/rocm-input-diagnostic-evidence-v2.jsonl",
+      "sha256": "3643047f2549da6fa1c3929093f6e256ec68b594e11535f6174897df91d2ab26",
+      "size_bytes": 90637
+    },
+    "design": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-design/runs/reviews/rocm-successor-preparation-design-v2.jsonl",
+      "sha256": "c1cb44c902cd340bf693e1d87a203380ac02aec2d81be94076f6d0d805cc9c15",
+      "size_bytes": 167112
+    },
+    "old_supervisor": {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-builder/runs/reviews/rocm-successor-preparation-code-accepted.jsonl",
+      "sha256": "780a1484109bf12742437c29053a5718b63fcd6f7af198df6d297ca5512b5e96",
+      "size_bytes": 142260
+    }
+  },
+  "schema_version": 1,
+  "scope": "Code and synthetic regression only; no protocol/runtime GO",
+  "design_seal": "e97b69cf141d5c175d4b6e9507aa0a79e0a061cf",
+  "author_tests": {
+    "count": 659,
+    "status": "PASS",
+    "wall_seconds": 42.484,
+    "focused_final_serializer": "13 PASS"
+  },
+  "ontology": {
+    "status": "PASS",
+    "nodes": 300,
+    "edges": 418
+  },
+  "diff_check": "PASS",
+  "quality": {
+    "status": "FAIL; six structural gates retained for explicit review, not blanket pass",
+    "gates": 6,
+    "new_symbol_findings": 5,
+    "assessment": "Five short-horizon churn rows reflect the required boundary/test repair. AdmissionTests length grows 90 to 204 measured lines to cover real parser/admission/controller and completion boundaries. Five new test dead-code rows are unittest discovery methods, exercised by 659 tests. Test serializer complexity was reduced below the bar without changing its intended fixed-tree scope. No baseline or acknowledgements changed.",
+    "retained_delta": "ripwire: no ./.ripwire_quality_baseline \u2014 auto-comparing the working tree vs git HEAD (commit the baseline with --quality-baseline to pin it)\nripwire: --quality-delta gating: 6 preexisting-worse major finding(s); first: short-horizon-churn ./tests/test_rocm_prepare_successor.py::AdmissionTests::AdmissionTests at tests/test_rocm_prepare_successor.py:230 (was=0 now=2)\n<!-- ripwire quality-delta: only what a change made WORSE against the floor named by baseline= below. FOUR floors, and they are not interchangeable: sidecar = the pinned .ripwire_quality_baseline snapshot, honored only because it was pinned at the CURRENT git HEAD; git-HEAD = no sidecar existed, so the working tree was auto-compared against the HEAD tree; git-HEAD (stale sidecar removed) = a sidecar existed, was pinned at a DIFFERENT sha, and this run DELETED it from your working tree before falling back to HEAD (re-pin with quality-baseline); git-HEAD (stale sidecar ignored) = same staleness verdict, but the file was left on disk (the read-only MCP arm, or an unlink that failed). Only the first is a floor YOU chose; the other three compare against HEAD, so anything already committed cannot appear. at= is the git commit (plus a dirty marker when the working tree differs) this list was computed at. Findings: complexity over the ccx bar, verbosity (LOC)/nesting/params regressions, new duplication, newly-dead, new public api-surface (contract drift), error-masking, short-horizon churn, new clone of a reused helper. THREE independent axes, applied in this order: (1) acked findings are suppressed entirely (acked= counts them, honestly); (2) ORIGIN \u2014 a finding on a symbol that EXISTED at the baseline is preexisting-worse (no origin= attribute), one that exists only because the code is NEW carries origin=\"new-symbol\"; (3) MATERIALITY \u2014 a small numeric delta is sev=\"minor\". EXIT 2 fires only on preexisting-worse AND major, i.e. gating=\"N\" above; new-symbol rows never gate. Clone kinds classify by their member set (a group is new-symbol only if EVERY member is new); short-horizon-churn is preexisting by construction. exit 0 is NOT a verdict on the new-symbol rows \u2014 nothing that existed got worse, but the new debt is yours: read them. LIMIT: origin is canonId identity (path::scope::name), so a RENAMED or MOVED symbol reads as new \u2014 a regression carried in with a move classifies new-symbol and will not gate. Descriptive: weigh + fix the real ones, do not game the number (a wrong abstraction beats a low score). Each row carries kind= (which of the measured axes regressed) and sym= (the canonical id it regressed on) \u2014 except duplication rows, which name the whole clone group rather than one symbol: members= is the group's member list and tokens= its shared normalized-token count (the same per-group pair the clones verb reports) \u2014 plus p=\"path:line\" (root-relative; the first-sorting member for the clone kinds; omitted, never faked, when no locator resolves), and every row the header's gating= counter counts also carries a gating attribute set to 1 \u2014 those are the rows the exit code fires on, and they are now marked positively rather than by the ABSENCE of sev/origin. (This sentence deliberately spells no attribute=value literal: the header counters are parsed by grep in several gates, and a quoted numeric example here would be matched first.) --><quality-delta baseline=\"git-HEAD\" regressions=\"11\" minor=\"0\" acked=\"0\" preexisting-worse=\"6\" new-symbol=\"5\" gating=\"6\" at=\"b91d7bd66+dirty\"><r kind=\"dead-code\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::test_admitted_nulls_survive_real_json_completion_and_reject_wire_values\" origin=\"new-symbol\" p=\"tests/test_rocm_prepare_successor.py:358\"/><r kind=\"dead-code\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::test_decoder_preserves_input_and_selectors_and_refuses_python_null\" origin=\"new-symbol\" p=\"tests/test_rocm_prepare_successor.py:290\"/><r kind=\"dead-code\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::test_invalid_toml_null_spellings_and_duplicate_keys_never_latch\" origin=\"new-symbol\" p=\"tests/test_rocm_prepare_successor.py:345\"/><r kind=\"dead-code\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::test_real_full_toml_controller_latches_only_after_null_decode\" origin=\"new-symbol\" p=\"tests/test_rocm_prepare_successor.py:286\"/><r kind=\"dead-code\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::test_wire_schema_sentinel_and_constant_mutations_never_latch\" origin=\"new-symbol\" p=\"tests/test_rocm_prepare_successor.py:308\"/><r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::AdmissionTests\" was=\"0\" now=\"2\" churn=\"self\" p=\"tests/test_rocm_prepare_successor.py:230\" gating=\"1\"/><r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::arrange_admission\" was=\"0\" now=\"2\" churn=\"self\" p=\"tests/test_rocm_prepare_successor.py:231\" gating=\"1\"/><r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::read\" was=\"0\" now=\"2\" churn=\"self\" p=\"tests/test_rocm_prepare_successor.py:250\" gating=\"1\"/><r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::test_valid_independent_admission_and_real_toml_contract\" was=\"0\" now=\"2\" churn=\"self\" p=\"tests/test_rocm_prepare_successor.py:260\" gating=\"1\"/><r kind=\"short-horizon-churn\" sym=\"admission\" was=\"0\" now=\"3\" churn=\"self\" p=\"rwsp/rocm_prepare_provenance.py:169\" gating=\"1\"/><r kind=\"verbosity\" sym=\"tests/test_rocm_prepare_successor.py::AdmissionTests::AdmissionTests\" was=\"90\" now=\"204\" p=\"tests/test_rocm_prepare_successor.py:230\" gating=\"1\"/></quality-delta>"
+  },
+  "logs": {
+    "tests": {
+      "path": "/tmp/rwsp-omission-code-tests.log",
+      "sha256": "9165e94fc626bf5c2aeaf5c5268e9099286d3ef7cab439b519ee19c72d398403",
+      "size_bytes": 814
+    },
+    "quality": {
+      "path": "/tmp/rwsp-omission-code-quality.log",
+      "sha256": "7e13d964f8771df95a4f08d9711fe14ae82eabce195368582487c19c2b95fb30",
+      "size_bytes": 5680
+    },
+    "edit_check": {
+      "path": "/tmp/rwsp-omission-code-edit-check.log",
+      "sha256": "d37e25337466988649c751d67bdcb452cdbb4e94b1f45136551ecaa2d1776db7",
+      "size_bytes": 6219
+    },
+    "affected": {
+      "path": "/tmp/rwsp-omission-code-affected.log",
+      "sha256": "3f07ad3db48f196b8a7ffac8a466f33599d1e585f8c737048bbe0d993c9ced36",
+      "size_bytes": 2621
+    }
+  }
+}

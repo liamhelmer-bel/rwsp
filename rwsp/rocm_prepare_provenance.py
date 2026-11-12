@@ -182,9 +182,8 @@ def admission(c, deadline):
     if review['source_files'] != records:
         raise ValueError('review source pins differ from full manifest')
     _evidence_reviews(c, protocol, deadline)
-    omissions = protocol['omissions']
-    from .rocm_prepare_completion import omission_contract
-    omission_contract(omissions)
+    from .rocm_prepare_completion import decode_protocol_omissions
+    omissions = decode_protocol_omissions(protocol['omissions'])
     commit = identity.source_commit(c.ROOT, fs.Budget(deadline))
     return {'execution_head': commit, 'protocol_sha256': sha(payload), 'protocol_size_bytes': len(payload),
             'source_sha256': sha(canonical_json(records)), 'source_files': records,

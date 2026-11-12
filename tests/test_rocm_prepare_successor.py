@@ -12,7 +12,6 @@ import sys
 import time
 import unittest
 import tomllib
-_REAL_TOML_LOADS = tomllib.loads
 from unittest.mock import Mock, patch
 
 from rwsp import rocm_prepare_binding as binding
@@ -211,10 +210,28 @@ class CompletionMutationTests(existing.ApiReceiptTests):
                 completion.omission_contract(value)
 
 
+def protocol_toml(protocol):
+    """Serialize this fixture's known TOML tree, including nested selector tables."""
+    lines = []
+    for table, values in protocol.items():
+        lines.append('[' + table + ']')
+        if table == 'evidence_seals':
+            for name, pin in values.items():
+                lines.append('[' + table + '.' + name + ']')
+                lines.extend(key + ' = ' + json.dumps(value) for key, value in pin.items())
+        else:
+            lines.extend(key + ' = ' + json.dumps(value) for key, value in values.items() if key != 'selectors')
+            for row in values.get('selectors', []):
+                lines.append('[[' + table + '.selectors]]')
+                lines.extend(key + ' = ' + json.dumps(value) for key, value in row.items())
+    return ('\n'.join(lines) + '\n').encode()
+
+
 class AdmissionTests(existing.SourceAdmissionTests):
     def arrange_admission(self):
         protocol = self.source_fixture()
         protocol.update(preparation=c.fixed_protocol(), omissions=existing.synthetic_omissions(), reviews={}, evidence_seals={})
+        protocol['omissions'].update(descendant_count='unknown', descendant_bytes='unknown')
         records = p.source_files(c, protocol, self.deadline)
         seal = canonical_json({'status': 'GO', 'reviewed_commit': 'a'*40, 'source_files': records})
         files = {c.REVIEW: seal}
@@ -232,12 +249,11 @@ class AdmissionTests(existing.SourceAdmissionTests):
         actual_read = p.read
         def read(path, cap, deadline):
             if path == c.PROTOCOL:
-                return b'synthetic frozen protocol bytes'
+                return protocol_toml(protocol)
             if path in files:
                 return files[path]
             return actual_read(path, cap, deadline)
         self.stack.enter_context(patch.object(p, 'read', side_effect=read))
-        self.stack.enter_context(patch.object(p.tomllib, 'loads', return_value=protocol))
         self.stack.enter_context(patch.object(p.identity, 'source_commit', return_value='b'*40))
         return protocol, files, records
 
@@ -247,10 +263,124 @@ class AdmissionTests(existing.SourceAdmissionTests):
         admitted = p.admission(c, self.deadline)
         self.assertEqual(admitted['source_files'], records)
         self.assertEqual(admitted['execution_head'], 'b'*40)
-        # Flat fixed table roundtrips as actual TOML without hidden getters or future hashes.
-        literal = '[preparation]\n' + ''.join(key + ' = ' + json.dumps(value) + '\n' for key, value in c.fixed_protocol().items())
-        self.assertEqual(_REAL_TOML_LOADS(literal)['preparation'], c.fixed_protocol())
+        payload = protocol_toml(protocol)
+        self.assertEqual(tomllib.loads(payload.decode()), protocol)
+        self.assertEqual(admitted['protocol_sha256'], p.sha(payload))
+        self.assertEqual(admitted['protocol_size_bytes'], len(payload))
+        self.assertEqual(admitted['omissions'], existing.synthetic_omissions())
+        self.assertEqual(protocol['omissions']['descendant_count'], 'unknown')
         self.assertNotIn('accepted_manifest_sha256', c.fixed_protocol())
+
+    def controller_latch(self, expected):
+        """Reach real admission, then terminate at the latch without any runtime effect."""
+        with patch.object(controller, '_bootstrap'), patch.object(controller, '_clean'), patch.object(controller, '_disk'), patch.object(controller, '_interpreter'), patch.object(controller, 'Service') as service_mock, patch.object(controller, 'Clients'), patch.object(controller, '_latch', side_effect=RuntimeError('synthetic latch stop')) as latch:
+            with self.assertRaises((ValueError, KeyError, RuntimeError)):
+                controller._run(c)
+            self.assertEqual(latch.call_count, int(expected))
+            if expected:
+                self.assertEqual(latch.call_args.args[1]['omissions'], existing.synthetic_omissions())
+            service_mock.return_value.cleanup.assert_not_called()
+        self.assertFalse(self.output.exists())
+        self.assertEqual(list(self.evidence.iterdir()), [])
+
+    def test_real_full_toml_controller_latches_only_after_null_decode(self):
+        self.arrange_admission()
+        self.controller_latch(True)
+
+    def test_decoder_preserves_input_and_selectors_and_refuses_python_null(self):
+        protocol, _, _ = self.arrange_admission()
+        wire = protocol['omissions']
+        saved = deepcopy(wire)
+        decoded = completion.decode_protocol_omissions(wire)
+        self.assertEqual(wire, saved)
+        self.assertIsNot(decoded, wire)
+        self.assertEqual(decoded['selectors'], saved['selectors'])
+        for field in ('descendant_count', 'descendant_bytes'):
+            invalid = deepcopy(wire)
+            invalid[field] = None
+            with self.assertRaises(ValueError):
+                completion.decode_protocol_omissions(invalid)
+            self.assertIsNone(invalid[field])
+        for invalid in (None, [], False, 'unknown'):
+            with self.assertRaises(ValueError):
+                completion.decode_protocol_omissions(invalid)
+
+    def test_wire_schema_sentinel_and_constant_mutations_never_latch(self):
+        protocol, _, _ = self.arrange_admission()
+        original = deepcopy(protocol['omissions'])
+        mutations = []
+        for field in original:
+            changed = deepcopy(original)
+            del changed[field]
+            mutations.append(changed)
+        mutations.append({**original, 'extra': 1})
+        for field in ('descendant_count', 'descendant_bytes'):
+            for bad in ('null', 'None', 'UNKNOWN', '', 0, 1, -1, 0.0, False, [], {}, ['unknown']):
+                mutations.append({**deepcopy(original), field: bad})
+        for field, bad in (('version', True), ('version', 1.0), ('report_size_bytes', '2135'), ('observed_omitted_entries', False), ('omitted_payload_bytes_charged', False), ('report_sha256', '0'*64), ('diagnostic_coverage', 'complete'), ('scope', 'all')):
+            mutations.append({**deepcopy(original), field: bad})
+        for index in range(2):
+            for key in original['selectors'][index]:
+                changed = deepcopy(original)
+                del changed['selectors'][index][key]
+                mutations.append(changed)
+            for key, bad in (('extra', 1), ('selector_sha256', '0'*64), ('root', 'other'), ('action', 'other')):
+                changed = deepcopy(original)
+                changed['selectors'][index][key] = bad
+                mutations.append(changed)
+            for bad in (False, 1.0, '1'):
+                changed = deepcopy(original)
+                changed['selectors'][index]['stat_only_identity'][0] = bad
+                mutations.append(changed)
+        changed = deepcopy(original)
+        changed['selectors'].reverse()
+        mutations.append(changed)
+        for changed in mutations:
+            protocol['omissions'] = changed
+            with self.subTest(omissions=changed):
+                self.controller_latch(False)
+        del protocol['omissions']
+        self.controller_latch(False)
+
+    def test_invalid_toml_null_spellings_and_duplicate_keys_never_latch(self):
+        protocol, _, _ = self.arrange_admission()
+        valid = protocol_toml(protocol)
+        payloads = [valid.replace(b'descendant_count = "unknown"', b'descendant_count = ' + bad)
+                    for bad in (b'null', b'None', b'nil')]
+        payloads.append(valid.replace(b'descendant_count = "unknown"', b'descendant_count = "unknown"\ndescendant_count = "unknown"'))
+        actual_read = p.read
+        for payload in payloads:
+            def read(path, cap, deadline):
+                return payload if path == c.PROTOCOL else actual_read(path, cap, deadline)
+            with self.subTest(payload=payload), patch.object(p, 'read', side_effect=read):
+                self.controller_latch(False)
+
+    def test_admitted_nulls_survive_real_json_completion_and_reject_wire_values(self):
+        self.arrange_admission()
+        admitted = p.admission(c, self.deadline)
+        manifest = {'schema_version': 2, 'attempt_id': c.ATTEMPT,
+                    'preparation_source_commit': admitted['execution_head'], 'omissions': admitted['omissions']}
+        def verify(value):
+            payload = json.dumps(value).encode()
+            loaded = json.loads(payload)
+            receipt = {'status': 'complete', 'attempt_id': c.ATTEMPT, 'manifest_sha256': p.sha(payload),
+                       'manifest_size_bytes': len(payload), 'image_id': None, 'build_executable': False}
+            completion.validate(receipt, loaded, payload, admitted, c, p.sha)
+            return loaded
+        loaded = verify(manifest)
+        self.assertEqual(loaded, manifest)
+        for field in ('descendant_count', 'descendant_bytes'):
+            self.assertIn(field, loaded['omissions'])
+            self.assertIsNone(loaded['omissions'][field])
+            for bad in ('unknown', 0, False):
+                changed = deepcopy(manifest)
+                changed['omissions'][field] = bad
+                with self.assertRaises(ValueError):
+                    verify(changed)
+            changed = deepcopy(manifest)
+            del changed['omissions'][field]
+            with self.assertRaises(ValueError):
+                verify(changed)
 
     def test_extra_review_and_omission_keys_refuse_before_latch(self):
         protocol, _, _ = self.arrange_admission()

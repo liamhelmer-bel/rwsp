@@ -60,7 +60,7 @@ def fixed_protocol():
 # All checked paths are fixed before the source-bound code review (R1).
 RAW_REVIEWS = {
  'packager': '/home/openclaw/repos/rwsp-phase4-rocm-narrow-packaging-builder/runs/reviews/rocm-narrow-packaging-code-v3.jsonl',
- 'supervisor': '/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-builder/runs/reviews/rocm-successor-preparation-code-accepted.jsonl',
+ 'supervisor': '/home/openclaw/repos/rwsp-phase4-rocm-omission-toml-repair-builder/runs/reviews/rocm-omission-toml-repair-code-accepted.jsonl',
  'diagnostic': '/home/openclaw/repos/rwsp-phase4-rocm-input-diagnostic-protocol/runs/reviews/rocm-input-diagnostic-evidence-v2.jsonl',
  'design': '/home/openclaw/repos/rwsp-phase4-rocm-successor-preparation-design/runs/reviews/rocm-successor-preparation-design-v2.jsonl',
 }
