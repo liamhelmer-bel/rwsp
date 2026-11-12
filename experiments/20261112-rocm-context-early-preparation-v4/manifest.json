@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "experiment": "20261112-rocm-context-early-preparation-v4",
+  "attempt_id": "20261112-local-rocm-context-early-v4",
+  "execution_head": "aae182a8895e9759825e1d967cde1df608be3083",
+  "protocol_freeze_commit": "53a5514ba53db065f9e3dc1216cf15250377b311",
+  "protocol_sha256": "7e7e382efa0125ff0553ec2a644645a709ba0c037a515068e5f91b51c44d14db",
+  "source_sha256": "dcc515d18b7b56158616dc553d6f60140dd6e8169261ca22ec106964d1c63fd9",
+  "model_revisions": null,
+  "datasets": null,
+  "seeds": null,
+  "hardware": "Local Linux x86_64 CPU-only controller/service; no GPU/model invocation.",
+  "cost_cap_usd": 0,
+  "files": [
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/rocm-context-early-v4-external.json",
+      "size_bytes": 63622,
+      "sha256": "f0ab31d3bc6cefac5803c56dcf708494436c4568baeaa45c175c24b21dc3eb52",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/rocm-context-early-v4-external-postcheck.json",
+      "size_bytes": 501,
+      "sha256": "d2a51cc41271809993a46a8160cc9418f5d31b06276b79eb7af6008db057091e",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/diagnostic-v4-root-release.json",
+      "size_bytes": 755,
+      "sha256": "852699597e0903580012a8dc87a089b3540d4ddc99fc2934a4d6d97bc4b32118",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/diagnostic-v4-external-admission.json",
+      "size_bytes": 162,
+      "sha256": "74b3614610a2312d9fe5ea53cb1467e665fe5cba5cdd52e0bff6fa291c622fb9",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-protocol-accepted.jsonl",
+      "size_bytes": 98817,
+      "sha256": "1c627657c4f373062de132b16d14c30975af2ceadffe6a9ab2a7ecbffceae063",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-protocol-accepted.stderr",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-protocol-accepted-summary.json",
+      "size_bytes": 9103,
+      "sha256": "b874bbdce8c2d6d155781a8321cacd1a824489cb3ed20ad667f88066fa3d0577",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-harness-result.json",
+      "size_bytes": 640,
+      "sha256": "f9b780fdff681a47cd5a7bf8211bf6422cec2deab4712c08a22d15d390de8b9e",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-harness-consumed.json",
+      "size_bytes": 124,
+      "sha256": "7a9fcb451f1e15ffeb075bf24d77418a2a0c3db524aa74f0230536dc2006f64a",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-harness.py",
+      "size_bytes": 4528,
+      "sha256": "e78d528510da4ae4fd3e18e3c1b53b91e3210c10c341931ab7cd4f2a6809cfc8",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/rocm-context-preparation-20261112-local-rocm-context-early-v4/controller-final.json",
+      "size_bytes": 81710,
+      "sha256": "3369629b5bc278a5e7aeb5d4ce11870baedfbf6afa1366830e74044aa87b5478",
+      "mode": "0o600"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/artifacts/rocm-context-20261112-local-rocm-context-early-v4/started.json",
+      "size_bytes": 72,
+      "sha256": "28d7dd90df7c0cc71b8f09424b151496dc1604dc7d7386b9f03a1fbbb18b54cf",
+      "mode": "0o400"
+    },
+    {
+      "path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/artifacts/rocm-context-20261112-local-rocm-context-early-v4/incomplete.json",
+      "size_bytes": 156,
+      "sha256": "0ae7e9ed9ca2f9ca827840fe65eaee1385affc1903ae41d1169b5723609b59f9",
+      "mode": "0o600"
+    }
+  ],
+  "observations": {
+    "launch_invocations": 1,
+    "launch_exit": 1,
+    "postcheck_exit": 0,
+    "external_status": "failed_or_cleanup_incomplete",
+    "external_first_failure": "ValueError",
+    "external_failure_meaning": "Guard nonzero-controller observation, not root cause.",
+    "early_diagnostic": {
+      "state": "available",
+      "stage": "terminal_counters",
+      "category": "ValueError",
+      "parse_status": "valid",
+      "stdout_bytes": 0,
+      "stderr_bytes": 79,
+      "controller_returncode": 1
+    },
+    "controller_final_present": true,
+    "controller_status": "failed",
+    "controller_api": null,
+    "controller_api_failure_diagnostic": {
+      "category": "ValueError",
+      "stage": "closure",
+      "state": "available"
+    },
+    "api_states": {
+      "complete.json": false,
+      "consumed": true,
+      "incomplete.json": true,
+      "started.json": true
+    },
+    "controller_evidence_directory_exists": true,
+    "context_output_directory_exists": true,
+    "context_manifest_exists": false,
+    "context_entries": null,
+    "context_payload_bytes": null,
+    "omitted_descendant_count": null,
+    "omitted_descendant_bytes": null,
+    "failure_cause": null,
+    "controller_owned_cleanup_confirmed": true,
+    "controller_unit_retained": false,
+    "controller_cleanup_errors": [],
+    "external_clients_confirmed_absent": true,
+    "external_cleanup_errors": [],
+    "service_tasks_absent": {
+      "proof": "absent cgroup and bounded proc membership scan",
+      "pids_scanned": 918,
+      "bytes_scanned": 37107
+    },
+    "unit_identity": {
+      "Description": "rwsp local ROCm context preparation 20261112-local-rocm-context-early-v4",
+      "ExecMainStartTimestampMonotonic": "340347477071",
+      "Id": "rwsp-phase4-rocm-context-early-preparation-v4.service",
+      "InvocationID": "3337719276bd48e384c7fe75ffca6624"
+    },
+    "final_service": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "ControlGroup": ""
+    },
+    "post_admission_matches": true,
+    "independent_postcheck": {
+      "cap_seconds": 30,
+      "execution_head": "aae182a8895e9759825e1d967cde1df608be3083",
+      "failure": null,
+      "protocol_sha256": "7e7e382efa0125ff0553ec2a644645a709ba0c037a515068e5f91b51c44d14db",
+      "schema_version": 1,
+      "scope": "separate stdlib-only source/protocol/review/HEAD postcheck; initial stdlib and final serialization/write excluded, kernel IO not preemptible",
+      "source_files": 184,
+      "source_sha256": "dcc515d18b7b56158616dc553d6f60140dd6e8169261ca22ec106964d1c63fd9",
+      "status": "PASS",
+      "wall_seconds": 0.03881279000779614
+    },
+    "terminal_service_counters": {
+      "cpu_usage_nsec": 7496071000,
+      "memory_peak_bytes": 313126912,
+      "io_read_bytes": 230748160,
+      "io_write_bytes": 8192,
+      "tasks_current": null,
+      "missing": {
+        "TasksCurrent": "unset or invalid"
+      },
+      "scope": "service counters; manager CPU unknown"
+    },
+    "controller_accounting": {
+      "aggregate_cpu_seconds": null,
+      "controller_cpu_seconds": 1.1817669999999998,
+      "controller_inblock": 0,
+      "controller_oublock": 184,
+      "manager_cpu_seconds": null,
+      "scope": "overlapping counters; IO blocks are not bytes; final receipt tail excluded"
+    },
+    "manager_cpu_seconds": null,
+    "aggregate_cpu_seconds": null,
+    "raw_stderr_retained": false,
+    "operator_account_scope": "One launch, immediate postcheck before receipt reads/tracked writes, directory/manifest existence are operator observations, supported by preserved harness, exclusive consumed marker/admission, one controller client, clean exact-HEAD postcheck and controller api_states; not kernel trace. Reviewer did not reprobe.",
+    "controller_owned_task_absence": {
+      "bytes_scanned": 37206,
+      "pids_scanned": 919,
+      "proof": "absent cgroup and bounded proc membership scan"
+    }
+  },
+  "timing": {
+    "harness": {
+      "launch_exception": null,
+      "launch_returncode": 1,
+      "launch_waited_child_cpu_seconds": 10.418071,
+      "launch_wall_seconds": 17.3004480820382,
+      "postcheck_exception": null,
+      "postcheck_returncode": 0,
+      "postcheck_waited_child_cpu_seconds": 0.059349000000000984,
+      "postcheck_wall_seconds": 0.07286408898653463,
+      "retry_authorized": false,
+      "root_selected_execution_head": "aae182a8895e9759825e1d967cde1df608be3083",
+      "schema_version": 1,
+      "scope": "Parent harness process waits only; child streams discarded. Driver deadlines unchanged. Distinct waited-child CPU scopes include descendants and overlap production counters; never sum scopes. Serialization/write tail excluded."
+    },
+    "external_prelaunch_wall_seconds": 0.38163439999334514,
+    "controller_client_wall_seconds": 16.805654371972196,
+    "waited_controller_client_cpu_seconds": 1.4399449999999998,
+    "controller_wall_seconds": 16.709988557035103,
+    "external_cleanup_wall_seconds": 0.05885014601517469,
+    "external_post_admission_wall_seconds": 0.016173976007848978,
+    "independent_postcheck_wall_seconds": 0.03881279000779614,
+    "scope": "Distinct overlapping counters; never sum. Waited child CPU includes descendants; service CPU is separate. No whole-host/manager/aggregate CPU. Initial stdlib/startup/final serialization tails excluded as declared; synchronous kernel IO not preemptible. Original deadlines unchanged."
+  },
+  "acceptance": {
+    "preparation": false,
+    "scientific": false,
+    "retry_authorized": false,
+    "authorization_consumed": true,
+    "immediate_postcheck_before_receipt_reads_and_tracked_writes": true,
+    "source_changed_during_run": false
+  },
+  "limitations": [
+    "terminal_counters/ValueError and closure/ValueError are separate static observations, not causal attribution.",
+    "Historical v3 failure stage and cause remain unknown.",
+    "Controller final and owned cleanup now exist; postcheck alone is not cleanup proof.",
+    "No private report rows, installed payloads, output payloads, or runtime reinventory read for this record. Only fixed bounded receipts and metadata hashed.",
+    "Output incomplete and no complete/manifest; no context completeness or entry/payload counts.",
+    "Root-authorized postreview metadata marks only this Experiment complete, retaining planned evidence/preregistration detail; complete means stopped and recorded, not success. New Run/Result carry failed measured outcome.",
+    "No engine/build/model/GPU/network/paid/ABI/scientific/B1-B10/readiness closure.",
+    "Actual Claude EVIDENCE GO on f99eb22; this scope note and distinct owned task-absence scan were appended afterward without mechanical rereview."
+  ]
+}

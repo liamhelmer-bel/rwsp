@@ -5828,8 +5828,8 @@ type = "Experiment"
 label = "Single offline omission-limited v4 preparation with bounded early diagnostics"
 evidence = "planned"
 recorded = "2026-11-12"
-status = "planned"
-detail = "Freeze for one future local offline preparation after root accepted 26161da, composed runtime CODE 5efa215 plus separately reviewed test-only fixture correction 69560d9 and seal b30d627. Exact 184-file source union and 46 historical protocols preserved. Reviewed fixed empty private role setup passed before freeze; existing-records-only preflight checked 154 runtime pins, four lock variants and host-seal identity with zero normalization changes or selector-prefix intersections, without installed runtime or private report rows. Controller main600 plus cleanup10 clipped at original610; external prelaunch45, controller guard615 plus cleanup10, in-guard postread30 and immediate separate stdlib postcheck30 are distinct scopes. Early channel uses combined512 cap, reviewed strict static decoder after owned exit/cleanup, null unknowns, no raw stderr, new clock allowance or second fallback. Historical v3 stage/cause remains unknown. Actual Claude PROTOCOL/driver GO and separate exact execution HEAD root release still required. First target invocation consumes authorization even before latch; no retry/reset/deletion/reuse. No target invocation, internet intake, engine/build, model/GPU or paid action. No scientific, ABI, B1-B10 or readiness closure."
+status = "complete"
+detail = "Freeze for one future local offline preparation after root accepted 26161da, composed runtime CODE 5efa215 plus separately reviewed test-only fixture correction 69560d9 and seal b30d627. Exact 184-file source union and 46 historical protocols preserved. Reviewed fixed empty private role setup passed before freeze; existing-records-only preflight checked 154 runtime pins, four lock variants and host-seal identity with zero normalization changes or selector-prefix intersections, without installed runtime or private report rows. Controller main600 plus cleanup10 clipped at original610; external prelaunch45, controller guard615 plus cleanup10, in-guard postread30 and immediate separate stdlib postcheck30 are distinct scopes. Early channel uses combined512 cap, reviewed strict static decoder after owned exit/cleanup, null unknowns, no raw stderr, new clock allowance or second fallback. Historical v3 stage/cause remains unknown. Actual Claude PROTOCOL/driver GO and separate exact execution HEAD root release still required. First target invocation consumes authorization even before latch; no retry/reset/deletion/reuse. No target invocation, internet intake, engine/build, model/GPU or paid action. No scientific, ABI, B1-B10 or readiness closure. Postreview root-authorized completion metadata: sole attempt failed and stopped; measured Run/Result record negative outcome; complete means stopped and recorded, not preparation success."
 sources = ["experiments/20261112-rocm-context-early-preparation-v4/protocol.toml", "experiments/20261112-rocm-context-early-preparation-v4/execution-recipe.json", "docs/phase4/rocm-early-v4-preflight.json"]
 
 [[edges]]
@@ -5854,4 +5854,50 @@ sources = ["docs/phase4/rocm-early-v4-protocol-review.json", "experiments/202611
 [[edges]]
 subject = "finding-rocm-early-v4-protocol-go-20261112"
 predicate = "evaluates"
+object = "exp-rocm-context-early-preparation-v4"
+[[nodes]]
+id = "run-20261112-rocm-context-early-preparation-v4"
+type = "Run"
+label = "Sole offline v4 preparation returns nonzero with bounded diagnostics"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "One root-released invocation at aae182a8895e9759825e1d967cde1df608be3083 under frozen53a5514; launch exit1 and immediate independent stdlib postcheck exit0 before receipts/tracked writes. Harness17.300448wall/10.418071waitedchildCPU; separate postcheckwait0.072864wall/0.059349CPU, not additive to controller/service counters. Final controller receipt retained, output consumed/started/incomplete true, complete/manifest false. No retry/reset/deletion/reuse. Frozen source/protocol/drivers and old ontology nodes unchanged. Model/data/seeds not applicable, local CPU-only service, no GPU/network/paid action."
+sources = ["experiments/20261112-rocm-context-early-preparation-v4/manifest.json", "experiments/20261112-rocm-context-early-preparation-v4/REPORT.md"]
+
+[[edges]]
+subject = "run-20261112-rocm-context-early-preparation-v4"
+predicate = "part_of"
+object = "exp-rocm-context-early-preparation-v4"
+
+[[nodes]]
+id = "result-rocm-context-early-preparation-v4-20261112"
+type = "Result"
+label = "Failed preparation now retains distinct early and API failure diagnostics"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Faithful negative result: valid static early terminal_counters/ValueError, stdout0/stderr79 bytes with no raw text; separate controller API closure/ValueError. Neither establishes cause or omission attribution; historical v3 stage/cause unknown. Controller owned cleanup confirmed/noerrors/unitnotretained, externalclientsabsent/noerrors and bounded serviceabsence proof. Source postadmission matches; independent stdlib postcheck PASS184pins exact executionHEAD. Controller16.709989wall/1.181767selfCPU; terminalservice7.496071CPU/313126912peakmemory/230748160read/8192write bytes; TasksCurrent, managerCPU, aggregateCPU null, overlapping counters never summed. Incomplete output no manifest; context count/payload/omitted descendants unknown. Root-authorized postreview Experiment completion means stopped/recorded, retains planned evidence and preregistration detail; no preparation/scientific/ABI/B1-B10/readiness acceptance. Actual Claude EVIDENCE GO recorded separately."
+sources = ["experiments/20261112-rocm-context-early-preparation-v4/REPORT.md", "experiments/20261112-rocm-context-early-preparation-v4/manifest.json"]
+
+[[edges]]
+subject = "result-rocm-context-early-preparation-v4-20261112"
+predicate = "derived_from"
+object = "run-20261112-rocm-context-early-preparation-v4"
+
+[[nodes]]
+id = "finding-rocm-early-v4-evidence-go-20261112"
+type = "Finding"
+label = "Actual Claude approves faithful failed v4 preparation evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO EVIDENCE GO no blockers at f99eb22; raw133543bytes SHA9512e39d8edd6a3272727d55851ed2084a11f895ab232f28c54745e706cc6288 exit0 wrapper88.279359s. Independently all13size/hash/mode pins,184source/frozenfiles/all46oldprotocols exact;353nodes482edges valid10PASS0.288s. Author809PASS63.653s reused. Allthree optional wording incorporated: operator-account sequencing notkerneltrace; outputstates operatorobservation supportedbyapi_states; separate919/37206owned and918/37107externalabsence scans. Root requested own Experiment statuscomplete retainingplanned evidence/preregistration detail plusclarification stopped/recorded notsuccess. Final metadata/seal/Finding postreview notrereviewed; allotherpreexistingnodes/edges and frozen/source/testbytes unchanged. Earlyterminal_counters/ValueError and separateAPIclosure/ValueError are boundaries notcause; historicalv3stage/causeunknown. Cleanupconfirmed; incompleteoutput/no manifest; no retry/reset/reuse/model/GPU/engine/network/paid/ABI/scientific/B1-B10/readinessauthority."
+sources = ["docs/phase4/rocm-early-v4-evidence-review.json", "experiments/20261112-rocm-context-early-preparation-v4/REPORT.md", "experiments/20261112-rocm-context-early-preparation-v4/manifest.json"]
+
+[[edges]]
+subject = "finding-rocm-early-v4-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-context-early-preparation-v4-20261112"
+
+[[edges]]
+subject = "result-rocm-context-early-preparation-v4-20261112"
+predicate = "derived_from"
 object = "exp-rocm-context-early-preparation-v4"

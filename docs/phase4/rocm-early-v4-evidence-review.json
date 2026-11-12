@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "scope": "Faithful negative EVIDENCE only; preparation failed; no retry or target authority",
+  "reviewed_commit": "f99eb22",
+  "execution_head": "aae182a8895e9759825e1d967cde1df608be3083",
+  "protocol_freeze_commit": "53a5514ba53db065f9e3dc1216cf15250377b311",
+  "reviewed_files": {
+    "REPORT.md": {
+      "size_bytes": 4459,
+      "sha256": "a708f0f8d210f6ddd61ce8c1482f5268eeee3ceb461f98c20284c4fb970664a0"
+    },
+    "manifest.json": {
+      "size_bytes": 10225,
+      "sha256": "eb7cfbb4980f8d7a9b596ffd9c59dd768228e6a676d7d0d03fd3d2e4d15752c6"
+    }
+  },
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-rocm-context-early-v4/runs/reviews/rocm-early-v4-evidence-accepted.jsonl",
+  "raw_sha256": "9512e39d8edd6a3272727d55851ed2084a11f895ab232f28c54745e706cc6288",
+  "raw_size_bytes": 133543,
+  "review": {
+    "model": "claude-opus-5-5",
+    "permission_mode": "auto",
+    "hard_timeout_seconds": 300,
+    "exit_code": 0,
+    "wrapper_wall_seconds": 88.27935942797922,
+    "verdict": "GO for faithful negative evidence",
+    "blockers": [],
+    "result": "**Verdict: GO** for this as faithful negative evidence. No blockers. I didn't write any files.\n\nI reviewed candidate HEAD `f99eb22`. The working tree was clean. Since execution HEAD `aae182a` it adds only REPORT.md and manifest.json, plus 28 lines appended to `ontology/knowledge.toml` with nothing removed. Since the protocol freeze `53a5514` the only other addition is the review seal.\n\n**Independent tests** (fixed CPU venv, `python -B`)\n- `ontology.validate`: passed, \"353 typed nodes, 482 edges\".\n- `tests/test_ontology.py`: 10 tests passed in 0.288 s. This venv has no pytest, so I ran it with `-m unittest`.\n- I didn't rerun the full suite. The 809-test figure in REPORT is the author's run, which I didn't check.\n\n**Pin checks**\n- **Manifest files:** all 13 manifest-listed files are regular files whose size, mode and sha256 match. That includes the accepted review raw, which I only hashed.\n- **Protocol and review hashes:** `protocol.toml` hashes to `7e7e382e\u2026`. The review seal `docs/phase4/rocm-early-v4-protocol-review.json` hashes to `08e104b7\u2026`, which matches the external receipt's `protocol_review_sha256`.\n- **Frozen bytes:** `rwsp/` and `tests/` are unchanged against both `53a5514` and `69560d9`. Protocol, recipe, `launch.py`, `external-postcheck.py`, `guard-tests.py` and EXECUTION.md are also unchanged since the freeze. All 46 recipe `old_protocols` hashes match at both `53a5514` and HEAD.\n\n**Receipt fields** (whitelisted fields only; they match REPORT and the manifest)\n- **External receipt:**\n  - `status` failed_or_cleanup_incomplete, `controller_returncode` 1, `first_failure` ValueError.\n  - The early diagnostic is valid: terminal_counters / ValueError, stdout 0 bytes, stderr 79 bytes.\n  - Cleanup confirmed absent with no errors. The task-absence scan covered 918 records / 37107 bytes. The unit identity matches.\n  - Final service state is not-found / inactive / dead. After-reset counters are all null and marked \"unset or invalid\", so they read as unavailable rather than zero.\n  - `post_admission_matches` is true, and all three timings match.\n  - There were 8 static-argv clients, all confirmed absent. The controller client took 16.805654 s wall and 1.439945 s waited CPU, with return code 1.\n- **Controller final:**\n  - `status` failed, `api` null, and the API diagnostic is closure / ValueError.\n  - `api_states`: consumed, started and incomplete are true; complete is false.\n  - Accounting: 1.181767 s controller CPU, and manager/aggregate CPU are null.\n  - Wall time 16.709989 s. The terminal snapshot shows 7496071000 ns CPU, 313126912 bytes peak memory, 230748160 bytes read and 8192 bytes written, with TasksCurrent missing.\n  - Cleanup confirmed, no errors, unit not retained.\n- **Postcheck:** PASS, 184 source files, exact execution HEAD, 0.038813 s.\n- **Harness:** launch exit 1, postcheck exit 0, `retry_authorized` false. Root-selected HEAD is `aae182a`.\n\n**Conclusions I confirmed**\n- REPORT keeps three diagnostics apart: the early terminal_counters / ValueError, the separate API closure / ValueError, and the guard's own first-failure ValueError. It states no cause, and the v3 stage and cause stay unknown.\n- These stay null or unknown: context counts, omitted descendants, manager CPU, aggregate CPU and `failure_cause`.\n- The overlapping wall, self, waited and service CPU figures are never added together.\n- The planned Experiment node is unchanged. The new Run and Result nodes record the failure and claim no readiness or scientific acceptance.\n- No code changed, so no code-quality check is needed.\n\n**Wording suggestions** (optional)\n1. REPORT says plainly that there was one invocation and that the postcheck ran right away, before any receipt reads or tracked writes. Per the brief, it should say these come from the operator's account. They're supported by the preserved harness, consumed marker, admission receipt, the single controller client and the clean exact-HEAD postcheck, but they aren't a kernel trace. The manifest flag `immediate_postcheck_before_receipt_reads_and_tracked_writes: true` could carry the same note.\n2. The sentence \"The context output contains the consumed marker, started receipt and incomplete receipt\" could note that the output states are the author's observation, backed by the controller's `api_states`.\n3. The controller's own task-absence scans counted 919 records / 37206 bytes, while REPORT cites the external 918 / 37107. Both are correct but they're different scans. A short note would stop anyone treating them as one number.\n\n**Limits:** I didn't open the controller's or external receipt's nested raw data beyond static state and counter fields. I didn't read the API started/incomplete contents (hash only). I didn't re-check whether any directory exists and didn't rerun any runtime, service or postcheck."
+  },
+  "dispositions": [
+    {
+      "finding": "Single invocation and immediate sequencing are operator account, supported not kernel-traced.",
+      "action": "Added explicit report/manifest scope note; no runtime reprobe."
+    },
+    {
+      "finding": "Output states are operator observation backed by controller api_states.",
+      "action": "Added report and manifest attribution; manifest absence remains operator observation."
+    },
+    {
+      "finding": "Controller919/37206 and external918/37107 are distinct task-absence scans.",
+      "action": "Added explicit report distinction and existing controller task_absence value to manifest; no new scan."
+    },
+    {
+      "finding": "Root requested only own Experiment completion metadata after negative Result.",
+      "action": "Set own status complete, retained evidence planned and original preregistration detail with appended stopped-and-recorded clarification; other preexisting nodes/edges unchanged. Appended required direct Result->Experiment derived_from edge after validator rejected missing direct lineage."
+    }
+  ],
+  "validation": {
+    "author_full_suite": "809 PASS63.653s",
+    "reviewer_ontology": "353nodes482edges valid;10PASS0.288s",
+    "source_tests_frozen_46protocols": "Reviewer verified unchanged",
+    "manifest": "Reviewer verified all13size/hash/mode pins",
+    "runtime_reprobes": "None",
+    "final_metadata_ontology": "354nodes484edges valid;10PASS0.268s",
+    "completion_metadata_initial_failure": "Setting complete requires direct Result->Experiment lineage, not only transitive Result->Run->Experiment. Initial validator and10test gate failed honestly; appended direct derived_from edge then validator/10testsPASS. No experimental observation changed."
+  },
+  "limits": [
+    "Reviewed report and manifest pins refer to immutable f99eb22 before subsequent metadata suggestions.",
+    "Final clarification/audit note/manifest attribution/Experiment metadata/Finding/seal authored after actual review; not independently rereviewed.",
+    "Specific cause unknown; early terminal_counters and API closure diagnostic boundaries distinct; historicalv3 cause/stage unknown.",
+    "Service counters are terminal observations; afterreset missing staysnull. All CPU scopes overlap and never summed.",
+    "No new target/sourceintake/network/model/GPU/build/paid/scientific/ABI/B1-B10/readiness authority."
+  ]
+}
