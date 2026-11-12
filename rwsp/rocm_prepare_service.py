@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import time
 
-from . import rocm_prepare_contract as c
+from .rocm_prepare_environment import failure_category
 from . import rocm_prepare_provenance as p
 from . import rocm_prepare_ipc as ipc
 
@@ -13,20 +13,21 @@ _COUNTERS = {'CPUUsageNSec': 'cpu_usage_nsec', 'MemoryPeak': 'memory_peak_bytes'
 _BASE = {'Id', 'LoadState', 'ActiveState', 'SubState', 'ControlGroup', 'InvocationID',
          'MainPID', 'ExecMainPID', 'ExecMainStartTimestampMonotonic', 'ExecMainCode',
          'ExecMainStatus', 'Result', *_COUNTERS}
-_EFFECTIVE = {key: value for key, value in c.PROPERTIES.items()
+def _effective(c):
+    values = {key: value for key, value in c.PROPERTIES.items()
               if key not in ('LimitAS', 'LimitCPU', 'LimitFSIZE', 'RuntimeMaxSec', 'TimeoutStopSec')}
-_EFFECTIVE.update(LimitAS='2147483648', LimitASSoft='2147483648', LimitCPU='600', LimitCPUSoft='600',
+    values.update(LimitAS='2147483648', LimitASSoft='2147483648', LimitCPU='600', LimitCPUSoft='600',
                   LimitFSIZE='3221225472', LimitFSIZESoft='3221225472', RuntimeMaxUSec='10min', TimeoutStopUSec='10s')
-_ALLOW = _BASE | set(_EFFECTIVE)
+    return values
 
 
-def parse_show(data):
+def parse_show(c, data):
     result = {}
     for line in data.decode().splitlines():
         key, sep, value = line.partition('=')
         if not sep:
             raise ValueError('malformed service show')
-        if key not in _ALLOW:
+        if key not in (_BASE | set(_effective(c))):
             continue  # --all returns unrelated properties; only fixed allowlist retained.
         if key in result:
             raise ValueError('duplicate service show property')
@@ -34,8 +35,27 @@ def parse_show(data):
     return result
 
 
-def counters(raw):
-    result = {'raw': dict(raw), 'missing': {}, 'scope': 'service counters; manager CPU unknown'}
+def _safe_raw(c, raw):
+    expected = {**_effective(c), 'Id': c.UNIT, 'Description': c.DESCRIPTION}
+    enums = {'LoadState': {'loaded', 'not-found'}, 'ActiveState': {'active', 'inactive', 'failed', 'activating', 'deactivating'},
+             'SubState': {'running', 'exited', 'failed', 'dead', 'start', 'stop', 'stop-sigterm', 'stop-sigkill'},
+             'Result': {'success', 'exit-code', 'signal', 'core-dump', 'timeout', 'resources', 'protocol', 'start-limit-hit'}}
+    result = {}
+    for key, value in raw.items():
+        valid = isinstance(value, str) and (value == expected.get(key) or value in enums.get(key, set()))
+        if key == 'ControlGroup':
+            valid = value in (c.CGROUP, '')
+        if key == 'InvocationID':
+            valid = isinstance(value, str) and re.fullmatch('[0-9a-f]{32}', value) is not None
+        if key in _COUNTERS or key in ('MainPID', 'ExecMainPID', 'ExecMainStartTimestampMonotonic', 'ExecMainCode', 'ExecMainStatus'):
+            valid = isinstance(value, str) and value.isascii() and value.isdecimal() and len(value) <= 20
+        if key in _BASE | set(expected):
+            result[key] = value if valid else None
+    return result
+
+
+def counters(c, raw):
+    result = {'raw': _safe_raw(c, raw), 'missing': {}, 'scope': 'service counters; manager CPU unknown'}
     for key, name in _COUNTERS.items():
         value = raw.get(key)
         valid = isinstance(value, str) and value.isascii() and value.isdecimal() and len(value) <= 20
@@ -48,7 +68,7 @@ def counters(raw):
     return result
 
 
-def _identity(raw):
+def _identity(c, raw):
     if (raw.get('Id') != c.UNIT or raw.get('Description') != c.DESCRIPTION
             or not re.fullmatch('[0-9a-f]{32}', raw.get('InvocationID', ''))
             or not raw.get('ExecMainStartTimestampMonotonic', '').isdecimal()
@@ -59,20 +79,20 @@ def _identity(raw):
     return {key: raw[key] for key in ('Id', 'Description', 'InvocationID', 'ExecMainStartTimestampMonotonic')}
 
 
-def _gone(raw):
+def _gone(c, raw):
     """Canonical unloaded unit defaults, not merely an inactive state."""
     expected = {'Id': c.UNIT, 'LoadState': 'not-found', 'ActiveState': 'inactive',
                 'SubState': 'dead', 'ControlGroup': '', 'MainPID': '0'}
     return all(raw.get(key) == value for key, value in expected.items())
 
 
-def effective(raw):
-    for key, value in _EFFECTIVE.items():
+def effective(c, raw):
+    for key, value in _effective(c).items():
         if raw.get(key) != value:
             raise ValueError('service hard property mismatch: ' + key)
 
 
-def task_absence(deadline):
+def task_absence(c, deadline):
     root = Path('/sys/fs/cgroup') / c.CGROUP.lstrip('/')
     if root.exists():
         entries = 0
@@ -108,51 +128,52 @@ def task_absence(deadline):
 
 
 class Service:
-    def __init__(self, clients):
+    def __init__(self, c, clients):
+        self.c = c
         self.clients = clients
         self.owned = None
         self.last = {}
 
     def show(self, deadline):
-        code, stdout, _ = self.clients.run(c.SHOW, deadline, seconds=1, cap=256 * 1024)
-        raw = parse_show(stdout)
-        if code not in (0, 1) or (code and not _gone(raw)):
+        code, stdout, _ = self.clients.run(self.c.SHOW, deadline, seconds=1, cap=256 * 1024)
+        raw = parse_show(self.c, stdout)
+        if code not in (0, 1) or (code and not _gone(self.c, raw)):
             raise ValueError('service show failed')
         self.last = raw
         return raw
 
     def absent(self, deadline):
         raw = self.show(deadline)
-        if not _gone(raw):
+        if not _gone(self.c, raw):
             raise ValueError('fixed unit already exists')
 
     def bind(self, raw, hello, credentials, admission):
         main = int(raw.get('MainPID', '0'))
-        if credentials != [main, c.UID, c.GID] or main <= 1:
+        if credentials != [main, self.c.UID, self.c.GID] or main <= 1:
             raise ValueError('child peer does not match service main PID')
         current = ipc.process_identity(main)
-        if hello['pid'] != main or hello['start'] != current['start'] or ipc.cgroup_of(main) != c.CGROUP:
+        if hello['pid'] != main or hello['start'] != current['start'] or ipc.cgroup_of(main) != self.c.CGROUP:
             raise ValueError('child process start/cgroup mismatch')
-        if (hello['nonce'] != admission['nonce'] or hello['uid'] != c.UID or hello['gid'] != c.GID
-                or hello['groups'] != c.GROUPS or hello['cgroup'] != c.CGROUP
-                or hello['module'] != str(c.ROOT / 'rwsp/rocm_container_bundle.py')
+        if (hello['nonce'] != admission['nonce'] or hello['uid'] != self.c.UID or hello['gid'] != self.c.GID
+                or hello['groups'] != list(self.c.GROUPS) or hello['cgroup'] != self.c.CGROUP
+                or hello['module'] != str(self.c.ROOT / 'rwsp/rocm_container_bundle.py')
                 or hello['source_sha256'] != admission['source_sha256']
                 or hello['protocol_sha256'] != admission['protocol_sha256']):
             raise ValueError('child admission/source mismatch')
-        if ipc.process_groups(main) != c.GROUPS:
+        if ipc.process_groups(main) != list(self.c.GROUPS):
             raise ValueError('independent child group set differs')
         expected_limits = {'as': [2147483648, 2147483648], 'cpu': [600, 600],
                            'fsize': [3221225472, 3221225472], 'core': [0, 0]}
         if p.canonical_json(hello['limits']) != p.canonical_json(expected_limits):
             raise ValueError('child effective hard limits differ')
-        if raw.get('ControlGroup') != c.CGROUP:
+        if raw.get('ControlGroup') != self.c.CGROUP:
             raise ValueError('active child lacks fixed cgroup')
-        self.owned = _identity(raw)
-        effective(raw)
+        self.owned = _identity(self.c, raw)
+        effective(self.c, raw)
         return current
 
     def verify_owned(self, raw):
-        if self.owned is None or _identity(raw) != self.owned:
+        if self.owned is None or _identity(self.c, raw) != self.owned:
             raise ValueError('unit ownership drift')
         if raw.get('ControlGroup') == '' and raw.get('ActiveState') not in ('inactive', 'failed'):
             raise ValueError('live unit cgroup missing')
@@ -163,21 +184,21 @@ class Service:
             raise TimeoutError('cleanup mutation proof reserve')
         raw = self.show(deadline - 2)
         self.verify_owned(raw)
-        return self.clients.run(c.MUTATIONS[name], deadline - 2, seconds=3)
+        return self.clients.run(self.c.MUTATIONS[name], deadline - 2, seconds=3)
 
     def cleanup(self, deadline):
         result = {'confirmed': False, 'before': None, 'after': None, 'task_absence': None, 'errors': []}
         try:
             raw = self.show(deadline - 2)
             self.verify_owned(raw)
-            result['before'] = counters(raw)
+            result['before'] = counters(self.c, raw)
             # Retain terminal metadata before STOP may clear it.
-            result['terminal'] = {key: raw.get(key) for key in ('ActiveState', 'SubState', 'Result', 'ExecMainCode', 'ExecMainStatus')}
+            result['terminal'] = {key: _safe_raw(self.c, raw).get(key) for key in ('ActiveState', 'SubState', 'Result', 'ExecMainCode', 'ExecMainStatus')}
             code, _, _ = self.mutate('stop', deadline)
             if code:
                 self.mutate('kill', deadline)
             raw = self.show(deadline)
-            gone = _gone(raw)
+            gone = _gone(self.c, raw)
             if gone:
                 if code:
                     raise ValueError('unit disappeared without successful owned stop')
@@ -189,27 +210,27 @@ class Service:
                 if raw.get('ActiveState') not in ('inactive', 'failed'):
                     raise ValueError('owned service remains active')
                 if raw.get('ActiveState') == 'failed':
-                    result['pre_reset_absence'] = task_absence(min(deadline - 2, time.monotonic() + 1))
+                    result['pre_reset_absence'] = task_absence(self.c, min(deadline - 2, time.monotonic() + 1))
                     code, _, _ = self.mutate('reset-failed', deadline)
                     if code:
                         raise ValueError('owned failed-unit reset failed')
                     raw = self.show(deadline)
-                    if not _gone(raw):
+                    if not _gone(self.c, raw):
                         raise ValueError('owned failed unit not absent after reset')
                     gone = True
                 result['unit_retained'] = not gone
-            result['after'] = counters(raw)
-            result['task_absence'] = task_absence(min(deadline, time.monotonic() + 1))
+            result['after'] = counters(self.c, raw)
+            result['task_absence'] = task_absence(self.c, min(deadline, time.monotonic() + 1))
             result['clients'] = self.clients.cleanup(min(deadline, time.monotonic() + .3))
             final = self.show(deadline)
             if gone:
-                if not _gone(final):
+                if not _gone(self.c, final):
                     raise ValueError('unit reappeared after disappearance')
             else:
                 self.verify_owned(final)
                 if final.get('ActiveState') != 'inactive':
                     raise ValueError('retained unit changed after task proof')
             result['confirmed'] = result['clients']['confirmed_absent'] and not self.clients.ambiguous
-        except (OSError, ValueError, TimeoutError, RuntimeError) as error:
-            result['errors'].append({'type': type(error).__name__, 'reason': str(error)[:512]})
+        except BaseException as error:
+            result['errors'].append({'type': failure_category(error), 'reason': 'service cleanup failed'})
         return result

@@ -5,6 +5,7 @@ an imported library in a long-lived process: the fixed bootstrap, rlimits,
 subreaper and cwd are intentionally process-local and irreversible in part.
 """
 from datetime import datetime, timezone
+from pathlib import Path
 import os
 import resource
 import secrets
@@ -13,7 +14,7 @@ import stat
 import sys
 import time
 
-from . import rocm_prepare_contract as c
+from .rocm_prepare_environment import failure_category
 from . import rocm_prepare_provenance as p
 from . import rocm_prepare_ipc as ipc
 from .rocm_prepare_clients import Clients
@@ -25,16 +26,20 @@ def _utc():
     return datetime.now(timezone.utc).isoformat()
 
 
-def _bootstrap():
+def _bootstrap(c):
     if (not sys.flags.isolated or not sys.flags.no_site or not sys.flags.dont_write_bytecode
+            or Path(__file__) != c.ROOT / 'rwsp/rocm_context_prepare.py'
             or sys.pycache_prefix != str(c.EVIDENCE / 'bytecode-disabled') or len(sys.argv) != 1):
         raise PermissionError('fixed dedicated isolated controller bootstrap required')
+    clock = getattr(sys, '_rwsp_prepare_started', None)
+    if type(clock) is not float or not 0 <= time.monotonic() - clock < c.MAIN_SECONDS:
+        raise PermissionError('fixed controller clock missing or expired')
     resource.setrlimit(resource.RLIMIT_AS, (256 * 1024**2, 256 * 1024**2))
     resource.setrlimit(resource.RLIMIT_CPU, (30, 30))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
 
-def _clean(clients, deadline, expected):
+def _clean(c, clients, deadline, expected):
     code, stdout, _ = clients.run(['/usr/bin/git', '-C', str(c.ROOT), 'status', '--porcelain',
                                    '--untracked-files=normal', '--ignore-submodules=none'], deadline, cap=65536)
     if code or stdout:
@@ -43,7 +48,7 @@ def _clean(clients, deadline, expected):
         raise ValueError('execution HEAD drift')
 
 
-def _interpreter(deadline):
+def _interpreter(c, deadline):
     if sys.executable != str(c.INTERPRETER):
         raise ValueError('controller interpreter location differs')
     payload = p.read(c.INTERPRETER, 32 * 1024**2, deadline)
@@ -51,26 +56,26 @@ def _interpreter(deadline):
         raise ValueError('fixed interpreter pin differs')
 
 
-def _disk():
+def _disk(c):
     with p.fs.open_absolute(str(c.ROOT / 'artifacts')) as fd:
         info = os.fstatvfs(fd)
         if info.f_bavail * info.f_frsize < 100 * 1024**3:
             raise ValueError('destination free disk below fixed floor')
 
 
-def _latch(admission, deadline):
+def _latch(c, admission, deadline):
     if os.path.lexists(c.OUTPUT) or os.path.lexists(c.EVIDENCE):
         raise FileExistsError('sole preparation attempt already consumed')
     for parent in (c.ROOT / 'runs', c.ROOT / 'artifacts'):
         with p.fs.open_absolute(str(parent), p.fs.Budget(deadline)):
             pass
     os.mkdir(c.EVIDENCE, 0o700)
-    p.private(c.EVIDENCE, 'directory')
-    p.exclusive(c.EVIDENCE / 'consumed', b'one attempt; no retry\n', deadline)
-    p.write('source-admission.json', admission, deadline)
+    p.private(c, c.EVIDENCE, 'directory')
+    p.exclusive(c, c.EVIDENCE / 'consumed', b'one attempt; no retry\n', deadline)
+    p.write(c, 'source-admission.json', admission, deadline)
 
 
-def _accept(server, logs, service, admission, deadline):
+def _accept(c, server, logs, service, admission, deadline):
     while True:
         p.check(deadline)
         logs.drain()
@@ -88,7 +93,7 @@ def _accept(server, logs, service, admission, deadline):
             connection.close()
 
 
-def _monitor(service, logs, deadline):
+def _monitor(c, service, logs, deadline):
     samples = []
     next_sample = time.monotonic()
     while True:
@@ -97,36 +102,33 @@ def _monitor(service, logs, deadline):
         if time.monotonic() >= next_sample:
             raw = service.show(deadline)
             service.verify_owned(raw)
-            samples.append({'monotonic': time.monotonic(), 'counters': counters(raw)})
+            samples.append({'monotonic': time.monotonic(), 'counters': counters(c, raw)})
             if len(samples) > 1300:
                 raise ValueError('sample count cap')
             if raw.get('SubState') in ('exited', 'failed', 'dead'):
                 return raw, samples
-            effective(raw)
+            effective(c, raw)
             next_sample = time.monotonic() + 1
         time.sleep(min(.02, max(0, deadline - time.monotonic())))
 
 
-def _api_receipts(admission, deadline):
+def _api_receipts(c, admission, deadline):
     """Rehash bounded metadata only; no second context/runtime walk."""
     result = {'complete': False, 'incomplete': os.path.lexists(c.OUTPUT / 'incomplete.json')}
     payload = p.read(c.OUTPUT / 'complete.json', 8192, deadline)
     complete = strict_json(payload)
     manifest_bytes = p.read(c.OUTPUT / 'manifest.json', c.MANIFEST_CAP, deadline)
     manifest = strict_json(manifest_bytes)
-    if (result['incomplete'] or complete.get('status') != 'complete' or complete.get('attempt_id') != c.ATTEMPT
-            or complete.get('manifest_sha256') != p.sha(manifest_bytes)
-            or complete.get('manifest_size_bytes') != len(manifest_bytes)
-            or complete.get('image_id') is not None or complete.get('build_executable') is not False
-            or manifest.get('attempt_id') != c.ATTEMPT
-            or manifest.get('preparation_source_commit') != admission['execution_head']):
-        raise ValueError('API completion/manifest binding failed')
+    from .rocm_prepare_completion import validate
+    if result['incomplete']:
+        raise ValueError('API incomplete receipt exists')
+    validate(complete, manifest, manifest_bytes, admission, c, p.sha)
     result.update(complete=True, complete_sha256=p.sha(payload), manifest_sha256=p.sha(manifest_bytes),
                   manifest_size_bytes=len(manifest_bytes), api_accounting=complete.get('accounting'))
     return result
 
 
-def _evidence_size():
+def _evidence_size(c):
     total = 0
     names = os.listdir(c.EVIDENCE)
     if len(names) > 32:
@@ -140,53 +142,55 @@ def _evidence_size():
     return total
 
 
-def run():
+def _run(c):
+    from .rocm_prepare_binding import _require
+    _require(c)
     """One literal attempt; exceptions before latching create no experiment artifacts."""
-    started = time.monotonic()
+    started = getattr(sys, '_rwsp_prepare_started', time.monotonic())
     main_end = started + c.MAIN_SECONDS
     outer_end = main_end + c.CLEANUP_SECONDS
     before = resource.getrusage(resource.RUSAGE_SELF)
-    _bootstrap()
-    admission = p.admission(main_end)
+    _bootstrap(c)
+    admission = p.admission(c, main_end)
     clients = Clients()
     logs = server = None
-    service = Service(clients)
+    service = Service(c, clients)
     record = {'status': 'failed', 'started_utc': _utc(), 'started_monotonic': started,
               'source_admission': admission, 'controller_groups': sorted(os.getgroups()), 'scientific_acceptance': False, 'image_id': None,
               'build_executable': False, 'retry_authorized': False, 'error': None,
               'cleanup': {'confirmed': False}, 'api': None, 'samples': []}
     latched = False
     try:
-        _clean(clients, main_end, admission)
-        _disk()
-        _interpreter(main_end)
+        _clean(c, clients, main_end, admission)
+        _disk(c)
+        _interpreter(c, main_end)
         service.absent(main_end)
-        _latch(admission, main_end)
+        _latch(c, admission, main_end)
         latched = True
-        logs = ipc.Logs()
+        logs = ipc.Logs(c)
         clients.drain = logs.drain
-        server = ipc.setup_socket(main_end)
+        server = ipc.setup_socket(c, main_end)
         nonce = secrets.token_hex(32)
-        p.exclusive(c.EVIDENCE / 'admission-nonce', nonce.encode(), main_end)
-        p.write('admission-identity.json', {'controller': ipc.process_identity(os.getpid()),
+        p.exclusive(c, c.EVIDENCE / 'admission-nonce', nonce.encode(), main_end)
+        p.write(c, 'admission-identity.json', {'controller': ipc.process_identity(os.getpid()),
                 'main_deadline': main_end, 'source_admission': admission,
-                'fifo': {name: p.private(c.EVIDENCE / (name + '.fifo'), 'fifo') for name in ('stdout', 'stderr')}}, main_end)
+                'fifo': {name: p.private(c, c.EVIDENCE / (name + '.fifo'), 'fifo') for name in ('stdout', 'stderr')}}, main_end)
         record['launch_utc'] = _utc()
         code, _, _ = clients.run(c.LAUNCH, main_end)
         if code:
             raise ValueError('service launch failed; ownership ambiguous')
-        record['release'] = _accept(server, logs, service, {**admission, 'nonce': nonce}, main_end)
-        raw, record['samples'] = _monitor(service, logs, main_end)
-        record['terminal'] = counters(raw)
+        record['release'] = _accept(c, server, logs, service, {**admission, 'nonce': nonce}, main_end)
+        raw, record['samples'] = _monitor(c, service, logs, main_end)
+        record['terminal'] = counters(c, raw)
         if raw.get('Result') != 'success' or raw.get('ExecMainCode') != '1' or raw.get('ExecMainStatus') != '0':
             raise ValueError('service API exit failed')
-        record['api'] = _api_receipts(admission, main_end)
-        if p.admission(main_end) != admission:
+        record['api'] = _api_receipts(c, admission, main_end)
+        if p.admission(c, main_end) != admission:
             raise ValueError('source/protocol drift after preparation')
-        _clean(clients, main_end, admission)
+        _clean(c, clients, main_end, admission)
         record['status'] = 'success'
     except BaseException as error:
-        record['error'] = {'type': type(error).__name__, 'reason': str(error)[:1024]}
+        record['error'] = {'type': failure_category(error), 'reason': 'preparation failed'}
     finally:
         if latched:
             # Earlier failures get a bounded cleanup window too, never more than610s total.
@@ -196,7 +200,7 @@ def run():
                     logs.drain()
                 except (OSError, ValueError) as error:
                     record['status'] = 'failed'
-                    record['log_error'] = type(error).__name__
+                    record['log_error'] = failure_category(error)
             clients.drain = lambda: None
             record['cleanup'] = service.cleanup(cleanup_end - .5)
             if not record['cleanup']['confirmed'] or clients.ambiguous:
@@ -212,10 +216,10 @@ def run():
                                     'controller_oublock': after.ru_oublock - before.ru_oublock,
                                     'scope': 'overlapping counters; IO blocks are not bytes; final receipt tail excluded'}
             try:
-                retained = _evidence_size()
+                retained = _evidence_size(c)
                 if retained + len(p.canonical_json(record)) > c.META_CAP:
                     raise ValueError('final metadata exceeds aggregate cap')
-                p.write('controller-final.json', record, outer_end)
+                p.write(c, 'controller-final.json', record, outer_end)
             except (OSError, ValueError, TimeoutError, MemoryError):
                 # No fake receipt/success when the OS or remaining budget prevents publication.
                 record['status'] = 'cleanup_incomplete'
@@ -227,3 +231,7 @@ def run():
     if record['status'] != 'success':
         raise RuntimeError('preparation ' + record['status'] + '; preserve exclusive attempt, no retry')
     return record
+
+
+def run():
+    raise PermissionError("legacy preparation entry permanently refused")

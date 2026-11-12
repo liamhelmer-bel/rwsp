@@ -4845,3 +4845,22 @@ object = "finding-rocm-successor-preparation-design-final-20261112"
 subject = "decision-rocm-successor-preparation-builder-handoff-20261112"
 predicate = "supersedes"
 object = "decision-rocm-successor-preparation-amendments-20261112"
+
+[[nodes]]
+id = "decision-rocm-successor-preparation-code-candidate-20261112"
+type = "Decision"
+label = "Implement a fixed successor preparation binding with shared supervision"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "CODE candidate under approved sealed design94b85e8 C1-C11 plus R1, based acceptedmainff6f376. Fixed immutable identity binding, independent zeroarg successor entries and literal argv appendROOT afterstdlib; old successor-checkout entries refusebeforeeffects and oldliteralcontract/consumedv1 untouched. Shared controller/child/service/client/IPC/provenance algorithms retained with fixed binding threaded explicitly, static redaction and strictschema2 omission completion. Full150file rwsp/tests manifest30224bytes under65536cap, acyclicpaths/source/GOseal/futureprotocol pins, own acceptedraw path predeclared beforecodefreeze. Author syntheticCPU652full/88focused pass;42frozenprotocols and acceptednarrowbytes unchanged. Qualityroot67/source4/tests2 gates retained openly with noacks/baselinechanges; actual independent code review and root integration pending. This decision records implementation choice, not codeGO or runtime observation. No protocol/reportread/runtime/service/engine/GPU/model/data/paidwork performed. FinalROOT154pin/fourlockrecords-only conflictpreflight remains pending beforefutureprotocol; unknownsubtree and boundedfatalcrossroot limitations unchanged."
+sources = ["docs/phase4/rocm-successor-preparation-implementation.md", "docs/phase4/rocm-successor-preparation-code-validation.json", "docs/phase4/rocm-narrow-preparation-accepted-source-manifest.json"]
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-code-candidate-20261112"
+predicate = "depends_on"
+object = "decision-rocm-successor-preparation-builder-handoff-20261112"
+
+[[edges]]
+subject = "decision-rocm-successor-preparation-code-candidate-20261112"
+predicate = "supports"
+object = "phase-4-rental-ready"

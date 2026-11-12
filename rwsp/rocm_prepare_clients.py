@@ -11,7 +11,8 @@ import signal
 import subprocess
 import time
 
-from . import rocm_prepare_contract as c
+from .rocm_prepare_environment import ENV
+from .rocm_prepare_environment import failure_category
 from . import rocm_prepare_provenance as p
 from . import rocm_prepare_ipc as ipc
 
@@ -108,7 +109,7 @@ class Clients:
                 except ProcessLookupError:
                     pass
                 except (PermissionError, ValueError) as error:
-                    record['errors'].append(type(error).__name__)
+                    record['errors'].append(failure_category(error))
             while time.monotonic() < deadline:
                 record['waited'].extend(self._reap())
                 found = self._capture(min(deadline, time.monotonic() + .2))
@@ -117,7 +118,7 @@ class Clients:
                     break
                 time.sleep(min(.01, max(0, deadline - time.monotonic())))
         except (OSError, ValueError, TimeoutError) as error:
-            record['errors'].append(type(error).__name__)
+            record['errors'].append(failure_category(error))
         self.ambiguous |= not record['confirmed_absent']
         return record
 
@@ -181,7 +182,7 @@ class Clients:
         work_end = expires - min(.25, seconds / 4)
         p.check(work_end)
         process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                   stderr=subprocess.PIPE, start_new_session=True, env=c.ENV)
+                                   stderr=subprocess.PIPE, start_new_session=True, env=ENV)
         record = {'command': command, 'pid': process.pid, 'stdout_bytes': 0, 'stderr_bytes': 0, 'waited': []}
         streams = {'stdout': bytearray(), 'stderr': bytearray()}
         selector = selectors.DefaultSelector()
@@ -199,7 +200,7 @@ class Clients:
                 self._observe(observe, process, record, found, work_end, 'spawn')
             self._drive(process, selector, streams, work_end, cap, record, observe)
         except BaseException as error:
-            reason = type(error).__name__
+            reason = failure_category(error)
         finally:
             selector.close()
             process.stdout.close()

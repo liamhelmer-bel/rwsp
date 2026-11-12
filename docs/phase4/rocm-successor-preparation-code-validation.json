@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "scope": "code and synthetic tests only; independent code review pending",
+  "base_commit": "ff6f3760ad190c31518a0387b3a9c3290448528e",
+  "design_seal_commit": "94b85e89df3eb9fe56bb1ef8ff05204670ede5c5",
+  "source_manifest": {
+    "path": "docs/phase4/rocm-narrow-preparation-accepted-source-manifest.json",
+    "file_count": 150,
+    "size_bytes": 30224,
+    "sha256": "70a30f2730d2fde954dd97d5bbb0666955d56b3e2bbc3fd10180b957d2b25c04",
+    "cap_bytes": 65536
+  },
+  "preservation": {
+    "frozen_protocol_count": 42,
+    "frozen_protocol_bytes_unchanged": true,
+    "prior_ontology_records_unchanged": true,
+    "sealed_design_ontology_records_preserved": true,
+    "legacy_literal_contract_bytes_unchanged": true,
+    "accepted_narrow_files_unchanged": [
+      "rwsp/rocm_container_bundle.py",
+      "rwsp/rocm_context_fs.py",
+      "rwsp/rocm_context_identity.py",
+      "rwsp/rocm_context_elf.py",
+      "rwsp/rocm_context_resolve.py",
+      "rwsp/rocm_context_omission.py",
+      "tests/test_rocm_omission.py"
+    ]
+  },
+  "controller_physical_function_lines": {
+    "original_run": 87,
+    "shared_run": 89
+  },
+  "tests": {
+    "focused": {
+      "count": 88,
+      "status": "PASS",
+      "log": "/tmp/rwsp-successor-focused.log",
+      "wall_seconds": 4.14
+    },
+    "full": {
+      "count": 652,
+      "status": "PASS",
+      "log": "/tmp/rwsp-successor-full.log",
+      "wall_seconds": 41.669
+    }
+  },
+  "actual_runtime_attempt": false,
+  "protocol_created": false,
+  "final_root_154_pin_four_lock_preflight": "pending before future protocol; not performed in this code phase",
+  "limitations": [
+    "No code GO until exact candidate actual independent review",
+    "Design acceptance is separate from code acceptance and future protocol acceptance",
+    "No runtime/report inventory or execution performed",
+    "No scientific, portability, GPU, build or training acceptance"
+  ],
+  "quality": {
+    "root": {
+      "exit_code": 2,
+      "header": "<quality-delta baseline=\"git-HEAD\" regressions=\"109\" minor=\"4\" acked=\"0\" preexisting-worse=\"71\" new-symbol=\"38\" gating=\"67\" at=\"ef237a5a3+dirty\">",
+      "major_gates": [
+        "<r kind=\"complexity\" sym=\"_run\" was=\"11\" now=\"21\" p=\"rwsp/rocm_context_prepare.py:145\" gating=\"1\"/>",
+        "<r kind=\"duplication\" members=\"rwsp/rocm_context_omission.py::_Selection::manifest | synthetic_omissions\" tokens=\"130\" p=\"rwsp/rocm_context_omission.py:139\" gating=\"1\"/>",
+        "<r kind=\"duplication\" members=\"tests/test_rocm_prepare.py::ApiReceiptTests::test_latch_consumes_once_and_does_not_create_api_output | tests/test_rocm_prepare_successor.py::SourceTests::test_partial_mkdir_consumes_even_before_marker\" tokens=\"128\" p=\"tests/test_rocm_prepare.py:368\" gating=\"1\"/>",
+        "<r kind=\"duplication\" members=\"tests/test_rocm_prepare.py::ClientProcessTests::test_expired_command_never_spawns | tests/test_rocm_prepare.py::ContractTests::test_nonisolated_controller_refused_before_rlimits\" tokens=\"47\" p=\"tests/test_rocm_prepare.py:643\" gating=\"1\"/>",
+        "<r kind=\"duplication\" members=\"fixed_protocol | fixed_protocol\" tokens=\"192\" p=\"rwsp/rocm_prepare_contract.py:52\" gating=\"1\"/>",
+        "<r kind=\"duplication\" members=\"main | run\" tokens=\"54\" p=\"rwsp/rocm_context_prepare_narrow_child.py:7\" gating=\"1\"/>",
+        "<r kind=\"new-clone-of-reused-helper\" sym=\"rwsp/rocm_context_omission.py::_Selection::manifest | synthetic_omissions\" was=\"0\" now=\"5\" p=\"rwsp/rocm_context_omission.py:139\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_clients.py::Clients::Clients\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_clients.py:57\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_clients.py::Clients::cleanup\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_clients.py:97\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_clients.py::Clients::run\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_clients.py:177\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_service.py::Service::Service\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:130\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_service.py::Service::__init__\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:131\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_service.py::Service::absent\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:145\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_service.py::Service::bind\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:150\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_service.py::Service::cleanup\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:189\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_service.py::Service::mutate\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:181\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_service.py::Service::show\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:137\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"rwsp/rocm_prepare_service.py::Service::verify_owned\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:175\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ApiReceiptTests::ApiReceiptTests\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:317\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ApiReceiptTests::setUp\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:318\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ApiReceiptTests::test_expired_final_verification_refuses\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:363\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ApiReceiptTests::test_latch_consumes_once_and_does_not_create_api_output\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:368\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ApiReceiptTests::verify\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:331\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ContractTests::ContractTests\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:62\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ContractTests::test_nonisolated_controller_refused_before_rlimits\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:91\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ContractTests::test_unfrozen_protocol_denies_without_side_effects\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:86\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ControllerOrchestrationTests::ControllerOrchestrationTests\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:530\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ControllerOrchestrationTests::arrange\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:531\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ControllerOrchestrationTests::test_blocked_work_timeout_preserved_and_cleanup_bounded\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:588\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ControllerOrchestrationTests::test_complete_receipt_does_not_override_cleanup_failure\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:580\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ControllerOrchestrationTests::test_launch_failure_consumes_attempt_without_fabricating_api\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:598\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ControllerOrchestrationTests::test_success_requires_api_binding_and_cleanup\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:570\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::FileAndSocketTests::FileAndSocketTests\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:105\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::FileAndSocketTests::test_child_clears_nonblocking_before_dup\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:206\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::FileAndSocketTests::test_exclusive_0600_nonce_and_no_overwrite\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:106\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::FileAndSocketTests::test_fifo_large_blocking_write_drains_without_blockingerror\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:217\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::FileAndSocketTests::test_file_symlink_and_wrong_mode_refused\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:123\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::FileAndSocketTests::test_late_fifo_writer_early_eof_and_log_bound\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:190\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::FileAndSocketTests::test_relative_socket_works_even_when_absolute_path_overlong\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:132\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::FileAndSocketTests::test_socket_identity_drift_refuses_release\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:147\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::Fixture::Fixture\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:39\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::Fixture::write\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:56\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::ServiceTests\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:380\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::raw\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:381\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_duplicate_show_and_unexpected_properties\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:395\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_effective_hard_property_drift\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:400\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_identity_drift_before_each_mutation\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:407\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_missing_counters_stay_missing\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:388\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_not_found_show_exit_status_and_defaults\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:467\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_peer_pid_source_and_limits_refused\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:440\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_preexisting_unit_refused_and_no_mutation\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:417\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_reserve_blocks_late_mutation\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:433\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_retained_inactive_empty_unit_cleanup\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:514\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_successful_stop_unloaded_unit_requires_proofs_and_no_reappearance\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:485\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::ServiceTests::test_unowned_cleanup_never_mutates\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:425\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::SourceAdmissionTests::SourceAdmissionTests\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:246\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::SourceAdmissionTests::source_fixture\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:247\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::SourceAdmissionTests::test_clean_source_protocol_drift_fails\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:306\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::SourceAdmissionTests::test_source_hash_drift_and_unexpected_file\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:264\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"tests/test_rocm_prepare.py::SourceAdmissionTests::test_unexpected_supervisor_key_or_cached_prefix_refused\" was=\"0\" now=\"3\" churn=\"self\" p=\"tests/test_rocm_prepare.py:276\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"_gone\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:82\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"_identity\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:71\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"counters\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:57\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"effective\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:89\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"parse_show\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:24\" gating=\"1\"/>",
+        "<r kind=\"short-horizon-churn\" sym=\"task_absence\" was=\"0\" now=\"2\" churn=\"self\" p=\"rwsp/rocm_prepare_service.py:95\" gating=\"1\"/>",
+        "<r kind=\"verbosity\" sym=\"_run\" was=\"44\" now=\"89\" p=\"rwsp/rocm_context_prepare.py:145\" gating=\"1\"/>"
+      ],
+      "log": "/tmp/rwsp-successor-quality-root.log"
+    },
+    "source": {
+      "exit_code": 2,
+      "header": "<quality-delta baseline=\"git-HEAD\" regressions=\"12\" minor=\"2\" acked=\"0\" preexisting-worse=\"6\" new-symbol=\"6\" gating=\"4\" at=\"ef237a5a3+dirty\">",
+      "major_gates": [
+        "<r kind=\"complexity\" sym=\"_run\" was=\"11\" now=\"21\" p=\"rocm_context_prepare.py:145\" gating=\"1\"/>",
+        "<r kind=\"duplication\" members=\"fixed_protocol | fixed_protocol\" tokens=\"192\" p=\"rocm_prepare_contract.py:52\" gating=\"1\"/>",
+        "<r kind=\"duplication\" members=\"main | run\" tokens=\"54\" p=\"rocm_context_prepare_narrow_child.py:7\" gating=\"1\"/>",
+        "<r kind=\"verbosity\" sym=\"_run\" was=\"44\" now=\"89\" p=\"rocm_context_prepare.py:145\" gating=\"1\"/>"
+      ],
+      "log": "/tmp/rwsp-successor-quality-source.log"
+    },
+    "tests": {
+      "exit_code": 2,
+      "header": "<quality-delta baseline=\"git-HEAD\" regressions=\"35\" minor=\"1\" acked=\"0\" preexisting-worse=\"3\" new-symbol=\"32\" gating=\"2\" at=\"ef237a5a3+dirty\">",
+      "major_gates": [
+        "<r kind=\"duplication\" members=\"test_rocm_prepare.py::ApiReceiptTests::test_latch_consumes_once_and_does_not_create_api_output | test_rocm_prepare_successor.py::SourceTests::test_partial_mkdir_consumes_even_before_marker\" tokens=\"128\" p=\"test_rocm_prepare.py:368\" gating=\"1\"/>",
+        "<r kind=\"duplication\" members=\"test_rocm_prepare.py::ClientProcessTests::test_expired_command_never_spawns | test_rocm_prepare.py::ContractTests::test_nonisolated_controller_refused_before_rlimits\" tokens=\"47\" p=\"test_rocm_prepare.py:643\" gating=\"1\"/>"
+      ],
+      "log": "/tmp/rwsp-successor-quality-tests.log"
+    },
+    "acknowledgements_changed": false,
+    "acceptance": "pending actual review; not a global pass"
+  }
+}
