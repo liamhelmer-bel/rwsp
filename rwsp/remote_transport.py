@@ -15,7 +15,7 @@ import tomllib
 
 from . import remote_files as files
 from .operational import kill_process_group as _kill_group
-from .remote import verify_artifacts, validate_bundle_manifest
+from .remote import validate_bundle_manifest
 from .remote_wire import (Reader, CONTROL_BYTES, COLLECT_WIRE_BYTES, PROTOCOL_PATH,
                           REWARD_PATH, REMOTE_COMMAND, artifact_response, check_time,
                           collect_contract, cpu_spec, frame, sha, stage_contract)
@@ -110,45 +110,61 @@ def source_claims(repo, spec, manifest, deadline):
     return {'commit': commit, 'tree': tree, 'blobs': blobs}
 
 
+def _semantic_payloads(root, manifest, claims, deadline):
+    values = {}
+    for name in manifest['files']:
+        data = files.read_bytes(root, name, 16 * 1024**2, deadline)
+        if name in claims['blobs']:
+            blob = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+            if blob != claims['blobs'][name]:
+                raise ValueError('source subset differs from committed blobs')
+        if name in (PROTOCOL_PATH, 'environments/phase3-cpu/uv.lock',
+                    'docs/phase4/model-init-manifest.json', 'docs/phase4/synthetic-data-manifest.json',
+                    REWARD_PATH, 'run-spec.json'):
+            values[name] = data
+    return values
+
+
+def _protocol_semantics(values, spec):
+    protocol = tomllib.loads(values[PROTOCOL_PATH].decode('utf-8'))
+    model = strict_json(values['docs/phase4/model-init-manifest.json'])
+    data = strict_json(values['docs/phase4/synthetic-data-manifest.json'])
+    actual = {'model_sha256': protocol['model']['revision_sha256'],
+              'data_sha256': protocol['data']['manifest_sha256'],
+              'runtime_lock_sha256': protocol['runtime']['lock_sha256'],
+              'backend': protocol['runtime']['backend'], 'network': protocol['runtime']['network'],
+              'policy_tools': protocol['runtime']['policy_tools'], 'seed': protocol['model']['seed'],
+              'sampling_seed': protocol['model']['sampling_seed'],
+              'model_schema': model['schema_version'], 'data_schema': data['schema_version']}
+    expected = {key: spec[key] for key in ('model_sha256', 'data_sha256', 'runtime_lock_sha256',
+                                          'backend', 'network', 'policy_tools', 'seed', 'sampling_seed')}
+    expected.update(model_schema=1, data_schema=1)
+    if canonical_json(actual) != canonical_json(expected):
+        raise ValueError('protocol semantic mismatch')
+    for split, digest in spec['splits'].items():
+        if data['splits'][split]['sha256'] != digest or protocol['data'][split + '_sha256'] != digest:
+            raise ValueError('split pin mismatch')
+    reward = data['splits']['reward']
+    actual_reward = {'path': reward['path'], 'size_bytes': reward['size_bytes'], 'sha256': reward['sha256']}
+    expected_reward = {'path': REWARD_PATH, 'size_bytes': len(values[REWARD_PATH]), 'sha256': sha(values[REWARD_PATH])}
+    if canonical_json(actual_reward) != canonical_json(expected_reward):
+        raise ValueError('reward payload mismatch')
+
+
 def _semantic_inputs(bundle, spec, manifest, claims, deadline):
     root = files.open_root(str(Path(bundle).absolute()))
     try:
-        values = {}
-        for name in manifest['files']:
-            data = files.read_bytes(root, name, 16 * 1024**2, deadline)
-            if name in claims['blobs']:
-                blob = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
-                if blob != claims['blobs'][name]:
-                    raise ValueError('source subset differs from committed blobs')
-            if name in (PROTOCOL_PATH, 'environments/phase3-cpu/uv.lock',
-                        'docs/phase4/model-init-manifest.json', 'docs/phase4/synthetic-data-manifest.json',
-                        REWARD_PATH, 'run-spec.json'):
-                values[name] = data
-        protocol = tomllib.loads(values[PROTOCOL_PATH].decode('utf-8'))
-        model = strict_json(values['docs/phase4/model-init-manifest.json'])
-        data = strict_json(values['docs/phase4/synthetic-data-manifest.json'])
+        values = _semantic_payloads(root, manifest, claims, deadline)
         pins = {PROTOCOL_PATH: 'protocol_sha256', 'environments/phase3-cpu/uv.lock': 'runtime_lock_sha256',
                 'docs/phase4/model-init-manifest.json': 'model_sha256',
                 'docs/phase4/synthetic-data-manifest.json': 'data_sha256'}
         if (any(sha(values[path]) != spec[key] for path, key in pins.items()) or
                 values['run-spec.json'] != canonical_json(spec)):
             raise ValueError('semantic input hash mismatch')
-        if (protocol['model']['revision_sha256'] != spec['model_sha256'] or
-                protocol['data']['manifest_sha256'] != spec['data_sha256'] or
-                protocol['runtime']['lock_sha256'] != spec['runtime_lock_sha256'] or
-                protocol['runtime']['backend'] != 'cpu' or protocol['runtime']['network'] is not False or
-                protocol['runtime']['policy_tools'] is not False or
-                protocol['model']['seed'] != spec['seed'] or
-                protocol['model']['sampling_seed'] != spec['sampling_seed'] or
-                model['schema_version'] != 1 or data['schema_version'] != 1):
-            raise ValueError('protocol semantic mismatch')
-        for split, digest in spec['splits'].items():
-            if data['splits'][split]['sha256'] != digest or protocol['data'][split + '_sha256'] != digest:
-                raise ValueError('split pin mismatch')
-        reward = data['splits']['reward']
-        if (reward['path'] != REWARD_PATH or reward['size_bytes'] != len(values[REWARD_PATH]) or
-                sha(values[REWARD_PATH]) != reward['sha256']):
-            raise ValueError('reward payload mismatch')
+        _protocol_semantics(values, spec)
+        check_time(deadline)
+    except (KeyError, TypeError, IndexError, AttributeError):
+        raise ValueError('malformed protocol or manifest structure') from None
     finally:
         os.close(root)
 
@@ -319,11 +335,25 @@ def _endpoint(host, user, identity_file, known_hosts, receiver_sha256):
     return argv
 
 
+def _read_stage_receipt(response, request, deadline):
+    with response:
+        reader = Reader(response, 4 + CONTROL_BYTES, deadline)
+        receipt = reader.control()
+        reader.eof()
+    expected = {'schema_version': 1, 'status': 'staged_integrity_only',
+                **{key: request[key] for key in ('owner', 'run_id', 'receiver_sha256',
+                   'bundle_sha256', 'spec_sha256', 'git_claims')}, 'execution_authorized': False}
+    if canonical_json(receipt) != canonical_json(expected):
+        raise ValueError('stage receipt mismatch')
+    return receipt
+
+
 def stage(bundle, request, *, repo, host, user, identity_file, known_hosts):
     deadline = time.monotonic() + TRANSFER_SECONDS
     stage_contract(request)
     argv = _endpoint(host, user, identity_file, known_hosts, request['receiver_sha256'])
-    if request != prepare_stage(bundle, repo, request['owner'], request['receiver_sha256'], deadline=deadline):
+    prepared = prepare_stage(bundle, repo, request['owner'], request['receiver_sha256'], deadline=deadline)
+    if canonical_json(request) != canonical_json(prepared):
         raise ValueError('stage request differs from verified controller inputs')
     root = files.open_root(str(Path(bundle).absolute()))
     # A bounded temporary request stream lets descriptor stability checks finish
@@ -334,21 +364,16 @@ def stage(bundle, request, *, repo, host, user, identity_file, known_hosts):
             for name, record in sorted(request['manifest']['files'].items()):
                 files.stream_file(root, name, record, deadline, wire.write)
             wire.seek(0)
-            response, accounting = _exchange(argv, iter(lambda: wire.read(65536), b''),
-                                             4 + CONTROL_BYTES, deadline - FINAL_VERIFY_RESERVE)
+            accounting = {}
             try:
-                with response:
-                    reader = Reader(response, 4 + CONTROL_BYTES, deadline)
-                    receipt = reader.control()
-                    reader.eof()
-                expected = {'schema_version': 1, 'status': 'staged_integrity_only',
-                            **{key: request[key] for key in ('owner', 'run_id', 'receiver_sha256',
-                               'bundle_sha256', 'spec_sha256', 'git_claims')}, 'execution_authorized': False}
-                if receipt != expected:
-                    raise ValueError('stage receipt mismatch')
-            except (ValueError, TimeoutError) as error:
-                error.receipt = {**accounting, 'remote_stage_status': 'unverified_possibly_consumed',
-                                 'transfer_verified': False, 'retry_authorized': False}
+                response, accounting = _exchange(argv, iter(lambda: wire.read(65536), b''),
+                                                 4 + CONTROL_BYTES, deadline - FINAL_VERIFY_RESERVE)
+                receipt = _read_stage_receipt(response, request, deadline)
+            except BaseException as error:
+                error.receipt = {**getattr(error, 'receipt', accounting),
+                                 'remote_stage_status': 'unverified_possibly_consumed',
+                                 'transfer_verified': False, 'retry_authorized': False,
+                                 'public_endpoint': {'host': host, 'user': user}}
                 raise
             accounting['public_endpoint'] = {'host': host, 'user': user}
             return {'receipt': receipt, 'receipt_sha256': sha(canonical_json(receipt)), 'accounting': accounting}
@@ -357,14 +382,15 @@ def stage(bundle, request, *, repo, host, user, identity_file, known_hosts):
 
 
 def collect(request, destination, *, host, user, identity_file, known_hosts):
+    deadline = time.monotonic() + TRANSFER_SECONDS
     collect_contract(request)
     argv = _endpoint(host, user, identity_file, known_hosts, request['receiver_sha256'])
     destination = Path(destination).absolute()
     parent = files.open_root(str(destination.parent))
     partial_name = destination.name + '.partial'
     files.relative_parts(destination.name)
-    deadline = time.monotonic() + TRANSFER_SECONDS
     try:
+        check_time(deadline)
         if destination.name in os.listdir(parent):
             raise FileExistsError('collection destination exists')
         os.mkdir(partial_name, 0o700, dir_fd=parent)
@@ -381,10 +407,10 @@ def collect(request, destination, *, host, user, identity_file, known_hosts):
                     reader.eof()
                 files.save_bytes(partial, 'artifact-manifest.json', canonical_json(value['manifest']), deadline)
                 check_time(deadline)
-                verify_artifacts(destination.parent / partial_name)
+                files.verify_artifact_tree(partial, value['manifest'], deadline)
                 check_time(deadline)
-                # link/rename cannot overwrite an existing final directory when
-                # its private parent excludes concurrent writes by other users.
+                # This check/rename assumes no concurrent writer with our UID
+                # in the private parent. It is not a RENAME_NOREPLACE syscall.
                 if destination.name in os.listdir(parent):
                     raise FileExistsError('collection destination exists')
                 os.rename(partial_name, destination.name, src_dir_fd=parent, dst_dir_fd=parent)

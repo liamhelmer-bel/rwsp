@@ -110,6 +110,13 @@ class TransferFixture(unittest.TestCase):
             'artifact_manifest_sha256': wire.sha(canonical_json(manifest))})
         return request, manifest, stage / 'output'
 
+    def rewrite_preserving_mtime(self, path):
+        before = path.stat()
+        path.chmod(0o600)
+        path.write_bytes(b'X' * before.st_size)
+        os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
+        path.chmod(0o444)
+
 
 class WireTests(unittest.TestCase):
     def reader(self, data, maximum=wire.STAGE_WIRE_BYTES):
@@ -253,7 +260,7 @@ class ReceiverTests(TransferFixture):
     def test_full_installed_dependency_chain_changes_identity_and_rejects_links(self):
         installed = self.root / 'installed'
         installed.mkdir(mode=0o700)
-        for name in receiver.INSTALL_FILES:
+        for name in receiver.INSTALLED_DISTRIBUTION_FILES:
             (installed / name).write_bytes(b'# fixture ' + name.encode())
         with patch.object(receiver, '__file__', str(installed / 'remote_receiver.py')):
             first = receiver.installed_identity()
@@ -263,6 +270,16 @@ class ReceiverTests(TransferFixture):
             (installed / 'targets.py').symlink_to(installed / 'remote.py')
             with self.assertRaises(OSError):
                 receiver.installed_identity()
+
+
+class ReceiverContractTests(TransferFixture):
+    def test_distribution_names_receiver_and_controller_closures_separately(self):
+        self.assertNotIn('remote_transport.py', receiver.RECEIVER_IMPORT_FILES)
+        self.assertNotIn('operational.py', receiver.RECEIVER_IMPORT_FILES)
+        self.assertIn('remote_transport.py', receiver.CONTROLLER_IMPORT_FILES)
+        self.assertIn('operational.py', receiver.CONTROLLER_IMPORT_FILES)
+        self.assertEqual(set(receiver.INSTALLED_DISTRIBUTION_FILES),
+                         set(receiver.RECEIVER_IMPORT_FILES) | set(receiver.CONTROLLER_IMPORT_FILES))
 
     def test_whole_control_rejects_manifest_that_fits_individual_limit(self):
         request = deepcopy(self.request)
@@ -321,6 +338,106 @@ class ReceiverTests(TransferFixture):
         with self.assertRaises(FileExistsError):
             self.staged()
 
+
+class TransportReviewTests(TransferFixture):
+    def test_all_stage_exchange_failures_report_consumed_uncertainty(self):
+        self.staged()
+        for kind in (TimeoutError, ValueError, OSError):
+            error = kind('synthetic classified failure')
+            error.receipt = {'local_child_reaped': kind is not OSError, 'stderr_bytes': 7}
+            with self.subTest(kind=kind), patch.object(transport, '_endpoint', return_value=['fixture']), patch.object(
+                    transport, '_exchange', side_effect=error), self.assertRaises(kind) as raised:
+                transport.stage(self.bundle, self.request, repo=self.repo, host='fixture.invalid', user='fixture',
+                                identity_file='unused', known_hosts='unused')
+            receipt = raised.exception.receipt
+            self.assertEqual(receipt['remote_stage_status'], 'unverified_possibly_consumed')
+            self.assertFalse(receipt['transfer_verified'])
+            self.assertFalse(receipt['retry_authorized'])
+            self.assertEqual(receipt['stderr_bytes'], 7)
+        with self.assertRaises(FileExistsError):
+            self.staged()
+
+    def test_stage_receipt_rejects_boolean_and_numeric_schema_equivalence(self):
+        receipt = self.staged()
+        for key, value in (('schema_version', True), ('schema_version', 1.0), ('execution_authorized', 0)):
+            altered = dict(receipt, **{key: value})
+            self.assertEqual(altered, receipt)  # Python equality would miss the change.
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                transport._read_stage_receipt(io.BytesIO(wire.frame(altered)), self.request, self.deadline())
+
+    def test_prepared_request_compares_canonical_bytes_before_spawn(self):
+        altered = dict(self.request, schema_version=1.0)
+        self.assertEqual(altered, self.request)
+        with patch.object(transport, '_endpoint', return_value=['fixture']), patch.object(
+                transport, 'prepare_stage', return_value=altered), patch.object(
+                transport, '_exchange') as exchange, self.assertRaises(ValueError):
+            transport.stage(self.bundle, self.request, repo=self.repo, host='fixture.invalid', user='fixture',
+                            identity_file='unused', known_hosts='unused')
+        exchange.assert_not_called()
+
+    def test_malformed_protocol_shapes_have_classified_value_errors(self):
+        for protocol in (b'[runtime]\nbackend="cpu"\n', b'model="wrong type"\n', b'model=[]\n'):
+            values = dict(self.payloads)
+            values[wire.PROTOCOL_PATH] = protocol
+            spec = dict(self.spec, protocol_sha256=wire.sha(protocol))
+            values['run-spec.json'] = canonical_json(spec)
+            with self.subTest(protocol=protocol), patch.object(transport, '_semantic_payloads', return_value=values):
+                with self.assertRaisesRegex(ValueError, '^malformed protocol or manifest structure$'):
+                    transport._semantic_inputs(self.bundle, spec, self.manifest, self.request['git_claims'], self.deadline())
+
+    def test_collect_deadline_starts_before_endpoint_and_parent_preparation(self):
+        request, _, _ = self.output_fixture()
+        def slow_endpoint(*args):
+            time.sleep(0.04)
+            return ['fixture']
+        with patch.object(transport, 'TRANSFER_SECONDS', 0.02), patch.object(
+                transport, '_endpoint', side_effect=slow_endpoint), patch.object(
+                transport, '_exchange') as exchange, self.assertRaises(TimeoutError):
+            transport.collect(request, self.root / 'expired', host='unused', user='fixture',
+                              identity_file='unused', known_hosts='unused')
+        exchange.assert_not_called()
+        self.assertFalse((self.root / 'expired.partial').exists())
+
+    def test_collect_final_verification_expiry_keeps_partial_unpublished(self):
+        request, manifest, _ = self.output_fixture()
+        response = wire.frame({'schema_version': 1, 'operation': 'collected', 'manifest': manifest,
+                               'stage_receipt_sha256': request['stage_receipt_sha256']}) + b'{"fixture":true}'
+        original = files.stream_file
+        verified = []
+        def slow_verify(root, name, record, deadline, emit, *args):
+            verified.append(name)
+            def delayed(chunk):
+                emit(chunk)
+                time.sleep(0.15)
+            return original(root, name, record, deadline, delayed, *args)
+        with patch.object(transport, 'TRANSFER_SECONDS', 0.1), patch.object(
+                transport, '_endpoint', return_value=['fixture']), patch.object(
+                transport, '_exchange', return_value=(io.BytesIO(response), {})), patch.object(
+                files, 'stream_file', side_effect=slow_verify), self.assertRaises(TimeoutError):
+            transport.collect(request, self.root / 'expired-final', host='unused', user='fixture',
+                              identity_file='unused', known_hosts='unused')
+        self.assertTrue(verified)
+        self.assertFalse((self.root / 'expired-final').exists())
+        failure = self.root / 'expired-final.partial/collection-error.json'
+        self.assertIn(b'"error_class":"TimeoutError"', failure.read_bytes())
+
+    def test_final_descriptor_verification_detects_mutation(self):
+        _, manifest, output = self.output_fixture()
+        root = files.open_root(str(output))
+        original = files.stream_file
+        def mutate_verify(fd, name, record, deadline, emit, *args):
+            def changed(chunk):
+                emit(chunk)
+                self.rewrite_preserving_mtime(output / name)
+            return original(fd, name, record, deadline, changed, *args)
+        try:
+            with patch.object(files, 'stream_file', side_effect=mutate_verify), self.assertRaises(ValueError):
+                files.verify_artifact_tree(root, manifest, self.deadline())
+        finally:
+            os.close(root)
+
+
+class ReceiverFilesystemTests(TransferFixture):
     def test_stage_receipt_and_readonly_private_tree(self):
         receipt = self.staged()
         self.assertEqual(receipt['status'], 'staged_integrity_only')
@@ -469,12 +586,8 @@ class ReceiverTests(TransferFixture):
         fd = files.open_root(str(self.bundle))
         try:
             path = self.bundle / 'pyproject.toml'
-            before = path.stat()
             def mutate(chunk):
-                path.chmod(0o600)
-                path.write_bytes(b'X' * before.st_size)
-                os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
-                path.chmod(0o444)
+                self.rewrite_preserving_mtime(path)
             with self.assertRaises(ValueError):
                 files.stream_file(fd, 'pyproject.toml', self.manifest['files']['pyproject.toml'], self.deadline(), mutate)
         finally:

@@ -16,15 +16,22 @@ from .targets import canonical_json, strict_json
 
 RECEIVER_ROOT = '/srv/rwsp'
 RECEIVER_SECONDS = 60
-INSTALL_FILES = ('__init__.py', 'remote_receiver.py', 'remote_transport.py', 'remote_files.py',
-                 'remote_wire.py', 'remote.py', 'run_spec.py', 'targets.py', 'replay_patch.py', 'operational.py')
+RECEIVER_IMPORT_FILES = ('__init__.py', 'remote_receiver.py', 'remote_files.py', 'remote_wire.py',
+                         'remote.py', 'run_spec.py', 'targets.py', 'replay_patch.py')
+CONTROLLER_IMPORT_FILES = ('__init__.py', 'remote_transport.py', 'remote_files.py', 'remote_wire.py',
+                           'remote.py', 'run_spec.py', 'targets.py', 'replay_patch.py', 'operational.py')
+INSTALLED_DISTRIBUTION_FILES = tuple(sorted(set(RECEIVER_IMPORT_FILES) | set(CONTROLLER_IMPORT_FILES)))
 
 
 def installed_identity():
-    """Self-identity only; controller installation evidence is an independent gate."""
+    """Distribution-superset self-identity, not independent installation evidence.
+
+    The named receiver and controller import closures are separate; the installed
+    distribution intentionally seals their union, including unused receiver files.
+    """
     root = Path(__file__).resolve().parent
     records = {}
-    for name in INSTALL_FILES:
+    for name in INSTALLED_DISTRIBUTION_FILES:
         path = root / name
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
         try:

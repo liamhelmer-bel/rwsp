@@ -6,6 +6,8 @@ from pathlib import PurePosixPath
 import stat
 
 from .remote_wire import check_time
+from .remote import validate_artifact_manifest
+from .targets import canonical_json, strict_json
 
 _DIRECTORY = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
 _REGULAR = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
@@ -124,6 +126,7 @@ def receive_file(root, name, record, reader, deadline, size_field='size'):
 
 
 def stream_file(root, name, record, deadline, emit, size_field='size', require_readonly=True):
+    check_time(deadline)
     with regular(root, name) as fd:
         if require_readonly:
             readonly(fd)
@@ -141,6 +144,7 @@ def stream_file(root, name, record, deadline, emit, size_field='size', require_r
             remaining -= len(data)
         if os.read(fd, 1) or identity(fd) != before or digest.hexdigest() != record['sha256']:
             raise ValueError('file changed or digest mismatch')
+        check_time(deadline)
 
 
 def read_bytes(root, name, limit, deadline):
@@ -187,3 +191,29 @@ def exact_tree(root, expected, deadline):
     visit(root, '')
     if seen != set(expected):
         raise ValueError('tree file set mismatch')
+
+
+def verify_artifact_tree(root, expected_manifest, deadline):
+    """Reuse pure artifact rules with cooperative descriptor I/O deadlines.
+
+    The caller owns a private collected tree. Checks surround bounded reads;
+    they cannot interrupt a filesystem syscall blocked inside the kernel.
+    """
+    check_time(deadline)
+    manifest_bytes = read_bytes(root, 'artifact-manifest.json', 65536, deadline)
+    manifest = validate_artifact_manifest(strict_json(manifest_bytes))
+    if (canonical_json(manifest) != manifest_bytes or
+            manifest_bytes != canonical_json(expected_manifest)):
+        raise ValueError('artifact manifest mismatch')
+    expected = set(manifest['files']) | {'artifact-manifest.json'}
+    exact_tree(root, expected, deadline)
+    for name, record in manifest['files'].items():
+        stream_file(root, name, record, deadline, lambda chunk: None, 'size_bytes')
+    stream_file(root, 'artifact-manifest.json',
+                {'size': len(manifest_bytes), 'sha256': hashlib.sha256(manifest_bytes).hexdigest()},
+                deadline, lambda chunk: None)
+    exact_tree(root, expected, deadline)
+    check_time(deadline)
+    return {'schema_version': 1, 'status': 'integrity_verified_only', 'manifest': manifest,
+            'manifest_sha256': hashlib.sha256(manifest_bytes).hexdigest(),
+            'total_bytes': sum(record['size_bytes'] for record in manifest['files'].values())}
