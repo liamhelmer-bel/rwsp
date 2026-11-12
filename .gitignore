@@ -33,3 +33,7 @@ __pycache__/
 .playwright-mcp/
 .semble/
 .DS_Store
+
+# Exact accepted review transcripts remain bulk evidence, never tracked payload.
+/docs/phase4/rocm-image-identity-code-review.raw.json
+/docs/phase4/rocm-image-identity-protocol-review.raw.json

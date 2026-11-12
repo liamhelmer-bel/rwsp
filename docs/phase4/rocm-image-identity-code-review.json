@@ -1,0 +1,941 @@
+{
+  "status": "GO",
+  "scope": "Code and synthetic tests only. No protocol freeze, runtime, offline attempt, science or later source-union integration approval.",
+  "reviewed_commit": "69a9679467ded4d31e2c7eb56b694c6c702cdff5",
+  "source_sha256": {
+    "rwsp/__init__.py": {
+      "sha256": "aab24af1ad4d199701ddc7507bd7bbae1b5d60d69842fd42fb4a6743b083089d",
+      "size_bytes": 42,
+      "git_blob": "4bfd2893dbdf88749d3ff3f0839bc6aa8ff1b1e4",
+      "git_mode": "100644"
+    },
+    "rwsp/__main__.py": {
+      "sha256": "b0ea1f808afaeb7f03656d43faa30ca42b275cc277ccc455066243ecd5913b1c",
+      "size_bytes": 2551,
+      "git_blob": "5acd3b7e8add6994318289f7bcd6e3b8e9c2cd14",
+      "git_mode": "100644"
+    },
+    "rwsp/adversarial_run.py": {
+      "sha256": "7098a22d1047ca6ab67215ec9fbd84d2fa9d06fec5486988fae4a352f6d4fec5",
+      "size_bytes": 10665,
+      "git_blob": "6894a40f4e162e805845cde349f884626bc35d73",
+      "git_mode": "100644"
+    },
+    "rwsp/compositional_data.py": {
+      "sha256": "bc4a77f9a5dbb2a246e07d8afbc2890dba18a4f28b3d96aa98a26c623a92a196",
+      "size_bytes": 6910,
+      "git_blob": "3c736fa4d221bcdf785a475235181cf58b730e51",
+      "git_mode": "100644"
+    },
+    "rwsp/compositional_readiness.py": {
+      "sha256": "0644c0c0e543b797e211e05e6c1d691f1182ab013bb973cafb8861616671333b",
+      "size_bytes": 13043,
+      "git_blob": "cbf8f927d89f5c8d15a08bc25026429db9e1889e",
+      "git_mode": "100644"
+    },
+    "rwsp/container_bundle.py": {
+      "sha256": "3d76c030aa45509836668f43819f28e55e2d0b9c25bab0b6168dc547e9688eb7",
+      "size_bytes": 16165,
+      "git_blob": "4ac64baf03e8dedc935cdcf2ebe4754166a69be9",
+      "git_mode": "100644"
+    },
+    "rwsp/doctor.py": {
+      "sha256": "78bdd496a4aa038873b9a18fb755a3fd34763aad1e08c9ea0fb52115aa699427",
+      "size_bytes": 8474,
+      "git_blob": "e4375120f47b52c46485375fe7a396cec3c2dbc1",
+      "git_mode": "100644"
+    },
+    "rwsp/fla_probe.py": {
+      "sha256": "9a231076b3fb8ccb182fbfb99e314395d73865ee3b0b2bd3daeb9467aea5bdaf",
+      "size_bytes": 10555,
+      "git_blob": "69548fb7a390db5f57d34764e2d569bc5cf93887",
+      "git_mode": "100644"
+    },
+    "rwsp/identification.py": {
+      "sha256": "44c55c61ffbd3cad50d7eacd8b93364936da7360d1a94048a1ed6783c5388d40",
+      "size_bytes": 9003,
+      "git_blob": "692fab93553c2c864301f7bab4108df1142ff76b",
+      "git_mode": "100644"
+    },
+    "rwsp/identification_prepare.py": {
+      "sha256": "2d9d0afb5c08d886b8cad972fd4222d149109fed0cd8a41bcfe79faa0455070a",
+      "size_bytes": 4109,
+      "git_blob": "70982a174e6f54cba629d9d462044d2357875daa",
+      "git_mode": "100644"
+    },
+    "rwsp/ingest.py": {
+      "sha256": "e1aff29236f595ac0a0ec5fc047d53de383a4cdfa39aa678bf0a5db78349a070",
+      "size_bytes": 6305,
+      "git_blob": "622897225c6bce04cf8221526a8cc602d78294e2",
+      "git_mode": "100644"
+    },
+    "rwsp/integration.py": {
+      "sha256": "ffc2c52b68312e35b572b90a7bf714119e9ad74c6530aa91b5fbc58b9ef152f1",
+      "size_bytes": 16134,
+      "git_blob": "61a91132a26729e46f86f52d68662973130af826",
+      "git_mode": "100644"
+    },
+    "rwsp/math_grading.py": {
+      "sha256": "f151b647507526e3a3af9650d9286760ab7b390dfc80e2ca9e0d12ef30bc3f03",
+      "size_bytes": 2765,
+      "git_blob": "4a8b3d54416e12e1ab1cb079887aec602948b230",
+      "git_mode": "100644"
+    },
+    "rwsp/operational.py": {
+      "sha256": "3f0b2d0f3987cb65482238e15f000ea33df124966d70e4cd12a054ffd3dba3fa",
+      "size_bytes": 10172,
+      "git_blob": "a4e24a35a90334a686ccc309e3f8fbaa1a3fdec6",
+      "git_mode": "100644"
+    },
+    "rwsp/phase4.py": {
+      "sha256": "16155bc33fd300c25e40686ceb04de2839ab49cba8885da272a059c3947757d3",
+      "size_bytes": 3303,
+      "git_blob": "aa047715a577a8b69aa7692040859072255b1446",
+      "git_mode": "100644"
+    },
+    "rwsp/prefix.py": {
+      "sha256": "25d5c3829beea89b33a76aa95117f40c4dab33a7a28ffd08bcd6299c1137b6e9",
+      "size_bytes": 8386,
+      "git_blob": "9aa804e570ac82c060b4be6fd13bfef26c9688dc",
+      "git_mode": "100644"
+    },
+    "rwsp/provenance.py": {
+      "sha256": "bc9c689ae825488fa9de4e7cfc7ea43f5024a74e47649c2963f1b8471ceb6079",
+      "size_bytes": 4970,
+      "git_blob": "8c63c429b13180499de09c9cae1cb17c37d49c5f",
+      "git_mode": "100644"
+    },
+    "rwsp/readiness_lifecycle.py": {
+      "sha256": "f51f9d0a63dc77fdb8d384a78fc8caf3b928b8c86326c714641090b18727b3c8",
+      "size_bytes": 11143,
+      "git_blob": "1ba87ef218055355290375277bf786af7a52db34",
+      "git_mode": "100644"
+    },
+    "rwsp/reasoning_data.py": {
+      "sha256": "b0c0b44ea107bfba755f3c0e957631a261569f1d6c61f2a66ded51509466ceeb",
+      "size_bytes": 1769,
+      "git_blob": "fc8bb1f9b50c35c8022b8708b3c7df43cb1ad798",
+      "git_mode": "100644"
+    },
+    "rwsp/reasoning_readiness.py": {
+      "sha256": "aaa39a99ed6596a2955ee72ffd3ea95a7669c87e09f76838eeb3eb5738f418a6",
+      "size_bytes": 11744,
+      "git_blob": "447964270030e8208abe110a6604ad2495da05ed",
+      "git_mode": "100644"
+    },
+    "rwsp/reasoning_worker.py": {
+      "sha256": "0033041264862f4b9e88e51c826d1ddcd0d605a6003378a335642487cba788fb",
+      "size_bytes": 8504,
+      "git_blob": "b3e10ed150797e338e0a19e16f093a1d8db44de7",
+      "git_mode": "100644"
+    },
+    "rwsp/registry.py": {
+      "sha256": "72ad9ec9478c5e3bd9bc2adfc86021afc371746df23f1580ca951bed2fe5d384",
+      "size_bytes": 7626,
+      "git_blob": "5516c5175aef679b1bdf19c14da5beedc1d5c240",
+      "git_mode": "100644"
+    },
+    "rwsp/remote.py": {
+      "sha256": "e476d984db56bf917fe57d511e106538980fe24259ef757882c5aaf874d0b786",
+      "size_bytes": 13756,
+      "git_blob": "2f7aff56df8b77c5d75cb110dc7f172fb0b5722f",
+      "git_mode": "100644"
+    },
+    "rwsp/remote_files.py": {
+      "sha256": "0ceff4c6b843b78ca237d0943623e718adebb7bc2fbb691b1dbaf6afdd907f5a",
+      "size_bytes": 7980,
+      "git_blob": "5fa1a81783eeb129b7d56237824e512d46da4a95",
+      "git_mode": "100644"
+    },
+    "rwsp/remote_receiver.py": {
+      "sha256": "f9a8eda45612c14b0db43e1eab5d2d263f3ed9a8d262a6c67215dea326ead8ac",
+      "size_bytes": 7940,
+      "git_blob": "e5a78710cf2bc97b556affc812248a97ed8b7b27",
+      "git_mode": "100644"
+    },
+    "rwsp/remote_transport.py": {
+      "sha256": "f213f1d2487894cb39a7098f1fc04f54795cce63444267585a32e72e34cc03ac",
+      "size_bytes": 20881,
+      "git_blob": "2781dd09ccacd0db48cdf4fed07a7df77ff0195a",
+      "git_mode": "100644"
+    },
+    "rwsp/remote_wire.py": {
+      "sha256": "7d4435472c1730f8ebdbbf3e26fed7b7fbd6ad967f7714d98378cfc1511961d5",
+      "size_bytes": 6942,
+      "git_blob": "be571630d846b80f02e697da5dae9c3a9dd118ab",
+      "git_mode": "100644"
+    },
+    "rwsp/replay.py": {
+      "sha256": "0aeb97e15cef4024626565288920b84f53629ca99df92214a31f1c1a6fdb1e6a",
+      "size_bytes": 10479,
+      "git_blob": "4fcd5104e92acb502f5e17a60e407fe2a5cb8bfa",
+      "git_mode": "100644"
+    },
+    "rwsp/replay_patch.py": {
+      "sha256": "290295d9ed6c5a37bdd076c8925fbedc045e449263630b7f3febf305b3f36700",
+      "size_bytes": 4316,
+      "git_blob": "ac4dffc400d81e01f6e08442ea03cd86e9069a67",
+      "git_mode": "100644"
+    },
+    "rwsp/replay_stats.py": {
+      "sha256": "a275ee7793abc478fdf3786186ad6aec5cc383fe650abb0ae1d582100fb8901b",
+      "size_bytes": 2275,
+      "git_blob": "b2f2b2018c8ef946a08bacb8ed5983550507aa96",
+      "git_mode": "100644"
+    },
+    "rwsp/retrieval_data.py": {
+      "sha256": "b084aa560022301d99b369f93b13b9506763e450a19127a45cbeba67245acfcf",
+      "size_bytes": 3543,
+      "git_blob": "def8e5197a2c4e61b03c99c7b7e63f661acde280",
+      "git_mode": "100644"
+    },
+    "rwsp/retrieval_readiness.py": {
+      "sha256": "146f598b6602424b64b793c8a2d4cdf47dc72b0042f771c6e64fda7929944041",
+      "size_bytes": 17228,
+      "git_blob": "317c2403decd64f7e15ba8b1eedafc8049d76032",
+      "git_mode": "100644"
+    },
+    "rwsp/retrieval_reward.py": {
+      "sha256": "e683dd1581eea3c9375eef6ee86e99f2153aeece7b4cd7be6a7025b666a7ed96",
+      "size_bytes": 3978,
+      "git_blob": "bdc14d9e551a9d09cf4c1a2f679d7e1f056ab7ee",
+      "git_mode": "100644"
+    },
+    "rwsp/reward_diagnostic.py": {
+      "sha256": "e1b4b1dba40f803b8b3461595ef804b331b7dd102432cf3330bf89f08cc9f9f3",
+      "size_bytes": 15092,
+      "git_blob": "2287100277a0f96be2ac066b1d63ecc52f76cd54",
+      "git_mode": "100644"
+    },
+    "rwsp/reward_diagnostic_worker.py": {
+      "sha256": "18fe87ba217f17c5e03b189d07f4447971aa6913015ea0a2ecb3a6583b48f96b",
+      "size_bytes": 9177,
+      "git_blob": "3ac860e443ae7fc780dc668b5ff6a557208421a4",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm.py": {
+      "sha256": "647e7afc407573f16e83e50feb163fc469f7a359469bda6ad7296d74eac94ace",
+      "size_bytes": 18361,
+      "git_blob": "d930e0f561c465a8c4a5673b5d63b462c79ff2cc",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_container_bundle.py": {
+      "sha256": "b73c48ea0ffe95e7a678e6412c5fc5d7efadaaa7b2c3a99b07ebbb0cf9a870d3",
+      "size_bytes": 18240,
+      "git_blob": "9e10302663ee5a1df4d36b42f62adb5f7e78584c",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_context_elf.py": {
+      "sha256": "82e30e4942320cf2b881744638b7c7f305a5354ab2a6956e018dcb8c4780a807",
+      "size_bytes": 6410,
+      "git_blob": "69b581db94460a5f8af78a3d9e665e077ee43c02",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_context_fs.py": {
+      "sha256": "ec0d737d74a2c40d4500bd6d9748bfaf5a9702330e9712b065acd8cd096bffeb",
+      "size_bytes": 14041,
+      "git_blob": "66db5a30e180dab4bd2d146eb329c24c735015b1",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_context_identity.py": {
+      "sha256": "bb8c7a9b2bb806617d79c54a4ee562889b83408805af28f26b4741be0a074180",
+      "size_bytes": 3698,
+      "git_blob": "e4a91b5933419bff21de9c54cbe9882258e86df9",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_context_prepare.py": {
+      "sha256": "dd100411058a32063a1ce40bed0964fa65d8393349d65ad615ca9650d60c8002",
+      "size_bytes": 10880,
+      "git_blob": "fb1abdd62c2b02ea9e86d3579aa8556274a49b1f",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_context_prepare_child.py": {
+      "sha256": "e55e5921eebcc76e8260c9ae2c69d96bec7d885e87c1e82cff159d64145bff8d",
+      "size_bytes": 4001,
+      "git_blob": "91db02a90f07417a2989fefa0866e47083f94cc0",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_context_resolve.py": {
+      "sha256": "9df030a7d4f8eea6086de0973c6e2ead7264430d53bc5d2068cef5ab59eec068",
+      "size_bytes": 9677,
+      "git_blob": "d693f511ccb2ecd1b509f259a8a52b1bbab611a3",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_alias.py": {
+      "sha256": "d3bb40c4d56968dbf4058a37bb83318f882815537763896a16935b78c2ab37e8",
+      "size_bytes": 2347,
+      "git_blob": "4abaddb634ef5f6c536d65de3a424a46d864e01a",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_export.py": {
+      "sha256": "86a829578a188762d7caffb2ddb70a1d9cefd92fea2d0f2d0a67fc552ffd58e5",
+      "size_bytes": 10071,
+      "git_blob": "e244aaa6dfdb00f83dfa20fd9f7566de35fb5ba9",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_fixture.py": {
+      "sha256": "97ed185b2410ac0efadc08457ad4640386bc11c8867d8bf2ed1ec2672a7792c8",
+      "size_bytes": 4128,
+      "git_blob": "c54f6f36c64b862a222f334e2cd12fa94b17f9c5",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_identity.py": {
+      "sha256": "b0ce1fc1bb7f08a8f6d408a92a6c6e8e715e5c2bf6fdc2866daf69042b4ca9b1",
+      "size_bytes": 12936,
+      "git_blob": "8a0dc223c99d719bfdf35cdfea683a1a2b8d9d1d",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_identity_admission.py": {
+      "sha256": "acd44362f35f0206176a632c046a6f625bf68029b262f18187ca4914829ef142",
+      "size_bytes": 8034,
+      "git_blob": "ddc0999205aabb0c32d6da005751c597689b9037",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_identity_contract.py": {
+      "sha256": "9e7b95255a5efa967f41743aae2be08e1becbd459602ed12e7d6982f4810adbc",
+      "size_bytes": 3220,
+      "git_blob": "5807afcd075fa7a6a36ac9c357a9dc63eae7f5d8",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_identity_target.py": {
+      "sha256": "2e7e98de41aa73a6b299814317f0eefd78498fbeaccb9c671a61be12c794e4f4",
+      "size_bytes": 7709,
+      "git_blob": "2eb22dd103734e4acea2ca702b251db8506098a2",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_identity_worker.py": {
+      "sha256": "b05ac9b1cfd11f70658d787b0c40e5b059a6f2ed928a5da8a956f0242e412de7",
+      "size_bytes": 3551,
+      "git_blob": "520458d594e6e963a2b192e9fcb7b89c5401b08c",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_plan.py": {
+      "sha256": "0fee35b605952098c1ba8d0d51143f7fc430b6483f043576a26ca9579423b55d",
+      "size_bytes": 2472,
+      "git_blob": "71651bfea574aad501821875a4185f1c38995b70",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_state.py": {
+      "sha256": "5732c52397dfb966b4e2ec37a23cc6d5c2b09460f23ae57c5e2e20d4eb9e0db2",
+      "size_bytes": 6698,
+      "git_blob": "a2c20aa69a82be49e8cd5864178e887e5983ac31",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_image_tar.py": {
+      "sha256": "37e6b00577d47efa53c5f886b117f6a872dc9ed3dcc18d1ae5736624b8e9cbb3",
+      "size_bytes": 4539,
+      "git_blob": "872139be10d3d457688c7838e3f309b7a9545a08",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_input_contract.py": {
+      "sha256": "c45306ded596a0466d6750c5659f1b4eb26c23dc6b3c5156b73b6cade2f6153e",
+      "size_bytes": 3120,
+      "git_blob": "afd770c1f01ccd407ea58e633cd8a5ecd9fa7ab2",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_input_diagnostic.py": {
+      "sha256": "4b5d4ba0a291ac3317f31f625fdb6857fe28682f779bd3a08fff49b3f5f63059",
+      "size_bytes": 6105,
+      "git_blob": "edd9887cd28ef60630634e7168c5a716c0f3ecba",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_input_inventory.py": {
+      "sha256": "720a789aab6f6eac24b92d9ee173bdb1c53b445b222dd6f61794c6fc442a6b25",
+      "size_bytes": 6964,
+      "git_blob": "ef5d3f97c69eee509fc63aad45a626a9c4bf414a",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_input_provenance.py": {
+      "sha256": "036404926339f2738a65b78cf6657ddc62ff65f3eaae010d7ef70d324b01cf45",
+      "size_bytes": 8003,
+      "git_blob": "6503255a4594a67976a5a36e2ce9be8e5bd97a6d",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_input_worker.py": {
+      "sha256": "5ea48215d4fd8ed5f1411f7379654e7e28e213f926931b762bfcc2697cd9fd01",
+      "size_bytes": 2529,
+      "git_blob": "969009bf9c36f957491195ce1832618ae1138a35",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_prepare_clients.py": {
+      "sha256": "6b2b1e4235f73eee5ad69c20b004c4a57288c6ab95bffc8d8397f81531f5319e",
+      "size_bytes": 9513,
+      "git_blob": "6e790f16467c581c07084508befcfd28aaa29d34",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_prepare_contract.py": {
+      "sha256": "8c26c55e19652acd41ea3303ac4e2e01bc553e784fb067cdeffd748e9ae916e3",
+      "size_bytes": 4299,
+      "git_blob": "9da2ba57f4d39db5efc27eb5b7985dbfe636b243",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_prepare_ipc.py": {
+      "sha256": "ba0163057c4931388e501909de2c905d51ccb5bff9170ed08815e652e44e6e52",
+      "size_bytes": 6158,
+      "git_blob": "f60f9c08de98412807c384204ac9617d1a193a24",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_prepare_provenance.py": {
+      "sha256": "54d960f5825ff0624694f3f97e83d4d57ce930ccf422da4f7d0069969d7cfd3c",
+      "size_bytes": 6461,
+      "git_blob": "3520d4d6f0fc6e82a298de92d5045687d66398e9",
+      "git_mode": "100644"
+    },
+    "rwsp/rocm_prepare_service.py": {
+      "sha256": "683900479809938a4b649709a8e7cea3cef0b054b85071e45666d9aef939189d",
+      "size_bytes": 10245,
+      "git_blob": "e3a28086306f3f4eb83f49f9f02c8f0da8ce2e85",
+      "git_mode": "100644"
+    },
+    "rwsp/run_spec.py": {
+      "sha256": "10fe5dd8dfc2e5a0d78dce472a701dd0e112925dfa7a568896440868501897f9",
+      "size_bytes": 7312,
+      "git_blob": "ff30c4b4180927ab156795943358d80556423f10",
+      "git_mode": "100644"
+    },
+    "rwsp/sandbox.py": {
+      "sha256": "ee25916050eed8b9a1652436ba4de6c4f429bdea21a4441d9a6a9415c555a290",
+      "size_bytes": 29995,
+      "git_blob": "17bf9561ad3cd273105c505f127c78b357be6cc8",
+      "git_mode": "100644"
+    },
+    "rwsp/sandbox_adversarial.py": {
+      "sha256": "e481553b882c4389f7cc790b522da808d266aa322de4ac05bf1cd51188053c3f",
+      "size_bytes": 4324,
+      "git_blob": "893aa31fba77fafc0c9fa51fd50be13499031b04",
+      "git_mode": "100644"
+    },
+    "rwsp/sandbox_fixtures.py": {
+      "sha256": "992d460f6e06283e9971957c8b9ca69d2523b7653948307169f477b87956d78c",
+      "size_bytes": 4480,
+      "git_blob": "bdac99d623f54203f622fe5a62a1bde931ea1777",
+      "git_mode": "100644"
+    },
+    "rwsp/sandbox_monitor.py": {
+      "sha256": "1ea40e64b0c0b53d8e071f6c835adf8a0ed9145cf43500a3cbf1a9f8cadcebcd",
+      "size_bytes": 10900,
+      "git_blob": "3826600c3255af1c57433e4abe9560141ff0e0f9",
+      "git_mode": "100644"
+    },
+    "rwsp/search.py": {
+      "sha256": "322eace467cb277939c06cac8cc415d172dc2b5c56d4e8368200484e938771e7",
+      "size_bytes": 1907,
+      "git_blob": "d31b265985f1281c874c34c2472a03a91d05e6af",
+      "git_mode": "100644"
+    },
+    "rwsp/search_commit.py": {
+      "sha256": "e5503bf7632e66489d3be7bd8725062c6401744b2ab395fe90a49f40b3cbe3b0",
+      "size_bytes": 2483,
+      "git_blob": "7bb8b3f213e89f05adfb9b753ca158bc619097b8",
+      "git_mode": "100644"
+    },
+    "rwsp/search_controller.py": {
+      "sha256": "f7cfddc713a8ccb49710876dd9840c02f3f7f09609cd382c16e9ac9df3cf93c3",
+      "size_bytes": 22270,
+      "git_blob": "877297f8729986468719f2a784179508b0d7ada5",
+      "git_mode": "100644"
+    },
+    "rwsp/search_data.py": {
+      "sha256": "39bf83875c75ec22a6e8cf396aa863f9c85a375bd8712961d535133def7989c9",
+      "size_bytes": 8441,
+      "git_blob": "389bf1c77b5def796d240c8453420e49631c7637",
+      "git_mode": "100644"
+    },
+    "rwsp/search_endpoint.py": {
+      "sha256": "0797b949960b9ea9d0303d97d43df7f280d51b8690671c1e818a9041de0372e4",
+      "size_bytes": 3218,
+      "git_blob": "61159efba7526f3f2e678ff8d7396b7f0a6a6c5a",
+      "git_mode": "100644"
+    },
+    "rwsp/search_ledger.py": {
+      "sha256": "40065058af5867293ee620a1212673ea8ed78ae49bf6c123f484ce96c2ed9409",
+      "size_bytes": 4218,
+      "git_blob": "82db349102e94569528632e76a3eada54f51da66",
+      "git_mode": "100644"
+    },
+    "rwsp/search_messages.py": {
+      "sha256": "09ddeb60fe555bfead9ea2a9aae3ce3f2599e1dfb8afec82b7d8f631eccb232d",
+      "size_bytes": 5441,
+      "git_blob": "e9d74ba7f1e211236ff717b4c51415569ba12581",
+      "git_mode": "100644"
+    },
+    "rwsp/search_protocol.py": {
+      "sha256": "b867637b67d659fe962ccdba5b4e3ab6c5de4309abd758d91503b6cecbe3c308",
+      "size_bytes": 6132,
+      "git_blob": "c6e49bb2abd5b63f716a77debfec25eecd1c9c47",
+      "git_mode": "100644"
+    },
+    "rwsp/search_smoke.py": {
+      "sha256": "2f5b0b8607bbdcb0be2948924458ab3ca1d63d2483fc67c0f9161fd511fd09f7",
+      "size_bytes": 5445,
+      "git_blob": "14d92ebf5bfeda8667ebdea68de277d0cf986f96",
+      "git_mode": "100644"
+    },
+    "rwsp/search_state.py": {
+      "sha256": "7369f94772020ca9fd46ea553a4079eaaa65cd2580c1b9d87c5d1ee8192cf85a",
+      "size_bytes": 3193,
+      "git_blob": "520083d8538fdd51cfbabf225f5f2ac1b9f8f4e0",
+      "git_mode": "100644"
+    },
+    "rwsp/search_stats.py": {
+      "sha256": "826b8d7aa4d0c97d2becdea02cc1f4bbee5dd0541f459e97c3bf22a2621f9f8e",
+      "size_bytes": 6437,
+      "git_blob": "22a92ea37fcc02c0fcf0fc70caf2b6add48919b2",
+      "git_mode": "100644"
+    },
+    "rwsp/search_target.py": {
+      "sha256": "c30a4ca2db03ab48dbdf1bfe3e1776668b25ae63d1ca49851830c232277d6d77",
+      "size_bytes": 25867,
+      "git_blob": "ca200baa04ee2dc7b3adf85afcf66fa8d29eeaee",
+      "git_mode": "100644"
+    },
+    "rwsp/search_worker.py": {
+      "sha256": "4b67b8aedf255c2c163e4d361af7f9c27f6d73db68797c080f87536ee48be031",
+      "size_bytes": 8421,
+      "git_blob": "aef3388799293ae7e1973ad99819f6a1d9ba32dc",
+      "git_mode": "100644"
+    },
+    "rwsp/service_credentials.py": {
+      "sha256": "1181a372c83ba254166ffeba38511e965fd544c7a7eb2702ade24c7ee71f27da",
+      "size_bytes": 7303,
+      "git_blob": "2b6d1ff3dbc2640e5e6a659088d1e074398a4907",
+      "git_mode": "100644"
+    },
+    "rwsp/splits.py": {
+      "sha256": "b1cd741a090db05e31fbc7d3b2c3b3691e65d74cb604fdd8af63cdaafb1248d0",
+      "size_bytes": 2562,
+      "git_blob": "bcfe08274131d7ec22f89b6859681abdbdf5e708",
+      "git_mode": "100644"
+    },
+    "rwsp/surgeon_rocm.py": {
+      "sha256": "98b6ad8a2e46fee8db85274ef012ab87397c30b9cc75e5c4276b69e147ecac7b",
+      "size_bytes": 14566,
+      "git_blob": "bec78e0478e34b05a412dfc046c56570df148a67",
+      "git_mode": "100644"
+    },
+    "rwsp/surgeon_rocm_lifecycle.py": {
+      "sha256": "849bdff764a216a2b1167024981ca4113a7cfeb349e785866835435294362f3c",
+      "size_bytes": 19975,
+      "git_blob": "ee9f9618fc4cdf1bde3602364af14f3d9c7aae0d",
+      "git_mode": "100644"
+    },
+    "rwsp/surgeon_rocm_runtime.py": {
+      "sha256": "4a0afea5267176528422d7cbf4fe056068a001cc8ffcc2d42c12251b51dd8376",
+      "size_bytes": 14777,
+      "git_blob": "ffe92a30cdb98b30d10d9d00a64943e705525525",
+      "git_mode": "100644"
+    },
+    "rwsp/surgeon_training.py": {
+      "sha256": "78f993b48bc87bcebf9cb4d3f9fdde6b90ea785752e697515a5f17fb6806e6a8",
+      "size_bytes": 6237,
+      "git_blob": "efa06b9cbc293ebe27098520278d48c8601e7697",
+      "git_mode": "100644"
+    },
+    "rwsp/targets.py": {
+      "sha256": "2f037de52cd11347505436dce2f736c1f7bca7974712eee4edf3801efef98116",
+      "size_bytes": 10107,
+      "git_blob": "ebdd166819d6cbdf55b20183e7c68cd7b455fd97",
+      "git_mode": "100644"
+    },
+    "rwsp/task_readiness.py": {
+      "sha256": "675766fc2846029f238f1244c21ffa5b73c6a29b05be36c35f77b01d342caa64",
+      "size_bytes": 12975,
+      "git_blob": "cca6b00a807d697b83421c695b6909f9c00a4a2c",
+      "git_mode": "100644"
+    },
+    "rwsp/task_readiness_worker.py": {
+      "sha256": "0e035f71edac616b9d04ee4dc979d1e87b45e0a4c9a5d6e64db80083985316a2",
+      "size_bytes": 4910,
+      "git_blob": "1866f9e30ab1c3ea2f88dd3c2f59425393a02669",
+      "git_mode": "100644"
+    },
+    "rwsp/throughput.py": {
+      "sha256": "d7837fec30676be1d58f430035ff7143698c05773b30758bf90d8851bc756b74",
+      "size_bytes": 3063,
+      "git_blob": "635b838720617ed201e29f6be4d20f670f94d969",
+      "git_mode": "100644"
+    },
+    "rwsp/training_smoke.py": {
+      "sha256": "e7f6e05ec4726de0a37e979193e033dfff6cbaeaa3fbf3005bc392eb27d0a24d",
+      "size_bytes": 32175,
+      "git_blob": "42e68158e2198dd49c6ae15f700c796fc54018a9",
+      "git_mode": "100644"
+    },
+    "rwsp/trajectories.py": {
+      "sha256": "bf1a1e0fc23bfdeeaaab96e8e1692886368f167226d5a4c412b6d05409a12593",
+      "size_bytes": 2631,
+      "git_blob": "acf78562d03373d0e71fb7075d1944ff3d634d47",
+      "git_mode": "100644"
+    },
+    "rwsp/verifier.py": {
+      "sha256": "b6e1be98a0707988f4dafd3c48b4c626f34979cf2afa096281b9b0d8b7ee9cbf",
+      "size_bytes": 8432,
+      "git_blob": "c3afd50d062b705350d735b097ebaeb1931dc55f",
+      "git_mode": "100644"
+    },
+    "tests/test_adversarial_run.py": {
+      "sha256": "9331b0f91c8d0475b3b443433e32550190d6bd0078b9127e6771ca6f474c6626",
+      "size_bytes": 14428,
+      "git_blob": "a4f0439db0110fc222d60c1ae259e7b625d3d17e",
+      "git_mode": "100644"
+    },
+    "tests/test_compositional_data.py": {
+      "sha256": "18bc7c376ec355a1c6f2d17ac331e2702320727d0ce2e4a051d4e1981d3748cf",
+      "size_bytes": 5526,
+      "git_blob": "3d7d1de6815dd82f1e9dd1cc43a42e5a589f8698",
+      "git_mode": "100644"
+    },
+    "tests/test_compositional_readiness.py": {
+      "sha256": "23d35c4152ce5995f7dd0276f9bb6696ba51d47954ef384d9ee8665baace6d13",
+      "size_bytes": 15454,
+      "git_blob": "c148d79f12b4cb11bdffe638af7f6d068ae61be5",
+      "git_mode": "100644"
+    },
+    "tests/test_doctor.py": {
+      "sha256": "b0854281eeb2d37048ef01d52d3792cc5035e643a8d5b86b429d1556b5185d62",
+      "size_bytes": 9497,
+      "git_blob": "5ad579117d1e02212eca7ce5ca3b9cf00ef780ac",
+      "git_mode": "100644"
+    },
+    "tests/test_fla_probe.py": {
+      "sha256": "fe6d8e8368f71268ab5c15520f62243b4270228e103e172dc6f5ef9fca5cd253",
+      "size_bytes": 6922,
+      "git_blob": "ba2594c83591ece2cfcc3d558ccb3efcaf631b17",
+      "git_mode": "100644"
+    },
+    "tests/test_identification_prepare.py": {
+      "sha256": "50b2d616fbb87fb189641142fdbe535e7d868b63562ebfc42e869adea5d3c847",
+      "size_bytes": 3775,
+      "git_blob": "c4ac1155687f56ef63ad129e51ca79fb65009ea1",
+      "git_mode": "100644"
+    },
+    "tests/test_ingest.py": {
+      "sha256": "a1ee33752102022516c387d104390d9f8c78edca4ba91e543e744a71656d8d22",
+      "size_bytes": 3914,
+      "git_blob": "fb3cecbf94dc3f40c689f1ffcef792504a5814aa",
+      "git_mode": "100644"
+    },
+    "tests/test_integration.py": {
+      "sha256": "afdd64a25ce6a80a5b7175f5408b54368aa6dbb1bba9a9566f82a22f5841c1e9",
+      "size_bytes": 9651,
+      "git_blob": "0604530cc746f47074e44195315ded1e53ffaaf5",
+      "git_mode": "100644"
+    },
+    "tests/test_integration_control.py": {
+      "sha256": "ddb216731d51cf32bfec6040ebd031e3f64fa0f28e271196c3f8e6eae25ba9ab",
+      "size_bytes": 3932,
+      "git_blob": "40a95580ce00ce388f33b2c33626367dff9d40ed",
+      "git_mode": "100644"
+    },
+    "tests/test_math_grading.py": {
+      "sha256": "44c067fc87ed4084b11ca409af14cde10e50e0dd9469116e82809c7909a66a40",
+      "size_bytes": 1082,
+      "git_blob": "bbcd7a10ec4cfe6b349bf6d580525c63e09f84bd",
+      "git_mode": "100644"
+    },
+    "tests/test_ontology.py": {
+      "sha256": "e4f394296f7f6af2d2db5e7a6e486afd48d9ae2caea3eccb31ab8a3732f4257e",
+      "size_bytes": 3037,
+      "git_blob": "3e4905693ca521e3c08bac06330f0d547b78fd8e",
+      "git_mode": "100644"
+    },
+    "tests/test_operational.py": {
+      "sha256": "74eae2e65dd2ff791444c999c58c5d3adb2166ea9b2c305c0a19cde6b75df158",
+      "size_bytes": 3603,
+      "git_blob": "7a4aef7510bd42dd700504c93545650b089752f3",
+      "git_mode": "100644"
+    },
+    "tests/test_phase1_controls.py": {
+      "sha256": "69386f3bb7e44c2d79e880f76756b68921c8dea8ffeab9c29500b6ed4c037043",
+      "size_bytes": 11285,
+      "git_blob": "e5183e8a8eb5d0a6595abfb5b69873df86ed9f02",
+      "git_mode": "100644"
+    },
+    "tests/test_phase4_accounting.py": {
+      "sha256": "a04830c9cec218c5c133daa7d4807af8611b84e3bf3e364152c430822b77cda3",
+      "size_bytes": 15040,
+      "git_blob": "4218da495d36666570bc95ae46af79b49106602e",
+      "git_mode": "100644"
+    },
+    "tests/test_phase4_devpts.py": {
+      "sha256": "2187d6bd77e0efc52100e18a9cb0850dc44de3294965e1c9631fe8f3785915b2",
+      "size_bytes": 6343,
+      "git_blob": "f0eee08509be0e6d39d8d3c5c58cf1e86bac00f6",
+      "git_mode": "100644"
+    },
+    "tests/test_phase4_packaging.py": {
+      "sha256": "d0696b5885541aaa5db59a4d32d0d8c711d761c47691ee0de10c8c9d92dc9e9e",
+      "size_bytes": 9510,
+      "git_blob": "c56c21c6ac68963ddd20e5fd22018b215b815615",
+      "git_mode": "100644"
+    },
+    "tests/test_phase4_training.py": {
+      "sha256": "29a83d9be4ccdc13d993ecca1db6c743ce1976eee57c349041a8e4f2945fe4d7",
+      "size_bytes": 9586,
+      "git_blob": "c68bfa5ad974053b28b38815594c0ee0f1a59126",
+      "git_mode": "100644"
+    },
+    "tests/test_prefix.py": {
+      "sha256": "0edf8b450ae377e19271654346a030e3e78f22ad528be7846032f9c87b2da035",
+      "size_bytes": 7899,
+      "git_blob": "1718eb8a70b36faa7753323455cfc5c17694b0d5",
+      "git_mode": "100644"
+    },
+    "tests/test_reasoning_data.py": {
+      "sha256": "4b19b5bb9ed3996ce27dc63f9c4c2f2d0667376f33a61306fe971ceb96ebd80b",
+      "size_bytes": 2297,
+      "git_blob": "ac11f3bab572165181762c405d44fc05ffd8e50a",
+      "git_mode": "100644"
+    },
+    "tests/test_reasoning_readiness.py": {
+      "sha256": "d4948ca7ecd7d991e124cfd34cb471d1aa2ecb362702ffca4ca7069b96b30b70",
+      "size_bytes": 19999,
+      "git_blob": "3a64d49733f4633da2d47a8ace1bd2eb2bc7be12",
+      "git_mode": "100644"
+    },
+    "tests/test_registry.py": {
+      "sha256": "d21131646391e4d5af9fc6f996fbb9646d614f7b35a3f159422822dee890fcee",
+      "size_bytes": 5494,
+      "git_blob": "283c89602a6270d5db6b695691c0b5faf2cccf72",
+      "git_mode": "100644"
+    },
+    "tests/test_remote.py": {
+      "sha256": "2aad3b0439fbd87186dd6e61ca6975e1c8a5e03f0e0830c37e282c40e8ecea50",
+      "size_bytes": 5686,
+      "git_blob": "cfd9f1a9e0184d2bb31a152eb1cb11fc6baa3dbe",
+      "git_mode": "100644"
+    },
+    "tests/test_remote_transfer.py": {
+      "sha256": "72e75f99c92381597c6c0d9f74afa4cbdde1bc37450a1eb9c64ac5a028b9993d",
+      "size_bytes": 32941,
+      "git_blob": "092e4ea87426ab3dff3cf4647d196347b3a1fb42",
+      "git_mode": "100644"
+    },
+    "tests/test_remote_transport_process.py": {
+      "sha256": "4806a3317808638847572fb9ebf4dec6d4f096f9708be8bf99a0ff6397d68012",
+      "size_bytes": 17914,
+      "git_blob": "7d46c1a1168a95b159a4287be5de8971ec67aed9",
+      "git_mode": "100644"
+    },
+    "tests/test_replay_patch.py": {
+      "sha256": "df39e6b244ad17b59eada7b6f93c2977b1db254ead63fab563f026752c474cad",
+      "size_bytes": 2946,
+      "git_blob": "e24b55b1cbadcefabe9cd0e0eacd4b8dc8f0560c",
+      "git_mode": "100644"
+    },
+    "tests/test_retrieval_data.py": {
+      "sha256": "3fb7b4c237a35963c6561712c4d026e761da12309e3a208b1d0bbc69eb2d1c49",
+      "size_bytes": 2773,
+      "git_blob": "57cbfbfbae2374140125e82cf3349f072b954129",
+      "git_mode": "100644"
+    },
+    "tests/test_retrieval_readiness.py": {
+      "sha256": "cc4c151832313c344c759fc33146985a1c140ef88eb010c6215fd650324a53e8",
+      "size_bytes": 17799,
+      "git_blob": "80c4d74eacc1a08d2d42af000790051a3d9ebc3b",
+      "git_mode": "100644"
+    },
+    "tests/test_reward_diagnostic.py": {
+      "sha256": "bc01d75008b6ea315cbe027417082d37653179fa97ca552f0eaa73c9eefcdaa4",
+      "size_bytes": 10209,
+      "git_blob": "602258d108f88bf7db9598c856913526735baebe",
+      "git_mode": "100644"
+    },
+    "tests/test_rocm_context.py": {
+      "sha256": "14e334813f5544297c1d47b43d3348e4585f1d0cfa6a975b099ab58bfd90b361",
+      "size_bytes": 22379,
+      "git_blob": "88b262fe545c2ff1e596aa23e172a7abd99e2d0f",
+      "git_mode": "100644"
+    },
+    "tests/test_rocm_controls.py": {
+      "sha256": "ee23b340125755d09fe37fb6f913643a35e0dc7e8c28ac48f98f899de434f83d",
+      "size_bytes": 8936,
+      "git_blob": "da6c8df40b6904dbb3f47f21f5ff923033b157d7",
+      "git_mode": "100644"
+    },
+    "tests/test_rocm_image_identity.py": {
+      "sha256": "24cd1fdde082697e94aedb15a4579c728cc75dc86791b2d400848f5b8a1b8b32",
+      "size_bytes": 29812,
+      "git_blob": "3d4a9f11863d4654a75a77b04f0c06d05a416827",
+      "git_mode": "100644"
+    },
+    "tests/test_rocm_image_planner.py": {
+      "sha256": "1c3ae2da7cbb30d9d3b07a08d1863944001038e74649e5f66113fd30d43d27a4",
+      "size_bytes": 21063,
+      "git_blob": "7bf81159aafec98f057d7ffd20b1cbfd544a9cb3",
+      "git_mode": "100644"
+    },
+    "tests/test_rocm_input_diagnostic.py": {
+      "sha256": "f5ca23b2282c23337554a4c8e5c889669727da52dbcfacc886a31c612ec1357f",
+      "size_bytes": 29881,
+      "git_blob": "b83811f8f4a9db090c910a84dc02f5e1db20f478",
+      "git_mode": "100644"
+    },
+    "tests/test_rocm_prepare.py": {
+      "sha256": "d8064e0f8faafb6db0d9b07b36815f57496ee996cfd06c0148b18925a6e378a2",
+      "size_bytes": 32323,
+      "git_blob": "c1ce7fa1cd40de3540697f3fc0b0efd6d9270831",
+      "git_mode": "100644"
+    },
+    "tests/test_sandbox.py": {
+      "sha256": "92e3eb18760bc4cf719202e51df3615984ebc04541a59df9fda66297c522aeef",
+      "size_bytes": 22688,
+      "git_blob": "d1a82c876d268d1b130a9b65c698f16d1151ebea",
+      "git_mode": "100644"
+    },
+    "tests/test_sandbox_adversarial.py": {
+      "sha256": "c913e028f66d5db66b6302360ef10d03c7c00205544953e618346823e7c62191",
+      "size_bytes": 4047,
+      "git_blob": "b6788ed82cd2d56af190d9cf1edb37cf1444f8c2",
+      "git_mode": "100644"
+    },
+    "tests/test_sandbox_fixtures.py": {
+      "sha256": "a66e77d09f60434cc67e011914d0a879ef223ba0608a500b2761fadb40c7456a",
+      "size_bytes": 703,
+      "git_blob": "1d13d27c7fba08682a0a863b923dba530c3f8566",
+      "git_mode": "100644"
+    },
+    "tests/test_sandbox_monitor.py": {
+      "sha256": "42297b3a52da68c5d7433e804b090aca11a0d7ff01c20539018dce336d84a9be",
+      "size_bytes": 8733,
+      "git_blob": "89776e147ba24e9d2ac1c89147cfddb8127806fa",
+      "git_mode": "100644"
+    },
+    "tests/test_search_control.py": {
+      "sha256": "90d258ad10577e35b30fb943273396705cc2b153e9e4f6f3554d75a6c6b6c991",
+      "size_bytes": 6842,
+      "git_blob": "92dcd202ea745a90dbbc9df36cd5e89736c8a5f8",
+      "git_mode": "100644"
+    },
+    "tests/test_search_data.py": {
+      "sha256": "3a82a1ddcc60744bd418cbe7bbaa7e895af016fb9118a00c5c22a5318befd47d",
+      "size_bytes": 7135,
+      "git_blob": "0b90dfb4a713555fa89a7b4e97f1e7aa9cfd9b3b",
+      "git_mode": "100644"
+    },
+    "tests/test_search_lifecycle.py": {
+      "sha256": "bb1c981eee7f077de3f57b91ef2050df853f4b4da549182a5da17aa3401492f3",
+      "size_bytes": 18453,
+      "git_blob": "fd6393afce1e55b4dcfb3e9fd374089fccb97275",
+      "git_mode": "100644"
+    },
+    "tests/test_search_stats.py": {
+      "sha256": "a276e4af3792c3e3dfe21a49a85293f372b5d09412386d1ff28f3f6bfa6f6578",
+      "size_bytes": 6947,
+      "git_blob": "4f2ba9f926433cb8f7451b6d5ace253628bfba40",
+      "git_mode": "100644"
+    },
+    "tests/test_search_target.py": {
+      "sha256": "32383fa01e9acb09c6740b39a6844ce645a04bf3cfcfb1ffe8aea7f3d937676a",
+      "size_bytes": 7262,
+      "git_blob": "c9e830d9379cb3f1df477461044595f0514cb2f7",
+      "git_mode": "100644"
+    },
+    "tests/test_search_worker.py": {
+      "sha256": "f92dde2a544b98df8069fa1b8b7c6a8250313a1ca348efbdf905b93714a841ad",
+      "size_bytes": 4569,
+      "git_blob": "f8bd2e45f5a3a9c7bacab9069e4278c20142cf6a",
+      "git_mode": "100644"
+    },
+    "tests/test_service_credentials.py": {
+      "sha256": "367f83163220cc4e3925897f92aa69162bebff3eb79912273db5e3792410f52b",
+      "size_bytes": 4265,
+      "git_blob": "ac0bf9887b451731a8c00afbfebc6cca2d7aca7b",
+      "git_mode": "100644"
+    },
+    "tests/test_splits.py": {
+      "sha256": "7dcd2ec29280208a16ab232abd19fcb779e5ba16bb132bc0b9ac3637446efad2",
+      "size_bytes": 3623,
+      "git_blob": "84b0f5b27cf66694e4fb80a1c86876e96e4a7364",
+      "git_mode": "100644"
+    },
+    "tests/test_surgeon_rocm_lifecycle.py": {
+      "sha256": "17d62c278ae1049fe6fd60ba6e2bc769d174161a5cdafd03044a037456d22d6a",
+      "size_bytes": 24016,
+      "git_blob": "288ece6f35d6bf3bbd6e8333df0c9a031d537e19",
+      "git_mode": "100644"
+    },
+    "tests/test_surgeon_rocm_runtime.py": {
+      "sha256": "efd57a20aca425dc27a5a1577d207d3286484f0b0a16bbf767814543b18667c9",
+      "size_bytes": 19407,
+      "git_blob": "ba877b70c9cdb65ec123aa81dc6174eb299747de",
+      "git_mode": "100644"
+    },
+    "tests/test_surgeon_rocm_v3.py": {
+      "sha256": "9188af73f0db20252bcec217b8a6148c19d36637d192fe2742810a81681ec042",
+      "size_bytes": 8289,
+      "git_blob": "7284c50dab990b6e48e6b11b2caf213c052d5403",
+      "git_mode": "100644"
+    },
+    "tests/test_targets.py": {
+      "sha256": "809dfeda2850876ef8579cfd1292a0e92d79276b6a8bf3624a3391e3d27dbc27",
+      "size_bytes": 6291,
+      "git_blob": "d517cf4eef1366505964393be4cefb68e525725c",
+      "git_mode": "100644"
+    },
+    "tests/test_task_readiness.py": {
+      "sha256": "61e56bf2bd37347ec56ef4fad7e7cb437af5c72f309a6c4406c97a1858c84194",
+      "size_bytes": 12066,
+      "git_blob": "34fdb639a86841641638060d5d5bd20242c03c30",
+      "git_mode": "100644"
+    },
+    "tests/test_verifier.py": {
+      "sha256": "c84d2885a9cd083755c13dd72db19b4ca16c1523adcd9d0190ddc370563bb396",
+      "size_bytes": 3699,
+      "git_blob": "6c6fc2f696d0a46e093a7b8a3c30034cf1190a6f",
+      "git_mode": "100644"
+    }
+  },
+  "source_map_sha256": "bdce0d2c596b0c4cbdda63714c52e0eff67d5a8df7754dd96d2905bdc5e8db70",
+  "raw_path": "docs/phase4/rocm-image-identity-code-review.raw.json",
+  "raw_sha256": "888cad0f6529d6b341883908d2d20336404145402e57091821c0e1dbc3570844",
+  "raw_size_bytes": 171732,
+  "original_raw_path": "runs/reviews/rocm-image-identity-code-final-v3.jsonl",
+  "wrapper_path": "/tmp/rwsp-identity-code-final-v3-wrapper.json",
+  "wrapper_wall_seconds": 90.57981850299984,
+  "exit_code": 0,
+  "reviewer": "actual Claude auto whole CODE composition review",
+  "final_result": "# Whole-CODE verdict: GO at exactly `69a9679467ded4d31e2c7eb56b694c6c702cdff5`\n\nThis GO covers code and synthetic tests only. It does not approve the protocol freeze, the runtime, the one offline attempt, or any science.\n\n**Checks.** HEAD is `69a9679\u2026` and the tree was clean before and after. I edited nothing. I read only the final results and metadata of the scoped A and B summaries, not their raw thinking.\n\n## Composition: A at b13c217 plus B at b13c217, with the 69a9679 delta, gives a whole GO\n- **The 69a9679 delta is small.** It adds 2 lines to `rocm_image_identity.py`, 7 to `_target.py`, and 2 regression tests.\n- **A1 is fixed.** `fd_roles` records each descriptor's role straight after `os.open`, before the post-open `_check()`. Cleanup closes each fd with its own role. The new test sets a deadline of 11s against 10s plus a close failure, and asserts `DEADLINE`, `['TARGET_CLOSE']`, `rows=[]`, no fds left and no marker in the report.\n- **A2 is fixed.** Per-target `complete` means a completed observation only. Any incomplete run gives `rows=[]`, and a comment in the code says so.\n- **A3 is fixed.** Any unexpected adapter exception falls through to the outer `BaseException` handler. The worker writes only `WORKER_FAILURE` to stderr and nothing to stdout. The new test asserts exactly one write.\n- **A4 is fixed.** The tests now expect `FILE_CHANGED` for the file and `ANCESTOR_CHANGED` for each directory.\n- **A5 is documented as a scope limit.** A real socket open may refuse as IO rather than TYPE.\n- **B1 is now explicit.** `future_review_schema` says the code-review `source_sha256` holds the full map, which `admission.py:92` checks against `protocol['sources']`. The external receipt's `source_sha256` is the canonical-map digest, checked at `:109`.\n- **B2 is fixed.** The `WORKER_SOURCE_POST_ADMISSION` entry is no longer added when `SOURCE_POST_ADMISSION` is already the first failure.\n- **B3 and B4 are accepted** as minor tradeoffs (see Minors).\n- **Source pins:** all 147 match on sha256, size and git blob. They equal the tracked `rwsp/` and `tests/` files exactly, with none missing or extra. Their canonical digest equals `source_map_sha256` `bdce0d2c\u2026`.\n- **No hash cycle.** The chain runs source map \u2192 code-review GO \u2192 protocol \u2192 protocol review \u2192 external receipt. The future review files live under `docs/phase4/` at fixed, predeclared paths (`code`, `code_raw`, `protocol`, `protocol_raw`), which are outside the pinned set. So no review hashes itself, and writing them after GO changes no checked path.\n- **The rejected v1 timeout record is unchanged.** It still reads `NO_APPROVAL_TIMEOUT`, exit 124, 300.02s, and it has only one commit (`0ccbd72`).\n\n## B's gap closed: the seven design conditions, checked against the sealed design\n1. **Zero-argument entry:** satisfied. The entries take no arguments and use fixed paths and policy. Trust is fixed at UID 1001, GID 1004, groups [1002,1004,1005].\n2. **Proving which files were opened:** satisfied. The 6-open/32-stat limits cover the target adapter only, not every syscall the process makes. The target adapter is called only after the release check, which runs after the consumed latch.\n3. **Short reads, ELF check, 128 MiB/256 MiB caps, 64 KiB chunks, hashing on the same fd, stability checks:** satisfied, as A verified.\n4. **Ownership fixed before any bytes are read:** satisfied.\n5. **Swap tests per component:** satisfied. The exact-reason assertions are now in place.\n6. **Clean evidence:** satisfied. Reports carry fixed enums only, and the marker tests pass, including the two new ones.\n7. **Ontology wording:** satisfied. `5cebd147\u2026` is in the superseded node's detail at `ontology/knowledge.toml:4614` and in the design at `:269`.\n\n**Deadline:** the release deadline must satisfy `now < shared \u2264 worker_start+10`, so it can only shrink. The controller has 10s main plus 5s cleanup, and the 15s figure covers the controller only, not the whole host. The root external prelaunch is timed separately. The design states the limits on atime, non-atomic reads, and root or same-UID writers. Nothing here claims engine version, provenance or B1\u2013B10.\n\n## Quality: each finding judged, none accepted wholesale\nI accept each of the 12 source and 2 test findings on its own rationale. No acknowledgement, suppression or baseline was used.\n- **`_result` complexity, 14\u219218:** accepted. Each branch is a separate fail-closed check (EOF, single identity, confirmed absence, canonical form, admission equality, exit/status). Splitting it would scatter the closed schema.\n- **`_source_files` complexity, 27\u219237:** accepted, with a tradeoff. The closed-row checks are distinct, but this is the function with the B3 path-read TOCTOU window. That window is acceptable only because the root is trusted and nothing claims a sandbox.\n- **Duplicated `_limits`, `_private_directory`, `_review` and the two `_Publisher` methods:** accepted. Parameterising the predecessor helpers would widen the policy and override surface of reviewed code. The cost is that two copies must stay in sync. The copies are small and literal.\n- **Clones of `Budget.check`, `_Target.__init__` and `_check`:** accepted. Reusing them would couple target redaction to pathful exceptions.\n- **The two duplicated tests:** accepted. They are independent security assertions on different entry points.\n- **`_Target` growing from 140 to 168 lines:** justified by the numeric observations and the close-role split. The delta after A/B adds 3 lines for the A1 fix, which is warranted.\n\nNone of these is a concrete blocking risk.\n\n## Minors (non-blocking)\n- The unused `error` variable in `_cleanup_clients` (B4) is still there.\n- The worker's outer `BaseException` handler also catches signal-driven exits. That is intended: the latch persists and nothing is fabricated.\n- I did not run the separate ontology validate/diffcheck commands (284/390). I couldn't find the validator entry point in time, but `tests/test_ontology.py` passed inside the full suite.\n\n## Tests I ran\nThe full suite with the pinned phase3-cpu Python (`-B -m unittest discover -s tests`): **609 tests passed in 38.999s, OK.** I used synthetic fixtures only. I did not touch any installed binary or its ancestors, any real report, runtime, model or data, the production entry, sudo, the network or the GPU. I didn't run the 33 focused tests separately; the full suite covers them.\n\n## Separate gates still open\n1. A code-review JSON and raw copy recording this GO at the fixed paths, with the full map under `source_sha256`.\n2. A protocol freeze with its own independent review.\n3. An external root receipt using the canonical-map digest.\n4. The single offline attempt.\n5. The later source-union integration review.",
+  "independent_checks": {
+    "full_suite": {
+      "tests": 609,
+      "wall_seconds": 38.999,
+      "status": "pass",
+      "argv": [
+        "/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ]
+    },
+    "all_source_pins": 147,
+    "design_seven_conditions_and_superseded_node_checked": true,
+    "separate_ontology_and_diff_check": "not run by independent reviewer; builder validates during seal"
+  },
+  "quality_disposition": "Each original12source/2test finding and target-class growth individually accepted by actual whole reviewer, no global quality pass, suppression or acknowledgement. Fixed trusted-root/same-UID path-read/lstat TOCTOU remains accepted non-sandbox limit.",
+  "root_acceptance": "Root explicitly accepts whole CODE verdict and the same bounded tradeoffs; owns later isolated protocol dispatch and source-union integration.",
+  "prior_reviews": [
+    "docs/phase4/rocm-image-identity-code-review-v1.json",
+    "docs/phase4/rocm-image-identity-code-target-review-v2.json",
+    "docs/phase4/rocm-image-identity-code-boundary-review-v2.json"
+  ],
+  "remaining_gates": [
+    "Independent frozen protocol review",
+    "External root admission receipt with canonical source-map digest",
+    "Sole offline attempt at exact accepted code",
+    "Later main source-union integration review"
+  ],
+  "seal_validation": {
+    "ontology_nodes": 285,
+    "ontology_edges": 391,
+    "old_nodes_edges": "all284nodes/390edges unchanged",
+    "source_test_files": "all147 unchanged from reviewed commit",
+    "frozen_protocols": "all42 unchanged",
+    "raw_copy": "exact bytes/SHA match; ignored; exclusive once-only creation",
+    "diff_check": "pass",
+    "full_suite": "not repeated during metadata-only seal; independent reviewer609pass retained"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": "FAIL_METADATA_ONTOLOGY_RELATION",
+  "stage": "postrun packaging",
+  "validator_message": "exp-20261112-rocm-image-path-identity-v1: complete Experiment has no Result deriving from it",
+  "cause": "Result derives from Run, but complete Experiment additionally requires direct derives_from edge",
+  "source_or_protocol_changed": false,
+  "additional_target_io": false,
+  "disposition": "Recorded before adding truthful direct Result-to-Experiment edge; not a new attempt or source defect"
+}

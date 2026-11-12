@@ -1,0 +1,22 @@
+{
+  "status": "NO_APPROVAL_TIMEOUT",
+  "review_kind": "actual_claude_passive_identity_code_attempt",
+  "reviewed_commit": "cfe65bb1a62147958293cb2309951d808d0b88ba",
+  "raw_path": "runs/reviews/rocm-image-identity-code-v1.jsonl",
+  "raw_size_bytes": 470918,
+  "raw_sha256": "c8485791b159ea83f2d54ecbbcd925709e5e8d28645bef82b46207f8b6356d56",
+  "wrapper_wall_seconds": 300.02424569497816,
+  "exit_code": 124,
+  "final_result_present": false,
+  "scope": "Code and synthetic tests only. No final verdict, no approval, no protocol or runtime authority.",
+  "retained_tool_results": [
+    "Synthetic controller probe: target ELF refusal followed by postadmission error loses target reason/attempt counts and publishes only generic CONTROLLER_FAILURE.",
+    "Synthetic worker probe: postadmission error emits only WORKER_FAILURE, dropping prior target report.",
+    "Deadline anchors differ: worker start+10 and controller start+10."
+  ],
+  "root_source_findings": [
+    "Worker docstring incorrectly says never reads payloads.",
+    "Target and ancestor close exceptions can mask original refusal."
+  ],
+  "next": "Fix observed first-failure/cleanup/docstring issues with synthetic tests; separate focused target and admission/controller reviews under independent300s limits. No repeating broad review or extending timeout."
+}
