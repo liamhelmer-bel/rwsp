@@ -6052,3 +6052,17 @@ sources = ["docs/phase4/rocm-closure-v5-evidence-review.json", "docs/phase4/rocm
 subject = "finding-rocm-closure-v5-evidence-go-20261112"
 predicate = "evaluates"
 object = "exp-rocm-context-closure-preparation-v5"
+
+[[nodes]]
+id = "decision-park-rocm-preparation-after-v5-20261112"
+type = "Decision"
+label = "Park native preparation and request the existing finite human direction"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Source-only design after accepted negative v5: no demonstrated parser correctness defect or causal predicate/input inference. Existing synthetic range guard tests cover all four conditions; retain deliberate8MiB/EOF limits and consumed attempts. Do not propose v6 diagnostic merely to improve observability while B1-B10 remain independent blockers. Recommend presenting existing sealed finite source-intake approval packet as conditional packaging next step, or new explicit CPU scientific direction; source intake does not authenticate binary/Git tree or clear readiness. Existing reasoning stop and engineering-only Phase4 waiver do not authorize a new scientific comparison. No implementation/protocol/runtime/native payload/host/service/proc/network/model/GPU/paid action. Actual independent design review pending."
+sources = ["docs/phase4/elf-range-next-step-design.md", "experiments/20261112-rocm-context-closure-preparation-v5/REPORT.md", "docs/phase4/rocm-source-intake-protocol-preparation.md"]
+
+[[edges]]
+subject = "decision-park-rocm-preparation-after-v5-20261112"
+predicate = "derived_from"
+object = "result-rocm-context-closure-preparation-v5-20261112"

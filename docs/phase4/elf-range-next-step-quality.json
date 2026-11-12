@@ -1,0 +1,49 @@
+{
+  "exit_code": 2,
+  "baseline": "d8edd74 working tree metadata",
+  "raw": {
+    "path": "/tmp/rwsp-elf-next-quality.xml",
+    "size_bytes": 4392,
+    "sha256": "7a80be2891ac60406778c38f8c5bc20f2625295f4745957443cb4f12aba1634d"
+  },
+  "gating_rows": [
+    {
+      "path": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py",
+      "symbol": "Clients",
+      "kind": "dead-code",
+      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning. Actual reviewer disposition pending."
+    },
+    {
+      "path": "experiments/20261112-rocm-context-closure-preparation-v5/guard-tests.py",
+      "symbol": "Service",
+      "kind": "dead-code",
+      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning. Actual reviewer disposition pending."
+    },
+    {
+      "path": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py",
+      "symbol": "Clients",
+      "kind": "dead-code",
+      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning. Actual reviewer disposition pending."
+    },
+    {
+      "path": "experiments/20261112-rocm-context-early-preparation-v4/guard-tests.py",
+      "symbol": "Service",
+      "kind": "dead-code",
+      "author_disposition": "Accept unchanged frozen dynamic synthetic fixture; do not modify or suppress warning. Actual reviewer disposition pending."
+    }
+  ],
+  "source_files_unchanged": 192,
+  "protocols_unchanged": 49,
+  "old_graph_exact": {
+    "nodes": 366,
+    "edges": 499
+  },
+  "author_fullsuite": {
+    "tests": 853,
+    "wall_seconds": 66.809,
+    "status": "PASS",
+    "path": "/tmp/rwsp-elf-next-fullsuite.log",
+    "size_bytes": 1008,
+    "sha256": "4d2583bc30933f247c65358acb7f40829f1f937406da47ede6f7714e4b6b39d9"
+  }
+}
