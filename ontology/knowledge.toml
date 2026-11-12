@@ -5635,8 +5635,8 @@ type = "Experiment"
 label = "Single offline omission-limited v3 preparation with static failure stages"
 evidence = "planned"
 recorded = "2026-11-12"
-status = "planned"
-detail = "Frozen exact v3 identity after accepted CODE14f37f03/seale787ce1d and root integrated171source. Existing-records-only154runtimepins/fourlockvariants plus hostseal normalization preflight has zero changes and zero selector-prefix intersections, no installedruntime/private report rows read. One600main+10cleanup clipped610 offline context preparation only after actual PROTOCOL/driverGO and separate rootrelease; external45prelaunch615controllerguard10cleanup30postcheck scopes do not extend productioncaps. Missing descendants remain unknown; static20stage/11category failure diagnostic or unknown. No engine/model/GPU/network/paid action, retry/reset or ABI/scientific/B1-B10/readiness authority. Prior v2 failed stage/cause remain unknown. Protocol and scripts not executed; planned only."
+status = "complete"
+detail = "Frozen exact v3 identity after accepted CODE14f37f03/seale787ce1d and root integrated171source. Existing-records-only154runtimepins/fourlockvariants plus hostseal normalization preflight has zero changes and zero selector-prefix intersections, no installedruntime/private report rows read. One600main+10cleanup clipped610 offline context preparation only after actual PROTOCOL/driverGO and separate rootrelease; external45prelaunch615controllerguard10cleanup30postcheck scopes do not extend productioncaps. Missing descendants remain unknown; static20stage/11category failure diagnostic or unknown. No engine/model/GPU/network/paid action, retry/reset or ABI/scientific/B1-B10/readiness authority. Prior v2 failed stage/cause remain unknown. At freeze this was planned only. Later actual PROTOCOL GO and separate rootrelease authorized one failed invocation; Run/Result record it. Complete means stopped attempt recorded, not preparation success."
 sources = ["experiments/20261112-rocm-context-narrow-preparation-v3/protocol.toml", "experiments/20261112-rocm-context-narrow-preparation-v3/execution-recipe.json", "docs/phase4/rocm-diagnostic-v3-preflight.json"]
 
 [[edges]]
@@ -5656,4 +5656,37 @@ sources = ["docs/phase4/rocm-diagnostic-v3-protocol-review.json", "experiments/2
 [[edges]]
 subject = "finding-rocm-diagnostic-v3-protocol-go-20261112"
 predicate = "evaluates"
+object = "exp-rocm-context-narrow-preparation-v3"
+
+[[nodes]]
+id = "run-20261112-rocm-context-narrow-preparation-v3"
+type = "Run"
+label = "Sole released offline diagnostic v3 controller invocation failed"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "Sole rootreleased invocation at cleanff27e82f55e7e2a313e82fef708eae7c18fc641f protocol9976bytes SHAe8654e10523f284d2116a934cd307b084145066eb01f8410f663b680657a234c source171b724. Controller exit1 after clientwall0.22992148401681334s waitedCPU0.20427299999999998s;47stderrbytes textnotretained. Externaladmission consumed, EVIDENCE/OUTPUT absent atobservation; controllerfinal/cursor/unitidentity/ownedcleanup unavailable. Externalclients confirmedabsent, expectedcgroup absent and925proc37506bytes boundedtaskabsence; finalservice notfoundinactive. Sourcepostadmission matchestrue; separate immediate stdlibpostcheckPASS0.03807462000986561s beforetrackedwrites. Service/manager/aggregateCPU and contexttotalsnull; distinctcounters notsummed. Allraws/receipts preserved, no retry/reset/migration oradditionaltargetprobes. Actual evidenceaudit pending."
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v3/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v3/manifest.json"]
+
+[[edges]]
+subject = "run-20261112-rocm-context-narrow-preparation-v3"
+predicate = "derived_from"
+object = "exp-rocm-context-narrow-preparation-v3"
+
+[[nodes]]
+id = "result-rocm-context-narrow-preparation-v3-20261112"
+type = "Result"
+label = "Preparation v3 failed without controller receipt; stage and cause unknown"
+evidence = "measured_local"
+recorded = "2026-11-12"
+detail = "External failed_or_cleanup_incomplete/controllerexit1. ExternalValueError isguardnonzero check, notcontrollercause. Missingcontrollerfinal means API failure diagnostic unavailable andstage/causeunknown;47stderrtext deliberate loss remainsunknown. No omission/input/runtime/rule attribution. No completedcontext/output; counts/bytesnull. Externaladmission consumes authorization despite absentcontroller evidence/output; no retry/reset/delete/migrate/reuse. Externalownedclients/taskabsence confirmed butcontrollercleanupreceipt remainsunknown. Immediateindependent source/protocol/HEAD/review postcheckPASS beforetrackedwrites. No engine/build/model/GPU/network/paid/ABI/scientific/B1-B10/readiness claim. Oldv2 failedcauseunknown. Actual independentClaude evidenceaudit pending."
+sources = ["experiments/20261112-rocm-context-narrow-preparation-v3/REPORT.md", "experiments/20261112-rocm-context-narrow-preparation-v3/manifest.json"]
+
+[[edges]]
+subject = "result-rocm-context-narrow-preparation-v3-20261112"
+predicate = "evaluates"
+object = "run-20261112-rocm-context-narrow-preparation-v3"
+
+[[edges]]
+subject = "result-rocm-context-narrow-preparation-v3-20261112"
+predicate = "derived_from"
 object = "exp-rocm-context-narrow-preparation-v3"
