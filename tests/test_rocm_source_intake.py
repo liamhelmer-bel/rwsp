@@ -149,6 +149,21 @@ class ArchiveTests(unittest.TestCase):
             with self.subTest(length=len(data)), self.assertRaises((ValueError, TypeError)):
                 archive.commit_metadata(data, deadline())
 
+    def test_metadata_utf8_guard_cannot_be_bypassed_by_autoencoding(self):
+        nested = 0
+        for _ in range(50):
+            nested = [nested]
+        value = {'x': '"', 'deep': nested, 'sha': c.REVISION, 'commit': {'tree': {'sha': 'a' * 40}}}
+        text = json.dumps(value)
+        for encoding in ('utf-8', 'utf-16-le', 'utf-16-be', 'utf-32-le', 'utf-32-be', 'utf-16', 'utf-32'):
+            with self.subTest(encoding=encoding), self.assertRaises(ValueError):
+                archive.commit_metadata(text.encode(encoding), deadline())
+        for data in (b'\xef\xbb\xbf' + metadata(), b'\xff' + metadata(), b'\0' + metadata()):
+            with self.subTest(data=data[:5]), self.assertRaises(ValueError):
+                archive.commit_metadata(data, deadline())
+        value['deep'] = [['escaped quote: " and backslash: \\ and unicode: é']]
+        self.assertEqual(archive.commit_metadata(json.dumps(value, ensure_ascii=False).encode('utf-8'), deadline())['commit_sha'], c.REVISION)
+
 
 class HttpTests(unittest.TestCase):
     def response(self, data, cap=4):

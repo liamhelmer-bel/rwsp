@@ -106,3 +106,22 @@ unintended `ls` of the future ROOT with output discarded, no inspection or write
 this violated the no-directory-probe instruction. It is retained as a review
 scope limitation, never authorized observation or source/provenance evidence.
 No network, downloaded source/code, or selected-host/store probe was reported.
+
+## Corrective encoding review
+
+Root independently found a synthetic local counterexample after the initial GO
+lineage: JSON containing an escaped quote followed by 50 nested lists was refused
+as UTF8 (`JSON_DEPTH`) but accepted as UTF16LE (actual depth 52). Python's
+`json.loads(bytes)` auto-detected UTF16/32 while the lexical depth scanner treated
+the bytes as UTF8. This was a concrete parser-cap defect, recorded as a local
+code-review observation, never a frozen experiment or scientific Result.
+
+The corrective code strictly decodes UTF8 before scanning and passes that same
+decoded text to `strict_json`; the decoder can no longer auto-detect another
+encoding. Literal NUL and a leading UTF8 BOM are explicitly refused. UTF16LE/BE,
+UTF32LE/BE, BOM variants, invalid UTF8 and the escaped-quote deep UTF8 control are
+refused; a valid non-ASCII UTF8 escaped-quote/backslash control remains accepted.
+The byte cap remains before decoding; depth remains before recursive parsing.
+Existing node/field/deadline/AS limits are unchanged. The 31 focused synthetic
+tests pass. The preserved v2 review/seal describe only their earlier source
+snapshot; the corrected inventory and final code seal supersede them.

@@ -135,6 +135,11 @@ def inspect_archive(stream, deadline):
 def commit_metadata(data, deadline):
     if len(data) > 1024**2:
         raise ValueError('JSON_BYTES')
+    # json.loads(bytes) auto-detects UTF16/32. The lexical guard below is
+    # deliberately UTF8-only, so the parser must receive that same decoded text.
+    text = data.decode('utf-8', errors='strict')
+    if '\x00' in text or text.startswith('\ufeff'):
+        raise ValueError('JSON_ENCODING')
     # Refuse excessive nesting before handing any input to the recursive decoder.
     depth = 0
     string = escaped = False
@@ -154,7 +159,7 @@ def commit_metadata(data, deadline):
                 raise ValueError('JSON_DEPTH')
         elif byte in (93, 125):
             depth -= 1
-    value = strict_json(data)
+    value = strict_json(text)
     pending, nodes, fields = [value], 0, 0
     while pending:
         check(deadline)
