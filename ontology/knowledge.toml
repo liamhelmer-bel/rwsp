@@ -3878,7 +3878,7 @@ type = "Decision"
 label = "Propose distinct fixed names/stat-only runtime policy diagnostic"
 evidence = "design_decision"
 recorded = "2026-11-12"
-detail = "Design candidate only at95206c69ed7fee200b934809974770e315890042: bounded nofollow metadata traversal of same five literal runtime roots to report all encountered name-policy rejections without regular-file content reads/copy, symlink resolution, torch/model/data/GPU/network/engine activity. Existing policy unchanged. Safe rejected-name directories continue; unsafe, oversized, changed or unreadable subtrees mean incomplete coverage. Fixed60s main/10s cleanup,512MiB parent/worker AS,100000 entries/depth64/path512bytes/8192 rows/8MiB report and32MiB total evidence; fixed trusted nonforking worker with unchanged accepted Clients lifecycle reuse, not systemd or a duplicate generic supervisor. Prior consumed preparation path/input class remains unknown; negative-evidence audit GO, actual Claude design/code/protocol GO and unique committed protocol are execution prerequisites. No implementation, protocol, runtime inspection, accepted design review, measured result or successor authorization is claimed. Zero cost; scientific metrics and LoRA baseline not applicable."
+detail = "Design candidate only at95206c69ed7fee200b934809974770e315890042: bounded nofollow metadata traversal of same five literal runtime roots to report all encountered name-policy rejections without regular-file content reads/copy, symlink resolution, torch/model/data/GPU/network/engine activity. Existing policy unchanged. Safe rejected-name directories continue; unsafe, oversized, changed or unreadable subtrees mean incomplete coverage. Fixed60s main/10s cleanup,512MiB parent/worker AS,100000 entries/depth64/path512bytes/8192 rows/8MiB report and32MiB total evidence; fixed trusted nonforking worker reuses Clients with a narrowly additive backward-compatible PID/credential observer and EOF evidence API; no systemd or duplicate supervisor. Exact inherited groups1002/1004/1005 checked preconsumption with GID1004; no group mutation. ParentCPU80s/worker60s, explicit remaining deadline/9MiB capture and outer10s cleanup;4096PID cap and per-stream8/1MiB publication checks. Prior consumed preparation path/input class remains unknown; negative-evidence audit GO, actual Claude design/code/protocol GO and unique committed protocol are execution prerequisites. Actual Claude conditional design review atcf7f2e9 requires targeted amendment review before implementation. Accepted negative-evidence seal6f6d3a6b63b44eb7949d714aa9dff22a302ccfca meets that execution prerequisite. No implementation, protocol, runtime inspection, unconditional design GO, measured diagnostic result or successor authorization is claimed. Zero cost; scientific metrics and LoRA baseline not applicable."
 sources = ["docs/phase4/rocm-input-diagnostic-design.md", "rwsp/rocm_context_fs.py", "rwsp/rocm_container_bundle.py"]
 
 [[edges]]
@@ -3890,3 +3890,17 @@ object = "phase-4-rental-ready"
 subject = "decision-rocm-input-diagnostic-design-20261112"
 predicate = "depends_on"
 object = "decision-rocm-context-preparation-supervisor-20261112"
+
+[[nodes]]
+id = "finding-rocm-input-diagnostic-design-conditional-20261112"
+type = "Finding"
+label = "Actual Claude conditionally accepts diagnostic traversal design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 auto GO_WITH_CONDITIONS source-bound to cf7f2e980f398450eb95f2c601c84d43c795f042. Required amendments: exact inherited groups without mutation, explicit remaining-time/capture/outer cleanup composition, controller checks for exact actual worker PID/credentials/held pipes/per-stream caps, forbid old-bound p.write, parentCPU at least80s and4096PID fail-closed cap, exact surrogateescape classification, first-error and multireason policy tests. Raw170509bytes SHA25697b5180d1be439e1f190a9a496a8d836e640f65f58c7418c11b31ac70e0460fe wrapper114.81779302697396s; source-only review and ontology236/326, no runtime activity. All seven incorporated in amended design; additive backward-compatible observer/EOF evidence API now explicit and requires targeted review. This is not unconditional GO or measured diagnostic evidence."
+sources = ["docs/phase4/rocm-input-diagnostic-design-review-v1.json", "docs/phase4/rocm-input-diagnostic-design.md"]
+
+[[edges]]
+subject = "finding-rocm-input-diagnostic-design-conditional-20261112"
+predicate = "evaluates"
+object = "decision-rocm-input-diagnostic-design-20261112"

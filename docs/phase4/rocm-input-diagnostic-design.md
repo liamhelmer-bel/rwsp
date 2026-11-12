@@ -49,7 +49,12 @@ cannot hide further bounded occurrences. Unsafe directories are reported and
 pruned; symlinks are never traversed, even when pointing inside a root.
 
 Apply the unchanged `relative()` result to every representable path, catching its
-known rejection categories. Report all matching forbidden components, their
+known rejection categories. Use the exact surrogateescape str from scandir(fd),
+joined with the original prefix rules; store os.fsencode(path) losslessly.
+Undecodable bytes cause UnicodeEncodeError (a ValueError subclass) at the first
+UTF-8 encoding operation in relative(), with a different message; they cannot
+explain the observed secret-like ValueError. Preserve that actual first-raised
+category separately from explanatory multi-reason matches. Report all matching forbidden components, their
 indices and rule identifiers (`.env`, `id_rsa`, `id_ed25519`, `.containerignore`,
 `.key`, `.pem`); preserve separate invalid-shape, oversized-path and encoding
 categories. A path can carry several reasons. The diagnostic's explanatory rule
@@ -103,28 +108,50 @@ context output directory. Later protocol pins these literals and exact controlle
 worker argv. Exclusive directory plus exclusive consumed latch before traversal;
 interrupted attempts remain consumed.
 
-Reuse `rocm_prepare_clients.Clients` unchanged for one fixed trusted nonroot
-worker. It invokes Popen with a new session, DEVNULL stdin, captured pipes and
+Reuse `rocm_prepare_clients.Clients` for one fixed trusted nonroot worker,
+with the narrowly additive evidence API specified below. It invokes Popen with a new session, DEVNULL stdin, captured pipes and
 literal `c.ENV`, using `p.check` and bounded IPC process-identity helpers. It
 provides subreaper/descendant accounting, held-exit identity, bounded pipe draining,
-timeout, start-identity-before-kill and absence checks. This invoked dependency
-path does not call old unit/source/admission functions. Pin client blob
+timeout, start-identity-before-kill and absence checks. It does not itself reject
+unexpected descendants, check UID/groups, prove pipe EOF or enforce per-stream
+caps: the new controller and additive evidence path must add those checks. This invoked dependency
+path does not call old unit/source/admission functions. Baseline inspected client blob
 `be729ed0060b784c25f6d1e3639f46475b2f54b1`, IPC blob
 `f60f9c08de98412807c384204ac9617d1a193a24`, provenance blob
-`3520d4d6f0fc6e82a298de92d5045687d66398e9` and all transitive imports.
+`3520d4d6f0fc6e82a298de92d5045687d66398e9` and all transitive imports (including rocm_context_identity, targets and
+replay_patch) enter the later SHA256/size source map.
 No monkeypatch, extraction, contract injection, duplicate supervisor, systemd,
 sudo or old preparation launcher. New public diagnostic entry accepts no args.
 Actual Claude must confirm this bounded reuse path during design/code review.
 
-Dedicated controller and worker require nonroot UID1001/GID1004, checked groups
-`[4,27,44,993,1004]`, umask0077 and hard AS512MiB/CPU60s/FSIZE16MiB/CORE0.
-Worker bootstrap sets and verifies limits before project imports, then verifies
-fixed source/protocol identity before traversal. Use the pinned existing CPython
+Dedicated controller and worker require nonroot UID1001/GID1004 and exact inherited
+supplementary groups `[1002,1004,1005]`, from existing admission receipt evidence.
+Before consuming the attempt, compare sorted os.getgroups() to independently
+parsed /proc/self/status Groups; mismatch refuses without consumption. Verify
+real/effective/saved/filesystem UID/GID values via getresuid/getresgid and bounded
+/proc status (all UIDs1001, all GIDs1004), with matching worker observations.
+Configured account groups `[4,27,44,993,1004]` are context only, not inherited or
+enforced. No setgroups/initgroups/setgid, newgrp/sg/su, sudo, login or identity
+mutation. Missing video44/render993 supports the no-GPU scope as an observation,
+not kernel device isolation.
+
+Parent hard AS512MiB/CPU80s/FSIZE16MiB/CORE0 and umask0077 are set before source
+admission/project imports. Popen inherits these limits and umask because Clients
+has no preexec hook; worker bootstrap lowers CPU to60s before project imports
+and verifies its hard limits. Python startup preceding that lowering is covered
+by inherited CPU80s/AS512MiB, not an invented pre-start worker60s limit.
+Worker verifies fixed source/protocol and its own UID/GID/groups before traversal. Use the pinned existing CPython
 interpreter with isolated `-I -B -S` and absent attempt-local bytecode prefix
 before any project import. Parent admission limits/deadline begin before source
 checking; one aggregate60s main deadline includes admission, worker launch and
-traversal, plus a separate10s cleanup reserve. CPU60s is per process, not an
-aggregate60s CPU guarantee; record parent/worker usage separately. AS bounds
+traversal, plus a separate10s cleanup reserve. Compute remaining positive time
+immediately before explicit run(cmd, main_deadline, seconds=remaining, cap=9MiB,
+observe=fixed_observer). Defaults3s/64KiB are forbidden. The existing run method
+reserves only min(.25,seconds/4) internally. On ClientError, call
+clients.cleanup(main_deadline + 10) once more; all later cleanup/receipt work
+shares that fixed outer deadline, never adds another10s. More than4096 host PIDs
+in the accepted ancestry scan refuses; no larger scan or silent omission. CPU80s parent/60s worker are per-process, not an
+aggregate CPU guarantee; record parent/worker usage separately. AS bounds
 virtual memory, without claiming cgroup/pagecache limits. The trusted worker
 never forks, invokes tools, opens devices, creates network sockets or executes
 generated/untrusted code; this is not a hostile-worker sandbox.
@@ -137,9 +164,41 @@ report limit8MiB and remaining diagnostic allowance1MiB. One read can cross the
 capture threshold by at most8192 bytes before immediate refusal, with bounded
 memory; no excess is persisted. Total persistent evidence hard cap32MiB is
 reserved and checked before each write, including partial/temporary files;
-controller receipts at most16MiB. Validate schema/identity/byte limits and child
+controller receipts at most16MiB. After capture, independently require stdout
+at most8MiB and stderr at most1MiB before persistence; combined cap alone does
+not enforce these. Forbid p.write(), which targets old c.EVIDENCE; use only
+p.exclusive(fixed_new_attempt_path / fixed_filename, bounded_payload, deadline),
+plus explicit private-parent/total-budget checks. p.exclusive checks UID/type/
+mode/link count, not groups or new-root identity; controller checks those.
+Validate schema/identity/byte limits and child
 exit before publication. Missing/malformed/trailing JSON or any cap means failure,
 never an empty successful report.
+
+The unchanged Clients return tuple cannot distinguish trailing BlockingIOError
+from EOF or expose the actual worker PID soon enough for independent credentials.
+A narrowly additive backward-compatible API is therefore required: optional
+keyword observe=None on run, with no behavioral change for existing callers.
+Record actual Popen PID/start identity and stream terminal states in its existing
+run record. Invoke the fixed observer immediately after spawn/identity capture,
+on captured poll snapshots, and immediately before wait4 while WNOWAIT retains
+exit identity. Callback gets actual PID/start and current captured descendants;
+it reads bounded proc status/groups, checks UID/GID/groups and verifies identity
+before/after reads. Missing or drifting identity refuses; no post-reap credential
+inference. Callback failures enter the same cleanup path. Controller requires
+clients.known keys exactly equal the actual Popen worker PID (not a report PID),
+including history of killed unexpected descendants, and matching start identity.
+
+Add evidence to existing stream-drain operations distinguishing read0 EOF from
+BlockingIOError and preserving true EOF already observed. At terminal draining,
+any still-open stream ending in would_block is a failure even if child exit0;
+record it as held_or_not_closed, not EOF. Do not introduce an unbounded drain or
+wait for EOF past the same deadline. Existing read return/control semantics may
+remain unchanged for legacy calls, but evidence must capture what occurred.
+Synthetic tests exercise observer timing on an immediate-exit worker, UID/group
+mismatch, descendants reparenting, PID reuse, one/two held pipes and true EOF.
+Both opt-in and legacy Clients callers require regression/code review; the new
+source blob supersedes its pinned ancestor only in the new accepted source map,
+never by editing the frozen preparation protocol or its original worktree.
 
 The controller consumes only its exclusive attempt and owns only descendants of
 its dedicated process. Use the accepted client's bounded proc ancestry/start
@@ -172,9 +231,22 @@ dataset revisions, seeds, decoding, reward/held-out/final splits, LoRA baseline,
 training and scientific metrics are all explicitly not applicable. Engineering
 wall/CPU/resource observations are not WSP or ROCm training evidence.
 
-Actual Claude reviews this design first. A fresh builder then implements only
+Actual Claude Opus5.5 auto reviewed cf7f2e980f398450eb95f2c601c84d43c795f042:
+GO_WITH_CONDITIONS, not unconditional approval of this amendment. All seven
+required changes are incorporated here; the newly explicit additive evidence API
+needs targeted review before implementation. Raw170509bytes SHA256
+97b5180d1be439e1f190a9a496a8d836e640f65f58c7418c11b31ac70e0460fe,
+wrapper114.81779302697396s; source/ontology-only review, no runtime activity.
+See rocm-input-diagnostic-design-review-v1.json for the source-bound verdict.
+Negative preparation evidence audit prerequisite is now met by accepted seal
+6f6d3a6b63b44eb7949d714aa9dff22a302ccfca; this branch references that seal without
+merging or rewriting its measured evidence.
+
+Actual Claude reviews this amended design before implementation. A fresh builder then implements only
 the accepted design with synthetic temporary-directory tests: every name rule
-and inherited reason, symlink escape/cycle without traversal, forbidden-name
+and inherited reason, exact first-raised order (encoding/invalid shape before
+secret-like, rejected parent before descendants) and full multi-reason table
+agreement with pinned relative(), symlink escape/cycle without traversal, forbidden-name
 directory continuation, invalid-byte/long paths, depth/count/report limits,
 permissions/ownership/special files, mutation/disappearance, exclusive attempts,
 source mismatch, fixed-worker identity, time/resource/output caps, held pipes,
