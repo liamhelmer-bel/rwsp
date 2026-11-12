@@ -5345,3 +5345,17 @@ object = "run-20261112-rocm-image-go-buildinfo-v1"
 subject = "result-rocm-image-go-buildinfo-v1-20261112"
 predicate = "derived_from"
 object = "exp-rocm-image-go-buildinfo-v1"
+
+[[nodes]]
+id = "finding-rocm-go-metadata-evidence-go-20261112"
+type = "Finding"
+label = "Actual independent Claude accepts sole passive Go metadata evidence"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude Opus5.5 AUTO EVIDENCEGO exactd138d61185967d8190bd29b9d3f2c3ed15988c80 no blockers; wrapper49.20036657899618seconds exit0 raw65844bytes SHAa8f8a69a859bf17014f737d8fa031ce8ef63fabd9287a882e73f8b8ba8a174a5. Independently all24artifactpins/realreadonlyreceipt-source-reviewvalidation/10ontologytests0.235s/cleanbeforeafter/unchangedsourceprotocolsdriver/EOF-PIDstart-ownedabsence/targetcountsstability/metadataredaction-nullnegativeaccounting checked. Early source_post_verifiedfalse and preauditpending fields preserved with finalpostadmission/postcheck/thisGOdisposition. Reviewer didnotfindouterwaitCPU0.537619; author verified exact external-attempt.client_records[0].waited[0].cpu_seconds and manifestreceiptSHA; scopesoverlapunsummed, no rawreviewrewrite. Reviewer didnotrecountgraph; author verified322nodes444edges and preservation320nodes441edges exceptExperimentstatusplanned-to-complete. Initial missingdirectResultExperimentedge gatefailure corrected beforeactualreview. Root acceptedmetadata-onlyseal without repeatedreview/fullsuite;166sourceunchanged and727acceptedtests reused. No targetrerun/engine/B1-B10/provenance-authenticity/runtime/ABI/scientific/phase/sandbox/rentalreadiness authority. ConsumedROOT/latches/raws preserved; source-unionintegration separate."
+sources = ["docs/phase4/rocm-go-metadata-evidence-review.json", "docs/phase4/rocm-go-metadata-run-manifest.json", "experiments/20261112-rocm-image-go-buildinfo-v1/REPORT.md"]
+
+[[edges]]
+subject = "finding-rocm-go-metadata-evidence-go-20261112"
+predicate = "evaluates"
+object = "result-rocm-image-go-buildinfo-v1-20261112"

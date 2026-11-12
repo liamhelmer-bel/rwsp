@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "GO",
+  "scope": "EVIDENCE only for sole completed passive metadata attempt; no engine/runtime/scientific/readiness authority",
+  "reviewed_commit": "d138d61185967d8190bd29b9d3f2c3ed15988c80",
+  "execution_head": "a2e963ead4736419ec857980a6c4a63cdb9060f5",
+  "protocol_freeze_commit": "2680d51b01727f6b101f08115941ca198945a203",
+  "reviewer": "claude-opus-5-5",
+  "author": "Codex GPT-6",
+  "mode": "cross-model",
+  "permission_mode": "auto",
+  "tools": [
+    "Read",
+    "Bash"
+  ],
+  "hooks_disabled": true,
+  "mcp_servers": {},
+  "hard_process_group_kill_seconds": 300,
+  "requested_final_before_seconds": 150,
+  "raw_path": "runs/reviews/phase4-rocm-go-metadata-evidence-v1.jsonl",
+  "raw_size_bytes": 65844,
+  "raw_sha256": "a8f8a69a859bf17014f737d8fa031ce8ef63fabd9287a882e73f8b8ba8a174a5",
+  "wrapper_wall_seconds": 49.20036657899618,
+  "exit_code": 0,
+  "final_result": "**Verdict: EVIDENCE GO** for exact clean HEAD `d138d61185967d8190bd29b9d3f2c3ed15988c80`. There are no blockers. This is an evidence audit only. It does not widen any engine, readiness, scientific or rental permission.\n\n**What I ran** (all read-only, using the pinned Python; no target I/O, controller, driver, postcheck or rerun):\n1. **HEAD and tree checks:** HEAD is d138d61 and the tree is clean before and after.\n   - `a2e963e..d138d61` touches only the result docs: the run manifest, the experiment manifest, REPORT.md and `ontology/knowledge.toml`.\n   - `2680d51..d138d61` has an empty diff over `rwsp/`, `tests/`, `runs/` and the protocol/recipe files. So the sources, driver, postcheck and recipe are unchanged since 2680. There are 44 protocol files.\n2. **Validation script:** I read it first. It imports `subprocess` but never calls it. It only reads receipts and source/review files and has no target access. Running it with `-I -B -S` printed PASS with rc=0.\n3. **My own pin check:** all 24 manifest artifacts match on size and SHA-256, with 0 mismatches. The experiment manifest is identical to the docs run manifest (the script asserts this).\n4. **Ontology tests:** `-B -m unittest tests.test_ontology` ran 10 tests in 0.235s, all OK.\n\n**Assessment**\n- **Bindings:** the root release has `released=true` and execution_head a2e963e. It also matches freeze 2680d51, protocol SHA `ea8706dd\u2026`, review SHA `067bf558\u2026` and source SHA `9079e1a7\u2026`. The postcheck, controller-final and report admission all carry the same execution head.\n  - The source and review admissions were recomputed against the current files: the source map equals the postcheck value and the review is GO.\n  - `consumed` reads exactly \"one attempt; no retry\". `retry` is false and `sole_attempt` is true.\n- **Receipts:**\n  - External: `controller_returned`, rc 0, no first or subsequent failures, stdout and stderr both at EOF, owned processes confirmed absent.\n  - Postcheck: PASS with 166 sources.\n  - Controller: complete, with no failures or cleanup failures.\n  - Report: `post_admission=true`. The pid and start identity match the first client record.\n  - My conclusion does not rest on exit 0 alone: EOF, process identity, absence and failure accounting all agree.\n- **Target counts:** 6 opens, 24 stats, 50252592 bytes and 2 sentinels. Both observations are complete, with before equal to after and the name bindings stable. Target cleanup is empty.\n- **Metadata:**\n  - **Role 0** is `metadata_present` and recorded as embedded claims, not authenticated: main v5.8.8, go1.26.4, vcs git at ee099ca8\u2026, modified=false, linux/amd64, buildah v1.43.4 and runtime-spec v1.2.1.\n  - The storage and common modules are missing and every checksum is null.\n  - **Role 1** is `section_absent` with all fields null. That is only a scoped negative: it says nothing about version, whether it is Go, or stripping.\n  - The counts show 152 unselected modules and 11 unselected settings, but none of their values appear in the receipts.\n- **Accounting:** the CPU scopes are kept separate and the aggregate is null with the reason \"not summed\".\n  - Controller: 0.619s wall and 0.334198s CPU.\n  - Worker: 0.180s wall and 0.184441s CPU, plus wait usage of 0.192003s.\n  - External: prelaunch 0.172s against a 45s cap, launch and cleanup 0.762s against 20s.\n  - Postcheck: 0.088s wall against 30s.\n  - The startup, serialization and kernel I/O caveats are stated explicitly.\n  - **Small note:** I did not find the 0.537619 external wait-CPU figure as a field in the external-attempt receipt, which only has an aggregate of null with a reason. This doesn't block the verdict, but that number has no receipt behind it that I checked.\n- **Early `source_post_verified=false` flag:** handled correctly. It is the unchanged prepublication snapshot; the script asserts it is still false and the manifest says so in `receipt_caveat`. The final acceptance rests on `post_admission=true`, the complete controller result and the immediate postcheck PASS. No receipt was rewritten.\n- **`evidence_audit: pending` field:** this is correctly left as the frozen pre-audit state. This GO is its disposition, so it should not be rewritten.\n- **Ontology:** the 10 tests pass. The earlier failure in 2a290d0 (a missing direct Result\u2192Experiment edge) is fixed in d138d61 and recorded honestly in the history.\n\n**Not done, and outside this verdict:**\n- I did not recount the 322 nodes / 444 edges or diff the 320/441 nodes and edges preserved from before; I relied on the ontology tests.\n- I did not rerun the 727-test suite, since the sources are unchanged.\n- I did not open the raw review files.\n- There is no new quality PASS claim, and atime may have changed.",
+  "independent_validation": {
+    "artifact_pins": 24,
+    "mismatches": 0,
+    "read_only_actual_validation_script": "PASS",
+    "ontology_tests": 10,
+    "ontology_tests_wall_seconds": 0.235,
+    "no_target_rerun": true,
+    "clean_before_after": true,
+    "full_suite": "not rerun; unchanged166source with accepted727tests evidence"
+  },
+  "author_seal_checks": {
+    "ontology_nodes": 322,
+    "ontology_edges": 444,
+    "preserved_nodes": 320,
+    "preserved_edges": 441,
+    "only_old_node_mutation": "exp-rocm-image-go-buildinfo-v1.status planned->complete",
+    "new_nodes": [
+      "run-20261112-rocm-image-go-buildinfo-v1",
+      "result-rocm-image-go-buildinfo-v1-20261112"
+    ],
+    "new_edges": [
+      "Run part_of Experiment",
+      "Result derived_from Run",
+      "Result derived_from Experiment"
+    ],
+    "schema_unchanged": true,
+    "source_files_unchanged_from_c9491ce": 166,
+    "frozen_protocol_count": 44
+  },
+  "minor_disposition": {
+    "reviewer_statement": "Reviewer did not find external wait CPU0.537619 in the receipt it checked.",
+    "exact_field": "runs/reviews/go-metadata-external-attempt.json:client_records[0].waited[0].cpu_seconds",
+    "actual_value": 0.537619,
+    "receipt_sha256": "61653304ac69102f3ec39dcf56bfb05781c59bb78e083f4974bf96bdc767cc93",
+    "author_check": "Exact nested value exists and its receipt hash matches accepted manifest; rawreview and historical report unchanged. Separate overlapping wait/selfCPU scopes remain unsummed."
+  },
+  "historical_pending_disposition": "manifest.evidence_audit pending is immutable preaudit state; this actual GO is its final disposition without rewriting that field.",
+  "review_limits": "Reviewer did not recountgraph or compare preservedmaps; author independentlychecked exact320oldnodes441edges with sole Experimentstatusmutation,322/444current. Reviewer did not openraws or rerun727suite. Actual reviewedcode/source unchanged; no newqualityPASS. Initial ontology directResultExperimentedge failure corrected openly before review. No version/source authenticity/ABI/runtime/B1-B10/science/phase/readiness grant.",
+  "root_acceptance": "Root accepted actual evidence GO and author exact nestedCPU/preservation checks; metadata-only finalseal, no new review/fullsuite needed. Root owns closure and source-union integration; consumed execution root remains preserved."
+}
