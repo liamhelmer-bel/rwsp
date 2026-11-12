@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "WARNINGS_RETAINED",
+  "exit_code": 2,
+  "gating": 26,
+  "new_symbol": 13,
+  "raw": {
+    "path": "runs/reviews/source-intake-v2-code-quality.txt",
+    "size_bytes": 10029,
+    "sha256": "3e853a23cee222d2fc0a4e57b5af49bd42854df163ae7095ec12293f12c3650a"
+  },
+  "dispositions": [
+    "Four unchanged frozen v4/v5 fixture classes remain discovery false positives previously accepted; no historical file changed.",
+    "Twenty-two added gate rows arise from deliberately copied authenticated v2 bootstrap/guard: clone groups/helpers and name-aggregated error masking. Sharing a new dependency before guard authentication or modifying historical v1 would violate the accepted bounded successor design. Copies retain the preexisting handlers; no new swallowed error path introduced.",
+    "Eleven new-symbol discovery rows represent unittest classes/methods and in-memory callback; focused discovery executed all eight methods.",
+    "New-symbol helper parameter/verbosity rows cover the small synthetic matrix and fixture. No production API expansion."
+  ],
+  "limitations": [
+    "This is not a quality PASS; actual Claude CODE review must assess the retained copies and dispositions. No suppression or baseline reset."
+  ],
+  "postreview_delta": {
+    "base": "b3932bd",
+    "exit_code": 2,
+    "counts": {
+      "baseline": "git-HEAD",
+      "regressions": "9",
+      "minor": "0",
+      "acked": "0",
+      "preexisting-worse": "4",
+      "new-symbol": "5",
+      "gating": "4",
+      "at": "b3932bdce+dirty"
+    },
+    "raw": {
+      "path": "runs/reviews/source-intake-v2-code-delta-quality-v3.txt",
+      "size_bytes": 4861,
+      "sha256": "0b8561bc8ca4c2dc951e5c25530abf4b5a7b783a6cf3d635c1f31fbde43faabf"
+    },
+    "disposition": "Four unchanged historical fixture gates remain; new discovery rows are synthetic unittest classes/method. Split manifest and design test classes to remove the intermediate class-verbosity regression. Actual delta review pending."
+  },
+  "final_full_phase": {
+    "base": "482333e",
+    "candidate": "bbb3261",
+    "method": "Separate detached checkout at482333e with exact git binary diff through bbb3261 applied; no baseline reset or suppression",
+    "exit_code": 2,
+    "counts": {
+      "baseline": "git-HEAD",
+      "regressions": "38",
+      "minor": "0",
+      "acked": "0",
+      "preexisting-worse": "22",
+      "new-symbol": "16",
+      "gating": "22",
+      "at": "482333ee0+dirty"
+    },
+    "raw": {
+      "path": "runs/reviews/source-intake-v2-code-full-phase-quality.txt",
+      "size_bytes": 9743,
+      "sha256": "2dbf7391e2b236d1712356d31b5ee9958f69827992fd29d297798b54d752de29"
+    },
+    "disposition": "All22 deliberate clone/name-aggregation gates remain against actual phase base482333e. Four historical fixture-discovery gates present in warm author runs are absent from this isolated cold-map capture; those fixtures were not edited and no finding was suppressed. Initial actual Claude examined and accepted all22 new gates; final code differs only by strengthened tests, derived manifest/guardSHA and documentation. The b3932bd intermediate delta is not a full-phase quality claim. Sixteen nongating rows are test discovery/fixture shape."
+  }
+}

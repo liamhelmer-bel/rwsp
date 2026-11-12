@@ -1,8 +1,8 @@
 """Literal candidate-source contract; imports perform no filesystem or network I/O."""
 from pathlib import Path
 
-ROOT = Path('/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v1')
-ATTEMPT = '20261112-rocm-podman-source-intake-v1'
+ROOT = Path('/home/openclaw/repos/rwsp-phase4-rocm-podman-source-intake-v2')
+ATTEMPT = '20261112-rocm-podman-source-intake-v2'
 REVISION = 'ee099ca84b6c99376cefa765c84bf2082628e336'
 REQUESTS = (
     ('api.github.com', '/repos/containers/podman/commits/' + REVISION,
@@ -13,18 +13,21 @@ REQUESTS = (
 URLS = tuple('https://' + row[0] + row[1] for row in REQUESTS)
 PROTOCOL = ROOT / 'experiments' / ATTEMPT / 'protocol.toml'
 EVIDENCE = ROOT / 'runs' / ATTEMPT
-ACCEPTED = ROOT / 'docs/phase4/rocm-source-intake-accepted-source-manifest.json'
-REVIEW = ROOT / 'docs/phase4/rocm-source-intake-code-review.json'
-DESIGN = ROOT / 'docs/phase4/rocm-source-provenance-intake-design-review.json'
-PROTOCOL_REVIEW = ROOT / 'docs/phase4/rocm-source-intake-protocol-review.json'
-CODE_RAW = ROOT / 'runs/reviews/rocm-source-intake-code-accepted.jsonl'
-PROTOCOL_RAW = ROOT / 'runs/reviews/rocm-source-intake-protocol-accepted.jsonl'
-EXTERNAL = ROOT / 'runs/rocm-source-intake-external-admission.json'
-APPROVAL = ROOT / 'runs/rocm-source-intake-human-approval.json'
+ACCEPTED = ROOT / 'docs/phase4/rocm-source-intake-v2-accepted-source-manifest.json'
+REVIEW = ROOT / 'docs/phase4/rocm-source-intake-v2-code-review.json'
+DESIGN = ROOT / 'docs/phase4/source-intake-successor-review.json'
+PROTOCOL_REVIEW = ROOT / 'docs/phase4/rocm-source-intake-v2-protocol-review.json'
+CODE_RAW = ROOT / 'runs/reviews/rocm-source-intake-v2-code-accepted.jsonl'
+PROTOCOL_RAW = ROOT / 'runs/reviews/rocm-source-intake-v2-protocol-accepted.jsonl'
+EXTERNAL = ROOT / 'runs/rocm-source-intake-v2-external-admission.json'
+APPROVAL = ROOT / 'runs/rocm-source-intake-v2-human-approval.json'
+DESIGN_COMMIT = '25c61b87697b54e4cf18f21c6f1602beedd39667'
+DESIGN_RAW_SHA256 = '9008782e4ebcfa57436ef4634dfae4114f839c3d044916a57f5c4f3d8da151b6'
+DESIGN_DOCUMENT_SHA256 = '84340e9c4f0ecf80dd3faadd1d8bdcc55b0ae4c4a57c78fa51b229c954eb8be9'
 PYTHON = Path('/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11')
 UID, GID = 1001, 1004
 GROUPS = [1002, 1004, 1005]
-UNIT = 'rwsp-phase4-rocm-podman-source-intake-v1.service'
+UNIT = 'rwsp-phase4-rocm-podman-source-intake-v2.service'
 CGROUP = '/system.slice/' + UNIT
 MAIN_SECONDS, CLEANUP_SECONDS = 180, 10
 AS_BYTES = 1024**3
@@ -46,7 +49,7 @@ def fixed_protocol():
             'header_bytes': 32768, 'header_count': 100, 'line_bytes': 8192,
             'commit_bytes': 1024**2, 'archive_bytes': 128 * 1024**2,
             'commit_seconds': 30, 'archive_seconds': 120,
-            'user_agent': 'rwsp-source-intake-v1', 'accept_encoding': 'identity',
+            'user_agent': 'rwsp-source-intake-v2', 'accept_encoding': 'identity',
             'cgroup': CGROUP, 'memory_max': AS_BYTES, 'cpu_max': '100000 100000',
             'pids_max': 2, 'no_new_privileges': True, 'tls_verify': True,
             'network_human_approval_required': True, 'cost_usd': 0,
