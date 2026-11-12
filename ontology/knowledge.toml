@@ -3850,3 +3850,88 @@ object = "exp-surgeon-rocm-smoke-v3"
 subject = "finding-phase4-rocm-v3-integration-go-20261112"
 predicate = "evaluates"
 object = "exp-surgeon-devpts-smoke-v1"
+
+[[nodes]]
+id = "decision-rocm-container-preparation-20261112"
+type = "Decision"
+label = "Propose separate bounded local ROCm runtime context preparation"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Design only, actual Claude conditional GO on proposal15bdf41822ae6c86b3ac01a07f5470f2ae23ef5c; all nine essential conditions incorporated as builder requirements, not a new unconditional verdict. Preserve CPU 1GiB per-file/3GiB bundle limits; propose separate trusted-runtime 3GiB file/32GiB total/100000 entry/32MiB manifest budgets for fixed installed CPython, both venvs and full ROCm prefix plus pinned system closure. No build or GPU execution; initial increment prepares exclusive fully hashed context and dry offline build plan. Build supervision/ABI validation and container admission/relay/numerical wiring need separately reviewed committed protocols and unique latches. Local preparation needs no provider choice; CUDA, provider billing termination and paid approval remain unmet."
+sources = ["docs/phase4/rocm-container-design.md"]
+
+[[nodes]]
+id = "artifact-rocm-container-static-inventory-20261112"
+type = "Artifact"
+label = "Stat-only size feasibility of installed local ROCm image inputs"
+evidence = "operational_observation"
+recorded = "2026-11-12"
+detail = "Bounded no-follow os.walk/lstat over fixed existing roots found71690 regularfiles28618279941 logicalbytes1296links; largest fullROCm staticarchive2220502718 bytes, venvlibmagma1151733184. No specialfiles. Venv interpreteraliases are sole six cross-rootlinks. Counts volatile/unhashed and hardlinks may affect actualdiskusage. Devices kfd511:0/renderD128226:128 mode0660 root:render993; configuredaccount render/video, current shell lacks them. No GPUimport/deviceopen/engine/servicechange/imagebuild/network/experiment. This is feasibility inventory, not verified package or portability."
+sources = ["docs/phase4/rocm-container-design.md"]
+
+[[edges]]
+subject = "decision-rocm-container-preparation-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[edges]]
+subject = "decision-rocm-container-preparation-20261112"
+predicate = "derived_from"
+object = "artifact-rocm-container-static-inventory-20261112"
+
+[[nodes]]
+id = "finding-rocm-container-design-review-20261112"
+type = "Finding"
+label = "Actual Claude conditionally accepts offline ROCm context preparation design"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO WITH CONDITIONS on proposal15bdf41822ae6c86b3ac01a07f5470f2ae23ef5c. Nine essential conditions now mandatory design text: attempt-owned inventory, six pinned alias triples and literal aliases, stdlib no-child ELF parser, every-ELF closure, no glibc/base overwrite with unresolved ABI gate, staged no-RUN recipe, nonroot openclaw preparation, exclusive consumed latch/verified completion/chunk deadline, private-only test constants. Raw100858 bytes SHA256 d6a3d61eba697cadbb55e0a24e5c15ad63a44ef69bbc1ae335c0802c536b2343; wrapper80.86640729702776 seconds. Conditions addressed by design amendment, no new unconditional reviewer verdict. 600s I/O and32MiB manifest may refuse. No implementation, runtime copy, engine, GPU or experiment approval; image ID null, dry plan non-executable pending separate build ownership and ABI validation."
+sources = ["docs/phase4/rocm-container-design-review.json", "docs/phase4/rocm-container-design.md"]
+
+[[edges]]
+subject = "finding-rocm-container-design-review-20261112"
+predicate = "evaluates"
+object = "decision-rocm-container-preparation-20261112"
+
+[[edges]]
+subject = "finding-rocm-container-design-review-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "comp-rocm-offline-context"
+type = "Component"
+label = "Reviewed separate fixed offline ROCm context preparation"
+evidence = "design_decision"
+recorded = "2026-11-12"
+detail = "Implements conditional design e0e8fc5 with descriptor inventories/independent streaming copies, bounded every-ELF static inspection, private external closure, source/output verification and durable exclusive receipts. Source modes and normalized output modes remain separate. Full manifest pins source identities/bytes/aliases/locks/recipe/base/source commit. Actual Claude accepts exact code42a9a42 and one later preparation-only attempt after separately frozen committed protocol. Unsupported inputs refuse; unresolved static closure, base ABI, dynamic completeness and alias COPY ancestor metadata keep dry plan non-executable and image ID null. No installed runtime copy, build, GPU or training executed. CPU/remote/artifact caps unchanged."
+sources = ["docs/phase4/rocm-container-implementation.md", "rwsp/rocm_container_bundle.py", "tests/test_rocm_context.py"]
+
+[[edges]]
+subject = "comp-rocm-offline-context"
+predicate = "derived_from"
+object = "decision-rocm-container-preparation-20261112"
+
+[[edges]]
+subject = "comp-rocm-offline-context"
+predicate = "part_of"
+object = "phase-4-rental-ready"
+
+[[nodes]]
+id = "finding-rocm-context-code-go-20261112"
+type = "Finding"
+label = "Actual Claude accepts offline packager code and a later frozen preparation only"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "GO at clean42a9a426ea9578f910b3bf3803dcf4a7b1dc498c for code acceptance and one later preparation attempt after separate protocol frozen and committed; not a build. Raw215894bytes SHA2563489e49fa60d19645c359bf523925ab512ea23cc92ed1e8b08e047b33bbb5605, wrapper137.8227628269815seconds. Reviewer independently passed393 CPU unittest tests30.7s after pytest unavailable; no new adversarial tests and individual test assertions, full version-parser edge cases and packed-ref behavior not audited in depth. Real-scale115GB IO/600s,32MiB manifest, unsupported ELF32/other-machine/ambiguous ELF and dangling aliases may refuse. 2GiB AS starts after admission; independent hard OS supervisor remains separate. Alias COPY may change existing base ancestor ownership/modes and remains unresolved future build gate alongside ABI/UID/dynamic/kernel/driver/etc. Conditional design review unchanged. No runtime walk/copy/inventory/preparation, GPU, engine, network, protected rows or science evidence."
+sources = ["docs/phase4/rocm-context-code-review.json", "docs/phase4/rocm-container-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-context-code-go-20261112"
+predicate = "evaluates"
+object = "comp-rocm-offline-context"
+
+[[edges]]
+subject = "finding-rocm-context-code-go-20261112"
+predicate = "part_of"
+object = "phase-4-rental-ready"

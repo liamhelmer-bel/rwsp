@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "review_kind": "actual_claude_design_review",
+  "proposal_commit": "15bdf41822ae6c86b3ac01a07f5470f2ae23ef5c",
+  "verdict": "GO_WITH_CONDITIONS",
+  "raw_path": "/home/openclaw/repos/rwsp-phase4-gpu-container-design/runs/reviews/phase4-rocm-container-design-review.jsonl",
+  "raw_bytes": 100858,
+  "raw_sha256": "d6a3d61eba697cadbb55e0a24e5c15ad63a44ef69bbc1ae335c0802c536b2343",
+  "wrapper_wall_seconds": 80.86640729702776,
+  "reviewer_result": "**GO, with conditions.** A fresh builder can implement offline context preparation, full hashing and verification, dry build-plan generation and synthetic tests, provided the essential fixes below go into the design or the builder brief first. I made no edits, ran nothing beyond reads, and did not touch the network, GPU or container engine. The host v3 result is unchanged.\n\n## Feasibility\n- **Size:** 28.6 GB / 71.7k files fits the 32 GiB total cap, leaving about 3.4 GiB for the system library closure. The largest file is 2.22 GB, under the 3 GiB per-file cap, and ~73k entries is under 100k. These budgets are separate from the CPU bundler's 1 GiB/3 GiB limits, which stay unchanged (`container_bundle.py:12-13`).\n- **The tight budget is 600 s.** A copy with streamed hashing plus a final re-hash means reading about 57 GB and writing 28.6 GB, roughly 145 MB/s sustained. If that overruns, it should fail visibly with no retry, and the design should say so.\n- **32 MiB manifest:** this only holds for typical path lengths (about 18 MB expected). At the worst case of 100k entries with 512-byte paths it would be refused. That's acceptable, but should be stated.\n- **Full ROCm prefix vs `ldd`:** copying the full prefix is the right call. `ldd` doesn't cover compiler resources, device code objects or libraries loaded at runtime. The design states this honestly.\n\n## Essential fixes\n1. **There is no durable baseline inventory.** The stat counts in the doc are unhashed. \"Refuse changed inventory\" needs a defined reference. Define it as: a pre-walk inventory taken within the run, the copy compared against it per entry, then a final re-walk of source and output that must match exactly. Say plainly that no committed baseline exists, and that the run's own manifest is the first durable inventory.\n2. **Symlinks:**\n   - Each of the six cross-root links needs a pinned pair: (link path, literal target string, final target identity).\n   - Inside a root, resolve links by lexical normalisation, never by following intermediate links. Record directory links without traversing them, and refuse cycles.\n   - Absolute targets that stay inside a root may be kept, because image paths equal host paths.\n   - The `pyvenv.cfg` home alias and `/opt/rocm` must be literal constants, not read from the host's `/opt/rocm` link.\n3. **Don't reuse the existing helpers as-is.**\n   - `_copy_link` and `_file_pin` follow paths (`resolve`, path-based `open`), and `_resolved_libraries` runs `/usr/bin/ldd` (`surgeon_rocm_runtime.py:32`). `ldd` runs the host loader, starts child processes, and resolves against the host, not the base image.\n   - Only the stream/identity pattern of `_copy_cached_runtime_file` should be reused, rewritten as a dirfd-relative walk with the new caps.\n   - Prefer a stdlib ELF reader (DT_NEEDED, RUNPATH/`$ORIGIN`, version requirements) that starts no child processes. That also makes the 10 s cleanup trivial.\n4. **Library resolution has a gap.** The design only resolves dependencies from the Python binaries and Torch libraries, but copies the whole ROCm prefix. ROCm libraries that Torch never links directly can still need external libraries (libdrm, libnuma, libelf, \u2026) that would be missed. Run the resolver over every ELF file in the selected roots. Record anything unresolved explicitly, and treat it as a gate that keeps the plan non-executable. Don't drop it silently.\n5. **Base image ABI:**\n   - Never copy `ld-linux`, `libc`, `libm`, `libpthread`, `libdl` or `librt`. Record the highest GLIBC/GLIBCXX version each file requires.\n   - Whether the base image provides those versions can't be known offline without the engine. Record it as an unresolved gate for the later build/validation stage.\n   - Put other external libraries in a private in-image directory, e.g. `/opt/rwsp-syslibs`, found via a fixed `ENV`. Don't COPY over the base image's `/lib` or `/usr/lib`, which may be symlinked to each other in the base. In this increment the list of base files replaced should be empty.\n6. **No-RUN recipe:** without RUN, aliases can only come from symlinks already staged inside copied directory trees. The context needs a fixed staged layout, with one enumerated COPY per tree and fixed ownership and modes. The plan must also check that the context has no `.containerignore`.\n7. **Who runs it and who owns what:** name one account to run preparation (recommend openclaw, not root, because the output goes under `artifacts/` in a user-owned worktree). Any root-only-readable file under `/opt` should then cause a visible refusal.\n8. **Run latch:**\n   - Create the context directory exclusively (O_EXCL), with a unique attempt ID and a \"started\" marker written before any copying.\n   - Write the complete receipt exclusively, and only after final verification passes.\n   - A missing complete receipt means the run is incomplete, which also covers SIGKILL. A rerun needs a new ID.\n   - The deadline is checked per 1 MiB chunk.\n9. **Test hooks:** tests may override the budgets only via monkeypatched private constants. There must be no CLI or environment override.\n\n## What this does not cover, and should keep saying so\n- The actual image ID stays null.\n- Build supervision and cleanup of builds that keep running inside the engine are a separate, later protocol. Until then the dry plan stays non-executable.\n- Container admission, the CPU relay, device groups and keep-groups, and cgroup/PID proof are only a boundary sketch. Nothing here approves them.\n- This is a copy of installed files, not a reproducible build from the pinned wheels.\n- The ontology delta is consistent with the doc: design-only, volatile inventory, no CUDA, rental or science claims.",
+  "condition_disposition": "All nine essential conditions incorporated into rocm-container-design.md as mandatory builder requirements. No new unconditional review verdict is asserted. Code, actual preparation, image build and execution have not been performed or approved by this seal.",
+  "conditions": [
+    {
+      "number": 1,
+      "requirement": "Attempt-owned preinventory, copy comparison and final exact rewalk",
+      "disposition": "incorporated_in_design"
+    },
+    {
+      "number": 2,
+      "requirement": "Six exact interpreter alias triples, literal synthetic aliases, lexical inventory-only link resolution and cycle refusal",
+      "disposition": "incorporated_in_design"
+    },
+    {
+      "number": 3,
+      "requirement": "No path-following helper or ldd reuse; stdlib ELF parser without children",
+      "disposition": "incorporated_in_design"
+    },
+    {
+      "number": 4,
+      "requirement": "Resolve every selected ELF; unresolved closure keeps plan non-executable",
+      "disposition": "incorporated_in_design"
+    },
+    {
+      "number": 5,
+      "requirement": "Exclude glibc core/loader, record version requirements and unresolved base ABI, private external syslibs, no base overwrite",
+      "disposition": "incorporated_in_design"
+    },
+    {
+      "number": 6,
+      "requirement": "Prestage aliases; fixed enumerated COPY, ownership and modes; no RUN or containerignore",
+      "disposition": "incorporated_in_design"
+    },
+    {
+      "number": 7,
+      "requirement": "Only nonroot openclaw prepares; unreadable inputs visibly refuse",
+      "disposition": "incorporated_in_design"
+    },
+    {
+      "number": 8,
+      "requirement": "Unique exclusive consumed attempt and started marker; exclusive complete after verification; chunk deadlines",
+      "disposition": "incorporated_in_design"
+    },
+    {
+      "number": 9,
+      "requirement": "Only private constant monkeypatches in tests; no public budget override",
+      "disposition": "incorporated_in_design"
+    }
+  ],
+  "actual_image_id": null,
+  "build_plan_executable": false
+}

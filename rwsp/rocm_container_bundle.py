@@ -1,0 +1,341 @@
+"""Fixed offline ROCm build-context preparation. Never builds or invokes children."""
+import os
+from pathlib import Path
+import re
+import resource
+import time
+
+from . import rocm_context_fs as fs
+from . import rocm_context_identity as identity
+from . import rocm_context_resolve as resolver
+
+_ROOT = Path(__file__).absolute().parent.parent
+_PYTHON = '/home/openclaw/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu'
+_HOME_ALIAS = '/home/openclaw/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu'
+_ROCM_VENV = '/home/openclaw/repos/rwsp-phase3/environments/phase3-rocm/.venv'
+_CPU_VENV = '/home/openclaw/repos/rwsp-phase3/environments/phase3-cpu/.venv'
+_ROOTS = ((_PYTHON, 'cpython'), (_ROCM_VENV, 'rocm-venv'), (_CPU_VENV, 'cpu-venv'),
+          ('/opt/rocm-7.2.4', 'rocm'), ('/opt/amdgpu/lib/x86_64-linux-gnu', 'amdgpu'))
+_ALIASES = ((_HOME_ALIAS, 'cpython-3.11.15-linux-x86_64-gnu'), ('/opt/rocm', 'rocm-7.2.4'))
+_INTERPRETER = {'size_bytes': 21609352, 'sha256': '6759dcc6aa5a3fe3377349092f92f6700f1f79017294c1d0085009eb8802cb1e', 'mode': 0o755}
+_LOCKS = (('environments/phase3-cpu/uv.lock', '170fae96b494c165ed45143e28730264908410409aa42487d6db62aa25a510ad'),
+          ('environments/phase3-rocm/uv.lock', 'dffe226c2eecd209acd59d73020daf0ef39778ed6693045b61693dcf5496714e'))
+_HOST_SEAL = Path('/home/openclaw/repos/rwsp-phase4-rocm/runs/phase4-surgeon-rocm-v3/runtime-seal.json')
+_HOST_SEAL_SHA = '07eaf908ce81e159342eefb956c03f6b1d045fd4e80eb73d6f28575c0b07ba0e'
+_BASE = 'localhost/heterodyne-agent@sha256:8d75b6c8177bf4ac840f5a9fefa6010f2527ae981922722c2b45517462405dc1'
+_SECONDS = 600
+_CLEANUP_SECONDS = 10
+_ADDRESS_SPACE = 2 * 1024**3
+_FREE_DISK = 100 * 1024**3
+_UID = 1001
+_IMAGE = 'localhost/rwsp-rocm-context:phase4-offline'
+
+
+def _attempt_path(attempt_id):
+    if not isinstance(attempt_id, str) or not re.fullmatch('[a-z0-9][a-z0-9-]{0,63}', attempt_id):
+        raise ValueError('invalid unique preparation attempt ID')
+    return _ROOT / 'artifacts' / ('rocm-context-' + attempt_id)
+
+
+def _mkdir(parent, name, budget):
+    budget.check()
+    with fs.open_absolute(str(parent), budget) as fd:
+        os.mkdir(name, 0o700, dir_fd=fd)
+        os.fsync(fd)
+
+
+def _admit(attempt_id, budget):
+    if os.geteuid() != _UID or os.geteuid() == 0:
+        raise ValueError('preparation requires nonroot openclaw')
+    with fs.open_absolute(str(_ROOT), budget) as fd:
+        st = os.fstat(fd)
+        if st.st_uid != os.geteuid():
+            raise ValueError('preparation requires an owned worktree')
+        disk = os.fstatvfs(fd)
+        if disk.f_bavail * disk.f_frsize < _FREE_DISK:
+            raise ValueError('preparation requires 100 GiB free disk')
+        budget.check()
+        try:
+            os.mkdir('artifacts', 0o700, dir_fd=fd)
+        except FileExistsError:
+            pass
+    attempt = _attempt_path(attempt_id)
+    _mkdir(attempt.parent, attempt.name, budget)
+    identity.write_exclusive(attempt, 'consumed', b'consumed\n', budget)
+    identity.write_exclusive(attempt, 'started.json', identity.json_bytes({'attempt_id': attempt_id, 'status': 'started'}, budget), budget)
+    return attempt
+
+
+def _cross_aliases(inventories):
+    result = {}
+    for root in (_ROCM_VENV, _CPU_VENV):
+        for name, literal in (('python', _HOME_ALIAS + '/bin/python3.11'), ('python3', 'python'), ('python3.11', 'python')):
+            path = 'bin/' + name
+            row = inventories[root]['entries'].get(path)
+            if row is None or row['kind'] != 'link' or row['target'] != literal:
+                raise ValueError('one of six literal interpreter aliases is missing or changed')
+            result[(root, path)] = {'literal': literal, 'resolved_alias': _HOME_ALIAS + '/bin/python3.11',
+                                    'final': _PYTHON + '/bin/python3.11', **_INTERPRETER,
+                                    'final_source_identity': inventories[_PYTHON]['entries']['bin/python3.11']['identity']}
+    return result
+
+
+def _lock_pins(budget):
+    pins = []
+    for path, expected in _LOCKS:
+        payload = identity.bounded_read(_ROOT / path, 1024 * 1024, budget)
+        if identity.digest(payload) != expected:
+            raise ValueError('fixed environment lock changed')
+        pins.append({'path': path, 'size_bytes': len(payload), 'sha256': expected})
+    return pins
+
+
+def _pins(inventories, budget):
+    pins = _lock_pins(budget)
+    seal_bytes = identity.bounded_read(_HOST_SEAL, 1024 * 1024, budget)
+    if identity.digest(seal_bytes) != _HOST_SEAL_SHA:
+        raise ValueError('accepted host v3 seal changed')
+    seal = identity.strict_json(seal_bytes)
+    if not isinstance(seal.get('files'), list) or len(seal['files']) != 154:
+        raise ValueError('accepted host v3 seal must contain 154 pins')
+    for pin in seal['files']:
+        budget.check()
+        path = pin['path']
+        selected = resolver._selected(path, inventories)
+        lock_paths = [str(base / item[0]) for base in (_ROOT, _HOST_SEAL.parents[2]) for item in _LOCKS]
+        if selected != path and resolver._canonical(str(Path(path).parent)) not in resolver._SYSTEM and path not in lock_paths:
+            raise ValueError('host v3 seal contains an unexpected source')
+        with fs.open_absolute(str(Path(path).parent), budget) as root, fs.regular_fd(root, Path(path).name, budget) as fd:
+            if os.fstat(fd).st_size != pin['size_bytes'] or fs.hash_fd(fd, budget) != pin['sha256']:
+                raise ValueError('accepted host runtime content changed')
+    return {'locks': pins, 'host_v3_seal': {'path': str(_HOST_SEAL), 'sha256': _HOST_SEAL_SHA, 'file_count': 154},
+            'installed_identities': {'python': '3.11.15', 'torch_distribution': '2.10.0+rocm7.2.4.lw.git3d3aa833',
+                                     'torch_runtime': '2.10.0+rocm7.2.4.git3d3aa833', 'rocm': '7.2.4', 'hip': '7.2.53211'}}
+
+
+def _interpreter(output):
+    row = output['cpython'].get('bin/python3.11')
+    if row is None or any(row.get(key) != _INTERPRETER[key] for key in ('size_bytes', 'sha256')) or row['mode'] != (_INTERPRETER['mode'] & 0o555) or row['source_identity'][6] != _INTERPRETER['mode']:
+        raise ValueError('final pinned interpreter changed')
+
+
+def _stage_aliases(destination, budget):
+    expected = {}
+    with fs.open_absolute(str(destination), budget) as fd:
+        for path, target in _ALIASES:
+            name = path[1:]
+            with fs.parent_fd(fd, name, create=True, budget=budget) as (parent, leaf):
+                budget.entry(name)
+                os.symlink(target, leaf, dir_fd=parent)
+            expected[name] = {'kind': 'link', 'target': target}
+            parts = name.split('/')[:-1]
+            for count in range(1, len(parts) + 1):
+                directory = '/'.join(parts[:count])
+                if directory not in expected:
+                    budget.entry(directory)
+                    expected[directory] = {'kind': 'directory', 'mode': 0o555}
+        _seal_directories(fd, expected, budget)
+    return dict(sorted(expected.items()))
+
+
+def _seal_directories(fd, records, budget):
+    for name in sorted(records, key=lambda item: item.count('/'), reverse=True):
+        budget.check()
+        if records[name]['kind'] == 'directory':
+            with fs.parent_fd(fd, name, budget=budget) as (parent, leaf):
+                child = os.open(leaf, fs._DIRECTORY, dir_fd=parent)
+                try:
+                    budget.check()
+                    os.fchmod(child, 0o555)
+                    os.fsync(child)
+                finally:
+                    os.close(child)
+    budget.check()
+    os.fsync(fd)
+
+
+def _stage_external(closure, destination, budget):
+    expected = {}
+    with fs.open_absolute(str(destination), budget) as dst:
+        for candidate in closure['external'].values():
+            resolver.verify_external(candidate, budget)
+            with fs.open_absolute(candidate['root'], budget) as src:
+                name = candidate['name']
+                if name in expected:
+                    raise ValueError('private canonical name collision')
+                expected[name] = fs.copy_file(src, name, candidate['row'], dst, budget)
+            for alias in candidate['aliases']:
+                budget.entry(alias)
+                if alias in expected:
+                    raise ValueError('private alias collision')
+                os.symlink(name, alias, dir_fd=dst)
+                expected[alias] = {'kind': 'link', 'target': name}
+    return dict(sorted(expected.items()))
+
+
+def _recipe():
+    lines = ['FROM ' + _BASE]
+    for root, stage in _ROOTS:
+        lines.append('COPY --chown=1001:1004 runtime/' + stage + '/ ' + root + '/')
+    lines.extend(['COPY --chown=1001:1004 runtime/syslibs/ /opt/rwsp-syslibs/',
+                  'COPY --chown=1001:1004 runtime/aliases/ /',
+                  'ENV LD_LIBRARY_PATH=/opt/rwsp-syslibs:/opt/rocm-7.2.4/lib',
+                  'ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1',
+                  'WORKDIR /opt/rwsp', 'USER 1001:1004', 'ENTRYPOINT ["' + _ROCM_VENV + '/bin/python"]'])
+    return ('\n'.join(lines) + '\n').encode()
+
+
+def _build_plan(context, closure):
+    gates = ['base GLIBC/GLIBCXX compatibility unverified', 'base UID/GID unverified',
+             'engine ownership, watchdog and cleanup protocol not reviewed', 'dynamic loading completeness unverified',
+             'separate frozen build/validation protocol required']
+    if closure['unresolved']:
+        gates.append('static ELF dependency closure unresolved')
+    return {'executable': False, 'image_id': None, 'base_replacements': [], 'gates': gates,
+            'argv': ['/opt/podman5/bin/podman', '--runtime', '/opt/podman5/bin/crun', 'build',
+                     '--pull=never', '--network=none', '--layers=false', '--tag', _IMAGE,
+                     '--file', str(context / 'Containerfile'), str(context)]}
+
+
+def _copy_context(attempt, budget):
+    inventories = {root: fs.inventory(root, budget) for root, _ in _ROOTS}
+    aliases = _cross_aliases(inventories)
+    for root, inv in inventories.items():
+        fs.validate_links(root, inv, aliases)
+    pins = _pins(inventories, budget)
+    closure = resolver.closure(inventories, budget)
+    _mkdir(attempt, 'context', budget)
+    context = attempt / 'context'
+    _mkdir(context, 'runtime', budget)
+    output = {}
+    for root, stage in _ROOTS:
+        _mkdir(context / 'runtime', stage, budget)
+        output[stage] = fs.copy_tree(root, inventories[root], context / 'runtime' / stage, budget)
+    _interpreter(output)
+    for stage in ('aliases', 'syslibs'):
+        _mkdir(context / 'runtime', stage, budget)
+    output['aliases'] = _stage_aliases(context / 'runtime/aliases', budget)
+    output['syslibs'] = _stage_external(closure, context / 'runtime/syslibs', budget)
+    recipe = _recipe()
+    identity.write_exclusive(context, 'Containerfile', recipe, budget)
+    return inventories, output, aliases, pins, closure
+
+
+def _verify_sources(inventories, closure, budget):
+    final_budget = fs.Budget(budget.deadline)
+    for root, expected in inventories.items():
+        if fs.inventory(root, final_budget) != expected:
+            raise ValueError('runtime source inventory changed after copy')
+    for candidate in closure['external'].values():
+        resolver.verify_external(candidate, budget)
+
+
+def _verify_attempt(attempt, attempt_id, completed, budget):
+    names = {'consumed', 'started.json', 'manifest.json', 'context'}
+    if completed:
+        names.add('complete.json')
+    with fs.open_absolute(str(attempt), budget) as fd:
+        if set(fs._names(fd, budget)) != names:
+            raise ValueError('unexpected preparation attempt entry')
+    if identity.bounded_read(attempt / 'consumed', 64, budget) != b'consumed\n':
+        raise ValueError('consumed preparation latch changed')
+    started = identity.strict_json(identity.bounded_read(attempt / 'started.json', 1024, budget))
+    if started != {'attempt_id': attempt_id, 'status': 'started'}:
+        raise ValueError('preparation started receipt changed')
+
+
+def _context_records(output, recipe):
+    records = {'runtime': {'kind': 'directory', 'mode': 0o555},
+               'Containerfile': {'kind': 'file', 'mode': 0o400, 'size_bytes': len(recipe), 'sha256': identity.digest(recipe)}}
+    for stage, entries in output.items():
+        records['runtime/' + stage] = {'kind': 'directory', 'mode': 0o555}
+        records.update({'runtime/' + stage + '/' + name: row for name, row in entries.items()})
+    return dict(sorted(records.items()))
+
+
+def _prepare(attempt, attempt_id, budget):
+    source = identity.source_commit(_ROOT, budget)
+    inventories, output, aliases, pins, closure = _copy_context(attempt, budget)
+    _verify_sources(inventories, closure, budget)
+    records = _context_records(output, _recipe())
+    context = attempt / 'context'
+    with fs.open_absolute(str(context), budget) as fd:
+        _seal_directories(fd, records, budget)
+    fs.verify_tree(str(context), records, budget)
+    _verify_sources(inventories, closure, budget)
+    if identity.source_commit(_ROOT, budget) != source:
+        raise ValueError('preparation source commit changed')
+    manifest = {'schema_version': 1, 'attempt_id': attempt_id, 'preparation_source_commit': source,
+                'base': _BASE, 'pins': pins,
+                'selected_roots': {root: {'stage': stage, 'root_identity': inventories[root]['root_identity']} for root, stage in _ROOTS},
+                'source_identity_fields': ['device', 'inode', 'size_bytes', 'mtime_ns', 'ctime_ns', 'uid', 'mode', 'nlink'],
+                'context_entries': records,
+                'interpreter_aliases': [{'root': root, 'path': path, **row} for (root, path), row in aliases.items()],
+                'synthetic_aliases': list(_ALIASES), 'closure': closure,
+                'recipe_sha256': identity.digest(_recipe()), 'build_plan': _build_plan(context, closure),
+                'scope': 'offline context only; no image or runtime execution; stat identities are not an atomic snapshot'}
+    payload = identity.json_bytes(manifest, budget)
+    identity.write_exclusive(attempt, 'manifest.json', payload, budget)
+    # Re-open all output bytes after manifest publication, before the completion commit marker.
+    fs.verify_tree(str(context), records, budget)
+    _verify_sources(inventories, closure, budget)
+    if 'locks' in pins and _lock_pins(budget) != pins['locks']:
+        raise ValueError('environment lock changed during preparation')
+    _verify_attempt(attempt, attempt_id, False, budget)
+    return {'status': 'complete', 'attempt_id': attempt_id, 'manifest_sha256': identity.digest(payload),
+            'manifest_size_bytes': len(payload), 'image_id': None, 'build_executable': False}
+
+
+def prepare_runtime_context(attempt_id):
+    """Consume one local attempt; caller must first freeze the reviewed protocol."""
+    started = time.monotonic()
+    budget = fs.Budget(started + _SECONDS)
+    attempt = _admit(attempt_id, budget)
+    previous = resource.getrlimit(resource.RLIMIT_AS)
+    before = resource.getrusage(resource.RUSAGE_SELF)
+    try:
+        hard = previous[1]
+        if hard != resource.RLIM_INFINITY and hard < _ADDRESS_SPACE:
+            raise ValueError('existing address space limit below fixed preparation cap')
+        resource.setrlimit(resource.RLIMIT_AS, (_ADDRESS_SPACE, hard))
+        receipt = _prepare(attempt, attempt_id, budget)
+        after = resource.getrusage(resource.RUSAGE_SELF)
+        receipt['accounting'] = {'wall_seconds': time.monotonic() - started,
+                                 'self_cpu_seconds': after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime,
+                                 'self_inblock': after.ru_inblock - before.ru_inblock,
+                                 'self_oublock': after.ru_oublock - before.ru_oublock,
+                                 'children_created': False, 'cleanup_seconds_reserved': _CLEANUP_SECONDS,
+                                 'scope': 'self only; counters end before completion receipt encoding and fsync'}
+        identity.write_exclusive(attempt, 'complete.json', identity.json_bytes(receipt, budget), budget)
+        return receipt
+    except BaseException as error:
+        failure_budget = fs.Budget(time.monotonic() + _CLEANUP_SECONDS)
+        try:
+            identity.write_exclusive(attempt, 'incomplete.json', identity.json_bytes({'status': 'incomplete', 'error_type': type(error).__name__,
+                                     'reason': str(error)[:2048]}, failure_budget, 8192), failure_budget)
+        except (OSError, ValueError, TimeoutError, MemoryError):
+            pass  # Missing complete is authoritative even if failure reporting itself failed.
+        raise
+    finally:
+        resource.setrlimit(resource.RLIMIT_AS, previous)
+
+
+def verify_context(attempt_id):
+    """Rehash a completed fixed context; a verified proposal still cannot build."""
+    attempt = _attempt_path(attempt_id)
+    budget = fs.Budget(time.monotonic() + _SECONDS)
+    _verify_attempt(attempt, attempt_id, True, budget)
+    receipt = identity.strict_json(identity.bounded_read(attempt / 'complete.json', 8192, budget))
+    payload = identity.bounded_read(attempt / 'manifest.json', fs._MAX_MANIFEST, budget)
+    if receipt.get('status') != 'complete' or receipt.get('attempt_id') != attempt_id or identity.digest(payload) != receipt.get('manifest_sha256') or len(payload) != receipt.get('manifest_size_bytes'):
+        raise ValueError('context completion receipt mismatch')
+    manifest = identity.strict_json(payload)
+    if manifest['attempt_id'] != attempt_id or manifest['base'] != _BASE or manifest['recipe_sha256'] != identity.digest(_recipe()):
+        raise ValueError('fixed context identity mismatch')
+    if identity.bounded_read(attempt / 'context/Containerfile', 16384, budget) != _recipe():
+        raise ValueError('fixed recipe changed')
+    fs.verify_tree(str(attempt / 'context'), manifest['context_entries'], budget)
+    plan = _build_plan(attempt / 'context', manifest['closure'])
+    if manifest['build_plan'] != plan or receipt['image_id'] is not None or receipt['build_executable'] is not False:
+        raise ValueError('dry build plan changed')
+    return plan
