@@ -4121,3 +4121,17 @@ sources = ["docs/phase4/rocm-image-planner-implementation.md"]
 subject = "finding-rocm-image-pure-planner-code-v2-20261112"
 predicate = "evaluates"
 object = "decision-rocm-image-pure-planner-candidate-20261112"
+
+[[nodes]]
+id = "finding-rocm-image-pure-planner-code-v3-20261112"
+type = "Finding"
+label = "Actual Claude accepts final pure image planner code with strict USTAR padding"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Final actual Claude GO for the pure inert increment at exact f8084f7fc44a72fe692d50465f75adc68e8f828e versus previous GO f64c5f5. Ran 29 focused tests in 0.015 s, ontology 252/344 and synthetic USTAR padding/protected-prefix/full 155-byte-prefix probes; no full-suite rerun, relying on builder's 487 pinned CPU tests in 36.314 s. Confirmed exact parent, clean tree, four-file +48/-7 delta, diff checks, no added imports and only two production lines changed. Raw 65143 B SHA256 0615a5bdcdbbad18f1e1e4a1f309b2d8145d4645a11fbdb3726ee94f5b789717 wrapper 36.14275491901208 s. Review seal preserves all three source-bound verdicts and verifies raw hashes/sizes. Documentation-only seal changes no source/tests. No runtime, GNU tar, engine, service, sudo, model/data/network use or protected host access. GO does not establish actual export/GNU semantics, image/ABI compatibility, B1-B10 acceptance or protocol freeze; all operational gates remain open."
+sources = ["docs/phase4/rocm-image-planner-code-review.json", "docs/phase4/rocm-image-planner-implementation.md"]
+
+[[edges]]
+subject = "finding-rocm-image-pure-planner-code-v3-20261112"
+predicate = "evaluates"
+object = "decision-rocm-image-pure-planner-candidate-20261112"

@@ -1,4 +1,4 @@
-# Pure image planner implementation candidate
+# Accepted pure image planner implementation
 
 This increment implements only the pure scope conditionally permitted by the
 [design review](rocm-image-gate-design-review.json) and
@@ -19,8 +19,18 @@ It did not repeat the full CPU suite. Raw evidence was 76,632 bytes, SHA256
 `9ff70fe55a648deed9d734ed03c5754cdec686c97f7434c45da1016e5eb8059b`,
 with wrapper duration 54.00884192198282 s. Its suggested USTAR padding rejection,
 explicit refusal-reason assertions and ontology spacing fixes are incorporated
-in this candidate. Both existing GO findings remain source-bound; final targeted
-review of these subsequent changes is pending.
+in the final candidate. Both existing GO findings remain source-bound.
+
+Final actual Claude gave **GO for the pure inert increment** at exact source
+`f8084f7fc44a72fe692d50465f75adc68e8f828e`. It ran 29 focused tests in 0.015 s,
+ontology validation at 252 nodes/344 edges and specific in-memory padding and
+USTAR prefix probes, including a full 155-byte prefix. It did not repeat the
+full suite, relying on the builder's 487-test report. Raw evidence was 65,143
+bytes, SHA256 `0615a5bdcdbbad18f1e1e4a1f309b2d8145d4645a11fbdb3726ee94f5b789717`,
+with wrapper duration 36.14275491901208 s. The
+[review seal](rocm-image-planner-code-review.json) retains all three exact verdicts,
+source commits, verified raw identities and coverage. This later documentation
+seal changes no source or tests; the GO applies to the named code candidate.
 All [B1–B10 operational gates](rocm-image-operational-gates.md) remain open.
 No engine, service, runtime, model, network or GPU was used by this increment.
 No protocol is frozen and no real image compatibility or scientific result is claimed.
