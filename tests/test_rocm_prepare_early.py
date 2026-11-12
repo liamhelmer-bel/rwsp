@@ -172,7 +172,7 @@ class FixedTests(unittest.TestCase):
                 fallback.assert_not_called()
 
     def test_wrong_entry_location_quiet_unknown_and_no_double_report(self):
-        with patch.object(early, '_fallback') as fallback, patch.object(controller, '_run') as run:
+        with patch.object(entry, '__file__', '/synthetic-only/wrong-entry.py'), patch.object(early, '_fallback') as fallback, patch.object(controller, '_run') as run:
             with self.assertRaises(SystemExit) as caught:
                 entry.run()
             self.assertEqual(caught.exception.code, 1)
@@ -183,7 +183,7 @@ class FixedTests(unittest.TestCase):
                 entry.run()
             self.assertEqual(caught.exception.code, 1)
             fallback.assert_not_called()
-        with self.assertRaises(SystemExit) as caught:
+        with patch.object(child, '__file__', '/synthetic-only/wrong-child.py'), self.assertRaises(SystemExit) as caught:
             child.main()
         self.assertEqual(caught.exception.code, 1)
 
