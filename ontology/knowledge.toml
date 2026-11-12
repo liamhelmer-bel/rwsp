@@ -4733,3 +4733,18 @@ object = "finding-rocm-image-passive-identity-whole-code-go-20261112"
 subject = "exp-20261112-rocm-image-path-identity-v1"
 predicate = "constrained_by"
 object = "decision-rocm-image-passive-binary-identity-20261112"
+
+
+[[nodes]]
+id = "finding-rocm-image-passive-identity-protocol-go-20261112"
+type = "Finding"
+label = "Actual independent Claude accepts frozen passive identity protocol composition"
+evidence = "design_review_finding"
+recorded = "2026-11-12"
+detail = "Actual Claude protocol GO at exact1f4334e48b9ad7f391e0c413430f1ec6ea308b47; protocol31524bytes SHA256e9028db890d48b9258c1fb7922ea1a6dde13413b6583661a506318b3fd89c11c. Wrapper61.42203411599621seconds, raw134253bytes SHA2561a984d5ecb8a0e965e203e40fda5a652c751ae008e3672eaa12925e6e443ef09 copied once to predeclared ignored protocol raw path. Independent source147 map/unchanged source, old42protocols and ontology append-only, real TOML equality, actual code/design/raw pins and closed acyclic review/admission chain checked. Reviewer did not rerun suite or rereview target/worker logic and relied on accepted code GO; author pinned609pass45.975seconds remains author validation. Each14quality tradeoff preserved individually. Root external separately timed clean executionHEAD/full147pins/protocol/seals/raw/credentials check and receipt still required before the already-authorized sole attempt. No admission receipt, latch, target or ancestor access, installed binary execution or measured result occurred in review/sealing."
+sources = ["docs/phase4/rocm-image-identity-protocol-review.json", "experiments/20261112-rocm-image-path-identity-v1/protocol.toml"]
+
+[[edges]]
+subject = "finding-rocm-image-passive-identity-protocol-go-20261112"
+predicate = "evaluates"
+object = "exp-20261112-rocm-image-path-identity-v1"
